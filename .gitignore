@@ -1,0 +1,35 @@
+# Build artifacts — never commit
+*.o
+*.ko
+*.a
+*.mod
+*.mod.c
+*.cmd
+.*.cmd
+*.d
+.*.d
+.tmp_versions/
+modules.order
+Module.symvers
+*.gz
+*.itb
+*.cpio
+*.log
+__pycache__/
+*.pyc
+.cache.mk
+.tmp_*
+
+# Fixture exception: the QEMU DTB is a checked-in test fixture with a pinned sha256
+*.dtb
+!harness/fixtures/virt-qemu-2g2c.dtb
+
+# Board evidence logs are tracked (reports reference them)
+!docs/board/reports/board30_wp12c48/*.log
+!docs/board/reports/board30_wp12c48/**/*.log
+!docs/board/reports/board31_wp12c49/*.log
+!docs/board/reports/board31_wp12c49/**/*.log
+!docs/board/reports/board32_wp12c50/*.log
+!docs/board/reports/board32_wp12c50/**/*.log
+!docs/board/reports/board33_wp12c51/*.log
+!docs/board/reports/board33_wp12c51/**/*.log
