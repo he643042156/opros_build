@@ -1,0 +1,6 @@
+[submodule "opros_dev"]
+	path = opros_dev
+	url = git@192.168.50.112:free/opros_dev.git
+[submodule "opros_fwdfast"]
+	path = opros_fwdfast
+	url = git@192.168.50.112:free/opros_fwdfast.git
