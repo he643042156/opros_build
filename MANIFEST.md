@@ -9,9 +9,9 @@
 
 | 子模块 | URL | 固定提交 |
 |---|---|---|
-| `opros_dev` | `git@192.168.50.112:free/opros_dev.git` | `a028e6025f75257bb0ded6a66589c823d2d029f7` |
+| `opros_dev` | `git@192.168.50.112:free/opros_dev.git` | `ab24ed6e61825ea4900b17fd157d9a813ae51d28` |
 | `opros_dev/ponwrt` | `https://github.com/pbs05/ponwrt.git` | `f6977f2947eb355b106470354feae3d14868fbdd` |
-| `opros_fwdfast` | `git@192.168.50.112:free/opros_fwdfast.git` | `e82e82f725cd961606675579bc3411e6f6561681` |
+| `opros_fwdfast` | `git@192.168.50.112:free/opros_fwdfast.git` | `21286c4bcb9aaa5ba0ab4bbcaa91bb50afa28038` |
 
 镜像：`github.com:he643042156/opros_dev.git`、`github.com:he643042156/opros_fwdfast.git`
 （同 SHA，已在拆分波推送）。
@@ -37,9 +37,14 @@
 - `SHA256SUMS`：本仓 tracked 内容（子模块 gitlink 与自身除外）。
 - 补丁 dry-run（多仓 clone 冒烟）：
   - PONWRT `git apply --check` 14/14；
-  - reduced 0001 `98/98 rc=0`；compact/K1/0004/bonding 按 runbook 顺序；
+  - reduced 0001 `98/98 rc=0`；在 0001 之后的临时树上 compact/K1/规范化 0004 均
+    rc=0，bonding C19R/C19T dry-run rc=0；defconfig 逐字节 `3751ad06…`；
   - `build_modules.sh CHECK_ONLY=1` 路径解析 PASS；`run_gate.sh CHECK_ONLY=1` PASS。
-- credscan：@CREDSCAN@。
+- credscan（2026-12-06）：**PASS** —— 高信号/赋值型凭据模式无硬编码凭据。
+  `build/fit/k1_merge_gate_boot50.py` 仅在进程内设置 `SSHPASS`，值来自被排除的
+  `m2lib.derive_ros_password()`（派生库不随仓库提供）；`docs/NOTES_WP7_REALDEV.md`
+  仅引用 `$ROS_USER`/`$ROS_PASSWORD` 环境变量。PONWRT 子模块内的 `chap-secrets`
+  等为上游内容，不在本仓 tracked 集。
 
 ## 关键基线（#147）
 
