@@ -1,0 +1,16 @@
+echo DPING_BEGIN
+DPING_BEGIN
+root@OpenWrt:/tmp/b52pki# ping -c 3 -W 2 192.168.98.2; echo DPING_RC=$?
+PING 192.168.98.2 (192.168.98.2): 56 data bytes
+64 bytes from 192.168.98.2: seq=0 ttl=64 time=25.173 ms
+64 bytes from 192.168.98.2: seq=1 ttl=64 time=15.012 ms
+echo DPING_END
+64 bytes from 192.168.98.2: seq=2 ttl=64 time=14.771 ms
+
+--- 192.168.98.2 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 14.771/18.318/25.173 ms
+DPING_RC=0
+root@OpenWrt:/tmp/b52pki# echo DPING_END
+DPING_END
+root@OpenWrt:/tmp/b52pki# 

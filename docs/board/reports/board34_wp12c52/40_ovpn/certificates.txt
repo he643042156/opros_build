@@ -1,0 +1,18 @@
+Flags: K - PRIVATE-KEY; T - TRUSTED
+0   T name="ca.crt_0" trust-store=all digest-algorithm=sha256 trusted=yes
+      common-name="b52ca" subject-alt-name="" issuer=CN=b52ca key-type=rsa
+      key-size=2048 days-valid=3650 invalid-before=2026-12-05 20:52:01
+      invalid-after=2036-12-02 20:52:01
+      serial-number="7d3f4ef2020799a673b8fef700b8a76c5cd62c2a"
+      akid=7DEF054DA37374B9C7C22DA22AA7E690EAE51BB5
+      skid=7DEF054DA37374B9C7C22DA22AA7E690EAE51BB5
+      fingerprint="fbbf4b9630e1def728e3a144d9cf239617529c38ed52a8192d24ab8c47eb
+         19ff" expires-after=523w6d8h12m45s
+ 
+1  KT name="client.crt_0" trust-store=all digest-algorithm=sha256 trusted=yes
+      common-name="b52cli" subject-alt-name="" issuer=CN=b52ca key-type=rsa
+      key-size=2048 days-valid=3650 invalid-before=2026-12-05 20:52:11
+      invalid-after=2036-12-02 20:52:11
+      serial-number="536656d1a2f8ccac17dc08d63bb8209af90951d3" akid="" skid=""
+      fingerprint="6b1b61b807b289190f646665691e2a1ebf8ea9961af131f052855a9330f4
+         c681" expires-after=523w6d8h12m55s

@@ -1,0 +1,19 @@
+echo HR_D_BEGIN
+HR_D_BEGIN
+[2]+  Done                       /tmp/httprec 8086 /tmp/b52req.bin /tmp/b52resp.txt 1>/tmp/b52hr.log 2>&1
+root@OpenWrt:/tmp/b52pki# echo -n REQ_BYTES=; wc -c < /tmp/b52req.bin 2>/dev/nul
+
+l
+REQ_BYTES=118
+root@OpenWrt:/tmp/b52pki# echo ---REQ---
+---REQ---
+root@OpenWrt:/tmp/b52pki# cat -v /tmp/b52req.bin 2>/dev/null | head -20
+root@OpenWrt:/tmp/b52pki# echo ---HRLOG---
+---HRLOG---
+root@OpenWrt:/tmp/b52pki# cat /tmp/b52hr.log 2>/dev/null | head -10
+root@OpenWrt:/tmp/b52pki# echo ---UHTTPD8083LOG---
+---UHTTPD8083LOG---
+root@OpenWrt:/tmp/b52pki# cat /tmp/b52_http8083.log 2>/dev/null | head -20
+root@OpenWrt:/tmp/b52pki# echo HR_D_END
+HR_D_END
+root@OpenWrt:/tmp/b52pki# 

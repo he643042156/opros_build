@@ -1,0 +1,12 @@
+echo H83_BEGIN
+H83_BEGIN
+root@OpenWrt:/tmp/b52pki# kill $(ps | grep 'uhttpd -f -p 0.0.0.0:8083' | grep -v
+
+ grep | awk '{print $1}') 2>/dev/null
+root@OpenWrt:/tmp/b52pki# uhttpd -f -p 0.0.0.0:8083 -h /tmp/b52www > /tmp/b52_ht
+
+tp8083.log 2>&1 & echo H83_PID=$!
+H83_PID=5184
+root@OpenWrt:/tmp/b52pki# sleep 1; cat /tmp/b52_http8083.log; echo H83_END
+H83_END
+root@OpenWrt:/tmp/b52pki# 

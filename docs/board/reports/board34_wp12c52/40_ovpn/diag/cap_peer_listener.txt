@@ -1,0 +1,19 @@
+echo CAP_L_BEGIN
+CAP_L_BEGIN
+root@OpenWrt:/tmp/b52pki# kill $(ps | grep 'nc -l -p 8086' | grep -v grep | awk 
+
+'{print $1}') 2>/dev/null
+root@OpenWrt:/tmp/b52pki# rm -f /tmp/b52fifo /tmp/b52req.bin; mkfifo /tmp/b52fif
+
+o
+root@OpenWrt:/tmp/b52pki# (sleep 30 > /tmp/b52fifo &)
+root@OpenWrt:/tmp/b52pki# nc -l -p 8086 < /tmp/b52fifo > /tmp/b52req.bin 2>/tmp/
+
+b52nc_err.txt & echo NC_PID=$!
+NC_PID=5291
+root@OpenWrt:/tmp/b52pki# sleep 1; ps | grep 'nc -l -p 8086' | grep -v grep; ech
+
+o CAP_L_END
+CAP_L_END
+[2]+  Done(1)                    nc -l -p 8086 0</tmp/b52fifo 1>/tmp/b52req.bin 2>/tmp/b52nc_err.txt
+root@OpenWrt:/tmp/b52pki# 

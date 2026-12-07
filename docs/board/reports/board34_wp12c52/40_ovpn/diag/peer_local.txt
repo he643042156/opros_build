@@ -1,0 +1,35 @@
+echo LOC_BEGIN
+LOC_BEGIN
+root@OpenWrt:/tmp/b52pki# echo -n WGET_LOCAL=; wget -q -O- http://192.168.98.1:8
+
+081/b52test.txt 2>&1 | head -2
+WGET_LOCAL=wget: can't connect to remote host (192.168.98.1): Connection refused
+root@OpenWrt:/tmp/b52pki# echo -n LISTEN_8081=; netstat -lnt 2>/dev/null | grep 
+
+-c ':8081 '
+LISTEN_8081=0
+root@OpenWrt:/tmp/b52pki# echo -n LISTEN_8083=; netstat -lnt 2>/dev/null | grep 
+
+-c ':8083 '
+LISTEN_8083=1
+root@OpenWrt:/tmp/b52pki# echo ---LOGROW---
+---LOGROW---
+root@OpenWrt:/tmp/b52pki# logread 2>/dev/null | grep -i uhttpd | tail -20
+root@OpenWrt:/tmp/b52pki# echo ---SRVLOG---
+---SRVLOG---
+root@OpenWrt:/tmp/b52pki# tail -12 /tmp/b52_ovpn.log
+Sat Dec  5 21:08:51 2026 us=420077 192.168.70.1:41851 Incoming Data Channel: Cipher 'AES-256-CBC' initialized with 256 bit key
+Sat Dec  5 21:08:51 2026 us=420178 192.168.70.1:41851 Incoming Data Channel: Using 256 bit message hash 'SHA256' for HMAC authentication
+Sat Dec  5 21:08:51 2026 us=420920 192.168.70.1:41851 Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, 2048 bit RSA
+Sat Dec  5 21:08:51 2026 us=421074 192.168.70.1:41851 [b52cli] Peer Connection Initiated with [AF_INET]192.168.70.1:41851
+Sat Dec  5 21:08:51 2026 us=421228 b52cli/192.168.70.1:41851 MULTI_sva: pool returned IPv4=192.168.98.2, IPv6=(Not enabled)
+Sat Dec  5 21:08:51 2026 us=421531 b52cli/192.168.70.1:41851 MULTI: Learn: 192.168.98.2 -> b52cli/192.168.70.1:41851
+Sat Dec  5 21:08:51 2026 us=421631 b52cli/192.168.70.1:41851 MULTI: primary virtual IP for b52cli/192.168.70.1:41851: 192.168.98.2
+Sat Dec  5 21:08:51 2026 us=423844 b52cli/192.168.70.1:41851 PUSH: Received control message: 'PUSH_REQUEST'
+Sat Dec  5 21:08:51 2026 us=424051 b52cli/192.168.70.1:41851 SENT CONTROL [b52cli]: 'PUSH_REPLY,route-gateway 192.168.98.1,topology subnet,ping 10,ping-restart 60,ifconfig 192.168.98.2 255.255.255.0,peer-id 0' (status=1)
+Sat Dec  5 21:08:51 2026 us=633133 b52cli/192.168.70.1:41851 MULTI: bad source address from client [::], packet dropped
+Sat Dec  5 21:08:58 2026 us=454768 b52cli/192.168.70.1:41851 MULTI: bad source address from client [::], packet dropped
+Sat Dec  5 21:12:55 2026 us=242645 b52cli/192.168.70.1:41851 SIGTERM[soft,remote-exit] received, client-instance exiting
+root@OpenWrt:/tmp/b52pki# echo LOC_END
+LOC_END
+root@OpenWrt:/tmp/b52pki# 

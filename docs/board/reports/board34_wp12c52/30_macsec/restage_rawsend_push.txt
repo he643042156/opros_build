@@ -1,0 +1,3 @@
+rc=0 
+Pushing /var/lib/snapd/hostfs/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/mom_impl/macsec_peer/scripts/rawsend.pl to /root/rawsend.pl: 100% (4.24GB/s)
+                                                                                                                                                                                            

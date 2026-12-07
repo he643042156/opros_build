@@ -1,0 +1,42 @@
+{
+ "itb_sha": "014e441586ab74acea2433067f9f0327dc9be413b343897222f8cd25128431ed",
+ "itb_size": 126866115,
+ "new_members": 1178,
+ "old_members": 1178,
+ "identical_members": 1176,
+ "changed_members": [
+  {
+   "name": "lib/modules/6.18.60/misc/ovpn.ko",
+   "old": {
+    "size": 511408,
+    "mode": 33188,
+    "sha256": "e59b61cf3e29d11a9bd20cd7d9b2dd846b85a302cb5c27da6166a9b094aeb141"
+   },
+   "new": {
+    "size": 511376,
+    "mode": 33188,
+    "sha256": "ea47284c0c77d74b0b71c4da5ac93868b5945a5505550b001db3286c5bbcde5f"
+   }
+  },
+  {
+   "name": "ros/lib/modules/6.18.60/misc/ovpn.ko",
+   "old": {
+    "size": 511408,
+    "mode": 33188,
+    "sha256": "e59b61cf3e29d11a9bd20cd7d9b2dd846b85a302cb5c27da6166a9b094aeb141"
+   },
+   "new": {
+    "size": 511376,
+    "mode": 33188,
+    "sha256": "ea47284c0c77d74b0b71c4da5ac93868b5945a5505550b001db3286c5bbcde5f"
+   }
+  }
+ ],
+ "init": {
+  "size": 847120,
+  "mode": 33277,
+  "sha256": "a61e2478c6b48bb354b24723f0bb065161e6437ba7da453c04f70261e53eef20"
+ },
+ "errors": [],
+ "verdict": "PASS"
+}

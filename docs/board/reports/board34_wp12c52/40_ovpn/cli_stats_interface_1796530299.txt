@@ -1,0 +1,6 @@
+err=None dt=0.2
+Flags: R - RUNNING
+Columns: NAME, RX-BYTE, TX-BYTE, RX-PACKET, TX-PACKET, RX-DROP, TX-DROP, 
+         TX-QUEUE-DROP, RX-ERROR, TX-ERROR
+#   NAME   RX-BYTE  TX-BYTE  R  T  RX-DROP  TX-DROP  T  RX-ERROR  TX-ERROR
+0 R b52oc        0      610  0  5        0        0  0         0         0

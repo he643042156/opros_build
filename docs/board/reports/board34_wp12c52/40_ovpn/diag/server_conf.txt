@@ -1,0 +1,19 @@
+dev tun
+proto udp
+port 1194
+local 192.168.70.2
+server 192.168.98.0 255.255.255.0
+topology subnet
+ca /tmp/b52pki/ca.crt
+cert /tmp/b52pki/b52srv.crt
+key /tmp/b52pki/b52srv.key
+dh none
+auth SHA256
+cipher AES-256-CBC
+ncp-ciphers AES-256-CBC
+keepalive 10 60
+persist-key
+persist-tun
+status /tmp/b52_ovpn_status.log 2
+verb 4
+mute 10

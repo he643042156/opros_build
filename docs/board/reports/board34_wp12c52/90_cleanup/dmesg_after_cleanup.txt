@@ -1,0 +1,60 @@
+~ # [   32.483469] usb-5v: disabling
+[  114.223764] mesh: MIO cmd 5
+[  114.226570] io_fdb_add: add 0:0:0:0:0:0 flags 0x470401
+[  114.385263] mesh: MIO cmd 5
+[  114.388072] io_fdb_add: add 0:0:0:0:0:0 flags 0x470401
+[  114.590574] mesh: MIO cmd 2
+[  114.593519] eth2: entered promiscuous mode
+[  114.597702] mesh: MIO cmd 10
+[  114.601666] mesh: MIO cmd 6
+[  114.604526] io_fdb_del: delete 0:0:0:0:0:0
+[  114.608678] mesh: MIO cmd 6
+[  114.611480] io_fdb_del: delete 0:0:0:0:0:0 - not present
+[  114.616863] mesh: MIO cmd 5
+[  114.619662] io_fdb_add: add 2:dd:57:d4:b6:a2 flags 0x470401
+[  114.625668] mesh: MIO cmd 11
+[  136.267685] mesh: MIO cmd 16
+[  136.270640] mesh: MIO cmd 16
+[  136.273563] mesh: MIO cmd 16
+[  136.276467] mesh: MIO cmd 16
+[  166.263903] mesh: MIO cmd 16
+[  166.266830] mesh: MIO cmd 16
+[  166.269734] mesh: MIO cmd 16
+[  166.272638] mesh: MIO cmd 16
+[  196.268237] mesh: MIO cmd 16
+[  196.271170] mesh: MIO cmd 16
+[  196.274099] mesh: MIO cmd 16
+[  196.277016] mesh: MIO cmd 16
+[  211.361382] mesh: MIO cmd 2
+[  211.364262] en7581_fp 1fb50000.ethernet eth1: entered promiscuous mode
+[  211.371011] mesh: MIO cmd 4
+[  211.373828] mesh: MIO cmd 5
+[  211.376621] io_fdb_add: add 2:11:22:33:44:55 flags 0x20400
+[  211.382118] mesh: MIO cmd 11
+[  211.404559] mesh: MIO cmd 3
+[  211.407375] en7581_fp 1fb50000.ethernet eth1: left promiscuous mode
+[  212.308114] mesh: MIO cmd 3
+[  212.310929] eth2: left promiscuous mode
+[  212.314992] mesh: MIO cmd 10
+[  212.317893] mesh: MIO cmd 6
+[  212.320682] io_fdb_del: delete 2:dd:57:d4:b6:a2
+[  212.325244] mesh: MIO cmd 6
+[  212.328034] io_fdb_del: delete 2:dd:57:d4:b6:a2 - not present
+[  212.333825] mesh: MIO cmd 5
+[  212.336620] io_fdb_add: add 0:0:0:0:0:0 flags 0x470401
+[  277.526598] roscompat: flash unknown ioctl 0x4631
+[  277.942910] roscompat: flash unknown ioctl 0x4631
+[  277.981898] roscompat: flash unknown ioctl 0x4631
+[  277.988310] roscompat: flash unknown ioctl 0x4631
+[  278.047492] skb_bin: max frame length 65920
+[  278.051796] traffic_gen: loaded (4 CPUs)
+[  280.714879] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[  280.723250] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[  280.731609] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[  280.740188] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[  280.748553] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[  280.756917] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[  280.765292] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[  280.773653] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[  280.782005] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[  280.790361] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)

@@ -1,0 +1,16 @@
+external_lock_held                                         PASS
+cleanup_cli_connected                                      PASS
+board_tmp_clean                                            PASS
+export_diff_0_0                                            FAIL
+write_sect_0_0                                             PASS
+no_test_residue                                            PASS
+dmesg_no_crash                                             PASS
+mgmt_alive                                                 PASS
+peer_cleanup_instrument_blocked                            PASS
+serial_no_crash                                            PASS
+relay_power_off_hold_ge_32                                 PASS
+relay_state_c110_off                                       PASS
+board_ping_100pct_loss_off                                 PASS
+lock_released                                              PASS
+G6_verdict                                                 FAIL
+G6_DONE fails=2 hex=c1100000000100000000000000

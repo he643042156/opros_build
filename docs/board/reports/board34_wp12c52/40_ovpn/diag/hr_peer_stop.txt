@@ -1,0 +1,14 @@
+echo HR_STOP_BEGIN
+HR_STOP_BEGIN
+root@OpenWrt:/tmp/b52pki# killall openvpn 2>/dev/null
+root@OpenWrt:/tmp/b52pki# kill $(ps | grep '/tmp/httprec 8086' | grep -v grep | 
+
+awk '{print $1}') 2>/dev/null
+[1]+  Done                       /usr/sbin/openvpn --config /tmp/b52ovpn/b52srv.conf 1>/tmp/b52_ovpn.log 2>&1
+root@OpenWrt:/tmp/b52pki# iptables -D INPUT -i eth4 -p udp --dport 1194 -j ACCEP
+
+T 2>/dev/null
+root@OpenWrt:/tmp/b52pki# iptables -D INPUT -i tun0 -j ACCEPT 2>/dev/null
+root@OpenWrt:/tmp/b52pki# echo HR_STOP_END
+HR_STOP_END
+root@OpenWrt:/tmp/b52pki# 

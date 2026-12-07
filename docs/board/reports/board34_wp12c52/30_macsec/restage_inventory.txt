@@ -1,0 +1,26 @@
+echo INV_BEGIN
+INV_BEGIN
+root@OpenWrt:/tmp/b52pki# ls -l /tmp/macsec1155.ko /tmp/wpa_supplicant_r11 /tmp/
+
+wpa_eth4.conf /tmp/peer_mka_up.sh /tmp/peer_mka_down.sh /tmp/macsec_probe_r11 /t
+
+mp/ttyrecv_r11 /tmp/noecho_r11
+-rwxr-xr-x    1 root     root         34648 Dec  5 21:26 [1;32m/tmp/macsec1155.ko[m
+-rwxr-xr-x    1 root     root         19851 Dec  5 21:26 [1;32m/tmp/macsec_probe_r11[m
+-rwxr-xr-x    1 root     root          3196 Dec  5 21:25 [1;32m/tmp/noecho_r11[m
+-rw-r--r--    1 root     root           278 Dec  5 21:26 [0;0m/tmp/peer_mka_down.sh[m
+-rw-r--r--    1 root     root           516 Dec  5 21:25 [0;0m/tmp/peer_mka_up.sh[m
+-rwxr-xr-x    1 root     root          4132 Dec  5 21:24 [1;32m/tmp/ttyrecv_r11[m
+-rw-r--r--    1 root     root           238 Dec  5 21:25 [0;0m/tmp/wpa_eth4.conf[m
+-rwxr-xr-x    1 root     root        638872 Dec  5 21:27 [1;32m/tmp/wpa_supplicant_r11[m
+root@OpenWrt:/tmp/b52pki# sha256sum /tmp/macsec1155.ko /tmp/wpa_supplicant_r11 /
+
+tmp/macsec_probe_r11 /tmp/ttyrecv_r11 /tmp/noecho_r11
+2ff346c5ae70683a65342369cb48e54bdaeb1df42ad0a159d331803273bdcc05  /tmp/macsec1155.ko
+4394a3552606cd1b05c90aed69b94bd5fdd70a41d6e16bbe32b31859c84dfa31  /tmp/wpa_supplicant_r11
+8ee56ba3284eaeed1bd7f4de552bd5b307492e93cd8ee6c331ec522c1eb74993  /tmp/macsec_probe_r11
+6bfc07a576a02555ce33db93a00b28b3348846bb571a83b50a877ed1fae72986  /tmp/ttyrecv_r11
+1ee6fd834e6e1c1388685425779b3f09e1de97afe92bced96139a91ed901a6b0  /tmp/noecho_r11
+root@OpenWrt:/tmp/b52pki# echo INV_END
+INV_END
+root@OpenWrt:/tmp/b52pki# 

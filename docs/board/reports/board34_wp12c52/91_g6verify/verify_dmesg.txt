@@ -1,0 +1,80 @@
+~ # [    2.563543] roscompat: logring at 60:0..255
+[    2.567751] roscompat: NETLINK_NFLOG stub registered
+[    2.572970] roscompat: openflow/mpls fp counters + arpn/proc ready; shared fp_* owned by packet_hook/bridge
+[    2.582718] roscompat: soft watchdog not registered (-16)
+[    2.588131] roscompat: flash(10:248) jiffies(10:61) logring(60:0..255) rb/ticker/fastpath/watchdog/nflog ready
+[    2.600918] packet_hook: loading out-of-tree module taints kernel.
+[    2.608829] packet_hook: tunnel fast path loaded
+[    2.613570] packet_hook: IPv4 FastTrack engine initialised
+[    2.619185] packet_hook: IPv6 FastTrack engine initialised
+[    2.626392] packet_hook: fast path framework loaded
+[    2.634238] sizeof(struct phy):784
+[    2.640100] switch: RouterOS NETLINK 31 control plane up
+[    2.659193] en7581_fp 1fb50000.ethernet: DT: switch /soc/switch@1fb58000 data {51,39}, GDM1=1 GDM4=1, 4 MDIO PHY(s), qdma0-buf=1 qdma1-buf=1
+[    2.749493] en7581_fp 1fb50000.ethernet: GSW id: CREV[0x7ffc]=0x75300000 (name 0x7530) CREV[0x781c]=0xdeadbeef (name 0xdead) -> MT7530
+[    2.763550] en7581_fp 1fb50000.ethernet: GSW MT7530 static setup applied (DSA common + ffsw halves)
+[    2.774231] en7581_fp 1fb50000.ethernet: dp ready: eth0=eth0 eth1=eth1 master=switch0
+[    2.783559] en7581_fp 1fb50000.ethernet: GSW MT7530 static setup applied (DSA common + ffsw halves)
+[    2.792813] switch0: max_tx_buffers_per_port=681, tx_buffer_count=2048, cpu_port_count=1, stat_count=1, port_count=3, max_tx_buffers_per_pack=1, num_tx_queues:4
+[    2.807686] en7581_fp 1fb50000.ethernet: eth5 ready: GDM2 PON netdev MAC 02:dd:57:d4:b6:f7, carrier off, no QDMA1/data path
+[    7.464199] Airoha EN8811H en7581-gsw:0f: MD32 firmware version: 25062302
+[    7.478889] en7581_fp 1fb50000.ethernet: GSW MDIO bus registered, EN8811H at 15
+[    7.486263] en7581_fp 1fb50000.ethernet: GDM4 phylink created (2500base-x, PCS yes)
+[    7.494046] en7581_fp 1fb50000.ethernet: MDIO 10: id 03a2:94c1
+[    7.500001] en7581_fp 1fb50000.ethernet: MDIO 11: id 03a2:94c1
+[    7.505961] en7581_fp 1fb50000.ethernet: MDIO 12: id 03a2:94c1
+[    7.511910] en7581_fp 1fb50000.ethernet: MDIO 15: id 03a2:a411 (GDM4)
+[    7.518441] en7581_fp 1fb50000.ethernet: GSW MT7530 static setup applied (DSA common + ffsw halves)
+[    7.527488] en7581_fp 1fb50000.ethernet: GSW id: CREV[0x7ffc]=0x75300000 (name 0x7530) CREV[0x781c]=0xdeadbeef (name 0xdead) -> MT7530
+[    7.539636] en7581_fp: LAG ready (group 0 pair 3+4, notifier up)
+[    7.545675] en7581_fp 1fb50000.ethernet: en7581_fp ready: switch0 id=51 variant=39 ports=3 CPU port GSW6 -> GDM1
+[    7.556039] en7581_fp: loaded (switch_type id 51)
+[    7.566290] portinfo: loading (flags=0x1 extra=0x0 ifname='eth5' pon_scan=0)
+[    7.573558] portinfo: hooked eth5 flags=0x1 extra=0x0 magic=0xafaf4554
+[    7.580194] portinfo: 1 port(s) hooked
+[    7.584848] ipip: IPv4 and MPLS over IPv4 tunneling driver
+[    7.591928] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    7.601521] ip6_gre: GRE over IPv6 tunneling driver
+[    7.617038] imq: 24 devices imq0..imq23, hooks=on, self-retained
+[    7.632180] mtdblock: MTD device 'bl2' is NAND, please consider using UBI block devices instead.
+[   12.387965] skb_bin: max frame length 2112
+[   12.393792] en7581_fp 1fb50000.ethernet: QDMA0 started: 32 RX rings, 4 TX rings, RX slot capacity 1664 B
+[   12.403726] eth4: phy reg access: 61200ns
+[   12.407736] eth4: phy already enabled
+[   13.875569] en7581_fp 1fb50000.ethernet eth1: PHY [en7581-gsw:0f] driver [Airoha EN8811H] (irq=POLL)
+[   13.884968] en7581_fp 1fb50000.ethernet eth1: configuring for phy/2500base-x link mode
+[   14.225666] eth2: phy already enabled
+[   14.229942] eth3: phy already enabled
+[   14.733876] eth4: phy link up (1000/full)
+[   15.815767] roscompat: flash unknown ioctl 0x4631
+[   15.820624] roscompat: flash unknown ioctl 0x4639
+[   15.875498] en7581_fp: first SIOCDEVPRIVATE cmd=0x89f1 on switch0
+[   15.887420] portinfo: get_drvinfo #1 dev=eth5 cmd=3 driver='en7581_fp' -> flags=0x1
+[   15.895317] portinfo: get_drvinfo #2 dev=eth5 cmd=3 driver='en7581_fp' -> flags=0x1
+[   15.903584] portinfo: get_drvinfo #3 dev=eth5 cmd=3 driver='en7581_fp' -> flags=0x1
+[   15.934909] roscompat: flash unknown ioctl 0x4624
+[   16.016629] en7581_fp 1fb50000.ethernet eth1: Caught tx_queue_len zero misconfig
+[   16.024238] eth2: Caught tx_queue_len zero misconfig
+[   16.029340] eth3: Caught tx_queue_len zero misconfig
+[   16.034468] eth4: Caught tx_queue_len zero misconfig
+[   16.039568] en7581_fp 1fb50000.ethernet eth0: Caught tx_queue_len zero misconfig
+[   16.047137] en7581_fp 1fb50000.ethernet eth5: Caught tx_queue_len zero misconfig
+[   17.283925] eth2: phy link up (1000/full)
+[   17.364639] en7581_fp 1fb50000.ethernet eth1: Link is Up - 1Gbps/Full - flow control rx/tx
+[   17.763611] platform fitblk: deferred probe pending: (reason unknown)
+[   27.188328] roscompat: flash unknown ioctl 0x4631
+[   27.623366] roscompat: flash unknown ioctl 0x4631
+[   27.662083] roscompat: flash unknown ioctl 0x4631
+[   27.668529] roscompat: flash unknown ioctl 0x4631
+[   27.699276] skb_bin: max frame length 65920
+[   27.703621] traffic_gen: loaded (4 CPUs)
+[   30.366023] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[   30.374411] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[   30.382764] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[   30.391120] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[   30.399481] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[   30.407841] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[   30.416202] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[   30.424751] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[   30.433102] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[   30.441458] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)

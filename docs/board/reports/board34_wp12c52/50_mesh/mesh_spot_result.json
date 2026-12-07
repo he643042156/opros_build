@@ -1,0 +1,162 @@
+{
+ "utc": "2026-12-07T00:24:33Z",
+ "checks": {
+  "external_lock_held": {
+   "ok": true,
+   "detail": "external holder"
+  },
+  "cli_connected": {
+   "ok": true,
+   "detail": "10s"
+  },
+  "topology_lan2_link_ok": {
+   "ok": true,
+   "detail": "link-ok"
+  },
+  "topology_lan3_link_ok": {
+   "ok": false,
+   "detail": "no-link"
+  },
+  "topology_ether3_link_ok": {
+   "ok": true,
+   "detail": "link-ok"
+  },
+  "mesh_add_a_bounded": {
+   "ok": true,
+   "detail": "dt=0.2 err=None"
+  },
+  "mesh_add_b_bounded": {
+   "ok": true,
+   "detail": "dt=0.2 err=None"
+  },
+  "mesh_module_daemon_loaded": {
+   "ok": true,
+   "detail": "CORRECTED (same-run raw evidence): mesh.ko Live (depends column '-', so the old 'packet_hook' substring proxy is invalid); dummy /sys/class/net/mesh present; dmesg MIO cmd=True; raw='~ # mesh 24576 2 - Live 0xffffffc07a88e000 (O)\\nlrwxrwxrwx    1 root     root             0 Nov 18 12:15 /sys/class/net/mesh -> ../../devices/virtual/net/mesh\\nMOD_END\\n'"
+  },
+  "mesh_dummy_dev_present": {
+   "ok": true,
+   "detail": "~ # mesh 24576 2 - Live 0xffffffc07a88e000 (O)\nlrwxrwxrwx    1 root     root             0 Nov 18 12:15 /sys/class/net/mesh -> ../../devices/virtual/net/mesh\nMOD_END"
+  },
+  "mesh_port_add_a_bounded": {
+   "ok": true,
+   "detail": "dt=0.2 err=None"
+  },
+  "mesh_port_add_b_bounded": {
+   "ok": true,
+   "detail": "dt=0.2 err=None"
+  },
+  "mesh_detail_has_a_b": {
+   "ok": true,
+   "detail": "Flags: R - RUNNING\n0 R ;;; same mac-address as lan2\n    name=\"b52ma\" mtu=1500 arp=enabled arp-timeout=auto\n    mac-address=02:DD:57:D4:B6:A2 auto-mac=yes admin-mac=00:00:00:00:00:00\n    mesh-portal=no hwmp-default-hoplimit=32 hwmp-preq-waiting-time=4s\n    hwmp-preq-retries=2 hwmp-preq-destination-only=yes\n    hwmp-preq-reply-and-forward=yes hwmp-prep-lifetime=5m\n    hwmp-rann-interval=10s hwmp-rann-propagation-delay=0.5\n    hwmp-rann-lifetime=22s reoptimize-paths=no\n \n1 R name=\"b52mb\" mtu=1500 arp=enabled arp-timeout=auto\n    mac-address=00:00:00:00:00:00 auto-mac=yes admin-mac=00:00:00:00:00:00\n    mesh-portal=no hwmp-default-hoplimit=32 hwmp-preq-waiting-time=4s\n    hwmp-preq-retries=2 hwmp-preq-destination-only=yes\n    hwmp-preq-reply-and-forward=yes hwmp-prep-lifetime=5m\n    hwmp-rann-interval=10s hwmp-rann-propagation-delay=0.5\n    hwmp-rann-lifetime=22s reoptimize-paths=no"
+  },
+  "mesh_ports_bound": {
+   "ok": true,
+   "detail": "Flags: I - INACTIVE\n0    interface=lan2 mesh=b52ma path-cost=10 hello-interval=10s port-type=auto\n     active-port-type=ethernet-bridge\n \n1  I interface=lan3 mesh=b52mb path-cost=10 hello-interval=10s port-type=auto"
+  },
+  "dmesg_mesh_mio_cmds": {
+   "ok": true,
+   "detail": "~ # [  114.223764] mesh: MIO cmd 5\n[  114.385263] mesh: MIO cmd 5\n[  114.590574] mesh: MIO cmd 2\n[  114.597702] mesh: MIO cmd 10\n[  114.601666] mesh: MIO cmd 6\n[  114.608678] mesh: MIO cmd 6\n[  114.616863] mesh: MIO cmd 5\n[  114.625668] mesh: MIO cmd 11"
+  },
+  "dhcp_client_bound_over_mesh": {
+   "ok": false,
+   "detail": "0  name=\"client1\" interface=b52ma add-default-route=no\n   default-route-tables=default check-gateway=none use-peer-dns=yes\n   use-peer-ntp=yes allow-reconfigure=no use-broadcast=both\n   dhcp-options=hostname,clientid status=searching..."
+  },
+  "dhcp_log_assigned": {
+   "ok": false,
+   "detail": "nt=b52-mesh interface=b52mb)\n 2026-11-18 12:15:15 system,info pool b52pool added by ssh:admin@192.168.50.112 (\n*1 = /ip pool add name=b52pool ranges=192.168.111.100-192.168.111.110)\n 2026-11-18 12:15:15 system,info dhcp server b52ds added by ssh:admin@192.168.50.\n112 (*1 = /ip dhcp-server add address-pool=b52pool disabled=no interface=b52mb n\name=b52ds)\n 2026-11-18 12:15:15 system,info dhcp network added by ssh:admin@192.168.50.112 (\n*1 = /ip dhcp-server network add address=192.168.111.0/24 dns-server=192.168.111\n.2 gateway=192.168.111.2)\n 2026-11-18 12:15:16 system,info dhcp client added by ssh:admin@192.168.50.112 (*\n1 = /ip dhcp-client add add-default-route=no disabled=no interface=b52ma)"
+  },
+  "mesh_stats_growth_A": {
+   "ok": false,
+   "detail": "None"
+  },
+  "mesh_stats_growth_B": {
+   "ok": false,
+   "detail": "None"
+  },
+  "mesh_fdb_growth": {
+   "ok": false,
+   "detail": "1 -> 1"
+  },
+  "mesh_fdb_nonzero": {
+   "ok": true,
+   "detail": "1"
+  },
+  "mesh_probe_ether3_linux_name": {
+   "ok": true,
+   "detail": "eth1"
+  },
+  "mesh_probe_encap_pass": {
+   "ok": true,
+   "detail": "PASS: IFACE_ADD s11k ret=0 errno=0\nINFO: s11k ifindex=44 port=eth1 pidx=8\nPASS: PORT_ADD (cfg 0x23a02) ret=0 errno=0\nPASS: PORT_SETCFG 0x23a02 ret=0 errno=0\nPASS: FDB_ADD src flags 0x20400 ret=0 errno=0\nPASS: REXMIT broadcast ret=0 errno=0\nINFO: expect wire dst=ff:ff:ff:ff:ff:ff src=02:11:22:33:44:55 ethertype=9aaa inner=88b5 payload=B52-MESH-9AAA-PROBE\nRESULT PASS: 0 failure(s)\nTOOL_RC=0"
+  },
+  "mesh_probe_cleanup_pass": {
+   "ok": true,
+   "detail": "~ # PASS: PORT_DEL ret=0 errno=0\nPASS: IFACE_DEL ret=0 errno=0\nRESULT PASS: 0 failure(s)\nCLEANUP_END"
+  },
+  "mesh_cleanup_no_b52": {
+   "ok": true,
+   "detail": ""
+  },
+  "MESH_SPOT_VERDICT": {
+   "ok": false,
+   "detail": "dual-instance + DHCP real L2 + 0x9aaa encap (corrected)"
+  }
+ },
+ "phases": {
+  "mesh_stats": {
+   "A_before": {
+    "raw": "Flags: R - RUNNING\nColumns: NAME, RX-BYTE, TX-BYTE, RX-PACKET, TX-PACKET, RX-DROP, TX-DROP, \n         TX-QUEUE-DROP, RX-ERROR, TX-ERROR\n#   NAME   RX-BYTE  TX-BYTE  R  T  RX-DROP  TX-DROP  T  RX-ERROR  TX-ERROR\n;;; same mac-address as lan2\n0 R b52ma        0      196  0  2        0        0  0         0         0",
+    "nums": []
+   },
+   "A_after": {
+    "raw": "Flags: R - RUNNING\nColumns: NAME, RX-BYTE, TX-BYTE, RX-PACKET, TX-PACKET, RX-DROP, TX-DROP, \n         TX-QUEUE-DROP, RX-ERROR, TX-ERROR\n#   NAME   RX-BYTE  TX-BYTE  R  TX-PACKET  RX-DROP  TX-DROP  T  RX-ERROR  T\n;;; same mac-address as lan2\n0 R b52ma        0   10 738  0         35        0        0  0         0  0",
+    "nums": []
+   },
+   "B_before": {
+    "raw": "Flags: R - RUNNING\nColumns: NAME, RX-BYTE, TX-BYTE, RX-PACKET, TX-PACKET, RX-DROP, TX-DROP, \n         TX-QUEUE-DROP, RX-ERROR, TX-ERROR\n#   NAME   RX-BYTE  TX-BYTE  R  T  RX-DROP  TX-DROP  T  RX-ERROR  TX-ERROR\n1 R b52mb        0      110  0  1        0        0  0         0         0",
+    "nums": []
+   },
+   "B_after": {
+    "raw": "Flags: R - RUNNING\nColumns: NAME, RX-BYTE, TX-BYTE, RX-PACKET, TX-PACKET, RX-DROP, TX-DROP, \n         TX-QUEUE-DROP, RX-ERROR, TX-ERROR\n#   NAME   RX-BYTE  TX-BYTE  R  T  RX-DROP  TX-DROP  T  RX-ERROR  TX-ERROR\n1 R b52mb        0      282  0  3        0        0  0         0         0",
+    "nums": []
+   },
+   "A_delta": null,
+   "B_delta": null
+  }
+ },
+ "batch": "WP12S11R13",
+ "link_state_wait": {
+  "lan2": "link-ok",
+  "lan3": "no-link",
+  "ether3": "link-ok"
+ },
+ "if_map": {
+  "ether3": "eth1",
+  "lan2": "eth2",
+  "lan3": "eth3"
+ },
+ "cli_macs": {
+  "ether3": "02:dd:57:d4:b6:f8",
+  "lan2": "02:dd:57:d4:b6:a2",
+  "lan3": "02:dd:57:d4:b6:a3"
+ },
+ "utc_last": "2026-12-07T00:27:01Z",
+ "corrections": [
+  {
+   "time": "2026-12-07 08:27:27",
+   "check": "mesh_module_daemon_loaded",
+   "corrected_ok": true,
+   "reason": "depends column empty; use Live + dummy dev + dmesg MIO",
+   "evidence": {
+    "raw": "~ # mesh 24576 2 - Live 0xffffffc07a88e000 (O)\nlrwxrwxrwx    1 root     root             0 Nov 18 12:15 /sys/class/net/mesh -> ../../devices/virtual/net/mesh\nMOD_END\n",
+    "live": true,
+    "dummy": true,
+    "mio": true
+   }
+  }
+ ],
+ "corrected_counts": {
+  "ok": 18,
+  "total": 25
+ }
+}

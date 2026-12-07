@@ -1,0 +1,18 @@
+{
+ "httprec_push": true,
+ "add": {
+  "dt": 0.15,
+  "err": null
+ },
+ "status": "connected",
+ "ping": true,
+ "fetch": {
+  "dt": 60.3,
+  "err": null,
+  "out": "  status: connecting\n-- [Q quit|D dump|C-z pause]\n\n      status: finished\n        code: 200     \n  downloaded: 1KiB    \n       total: 1KiB    \n    duration: 1s      "
+ },
+ "content": "B52-OVPN-TUNNEL-DATA-0123456789",
+ "marker_seen": true,
+ "dump": "echo HR_D_BEGIN\nHR_D_BEGIN\n[2]+  Done                       /tmp/httprec 8086 /tmp/b52req.bin /tmp/b52resp.txt 1>/tmp/b52hr.log 2>&1\nroot@OpenWrt:/tmp/b52pki# echo -n REQ_BYTES=; wc -c < /tmp/b52req.bin 2>/dev/nul\n\nl\nREQ_BYTES=118\nroot@OpenWrt:/tmp/b52pki# echo ---REQ---\n---REQ---\nroot@OpenWrt:/tmp/b52pki# cat -v /tmp/b52req.bin 2>/dev/null | head -20\nroot@OpenWrt:/tmp/b52pki# echo ---HRLOG---\n---HRLOG---\nroot@OpenWrt:/tmp/b52pki# cat /tmp/b52hr.log 2>/dev/null | head -10\nroot@OpenWrt:/tmp/b52pki# echo ---UHTTPD8083LOG---\n---UHTTPD8083LOG---\nroot@OpenWrt:/tmp/b52pki# cat /tmp/b52_http8083.log 2>/dev/null | head -20\nroot@OpenWrt:/tmp/b52pki# echo HR_D_END\nHR_D_END\nroot@OpenWrt:/tmp/b52pki# "
+}
+HTTPREC_ROUND_DONE

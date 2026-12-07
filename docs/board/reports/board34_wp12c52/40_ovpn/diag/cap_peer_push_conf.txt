@@ -1,0 +1,24 @@
+mkdir -p $(dirname /tmp/b52ovpn/b52srv.conf); rm -f /t
+
+mp/b52_upload.b64
+root@OpenWrt:/tmp/b52pki# printf %s ZGV2IHR1bgpwcm90byB1ZHAKcG9ydCAxMTk0CmxvY2Fs
+
+IDE5Mi4xNjguNzAuMgpzZXJ2ZXIgMTkyLjE2OC45OC4wIDI1NS4yNTUuMjU1LjAKdG9wb2xvZ3kgc3Vi
+
+bmV0CmNhIC90bXAvYjUycGtpL2NhLmNydApjZXJ0IC90bXAvYjUycGtp >> /tmp/b52_upload.b64
+root@OpenWrt:/tmp/b52pki# printf %s L2I1MnNydi5jcnQKa2V5IC90bXAvYjUycGtpL2I1MnNy
+
+di5rZXkKZGggbm9uZQphdXRoIFNIQTI1NgpjaXBoZXIgQUVTLTI1Ni1DQkMKbmNwLWNpcGhlcnMgQUVT
+
+LTI1Ni1DQkMKa2VlcGFsaXZlIDEwIDYwCnBlcnNpc3Qta2V5CnBlcnNp >> /tmp/b52_upload.b64
+root@OpenWrt:/tmp/b52pki# printf %s c3QtdHVuCnN0YXR1cyAvdG1wL2I1Ml9vdnBuX3N0YXR1
+
+cy5sb2cgMgp2ZXJiIDQKbXV0ZSAxMAo= >> /tmp/b52_upload.b64
+root@OpenWrt:/tmp/b52pki# base64 -d /tmp/b52_upload.b64 > /tmp/b52ovpn/b52srv.co
+
+nf; rm -f /tmp/b52_upload.b64; wc -c /tmp/b52ovpn/b52srv.conf; sha256sum /tmp/b5
+
+2ovpn/b52srv.conf
+326 /tmp/b52ovpn/b52srv.conf
+af6672d4779b38d392e26b41eb0890fea7d48a6d6361107364ce95b6b8c294d0  /tmp/b52ovpn/b52srv.conf
+root@OpenWrt:/tmp/b52pki# 

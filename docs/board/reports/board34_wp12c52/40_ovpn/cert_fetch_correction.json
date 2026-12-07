@@ -1,0 +1,46 @@
+{
+ "ca.crt": {
+  "finished_200": true,
+  "raw_tail": "us: connecting\n-- [Q quit|D dump|C-z pause]\n\n      status: finished\n        code: 200     \n  downloaded: 1KiB    \n       total: 1KiB    \n    duration: 1s      \n"
+ },
+ "client.crt": {
+  "finished_200": true,
+  "raw_tail": "us: connecting\n-- [Q quit|D dump|C-z pause]\n\n      status: finished\n        code: 200     \n  downloaded: 1KiB    \n       total: 1KiB    \n    duration: 1s      \n"
+ },
+ "client.key": {
+  "finished_200": true,
+  "raw_tail": "us: connecting\n-- [Q quit|D dump|C-z pause]\n\n      status: finished\n        code: 200     \n  downloaded: 1KiB    \n       total: 1KiB    \n    duration: 1s      \n"
+ },
+ "file_print_sizes": {
+  "client.key": 1679,
+  "client.crt": 981,
+  "ca.crt": 1103
+ },
+ "file_print_regex": "fixed: NAME TYPE SIZE (two type tokens)",
+ "imports": {
+  "ca.crt": {
+   "certificates-imported": 1,
+   "private-keys-imported": 0,
+   "files-imported": 0,
+   "decryption-failures": 0,
+   "keys-with-no-certificate": 0,
+   "ok": true
+  },
+  "client.crt": {
+   "certificates-imported": 1,
+   "private-keys-imported": 0,
+   "files-imported": 0,
+   "decryption-failures": 0,
+   "keys-with-no-certificate": 0,
+   "ok": true
+  },
+  "client.key": {
+   "certificates-imported": 0,
+   "private-keys-imported": 1,
+   "files-imported": 1,
+   "decryption-failures": 0,
+   "keys-with-no-certificate": 0,
+   "ok": true
+  }
+ }
+}

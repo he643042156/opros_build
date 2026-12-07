@@ -1,0 +1,7 @@
+chmod 755 /tmp/wpa_supplicant_r11; sha256sum /tmp/wpa_
+
+supplicant_r11; ls -l /tmp/wpa_supplicant_r11; echo VER_END
+4394a3552606cd1b05c90aed69b94bd5fdd70a41d6e16bbe32b31859c84dfa31  /tmp/wpa_supplicant_r11
+-rwxr-xr-x    1 root     root        638872 Dec  5 21:27 [1;32m/tmp/wpa_supplicant_r11[m
+VER_END
+root@OpenWrt:/tmp/b52pki# 

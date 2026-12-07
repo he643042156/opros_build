@@ -1,0 +1,8 @@
+  status: connecting
+-- [Q quit|D dump|C-z pause]
+
+      status: failed
+        code: 400   
+  downloaded: 0KiB  
+
+failure: Status 400, Bad Request

@@ -1,0 +1,192 @@
+{
+ "utc": "2026-12-06T03:42:14Z",
+ "checks": {
+  "external_lock_held": {
+   "ok": true,
+   "detail": "flock -n probe"
+  },
+  "external_lock_holder_alive": {
+   "ok": true,
+   "detail": "pid=3806105"
+  },
+  "board_136_powered_off_ping_loss": {
+   "ok": true,
+   "detail": "['--- 192.168.50.136 ping statistics ---', '2 packets transmitted, 0 received, 100% packet loss, time 1056ms']"
+  },
+  "uboot_135_powered_off_ping_loss": {
+   "ok": true,
+   "detail": "['--- 192.168.50.135 ping statistics ---', '2 packets transmitted, 0 received, 100% packet loss, time 1002ms']"
+  },
+  "relay_C001_reply_c1": {
+   "ok": true,
+   "detail": "action=query wrote=2 len=13 hex=c1100000000100000000000000"
+  },
+  "relay_reply_13b": {
+   "ok": true,
+   "detail": "c1100000000100000000000000"
+  },
+  "relay_state_powered_off": {
+   "ok": true,
+   "detail": "c1100000000100000000000000"
+  },
+  "itb_sha_014e4415": {
+   "ok": true,
+   "detail": "014e441586ab74acea2433067f9f0327dc9be413b343897222f8cd25128431ed size=126866115"
+  },
+  "itb_size_126866115": {
+   "ok": true,
+   "detail": "126866115"
+  },
+  "itb_local_equals_tftp": {
+   "ok": true,
+   "detail": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board34_wp12c52/build/xg-md-fwdfast-p0-wp12s11r13-boot52.itb"
+  },
+  "loadaddr_0x87000000_fit_below_fdt": {
+   "ok": true,
+   "detail": "fit_end=0x8E8FD2C3 fdt=0x8FC00000 margin=19934525"
+  },
+  "loadaddr_kernel_end_below_fit_base": {
+   "ok": true,
+   "detail": "kernel_end=0x84850000 base=0x87000000 margin=41615360"
+  },
+  "loadaddr_fit_within_boot50_proven": {
+   "ok": true,
+   "detail": "fit_end=0x8E8FD2C3 proven_end=0x8F3A5D6F"
+  },
+  "fit_members_kernel_1d9d8c86": {
+   "ok": true,
+   "detail": "{'size': 17089243, 'sha256': '1d9d8c86f71ce388c4511e8d8bf58f4e6eda9c73440a627c724d943cc1dc25a5', 'expected': '1d9d8c86f71ce388c4511e8d8bf58f4e6eda9c73440a627c724d943cc1dc25a5', 'match': True}"
+  },
+  "fit_members_fdt_83ba0217": {
+   "ok": true,
+   "detail": "{'size': 24293, 'sha256': '83ba0217c931c0115f9da549663cd678ee8fff9b0731c7c9ff303ab7d76f7d08', 'expected': '83ba0217c931c0115f9da549663cd678ee8fff9b0731c7c9ff303ab7d76f7d08', 'match': True}"
+  },
+  "fit_members_ramdisk_a1e80016": {
+   "ok": true,
+   "detail": "{'size': 109750764, 'sha256': 'a1e80016912f03b0e9bb8a080f1d5bf80939a91935428e9589b02ecbf61a0921', 'expected': 'a1e80016912f03b0e9bb8a080f1d5bf80939a91935428e9589b02ecbf61a0921', 'match': True}"
+  },
+  "fit_member_proof_verdict": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "initrd_vs_boot51_only_two_ovpn_changed": {
+   "ok": true,
+   "detail": "{'identical_members': 1176, 'changed_members': [{'name': 'lib/modules/6.18.60/misc/ovpn.ko', 'old': {'size': 511408, 'mode': 33188, 'sha256': 'e59b61cf3e29d11a9bd20cd7d9b2dd846b85a302cb5c27da6166a9b094aeb141'}, 'new': {'size': 511376, 'mode': 33188, 'sha256': 'ea47284c0c77d74b0b71c4da5ac93868b5945a5505550b001db3286c5bbcde5f'}}, {'name': 'ros/lib/modules/6.18.60/misc/ovpn.ko', 'old': {'size': 511408, 'mode': 33188, 'sha256': 'e59b61cf3e29d11a9bd20cd7d9b2dd846b85a302cb5c27da6166a9b094aeb141'}, 'new': {'size': 511376, 'mode': 33188, 'sha256': 'ea47284c0c77d74b0b71c4da5ac93868b5945a5505550b001db3286c5bbcde5f'}}], 'errors': []}"
+  },
+  "initrd_ovpn_both_paths_ea47284c": {
+   "ok": true,
+   "detail": "[{'name': 'lib/modules/6.18.60/misc/ovpn.ko', 'old': {'size': 511408, 'mode': 33188, 'sha256': 'e59b61cf3e29d11a9bd20cd7d9b2dd846b85a302cb5c27da6166a9b094aeb141'}, 'new': {'size': 511376, 'mode': 33188, 'sha256': 'ea47284c0c77d74b0b71c4da5ac93868b5945a5505550b001db3286c5bbcde5f'}}, {'name': 'ros/lib/modules/6.18.60/misc/ovpn.ko', 'old': {'size': 511408, 'mode': 33188, 'sha256': 'e59b61cf3e29d11a9bd20cd7d9b2dd846b85a302cb5c27da6166a9b094aeb141'}, 'new': {'size': 511376, 'mode': 33188, 'sha256': 'ea47284c0c77d74b0b71c4da5ac93868b5945a5505550b001db3286c5bbcde5f'}}]"
+  },
+  "initrd_init_a61e2478_847120": {
+   "ok": true,
+   "detail": "{'size': 847120, 'mode': 33277, 'sha256': 'a61e2478c6b48bb354b24723f0bb065161e6437ba7da453c04f70261e53eef20'}"
+  },
+  "initrd_members_1178": {
+   "ok": true,
+   "detail": "1178"
+  },
+  "host_image_k147": {
+   "ok": true,
+   "detail": "1d9d8c86f71ce388c4511e8d8bf58f4e6eda9c73440a627c724d943cc1dc25a5 size=17089243"
+  },
+  "host_image_size": {
+   "ok": true,
+   "detail": "17089243"
+  },
+  "host_symvers_b2d2f7c8": {
+   "ok": true,
+   "detail": "b2d2f7c81da1dc42e8ec57c07081a56504f136dcf1211a874a24f853e3b2754b size=565219"
+  },
+  "host_symvers_size_565219": {
+   "ok": true,
+   "detail": "565219"
+  },
+  "ovpn_ko_src_sha": {
+   "ok": true,
+   "detail": "ea47284c0c77d74b0b71c4da5ac93868b5945a5505550b001db3286c5bbcde5f size=511376"
+  },
+  "mesh_ko_src_sha": {
+   "ok": true,
+   "detail": "f12cb6d77b031159719c316db7a661ae95a527717f913dc310657d69a5f861b4 size=320992"
+  },
+  "macsec_ko_src_sha": {
+   "ok": true,
+   "detail": "a985c919bcc5280a61f370a0913d2b72d4b836423618387d77fd13e7fc5943dd size=454456"
+  },
+  "bootargs_file_present": {
+   "ok": true,
+   "detail": "/home/free/real/wp11/wp12a_bootargs_b50.txt"
+  },
+  "bootargs_bridge2_after_switch": {
+   "ok": true,
+   "detail": "console=ttyS0,115200 ignore_loglevel rdinit=/init mtdram.total_size=8192 mtdparts=mtdram0:64k(boot),64k(p1),-(p2) ros.elf=/nova/bin/loader ros.keepinit=1 ros.bg=/nova/bin/sstore,/nova/bin/mode,/nova/bin/crossfig ros.boardname=xg-040g-md ros.nicup=1 ros.novirtiotest=1 ros.ueventinject=1 ros.netif=eth4 ros.cpuhide=1 ros.norename=1 ros.dbgsh=2222 ros.ip=192.168.50.136 ros.netmask=255.255.255.0 ros.gw"
+  },
+  "bootargs_insmod_19_modules": {
+   "ok": true,
+   "detail": "/packet_hook.ko,/phy_helper.ko,/switch.ko,/bridge2.ko,/air_en8811h.ko,/en7581_fp.ko,/xt_misc.ko,/cls_linear.ko,/cls_fw.ko,/ebtables.ko,/ebtable_filter.ko,/ebtable_nat.ko,/portinfo.ko,/ipip.ko,/sit.ko,/ip6_tunnel.ko,/ip6_gre.ko,/sch_htb.ko,/imq.ko ros.kroute=192.168.70.0/24,192.168.77.0/24,192.168.99"
+  },
+  "no_competing_boot_driver": {
+   "ok": true,
+   "detail": ""
+  },
+  "peer_console_responds": {
+   "ok": true,
+   "detail": "rc=0"
+  },
+  "peer_uname_4_4_60": {
+   "ok": true,
+   "detail": ""
+  },
+  "peer_openssl": {
+   "ok": true,
+   "detail": ""
+  },
+  "peer_openvpn_247": {
+   "ok": true,
+   "detail": ""
+  },
+  "peer_nc_sha_ip": {
+   "ok": true,
+   "detail": ""
+  },
+  "peer_no_tcpdump_recorded": {
+   "ok": true,
+   "detail": "instrument limit: no tcpdump/timeout on peer (Boot #50 record)"
+  },
+  "peer_eth4_192_168_70_2": {
+   "ok": true,
+   "detail": ""
+  },
+  "peer_no_test_service_running_pre": {
+   "ok": true,
+   "detail": "[\"root@OpenWrt:/# ps > /tmp/b52_ps_pre.txt; echo -n 'PROC_OVPN='; grep -c '/usr/sb\", \"in/openvpn' /tmp/b52_ps_pre.txt; echo -n 'PROC_WPA_TEST='; grep -c 'wpa_supplica\", 'PROC_OVPN=0', 'PROC_WPA_TEST=0']"
+  },
+  "peer_pki_pristine": {
+   "ok": true,
+   "detail": "[\"root@OpenWrt:/# echo -n 'PKI_INDEX_BYTES='; wc -c < /etc/easy-rsa/keys/index.txt\", \"; echo -n 'PKI_SERIAL='; cat /etc/easy-rsa/keys/serial; echo -n 'PKI_FILES='; ls\", 'PKI_INDEX_BYTES=0', 'PKI_SERIAL=01', 'PKI_FILES=2']"
+  },
+  "peer_iptables_baseline_saved": {
+   "ok": true,
+   "detail": "[\"root@OpenWrt:/# iptables -S > /tmp/b52_iptables_baseline.txt; echo -n 'IPT_LINES\", \"='; wc -l < /tmp/b52_iptables_baseline.txt; echo -n 'IPT_SHA='; sha256sum /tmp/b\", 'IPT_LINES=87', 'IPT_SHA=b1c602222a053052172bd78cd3ca7ff3df9f6c2e3960c08ed65a95f1003549e5']"
+  },
+  "peer_uhttpd_redirect_https_1": {
+   "ok": true,
+   "detail": "[\"52_iptables_baseline.txt | awk '{print $1}'; echo -n 'REDIRECT_HTTPS='; uci get \", 'REDIRECT_HTTPS=1']"
+  },
+  "peer_macsec_assets_absent_expected": {
+   "ok": true,
+   "detail": "Boot #51 cleanup removed /tmp assets; re-stage via ttyrecv before the macsec spot (recorded plan)"
+  },
+  "baseline_export_present": {
+   "ok": true,
+   "detail": "792 bytes"
+  },
+  "G0_verdict": {
+   "ok": true,
+   "detail": "45/45"
+  }
+ },
+ "batch": "WP12S11R13",
+ "peer_rc": 0,
+ "utc_last": "2026-12-06T03:43:01Z"
+}

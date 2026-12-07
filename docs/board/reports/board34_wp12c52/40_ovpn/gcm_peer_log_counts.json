@@ -1,0 +1,6 @@
+{
+ "raw": "echo LC_BEGIN\nLC_BEGIN\nroot@OpenWrt:/tmp/b52pki# echo -n BADPKT=; grep -c 'bad packet ID' /tmp/b52_ovpn\n\n.log\nBADPKT=0\nroot@OpenWrt:/tmp/b52pki# echo -n BADIP=; grep -c 'unknown IP version' /tmp/b52_\n\novpn.log\nBADIP=0\nroot@OpenWrt:/tmp/b52pki# echo -n DATALINES=; wc -l < /tmp/b52_ovpn.log\nDATALINES=62\nroot@OpenWrt:/tmp/b52pki# echo LC_END\nLC_END\nroot@OpenWrt:/tmp/b52pki# ",
+ "badpkt": 0,
+ "badip": 0,
+ "datalines": 62
+}

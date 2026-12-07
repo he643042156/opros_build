@@ -1,0 +1,3 @@
+echo TTY_START wpa_supplicant_r11
+TTY_START wpa_supplicant_r11
+root@OpenWrt:/tmp/b52pki# /tmp/ttyrecv_r11 /dev/ttyMSM0 /tmp/wpa_supplicant_r11

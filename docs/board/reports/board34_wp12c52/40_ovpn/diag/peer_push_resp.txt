@@ -1,0 +1,14 @@
+mkdir -p $(dirname /tmp/b52resp.txt); rm -f /tmp/b52_u
+
+pload.b64
+root@OpenWrt:/tmp/b52pki# printf %s SFRUUC8xLjAgMjAwIE9LDQpDb250ZW50LVR5cGU6IHRl
+
+eHQvcGxhaW4NCkNvbnRlbnQtTGVuZ3RoOiAzMg0KDQpCNTItT1ZQTi1UVU5ORUwtREFUQS0wMTIzNDU2
+
+Nzg5Cg== >> /tmp/b52_upload.b64
+root@OpenWrt:/tmp/b52pki# base64 -d /tmp/b52_upload.b64 > /tmp/b52resp.txt; rm -
+
+f /tmp/b52_upload.b64; wc -c /tmp/b52resp.txt; sha256sum /tmp/b52resp.txt
+97 /tmp/b52resp.txt
+884137cc621ceaf43f21b372c7ac0efef25fb04eda8374a84191e0133877ed43  /tmp/b52resp.txt
+root@OpenWrt:/tmp/b52pki# 

@@ -1,0 +1,5 @@
+echo VF_BEGIN
+VF_BEGIN
+root@OpenWrt:/tmp/b52pki# cd /tmp/b52pki
+root@OpenWrt:/tmp/b52pki# 
+root@OpenWrt:/tmp/b52pki# 

@@ -1,0 +1,4 @@
+sha256sum /tmp/wpa_eth4.conf; echo VER_END
+4f3a40372a24f81d2ca3275c5002275ac435f37e9ea1541ed725f3c2f2030257  /tmp/wpa_eth4.conf
+VER_END
+root@OpenWrt:/tmp/b52pki# 

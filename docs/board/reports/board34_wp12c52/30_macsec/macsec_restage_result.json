@@ -1,0 +1,63 @@
+{
+ "utc": "2026-12-06T04:39:38Z",
+ "checks": {
+  "external_lock_held": {
+   "ok": true,
+   "detail": "external holder"
+  },
+  "peer_console_ready": {
+   "ok": true,
+   "detail": "b52pki# ls -l /dev/ttyMSM0\ncrw-r--r--    1 root     root      246,   0 Dec  5 21:22 \u001b[1;35m/dev/ttyMSM0\u001b[m\nroot@OpenWrt:/tmp/b52pki# ls -l /tmp/ttyrecv_r11 2>/dev/null; echo PRE_END\n-rwxr-xr-x    1 root     root          4132 Dec  5 21:19 \u001b[1;32m/tmp/ttyrecv_r11\u001b[m\nPRE_END\nroot@OpenWrt:/tmp/b52pki# "
+  },
+  "peer_console_tty_MSM0": {
+   "ok": true,
+   "detail": ""
+  },
+  "rawsend_sender_staged": {
+   "ok": true,
+   "detail": "0"
+  },
+  "restage_ttyrecv_r11": {
+   "ok": true,
+   "detail": "chmod 755 /tmp/ttyrecv_r11; sha256sum /tmp/ttyrecv_r11\n\n; ls -l /tmp/ttyrecv_r11; echo VER_END\n6bfc07a576a02555ce33db93a00b28b3348846bb571a83b50a877ed1fae72986  /tmp/ttyrecv_r11\n-rwxr-xr-x    1 root     root          4132 Dec  5 21:24 \u001b[1;32m/tmp/ttyrecv_r11\u001b[m\nVER_END\nroot@OpenWrt:/tmp/b52pki# "
+  },
+  "restage_noecho_r11": {
+   "ok": true,
+   "detail": "chmod 755 /tmp/noecho_r11; sha256sum /tmp/noecho_r11; \n\nls -l /tmp/noecho_r11; echo VER_END\n1ee6fd834e6e1c1388685425779b3f09e1de97afe92bced96139a91ed901a6b0  /tmp/noecho_r11\n-rwxr-xr-x    1 root     root          3196 Dec  5 21:25 \u001b[1;32m/tmp/noecho_r11\u001b[m\nVER_END\nroot@OpenWrt:/tmp/b52pki# "
+  },
+  "restage_wpa_eth4_conf": {
+   "ok": true,
+   "detail": "sha256sum /tmp/wpa_eth4.conf; echo VER_END\n4f3a40372a24f81d2ca3275c5002275ac435f37e9ea1541ed725f3c2f2030257  /tmp/wpa_eth4.conf\nVER_END\nroot@OpenWrt:/tmp/b52pki# "
+  },
+  "restage_peer_mka_up": {
+   "ok": true,
+   "detail": "sha256sum /tmp/peer_mka_up.sh; echo VER_END\na3409f04fc18bfd43b9327ded88b582ac7d1493c2e2cab9446d38c2b3cb022e4  /tmp/peer_mka_up.sh\nVER_END\nroot@OpenWrt:/tmp/b52pki# "
+  },
+  "restage_peer_mka_down": {
+   "ok": true,
+   "detail": "sha256sum /tmp/peer_mka_down.sh; echo VER_END\n79ed7a2fa91ee525a0f8e70949eb1b84f35e90e4fc8f37e04d4a84b262a5b6fd  /tmp/peer_mka_down.sh\nVER_END\nroot@OpenWrt:/tmp/b52pki# "
+  },
+  "restage_macsec1155.ko": {
+   "ok": true,
+   "detail": "send_tail='\\\\\\x00\\x00\\x00\\x02g\\x00\\x00\\x00\\x00\\x00\\x00\\x02\\x06\\x00\\x00\\x04\\x00\\x00\\x00\\x02\\x05\\x00\\x00\\x08\\x00\\x00\\x00\\x02\\x06\\x00\\x00\\x0c\\x00\\x00\\x00\\x02\\x06\\x00\\x00\\x08\\x00\\x00\\x00\\x02\\x06\\x00\\x00\\x10\\x00\\x00\\x00\\x02L\\x00\\x00\\x18\\x00\\x00\\x00\\x02\\x05\\x00\\x00\\x1c\\x00\\x00\\x00\\x02\\x1e\\x00\\x00 \\x00\\x00\\x00\\x02\ufffd\\x00\\x00$\\x00\\x00\\x00\\x02Z\\x00\\x00(\\x00\\x00\\x00\\x02d\\x00\\x00,\\x00\\x00\\x00\\x02\\x16\\x00\\x000\\x00\\x00\\x00\\x02x\\x00\\x00\\\\\\x00\\x00\\x00\\x02\\x15\\x00\\x00\ufffd\\x00\\x00\\x00\\x02\ufffd\\x00\\x00\ufffd\\x01\\x00\\x00\\x02\ufffd\\x00\\x00TTYRECV OK 34648\\n\\nroot@OpenWrt:/tmp/b52pki# RAWSEND bytes=34648\\n' verify='755 /tmp/macsec1155.ko; sha256sum /tmp/macsec115\\n\\n5.ko; ls -l /tmp/macsec1155.ko; echo VER_END\\n2ff346c5ae70683a65342369cb48e54bdaeb1df42ad0a159d331803273bdcc05  /tmp/macsec1155.ko\\n-rwxr-xr-x    1 root     root         34648 Dec  5 21:26 \\x1b[1;32m/tmp/macsec1155.ko\\x1b[m\\nVER_END\\nroot@OpenWrt:/tmp/b52pki# '"
+  },
+  "restage_macsec_probe_r11": {
+   "ok": true,
+   "detail": "send_tail='\\x00\\x00\\x00\\x00\\x00\\x0c\\x01\\x01\\x00\\x00\\x00\\x00\\x00\\x01\\x00\\x02\\x00\\x00\\x00\\x00\\x00`\\x02\\x01\\x00\\x00\\x00\\x00\\x00\\x03\\x00\\x03\\x00\\x00\\x00\\x00@\\x04\\x01\\x00\\x00\\x00\\x00\\x03\\x00\\x00\\x00\\x00\\x00\\x00P\\x00\\x00 \\x01\\x00\\x00\\x00\\x00\\x06\\x02\\x00\\x00\\x06\\x00\\x00\\x00\\x00\\x00\\x00\\x00\ufffdP\\x00\\x00\\x00\\x00\\x00\\x10\\x00\\x00\\x00\\x00\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x00 \\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\ufffd\\x0ela_put\\x00parse_sa_stats\\x00dump_cb\\x00pkt_open\\x00\ufffdap\ufffd\ufffdTTYRECV OK 19851\\n\\nroot@OpenWrt:/RAWSEND bytes=19851\\n' verify='_probe_r11; sha256sum /tmp/macsec\\n\\n_probe_r11; ls -l /tmp/macsec_probe_r11; echo VER_END\\n8ee56ba3284eaeed1bd7f4de552bd5b307492e93cd8ee6c331ec522c1eb74993  /tmp/macsec_probe_r11\\n-rwxr-xr-x    1 root     root         19851 Dec  5 21:26 \\x1b[1;32m/tmp/macsec_probe_r11\\x1b[m\\nVER_END\\nroot@OpenWrt:/tmp/b52pki# '"
+  },
+  "restage_wpa_supplicant_r11": {
+   "ok": true,
+   "detail": "send_tail='\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x04\\x00\\x00\\x00\\x00\\x00\\x00\\x00\ufffd\\x00\\x00\\x00\\x01\\x00\\x00\\x000\\x00\\x00\\x00\\x00\\x00\\x00\\x00\ufffd\ufffd\\t\\x00.\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x01\\x00\\x00\\x00\\x01\\x00\\x00\\x00\ufffd\\x00\\x00\\x00\\x03\\x00\\x00p\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\ufffd\\t\\x00/\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x01\\x00\\x00\\x00\\x03\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x11\ufffd\\t\\x00\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x00TTYRECV OK 638872\\n\\nroot@OpenWrt:/tmp/b52pki# RAWSEND bytes=638872\\n' verify='11; sha256sum /tmp/wpa_\\n\\nsupplicant_r11; ls -l /tmp/wpa_supplicant_r11; echo VER_END\\n4394a3552606cd1b05c90aed69b94bd5fdd70a41d6e16bbe32b31859c84dfa31  /tmp/wpa_supplicant_r11\\n-rwxr-xr-x    1 root     root        638872 Dec  5 21:27 \\x1b[1;32m/tmp/wpa_supplicant_r11\\x1b[m\\nVER_END\\nroot@OpenWrt:/tmp/b52pki# '"
+  },
+  "restage_inventory_hashes": {
+   "ok": true,
+   "detail": "[m\n-rwxr-xr-x    1 root     root          4132 Dec  5 21:24 \u001b[1;32m/tmp/ttyrecv_r11\u001b[m\n-rw-r--r--    1 root     root           238 Dec  5 21:25 \u001b[0;0m/tmp/wpa_eth4.conf\u001b[m\n-rwxr-xr-x    1 root     root        638872 Dec  5 21:27 \u001b[1;32m/tmp/wpa_supplicant_r11\u001b[m\nroot@OpenWrt:/tmp/b52pki# sha256sum /tmp/macsec1155.ko /tmp/wpa_supplicant_r11 /\n\ntmp/macsec_probe_r11 /tmp/ttyrecv_r11 /tmp/noecho_r11\n2ff346c5ae70683a65342369cb48e54bdaeb1df42ad0a159d331803273bdcc05  /tmp/macsec1155.ko\n4394a3552606cd1b05c90aed69b94bd5fdd70a41d6e16bbe32b31859c84dfa31  /tmp/wpa_supplicant_r11\n8ee56ba3284eaeed1bd7f4de552bd5b307492e93cd8ee6c331ec522c1eb74993  /tmp/macsec_probe_r11\n6bfc07a576a02555ce33db93a00b28b3348846bb571a83b50a877ed1fae72986  /tmp/ttyrecv_r11\n1ee6fd834e6e1c1388685425779b3f09e1de97afe92bced96139a91ed901a6b0  /tmp/noecho_r11\nroot@OpenWrt:/tmp/b52pki# echo INV_END\nINV_END\nroot@OpenWrt:/tmp/b52pki# "
+  },
+  "RESTAGE_VERDICT": {
+   "ok": true,
+   "detail": "13/13"
+  }
+ },
+ "batch": "WP12S11R13",
+ "utc_last": "2026-12-06T04:44:52Z"
+}

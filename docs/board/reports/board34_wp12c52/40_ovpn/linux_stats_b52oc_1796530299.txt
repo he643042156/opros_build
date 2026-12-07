@@ -1,0 +1,6 @@
+~ # rx_bytes=NA
+rx_packets=NA
+tx_bytes=NA
+tx_packets=NA
+NETDEV_LINE
+LSTAT_END

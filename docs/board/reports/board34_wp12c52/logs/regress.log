@@ -1,0 +1,19 @@
+FAIL B01_link_ok | {"ether3": "link-ok", "lan2": "link-ok", "lan3": "no-link", "lan4": "link-ok"}
+FAIL B01_matrix_lan2_40 | {}
+FAIL B01_mfc_ffp_44 | {}
+FAIL B01_ingress_bridge_rx | {"eth2.tx_packets": 1, "eth2.rx_bytes": 0, "eth2.tx_bytes": 0, "eth2.rx_dropped": 0, "eth2.tx_dropped": 0, "eth3.rx_packets": 0, "eth3.tx_packets": 0, "eth3.rx_bytes": 0, "eth3.tx_bytes": 0, "eth3.rx_dropped": 0, "eth3.tx_dropped": 15, "br0.rx_packets": 0, "br0.tx_packets": 0, "br0.rx_bytes": 0, "br
+FAIL B01_ingress_wire_rx | {"eth2": {"flags_0": 0, "flags_1": 0, "rx broadcast": 0, "rx pause": 0, "rx multicast": 0, "rx fcs err": 0, "rx align err": 0, "rx too short": 0, "rx fragment": 0, "rx 64": 0, "rx 65-127": 0, "rx 128-255": 0, "rx 256-511": 0, "rx 512-1023": 0, "rx 1024-1518": 0, "rx too long": 0, "rx byte": 0, "tx b
+PASS B01_egress_bridge_tx | {"eth2.tx_packets": 20, "eth2.rx_bytes": 0, "eth2.tx_bytes": 700, "eth2.rx_dropped": 0, "eth2.tx_dropped": 0, "eth3.rx_packets": 0, "eth3.tx_packets": 0, "eth3.rx_bytes": 0, "eth3.tx_bytes": 0, "eth3.rx_dropped": 0, "eth3.tx_dropped": 0, "br0.rx_packets": 0, "br0.tx_packets": 10, "br0.rx_bytes": 0, 
+FAIL B01_egress_wire_lan3_rx | {"eth2.tx_packets": 20, "eth2.rx_bytes": 0, "eth2.tx_bytes": 700, "eth2.rx_dropped": 0, "eth2.tx_dropped": 0, "eth3.rx_packets": 0, "eth3.tx_packets": 0, "eth3.rx_bytes": 0, "eth3.tx_bytes": 0, "eth3.rx_dropped": 0, "eth3.tx_dropped": 0, "br0.rx_packets": 0, "br0.tx_packets": 10, "br0.rx_bytes": 0, 
+ROW WP12S11R12-B-01 FAIL
+PASS IF07_mdb_row_printed | Flags: D - DYNAMIC
+0 D group=ff02::2 interface="" bridge=s51mdb on-interface=s51mdb
+ 
+1 D group=ff02::6a interface="" bridge=s51mdb on-interface=s51mdb
+ 
+2 D group=ff02::1:ff00:0 interface="" bridge=s51mdb on-interface=s51mdb
+ 
+3 D group=ff02::1:ffd4:b6a2 interface="" bridge=s51mdb on-interface=s51m
+FAIL IF07_atu_static_port2 | []
+PASS IF07_atu_gone_after_remove | []
+ROW WP12S11R12-IF-07 FAIL

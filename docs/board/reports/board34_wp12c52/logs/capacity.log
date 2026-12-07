@@ -1,0 +1,10 @@
+external_lock_held                                         PASS
+cli_connected                                              PASS
+capacity_rootfs_avail_ge_11760                             PASS
+write_sect_0_0                                             PASS
+capacity_ipv6_menu_present                                 PASS
+capacity_cfgstore_write_readback                           PASS
+ros_dev_ovpn_node_intact                                   PASS
+capacity_no_enospc_anywhere                                PASS
+CAPACITY_VERDICT                                           PASS
+CAPACITY_DONE fails=0

@@ -1,0 +1,13 @@
+echo DIAG_SRV_BEGIN
+DIAG_SRV_BEGIN
+root@OpenWrt:/tmp/b52pki# killall openvpn 2>/dev/null; sleep 1
+root@OpenWrt:/tmp/b52pki# rm -f /tmp/b52_ovpn.log
+root@OpenWrt:/tmp/b52pki# iptables -C INPUT -i eth4 -p udp --dport 1194 -j ACCEP
+
+T 2>/dev/null || iptables -I INPUT 1 -i eth4 -p udp --dport 1194 -j ACCEPT
+root@OpenWrt:/tmp/b52pki# iptables -C INPUT -i tun0 -j ACCEPT 2>/dev/null || ipt
+
+ables -I INPUT 1 -i tun0 -j ACCEPT
+root@OpenWrt:/tmp/b52pki# echo DIAG_IPT_END
+DIAG_IPT_END
+root@OpenWrt:/tmp/b52pki# 

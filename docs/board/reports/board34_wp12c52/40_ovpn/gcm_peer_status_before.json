@@ -1,0 +1,6 @@
+{
+ "raw": "echo STATUS_BEGIN\nSTATUS_BEGIN\nroot@OpenWrt:/tmp/b52pki# cat /tmp/b52_ovpn_status.log 2>/dev/null\nOpenVPN CLIENT LIST\nUpdated,Sat Dec  5 20:59:10 2026\nCommon Name,Real Address,Bytes Received,Bytes Sent,Connected Since\nb52cli,192.168.70.1:52943,4368,2791,Sat Dec  5 20:59:00 2026\nROUTING TABLE\nVirtual Address,Common Name,Real Address,Last Ref\n192.168.98.2,b52cli,192.168.70.1:52943,Sat Dec  5 20:59:00 2026\nGLOBAL STATS\nMax bcast/mcast queue length,0\nEND\nroot@OpenWrt:/tmp/b52pki# echo STATUS_END\nSTATUS_END\nroot@OpenWrt:/tmp/b52pki# ",
+ "real": "192.168.70.1:52943",
+ "bytes_recv": 4368,
+ "bytes_sent": 2791
+}

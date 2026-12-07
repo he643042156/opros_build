@@ -1,0 +1,142 @@
+{
+ "server_up": true,
+ "add": {
+  "dt": 0.15,
+  "err": null
+ },
+ "client_created": true,
+ "status": "connected",
+ "scan_before": {
+  "raw": "~ # IF eth4 rx_bytes=0 rx_packets=0 tx_bytes=0 tx_packets=0\nIF eth2 rx_bytes=0 rx_packets=0 tx_bytes=0 tx_packets=0\nIF gre0 rx_bytes=0 rx_packets=0 tx_bytes=0 tx_packets=69\nIF switch0 rx_bytes=0 rx_packets=0 tx_bytes=0 tx_packets=0\nIF ip6gre0 rx_bytes=3171698 rx_packets=0 tx_bytes=0 tx_packets=0\nIF tunl0 rx_bytes=48 rx_packets=0 tx_bytes=0 tx_packets=69\nIF ppp-oc rx_bytes=0 rx_packets=0 tx_bytes=714 tx_packets=6\nIF eth3 rx_bytes=0 rx_packets=0 tx_bytes=0 tx_packets=0\nIF sit0 rx_bytes=0 rx_packets=0 tx_bytes=0 tx_packets=69\nIF ip6tnl0 rx_bytes=3173486 rx_packets=0 tx_bytes=0 tx_packets=0\nSCAN_END",
+  "ifs": {
+   "eth4": {
+    "rx_bytes": 0,
+    "rx_packets": 0,
+    "tx_bytes": 0,
+    "tx_packets": 0
+   },
+   "eth2": {
+    "rx_bytes": 0,
+    "rx_packets": 0,
+    "tx_bytes": 0,
+    "tx_packets": 0
+   },
+   "gre0": {
+    "rx_bytes": 0,
+    "rx_packets": 0,
+    "tx_bytes": 0,
+    "tx_packets": 69
+   },
+   "switch0": {
+    "rx_bytes": 0,
+    "rx_packets": 0,
+    "tx_bytes": 0,
+    "tx_packets": 0
+   },
+   "ip6gre0": {
+    "rx_bytes": 3171698,
+    "rx_packets": 0,
+    "tx_bytes": 0,
+    "tx_packets": 0
+   },
+   "tunl0": {
+    "rx_bytes": 48,
+    "rx_packets": 0,
+    "tx_bytes": 0,
+    "tx_packets": 69
+   },
+   "ppp-oc": {
+    "rx_bytes": 0,
+    "rx_packets": 0,
+    "tx_bytes": 714,
+    "tx_packets": 6
+   },
+   "eth3": {
+    "rx_bytes": 0,
+    "rx_packets": 0,
+    "tx_bytes": 0,
+    "tx_packets": 0
+   },
+   "sit0": {
+    "rx_bytes": 0,
+    "rx_packets": 0,
+    "tx_bytes": 0,
+    "tx_packets": 69
+   },
+   "ip6tnl0": {
+    "rx_bytes": 3173486,
+    "rx_packets": 0,
+    "tx_bytes": 0,
+    "tx_packets": 0
+   }
+  },
+  "type": {
+   "ppp-oc": "~ # 65534/0/T_END"
+  },
+  "candidates": [
+   "ppp-oc"
+  ]
+ },
+ "ping_ok": true,
+ "peer_ping_ok": true,
+ "fetch_8081": {
+  "dt": 45.3,
+  "err": null,
+  "out": "  status: connecting\n-- [Q quit|D dump|C-z pause]\n\n      status: failed\n  downloaded: 0KiB  \n\nfailure: Connection refused"
+ },
+ "fetch_8083": {
+  "dt": 45.2,
+  "err": null,
+  "out": "  status: connecting\n-- [Q quit|D dump|C-z pause]\n\n      status: failed\n        code: 400   \n  downloaded: 0KiB  \n\nfailure: Status 400, Bad Request"
+ },
+ "fetch_8084": {
+  "dt": 45.2,
+  "err": null,
+  "out": "  status: connecting\n-- [Q quit|D dump|C-z pause]\n\n      status: failed\n  downloaded: 0KiB  \n\nfailure: Connection refused"
+ },
+ "fetch_8085_nc": {
+  "dt": 45.2,
+  "err": null,
+  "out": "  status: connecting\n-- [Q quit|D dump|C-z pause]\n\n      status: failed\n  downloaded: 0KiB  \n\nfailure: Connection refused"
+ },
+ "contents": {
+  "dg1.txt": "no such item",
+  "dg2.txt": "no such item",
+  "dg3.txt": "no such item",
+  "dg4.txt": "no such item"
+ },
+ "scan_after": {
+  "raw": "~ # IF eth4 rx_bytes=0 rx_packets=0 tx_bytes=0 tx_packets=0\nIF eth2 rx_bytes=0 rx_packets=0 tx_bytes=0 tx_packets=0\nIF gre0 rx_bytes=0 rx_packets=0 tx_bytes=0 tx_packets=69\nIF switch0 rx_bytes=0 rx_packets=0 tx_bytes=0 tx_packets=0\nIF ip6gre0 rx_bytes=3171698 rx_packets=0 tx_bytes=0 tx_packets=0\nIF tunl0 rx_bytes=48 rx_packets=0 tx_bytes=0 tx_packets=69\nIF ppp-oc rx_bytes=1249 rx_packets=34 tx_bytes=5246 tx_packets=51\nIF eth3 rx_bytes=0 rx_packets=0 tx_bytes=0 tx_packets=0\nIF sit0 rx_bytes=0 rx_packets=0 tx_bytes=0 tx_packets=69\nIF ip6tnl0 rx_bytes=3173486 rx_packets=0 tx_bytes=0 tx_packets=0\nSCAN_END",
+  "ifs": {
+   "eth4": {
+    "rx_bytes": 0,
+    "rx_packets": 0,
+    "tx_bytes": 0,
+    "tx_packets": 0
+   },
+   "eth2": {
+    "rx_bytes": 0,
+    "rx_packets": 0,
+    "tx_bytes": 0,
+    "tx_packets": 0
+   },
+   "gre0": {
+    "rx_bytes": 0,
+    "rx_packets": 0,
+    "tx_bytes": 0,
+    "tx_packets": 69
+   },
+   "switch0": {
+    "rx_bytes": 0,
+    "rx_packets": 0,
+    "tx_bytes": 0,
+    "tx_packets": 0
+   },
+   "ip6gre0": {
+    "rx_bytes": 3171698,
+    "rx_packets": 0,
+    "tx_bytes": 0,
+    "tx_packets": 0
+   },
+   "tunl
+DIAG_DONE

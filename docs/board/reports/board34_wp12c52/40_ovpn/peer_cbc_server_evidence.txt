@@ -1,0 +1,69 @@
+echo SVC_BEGIN
+SVC_BEGIN
+root@OpenWrt:/tmp/b52pki# tail -50 /tmp/b52_ovpn.log
+Sat Dec  5 20:54:34 2026 us=778487 UDPv4 link remote: [AF_UNSPEC]
+Sat Dec  5 20:54:34 2026 us=778621 MULTI: multi_init called, r=256 v=256
+Sat Dec  5 20:54:34 2026 us=778791 IFCONFIG POOL: base=192.168.98.2 size=252, ipv6=0
+Sat Dec  5 20:54:34 2026 us=778978 Initialization Sequence Completed
+Sat Dec  5 20:54:49 2026 us=56222 MULTI: multi_create_instance called
+Sat Dec  5 20:54:49 2026 us=56306 MULTI: multi_create_instance called
+Sat Dec  5 20:54:49 2026 us=56482 192.168.70.1:33356 Re-using SSL/TLS context
+Sat Dec  5 20:54:49 2026 us=57037 192.168.70.1:33356 Control Channel MTU parms [ L:1621 D:1212 EF:38 EB:0 ET:0 EL:3 ]
+Sat Dec  5 20:54:49 2026 us=57136 192.168.70.1:33356 Data Channel MTU parms [ L:1621 D:1450 EF:121 EB:406 ET:0 EL:3 ]
+Sat Dec  5 20:54:49 2026 us=57368 192.168.70.1:33356 Local Options String (VER=V4): 'V4,dev-type tun,link-mtu 1569,tun-mtu 1500,proto UDPv4,cipher AES-256-CBC,auth SHA256,keysize 256,key-method 2,tls-server'
+Sat Dec  5 20:54:49 2026 us=57447 192.168.70.1:33356 Expected Remote Options String (VER=V4): 'V4,dev-type tun,link-mtu 1569,tun-mtu 1500,proto UDPv4,cipher AES-256-CBC,auth SHA256,keysize 256,key-method 2,tls-client'
+Sat Dec  5 20:54:49 2026 us=57601 192.168.70.1:33356 TLS: Initial packet from [AF_INET]192.168.70.1:33356, sid=0e48c55a b941dc27
+Sat Dec  5 20:54:49 2026 us=204181 192.168.70.1:33356 VERIFY OK: depth=1, CN=b52ca
+Sat Dec  5 20:54:49 2026 us=206565 192.168.70.1:33356 VERIFY OK: depth=0, CN=b52cli
+Sat Dec  5 20:54:49 2026 us=210223 192.168.70.1:33356 peer info: IV_PROTO=2
+Sat Dec  5 20:54:49 2026 us=211662 192.168.70.1:33356 Outgoing Data Channel: Cipher 'AES-256-CBC' initialized with 256 bit key
+Sat Dec  5 20:54:49 2026 us=211774 192.168.70.1:33356 Outgoing Data Channel: Using 256 bit message hash 'SHA256' for HMAC authentication
+Sat Dec  5 20:54:49 2026 us=211871 192.168.70.1:33356 Incoming Data Channel: Cipher 'AES-256-CBC' initialized with 256 bit key
+Sat Dec  5 20:54:49 2026 us=211972 192.168.70.1:33356 Incoming Data Channel: Using 256 bit message hash 'SHA256' for HMAC authentication
+Sat Dec  5 20:54:49 2026 us=212722 192.168.70.1:33356 Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, 2048 bit RSA
+Sat Dec  5 20:54:49 2026 us=212867 192.168.70.1:33356 [b52cli] Peer Connection Initiated with [AF_INET]192.168.70.1:33356
+Sat Dec  5 20:54:49 2026 us=213021 b52cli/192.168.70.1:33356 MULTI_sva: pool returned IPv4=192.168.98.2, IPv6=(Not enabled)
+Sat Dec  5 20:54:49 2026 us=213319 b52cli/192.168.70.1:33356 MULTI: Learn: 192.168.98.2 -> b52cli/192.168.70.1:33356
+Sat Dec  5 20:54:49 2026 us=213418 b52cli/192.168.70.1:33356 MULTI: primary virtual IP for b52cli/192.168.70.1:33356: 192.168.98.2
+Sat Dec  5 20:54:49 2026 us=215553 b52cli/192.168.70.1:33356 PUSH: Received control message: 'PUSH_REQUEST'
+Sat Dec  5 20:54:49 2026 us=215755 b52cli/192.168.70.1:33356 SENT CONTROL [b52cli]: 'PUSH_REPLY,route-gateway 192.168.98.1,topology subnet,ping 10,ping-restart 60,ifconfig 192.168.98.2 255.255.255.0,peer-id 0' (status=1)
+Sat Dec  5 20:54:49 2026 us=415881 b52cli/192.168.70.1:33356 MULTI: bad source address from client [::], packet dropped
+Sat Dec  5 20:54:59 2026 us=218251 b52cli/192.168.70.1:33356 SIGTERM[soft,remote-exit] received, client-instance exiting
+Sat Dec  5 20:54:59 2026 us=518591 MULTI: multi_create_instance called
+Sat Dec  5 20:54:59 2026 us=518732 MULTI: multi_create_instance called
+Sat Dec  5 20:54:59 2026 us=518895 192.168.70.1:35719 Re-using SSL/TLS context
+Sat Dec  5 20:54:59 2026 us=519261 192.168.70.1:35719 Control Channel MTU parms [ L:1621 D:1212 EF:38 EB:0 ET:0 EL:3 ]
+Sat Dec  5 20:54:59 2026 us=519361 192.168.70.1:35719 Data Channel MTU parms [ L:1621 D:1450 EF:121 EB:406 ET:0 EL:3 ]
+Sat Dec  5 20:54:59 2026 us=519591 192.168.70.1:35719 Local Options String (VER=V4): 'V4,dev-type tun,link-mtu 1569,tun-mtu 1500,proto UDPv4,cipher AES-256-CBC,auth SHA256,keysize 256,key-method 2,tls-server'
+Sat Dec  5 20:54:59 2026 us=519672 192.168.70.1:35719 Expected Remote Options String (VER=V4): 'V4,dev-type tun,link-mtu 1569,tun-mtu 1500,proto UDPv4,cipher AES-256-CBC,auth SHA256,keysize 256,key-method 2,tls-client'
+Sat Dec  5 20:54:59 2026 us=519828 192.168.70.1:35719 TLS: Initial packet from [AF_INET]192.168.70.1:35719, sid=45869297 e2721cf8
+Sat Dec  5 20:54:59 2026 us=645273 192.168.70.1:35719 VERIFY OK: depth=1, CN=b52ca
+Sat Dec  5 20:54:59 2026 us=647606 192.168.70.1:35719 VERIFY OK: depth=0, CN=b52cli
+Sat Dec  5 20:54:59 2026 us=651285 192.168.70.1:35719 peer info: IV_PROTO=2
+Sat Dec  5 20:54:59 2026 us=652750 192.168.70.1:35719 Outgoing Data Channel: Cipher 'AES-256-CBC' initialized with 256 bit key
+Sat Dec  5 20:54:59 2026 us=652865 192.168.70.1:35719 Outgoing Data Channel: Using 256 bit message hash 'SHA256' for HMAC authentication
+Sat Dec  5 20:54:59 2026 us=652961 192.168.70.1:35719 Incoming Data Channel: Cipher 'AES-256-CBC' initialized with 256 bit key
+Sat Dec  5 20:54:59 2026 us=653062 192.168.70.1:35719 Incoming Data Channel: Using 256 bit message hash 'SHA256' for HMAC authentication
+Sat Dec  5 20:54:59 2026 us=654376 192.168.70.1:35719 Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, 2048 bit RSA
+Sat Dec  5 20:54:59 2026 us=654528 192.168.70.1:35719 [b52cli] Peer Connection Initiated with [AF_INET]192.168.70.1:35719
+Sat Dec  5 20:54:59 2026 us=654682 b52cli/192.168.70.1:35719 MULTI_sva: pool returned IPv4=192.168.98.2, IPv6=(Not enabled)
+Sat Dec  5 20:54:59 2026 us=654989 b52cli/192.168.70.1:35719 MULTI: Learn: 192.168.98.2 -> b52cli/192.168.70.1:35719
+Sat Dec  5 20:54:59 2026 us=655089 b52cli/192.168.70.1:35719 MULTI: primary virtual IP for b52cli/192.168.70.1:35719: 192.168.98.2
+Sat Dec  5 20:54:59 2026 us=656503 b52cli/192.168.70.1:35719 PUSH: Received control message: 'PUSH_REQUEST'
+Sat Dec  5 20:54:59 2026 us=656708 b52cli/192.168.70.1:35719 SENT CONTROL [b52cli]: 'PUSH_REPLY,route-gateway 192.168.98.1,topology subnet,ping 10,ping-restart 60,ifconfig 192.168.98.2 255.255.255.0,peer-id 0' (status=1)
+root@OpenWrt:/tmp/b52pki# echo ---STATUS---
+---STATUS---
+root@OpenWrt:/tmp/b52pki# cat /tmp/b52_ovpn_status.log 2>/dev/null
+OpenVPN CLIENT LIST
+Updated,Sat Dec  5 20:57:44 2026
+Common Name,Real Address,Bytes Received,Bytes Sent,Connected Since
+b52cli,192.168.70.1:35719,10707,6178,Sat Dec  5 20:54:59 2026
+ROUTING TABLE
+Virtual Address,Common Name,Real Address,Last Ref
+192.168.98.2,b52cli,192.168.70.1:35719,Sat Dec  5 20:57:28 2026
+GLOBAL STATS
+Max bcast/mcast queue length,0
+END
+root@OpenWrt:/tmp/b52pki# echo SVC_END
+SVC_END
+root@OpenWrt:/tmp/b52pki# 

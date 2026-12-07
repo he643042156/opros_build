@@ -1,0 +1,31 @@
+{
+ "linux": {},
+ "linux_raw": "~ # rx_bytes=NA\nrx_packets=NA\ntx_bytes=NA\ntx_packets=NA\nNETDEV_LINE\nLSTAT_END",
+ "cli": {
+  "ovpn_client": [],
+  "interface": [
+   1,
+   1,
+   372,
+   3,
+   599,
+   26,
+   36,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "raws": {
+   "ovpn_client": {
+    "raw": "bad parameter stats (line 1 column 50)",
+    "err": null
+   },
+   "interface": {
+    "raw": "Flags: R - RUNNING\nColumns: NAME, RX-BYTE, TX-BYTE, RX-PACKET, TX-PACKET, RX-DROP, TX-DROP, \n         TX-QUEUE-DROP, RX-ERROR, TX-ERROR\n#   NAME   RX-BYTE  TX-BYTE  RX-PACKET  TX-PACKET  RX-DROP  TX-DROP  T  R  T\n1 R b52oc    1 372    3 599         26         36        0        0  0  0  0",
+    "err": null
+   }
+  }
+ }
+}

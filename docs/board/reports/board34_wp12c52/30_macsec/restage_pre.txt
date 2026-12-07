@@ -1,0 +1,8 @@
+echo PRE_BEGIN
+PRE_BEGIN
+root@OpenWrt:/tmp/b52pki# ls -l /dev/ttyMSM0
+crw-r--r--    1 root     root      246,   0 Dec  5 21:22 [1;35m/dev/ttyMSM0[m
+root@OpenWrt:/tmp/b52pki# ls -l /tmp/ttyrecv_r11 2>/dev/null; echo PRE_END
+-rwxr-xr-x    1 root     root          4132 Dec  5 21:19 [1;32m/tmp/ttyrecv_r11[m
+PRE_END
+root@OpenWrt:/tmp/b52pki# 

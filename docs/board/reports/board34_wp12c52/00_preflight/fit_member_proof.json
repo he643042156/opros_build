@@ -1,0 +1,27 @@
+{
+  "fit": "/srv/tftp/xg-md/xg-md-fwdfast-p0-wp12s11r13-boot52.itb",
+  "fit_sha256": "014e441586ab74acea2433067f9f0327dc9be413b343897222f8cd25128431ed",
+  "fit_size": 126866115,
+  "members": {
+    "kernel": {
+      "size": 17089243,
+      "sha256": "1d9d8c86f71ce388c4511e8d8bf58f4e6eda9c73440a627c724d943cc1dc25a5",
+      "expected": "1d9d8c86f71ce388c4511e8d8bf58f4e6eda9c73440a627c724d943cc1dc25a5",
+      "match": true
+    },
+    "fdt": {
+      "size": 24293,
+      "sha256": "83ba0217c931c0115f9da549663cd678ee8fff9b0731c7c9ff303ab7d76f7d08",
+      "expected": "83ba0217c931c0115f9da549663cd678ee8fff9b0731c7c9ff303ab7d76f7d08",
+      "match": true
+    },
+    "ramdisk": {
+      "size": 109750764,
+      "sha256": "a1e80016912f03b0e9bb8a080f1d5bf80939a91935428e9589b02ecbf61a0921",
+      "expected": "a1e80016912f03b0e9bb8a080f1d5bf80939a91935428e9589b02ecbf61a0921",
+      "match": true
+    }
+  },
+  "errors": [],
+  "verdict": "PASS"
+}

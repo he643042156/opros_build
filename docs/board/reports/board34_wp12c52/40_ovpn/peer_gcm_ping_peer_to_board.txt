@@ -1,0 +1,18 @@
+echo PPING_BEGIN
+PPING_BEGIN
+root@OpenWrt:/tmp/b52pki# ping -c 5 -W 2 192.168.98.2; echo PPING_RC=$?
+PING 192.168.98.2 (192.168.98.2): 56 data bytes
+64 bytes from 192.168.98.2: seq=0 ttl=64 time=14.881 ms
+64 bytes from 192.168.98.2: seq=1 ttl=64 time=14.558 ms
+echo PPING_END
+64 bytes from 192.168.98.2: seq=2 ttl=64 time=14.120 ms
+64 bytes from 192.168.98.2: seq=3 ttl=64 time=13.952 ms
+64 bytes from 192.168.98.2: seq=4 ttl=64 time=13.496 ms
+
+--- 192.168.98.2 ping statistics ---
+5 packets transmitted, 5 packets received, 0% packet loss
+round-trip min/avg/max = 13.496/14.201/14.881 ms
+PPING_RC=0
+root@OpenWrt:/tmp/b52pki# echo PPING_END
+PPING_END
+root@OpenWrt:/tmp/b52pki# 

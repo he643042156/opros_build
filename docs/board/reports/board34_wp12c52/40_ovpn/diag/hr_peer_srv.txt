@@ -1,0 +1,15 @@
+echo HR_SRV_BEGIN
+HR_SRV_BEGIN
+root@OpenWrt:/tmp/b52pki# rm -f /tmp/b52_ovpn.log
+root@OpenWrt:/tmp/b52pki# /usr/sbin/openvpn --config /tmp/b52ovpn/b52srv.conf > 
+
+/tmp/b52_ovpn.log 2>&1 & echo OVPN_PID=$!
+OVPN_PID=5471
+root@OpenWrt:/tmp/b52pki# sleep 4; tail -3 /tmp/b52_ovpn.log
+echo HR_SRV_END
+Sat Dec  5 21:30:22 2026 us=632527 MULTI: multi_init called, r=256 v=256
+Sat Dec  5 21:30:22 2026 us=632766 IFCONFIG POOL: base=192.168.98.2 size=252, ipv6=0
+Sat Dec  5 21:30:22 2026 us=633030 Initialization Sequence Completed
+root@OpenWrt:/tmp/b52pki# echo HR_SRV_END
+HR_SRV_END
+root@OpenWrt:/tmp/b52pki# 

@@ -1,0 +1,7 @@
+ls -l /tmp/ttyrecv_r11; sha256sum /tmp/httprec 2>/dev/
+
+null; echo PRE_END
+-rwxr-xr-x    1 root     root          4132 Dec  5 21:24 [1;32m/tmp/ttyrecv_r11[m
+a97ba251fd11a469dcca35920b6789756a317505a89fa9e7e801968e577228ac  /tmp/httprec
+PRE_END
+root@OpenWrt:/tmp/b52pki# 

@@ -1,0 +1,35 @@
+could not find destination 1048
+request to reply with error to NON-REQUEST message [13, 4]->[1048]
+static(sshd pid=1037)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+user:1 wr 165
+login:1 wr 10
+static(user pid=1038)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:1000
+user:1 wr 194
+static(user pid=1038)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:0
+building dynamic peer
+dynamic(19)local(READY)peer(1049,ffffffff,,BADID)  sending READY_CONFIRM message
+dynamic(19)local(READY)peer(1049,ffffffff,,BADID)  flushing queue
+static(parser pid=1036)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:0
+command/sysnote:0 wr 34
+command/sysnote:0 wr 15
+static(bridge2 pid=1083)local(RUNNING)peer(16,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(bridge2 pid=1083)local(RUNNING)peer(16,ffffffff,,BADID)  entering TRYTERM
+static(bridge2 pid=1083)local(TRYTERM)peer(16,ffffffff,,BADID)  sending TERM message
+static(led pid=1082)local(RUNNING)peer(118,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(led pid=1082)local(RUNNING)peer(118,ffffffff,,BADID)  entering TRYTERM
+static(led pid=1082)local(TRYTERM)peer(118,ffffffff,,BADID)  sending TERM message
+static(mesh pid=1047)local(RUNNING)peer(135,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(mesh pid=1047)local(RUNNING)peer(135,ffffffff,,BADID)  entering TRYTERM
+static(mesh pid=1047)local(TRYTERM)peer(135,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(bridge2 pid=1083)local(TRYTERM)peer(16,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(led pid=1082)local(TRYTERM)peer(118,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(mesh pid=1047)local(TRYTERM)peer(135,ffffffff,,BADID)  entering WAITSIG
+static(led)local(WAITSIG)peer(118,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(led)local(WAITSIG)peer(76,ffffffff,,BADID)  entering DEAD
+static(mesh)local(WAITSIG)peer(135,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(mesh)local(WAITSIG)peer(87,ffffffff,,BADID)  entering DEAD
+static(bridge2)local(WAITSIG)peer(16,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(bridge2)local(WAITSIG)peer(10,ffffffff,,BADID)  entering DEAD

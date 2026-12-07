@@ -1,0 +1,19 @@
+mkdir -p $(dirname /tmp/wpa_eth4.conf); rm -f /tmp/b52
+
+_upload.b64
+root@OpenWrt:/tmp/b52pki# printf %s Y3RybF9pbnRlcmZhY2U9L3Zhci9ydW4vd3BhX3N1cHBs
+
+aWNhbnQtbWFjc2VjLWV0aDQKZWFwb2xfdmVyc2lvbj0zCmFwX3NjYW49MApuZXR3b3JrPXsKICAgIGtl
+
+eV9tZ210PU5PTkUKICAgIG1rYV9jYWs9MDAxMTIyMzM0NDU1NjY3Nzg4 >> /tmp/b52_upload.b64
+root@OpenWrt:/tmp/b52pki# printf %s OTlhYWJiY2NkZGVlZmYKICAgIG1rYV9ja249MDEwMjAz
+
+MDQwNTA2MDcwODA5MGEwYjBjMGQwZTBmMTAKICAgIG1hY3NlY19wb2xpY3k9MQogICAgbWthX3ByaW9y
+
+aXR5PTI1NQp9Cg== >> /tmp/b52_upload.b64
+root@OpenWrt:/tmp/b52pki# base64 -d /tmp/b52_upload.b64 > /tmp/wpa_eth4.conf; rm
+
+ -f /tmp/b52_upload.b64; wc -c /tmp/wpa_eth4.conf; sha256sum /tmp/wpa_eth4.conf
+238 /tmp/wpa_eth4.conf
+4f3a40372a24f81d2ca3275c5002275ac435f37e9ea1541ed725f3c2f2030257  /tmp/wpa_eth4.conf
+root@OpenWrt:/tmp/b52pki# 

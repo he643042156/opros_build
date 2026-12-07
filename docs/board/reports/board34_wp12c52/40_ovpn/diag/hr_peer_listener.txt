@@ -1,0 +1,16 @@
+echo HR_L_BEGIN
+HR_L_BEGIN
+root@OpenWrt:/tmp/b52pki# kill $(ps | grep '/tmp/httprec 8086' | grep -v grep | 
+
+awk '{print $1}') 2>/dev/null
+root@OpenWrt:/tmp/b52pki# rm -f /tmp/b52req.bin
+root@OpenWrt:/tmp/b52pki# /tmp/httprec 8086 /tmp/b52req.bin /tmp/b52resp.txt > /
+
+tmp/b52hr.log 2>&1 & echo HR_PID=$!
+HR_PID=5502
+root@OpenWrt:/tmp/b52pki# sleep 1; ps | grep '/tmp/httprec 8086' | grep -v grep;
+
+ echo HR_L_END
+ 5502 root       176 S    /tmp/httprec 8086 /tmp/b52req.bin /tmp/b52resp.txt
+HR_L_END
+root@OpenWrt:/tmp/b52pki# 

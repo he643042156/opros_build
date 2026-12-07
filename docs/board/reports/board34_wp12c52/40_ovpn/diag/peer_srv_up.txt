@@ -1,0 +1,18 @@
+echo DIAG_UP_BEGIN
+DIAG_UP_BEGIN
+root@OpenWrt:/tmp/b52pki# rm -f /tmp/b52_ovpn.log
+root@OpenWrt:/tmp/b52pki# /usr/sbin/openvpn --config /tmp/b52ovpn/b52srv.conf > 
+
+/tmp/b52_ovpn.log 2>&1 & echo OVPN_PID=$!
+OVPN_PID=5153
+root@OpenWrt:/tmp/b52pki# sleep 4; tail -6 /tmp/b52_ovpn.log
+echo DIAG_UP_END
+Sat Dec  5 21:08:28 2026 us=681027 Socket Buffers: R=[163840->163840] S=[163840->163840]
+Sat Dec  5 21:08:28 2026 us=681137 UDPv4 link local (bound): [AF_INET]192.168.70.2:1194
+Sat Dec  5 21:08:28 2026 us=681216 UDPv4 link remote: [AF_UNSPEC]
+Sat Dec  5 21:08:28 2026 us=681304 MULTI: multi_init called, r=256 v=256
+Sat Dec  5 21:08:28 2026 us=681459 IFCONFIG POOL: base=192.168.98.2 size=252, ipv6=0
+Sat Dec  5 21:08:28 2026 us=681665 Initialization Sequence Completed
+root@OpenWrt:/tmp/b52pki# echo DIAG_UP_END
+DIAG_UP_END
+root@OpenWrt:/tmp/b52pki# 

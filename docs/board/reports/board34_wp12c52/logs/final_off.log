@@ -1,0 +1,6 @@
+relay_off_hold_ge_32                                       PASS
+relay_state_c110_off                                       PASS
+board_ping_100pct_loss_off                                 PASS
+lock_released                                              PASS
+FINAL_OFF_verdict                                          PASS
+FINAL_OFF True c1100000000100000000000000 lock_rc 0

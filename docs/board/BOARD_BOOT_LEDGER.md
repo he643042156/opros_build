@@ -1243,3 +1243,14 @@ dirs `07_rate_test/` and `08_cleanup_diff/` are empty — that evidence lives in
 - 判据修正（首跑保留）：macsec SecY dump 正则（tx_prot）；ovpn cert-fetch 表/ping 回显/`downloaded: 0KiB`/cipher 正则；mesh 模块依赖字段/固定列宽换行。
 - 台账：`139d74e4…`（1,465 行）→ `f2b6963300da368eb931a8c442d8a9e0b30acae3425710dd08e0727ea5b84538`（1475 行），+10 行，batch `WP12S11R12`。
 - 证据：`$S/board33_wp12c51/`；仓库 `docs/board/reports/board33_wp12c51/`。
+
+## Boot #52 — ovpn 真实密文数据通道板级闭环（2026-12-06）
+
+- 生产 FIT `014e4415…`/126,866,115 B（kernel `#147` `1d9d8c86…`；fdt `83ba0217…`；initrd `a1e80016…`/109,750,764 B/1,178 成员；`/init` `a61e2478…`；相对 Boot #51 仅两个 ovpn.ko 成员 `e59b61cf`→`ea47284c`）；装载 **0x87000000**（`tftp_bytes=126,866,115`），banner #147。
+- G1 **84/84**、G2 **37/37**（export 0/0）；rootfs 可用 **16004 KiB**、`/ipv6`/cfg-store 正常、0 ENOSPC。
+- **ovpn 真实密文门（PASS）**：CBC（AES-256-CBC/SHA256）与 GCM（AES-256-GCM/SHA256）两轮官方 add 亚秒；client/ppp/refcount 1/模块 sha `ea47284c`；monitor connected；板→peer 与 peer→板 ICMP 5/5；隧道 TCP marker；四计数（0x89f0 值：rx_bytes/rx_packets/tx_bytes/tx_packets）双向增长；peer status bytes 双向增长；板 dmesg **0** 条 `decrypt error`/`rx skb is not ready`；peer **0** 条 `bad packet ID`/`unknown IP version`；板上 null-crypto selftest PASS。
+- **回归 spot**：macsec E（NOT-RUN，peer 控制台 USB 适配器丢失；资产 ttyrecv 重推 14/14 PASS）、mesh E（lan3 no-link，DHCP 真实 L2 未成立；0x9aaa encap/cleanup PASS）、桥 IT-BR-02+B-01/IF-07/SW-11 E 与 B-02 E（依赖短接路径）、容量 **9/9** PASS。
+- G6：初清 /export 仅余 1 行 sniffer 运行态（cleanup 自身 sniffer 重置行）；同一 FIT 验证 boot（只读）后 /export 0/0、write-sect 0/0、无残留、dmesg/串口 0 crash；peer 侧清理因 USB 控制台适配器缺失记仪器阻断（防火墙基线已由 ovpn/httprec 轮次按 sha256 还原；RAM-only /tmp 测试文件残留）；断电 hold ≥32 s → `c110…`、ping 100% loss、板卡 OFF、锁 FREE。
+- 异常（如实）：① MACsec 资产 ttyrecv 重推脚本缺 `/tmp/` 前缀，接收端未启动而 rawsend 阻塞于串口；以串口 SysRq `b` 重启 peer 恢复（peer 内核未 panic，网络侧 ping 正常），修正脚本后重推成功。② 串口读窗口导致首轮 PKI verify 判据未捕获输出，改为单命令 `openssl verify ... > file; echo VF_RC=$?` 后重跑。
+- 台账 +14 → `91044c815cd237feffa24babf591b29298bd33a572078f0842d901e0589635cc`（1489 行，batch `WP12S11R13`）。
+- 证据：`$S/board34_wp12c52/`；仓库 `docs/board/reports/board34_wp12c52/`。

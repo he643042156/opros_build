@@ -1,0 +1,71 @@
+echo PKI_BEGIN
+PKI_BEGIN
+root@OpenWrt:/# mkdir -p /tmp/b52pki /tmp/b52www /tmp/b52ovpn
+root@OpenWrt:/# cd /tmp/b52pki
+root@OpenWrt:/tmp/b52pki# openssl genrsa -out ca.key 2048 2>/dev/null && echo CA
+
+_KEY_OK
+openssl req -new -x509 -days 3650 -key ca.key -out ca.crt -subj /CN=b52ca 2>/dev/null && echo CA_CRT_OK
+openssl genrsa -out b52srv.key 2048 2>/dev/null && echo SRV_KEY_OK
+openssl req -new -key b52srv.key -out b52srv.csr -subj /CN=b52srv 2>/dev/null && echo SRV_CSR_OK
+openssl x509 -req -in b52srv.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out b52srv.crt -days 3650 -sha256 2>/dev/null && echo SRV_CRT_OK
+CA_KEY_OK
+root@OpenWrt:/tmp/b52pki# openssl req -new -x509 -days 3650 -key ca.key -out ca.
+
+crt -subj /CN=b52ca 2>/dev/null && echo CA_CRT_OK
+CA_CRT_OK
+root@OpenWrt:/tmp/b52pki# openssl genrsa -out b52srv.key 2048 2>/dev/null && ech
+
+o SRV_KEY_OK
+openssl genrsa -out b52cli.key 2048 2>/dev/null && echo CLI_KEY_OK
+openssl req -new -key b52cli.key -out b52cli.csr -subj /CN=b52cli 2>/dev/null && echo CLI_CSR_OK
+openssl x509 -req -in b52cli.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out b52cli.crt -days 3650 -sha256 2>/dev/null && echo CLI_CRT_OK
+cp -f ca.crt /tmp/b52www/ca.crt; cp -f b52cli.crt /tmp/b52www/client.crt; cp -f b52cli.key /tmp/b52www/client.key
+SRV_KEY_OK
+root@OpenWrt:/tmp/b52pki# openssl req -new -key b52srv.key -out b52srv.csr -subj
+
+ /CN=b52srv 2>/dev/null && echo SRV_CSR_OK
+SRV_CSR_OK
+root@OpenWrt:/tmp/b52pki# openssl x509 -req -in b52srv.csr -CA ca.crt -CAkey ca.
+
+key -CAcreateserial -out b52srv.crt -days 3650 -sha256 2>/dev/null && echo SRV_C
+
+RT_OK
+SRV_CRT_OK
+root@OpenWrt:/tmp/b52pki# openssl genrsa -out b52cli.key 2048 2>/dev/null && ech
+
+o CLI_KEY_OK
+chmod 644 /tmp/b52www/ca.crt /tmp/b52www/client.crt /tmp/b52www/client.key
+CLI_KEY_OK
+root@OpenWrt:/tmp/b52pki# openssl req -new -key b52cli.key -out b52cli.csr -subj
+
+ /CN=b52cli 2>/dev/null && echo CLI_CSR_OK
+CLI_CSR_OK
+root@OpenWrt:/tmp/b52pki# openssl x509 -req -in b52cli.csr -CA ca.crt -CAkey ca.
+
+key -CAcreateserial -out b52cli.crt -days 3650 -sha256 2>/dev/null && echo CLI_C
+
+RT_OK
+CLI_CRT_OK
+root@OpenWrt:/tmp/b52pki# cp -f ca.crt /tmp/b52www/ca.crt; cp -f b52cli.crt /tmp
+
+/b52www/client.crt; cp -f b52cli.key /tmp/b52www/client.key
+root@OpenWrt:/tmp/b52pki# chmod 644 /tmp/b52www/ca.crt /tmp/b52www/client.crt /t
+
+mp/b52www/client.key
+root@OpenWrt:/tmp/b52pki# printf "B52-OVPN-TUNNEL-DATA-0123456789\n" > /tmp/b52w
+
+ww/b52test.txt
+root@OpenWrt:/tmp/b52pki# ls -l /tmp/b52www; sha256sum /tmp/b52www/ca.crt /tmp/b
+
+52www/client.crt /tmp/b52www/client.key
+-rw-r--r--    1 root     root            32 Dec  5 20:50 [0;0mb52test.txt[m
+-rw-r--r--    1 root     root          1103 Dec  5 20:50 [0;0mca.crt[m
+-rw-r--r--    1 root     root           981 Dec  5 20:50 [0;0mclient.crt[m
+-rw-r--r--    1 root     root          1679 Dec  5 20:50 [0;0mclient.key[m
+7420e91de0186cb42bdbc04538a58dd93d574693aeb56cce8430926839ab1501  /tmp/b52www/ca.crt
+d695a92d7871ee739abc54bb234bea5ec6d411fcf5b5c3f98a5247f2d02fa884  /tmp/b52www/client.crt
+53ce0351773060f147479e597be20a3eef26a2127095e7dc5bb44d78fee25c00  /tmp/b52www/client.key
+root@OpenWrt:/tmp/b52pki# echo PKI_END
+PKI_END
+root@OpenWrt:/tmp/b52pki# 

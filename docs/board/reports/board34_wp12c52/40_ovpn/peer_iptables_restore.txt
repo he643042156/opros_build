@@ -1,0 +1,26 @@
+echo IREST_BEGIN
+IREST_BEGIN
+root@OpenWrt:/tmp/b52pki# iptables -D INPUT -i eth4 -p udp --dport 1194 -j ACCEP
+
+T 2>/dev/null
+root@OpenWrt:/tmp/b52pki# iptables -D INPUT -i eth4 -p tcp --dport 8080 -j ACCEP
+
+T 2>/dev/null
+root@OpenWrt:/tmp/b52pki# iptables -D INPUT -i tun0 -j ACCEPT 2>/dev/null
+root@OpenWrt:/tmp/b52pki# iptables -S > /tmp/b52_iptables_after.txt; echo -n 'AF
+
+TER_LINES='; wc -l < /tmp/b52_iptables_after.txt
+AFTER_LINES=87
+root@OpenWrt:/tmp/b52pki# B=$(sha256sum /tmp/b52_iptables_baseline.txt | awk '{p
+
+rint $1}'); A=$(sha256sum /tmp/b52_iptables_after.txt | awk '{print $1}'); echo 
+
+IPT_SHA_B=$B; echo IPT_SHA_A=$A; [ "$B" = "$A" ] && echo IPT_RESTORED || echo IP
+
+T_DIFF
+IPT_SHA_B=b1c602222a053052172bd78cd3ca7ff3df9f6c2e3960c08ed65a95f1003549e5
+IPT_SHA_A=b1c602222a053052172bd78cd3ca7ff3df9f6c2e3960c08ed65a95f1003549e5
+IPT_RESTORED
+root@OpenWrt:/tmp/b52pki# echo IREST_END
+IREST_END
+root@OpenWrt:/tmp/b52pki# 

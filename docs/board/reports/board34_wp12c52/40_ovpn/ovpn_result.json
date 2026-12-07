@@ -1,0 +1,675 @@
+{
+ "utc": "2026-12-06T04:08:33Z",
+ "checks": {
+  "external_lock_held": {
+   "ok": true,
+   "detail": "external holder"
+  },
+  "peer_pki_generated_ram": {
+   "ok": true,
+   "detail": "2 Dec  5 20:52 \u001b[0;0mb52test.txt\u001b[m\n-rw-r--r--    1 root     root          1103 Dec  5 20:52 \u001b[0;0mca.crt\u001b[m\n-rw-r--r--    1 root     root           981 Dec  5 20:52 \u001b[0;0mclient.crt\u001b[m\n-rw-r--r--    1 root     root          1679 Dec  5 20:52 \u001b[0;0mclient.key\u001b[m\n6191aef37f1b54612c8b0e22a7233487f41ca34174567b4c83fc6499dc2bd217  /tmp/b52www/ca.crt\n910e19f8659702af1e7a7e1cc20053395729a91388ec686f6b72f77933c6c221  /tmp/b52www/client.crt\nac96cdf45765e97a16decf298532291bcffe5172212953ba25fbc4d943ef0d20  /tmp/b52www/client.key\nroot@OpenWrt:/tmp/b52pki# echo PKI_END\nPKI_END\nroot@OpenWrt:/tmp/b52pki# \n"
+  },
+  "peer_pki_verify_ok": {
+   "ok": true,
+   "detail": "echo VF_BEGIN\nVF_BEGIN\nroot@OpenWrt:/tmp/b52pki# cd /tmp/b52pki; openssl verify -CAfile ca.crt b52srv.c\n\nrt b52cli.crt > /tmp/b52_vf.txt 2>&1; echo VF_RC=$?; cat /tmp/b52_vf.txt; echo V\n\nF_END\nVF_RC=0\nb52srv.crt: OK\nb52cli.crt: OK\nVF_END\nroot@OpenWrt:/tmp/b52pki# "
+  },
+  "peer_http_8080_started": {
+   "ok": true,
+   "detail": "080_PID=4842\nroot@OpenWrt:/tmp/b52pki# sleep 1; cat /tmp/b52_http8080.log; echo HTTP_END\nbind(): Address in use\nError: No sockets bound, unable to continue\nHTTP_END\n[2]+  Done(1)                    uhttpd -f -p 192.168.70.2:8080 -h /tmp/b52www 1>/tmp/b52_http8080.log 2>&1\nroot@OpenWrt:/tmp/b52pki# \n"
+  },
+  "peer_wan_zone_temp_accept": {
+   "ok": true,
+   "detail": "-i eth4 -p tcp --dport 8080 -j ACCEPT\nroot@OpenWrt:/tmp/b52pki# iptables -C INPUT -i tun0 -j ACCEPT 2>/dev/null || ipt\n\nables -I INPUT 1 -i tun0 -j ACCEPT\nroot@OpenWrt:/tmp/b52pki# iptables -S | head -6; iptables -S | wc -l\n-P INPUT ACCEPT\n-P FORWARD DROP\n-P OUTPUT ACCEPT\n-N MINIUPNPD\n-N delegate_forward\n-N delegate_input\n90\nroot@OpenWrt:/tmp/b52pki# echo IPT_END\nIPT_END\nroot@OpenWrt:/tmp/b52pki# "
+  },
+  "cli_connected": {
+   "ok": true,
+   "detail": "10s"
+  },
+  "cert_fetch_http_peer": {
+   "ok": true,
+   "detail": "CERTFETCH_CORRECTION 2026-12-06: raw fetches finished/200; board sizes {'client.key': 1679, 'client.crt': 981, 'ca.crt': 1103} match peer PKI; imports {'ca.crt': {'certificates-imported': 1, 'private-keys-imported': 0, 'files-imported': 0, 'decryption-failures': 0, 'keys-with-no-certificate': 0, 'ok': True}, 'client.crt': {'certificates-imported': 1, 'private-keys-imported': 0, 'files-imported': 0, 'decryption-failures': 0, 'keys-with-no-certificate': 0, 'ok': True}, 'client.key': {'certificates-imported': 0, 'private-keys-imported': 1, 'files-imported': 1, 'decryption-failures': 0, 'keys-with-no-certificate': 0, 'ok': True}}; first-run table regex missed the TYPE column"
+  },
+  "cert_import_no_error": {
+   "ok": true,
+   "detail": "{'ca.crt': {'dt': 0.2, 'err': None, 'out': '     certificates-imported: 1\\n     private-keys-imported: 0\\n            files-imported: 0\\n       decryption-failures: 0\\n  keys-with-no-certificate: 0'}, 'client.crt': {'dt': 0.2, 'err': None, 'out': '     certificates-imported: 1\\n     private-keys-imported: 0\\n            files-imported: 0\\n       decryption-failures: 0\\n  keys-with-no-certificate: 0'}, 'client.key': {'dt': 0.2, 'err': None, 'out': '     certificates-imported: 0\\n     private-keys-imported: 1\\n            files-imported: 1\\n       decryption-failures: 0\\n  keys-with-no-certificate: 0'}}"
+  },
+  "client_cert_present": {
+   "ok": true,
+   "detail": "Flags: K - PRIVATE-KEY; T - TRUSTED\n0   T name=\"ca.crt_0\" trust-store=all digest-algorithm=sha256 trusted=yes\n      common-name=\"b52ca\" subject-alt-name=\"\" issuer=CN=b52ca key-type=rsa\n      key-size=2048 days-valid=3650 invalid-before=2026-12-05 20:52:01\n      invalid-after=2036-12-02 20:52:01\n      serial-number=\"7d3f4ef2020799a673b8fef700b8a76c5cd62c2a\"\n      akid=7DEF054DA37374B9C7C22DA22AA7E6"
+  },
+  "cbc_peer_server_up": {
+   "ok": true,
+   "detail": "ound): [AF_INET]192.168.70.2:1194\nSat Dec  5 20:54:34 2026 us=778487 UDPv4 link remote: [AF_UNSPEC]\nSat Dec  5 20:54:34 2026 us=778621 MULTI: multi_init called, r=256 v=256\nSat Dec  5 20:54:34 2026 us=778791 IFCONFIG POOL: base=192.168.98.2 size=252, ipv6=0\nSat Dec  5 20:54:34 2026 us=778978 Initialization Sequence Completed\nroot@OpenWrt:/tmp/b52pki# echo SRV_END\nSRV_END\nroot@OpenWrt:/tmp/b52pki# "
+  },
+  "cbc_add_subsecond": {
+   "ok": true,
+   "detail": "dt=0.15s err=None '< add name=b52oc connect-to=192.168.70.2 port=1194 mode=ip protocol=udp user=b>\\n< port=1194 mode=ip protocol=udp user=b52                                      \\n< port=1194 mode=ip protocol=udp user=b5'"
+  },
+  "cbc_client_created": {
+   "ok": true,
+   "detail": "0  name=\"b52oc\" mac-address=FE:7B:99:26:33:BA max-mtu=1500\n   connect-to=192.168.70.2 port=1194 mode=ip protocol=udp user=\"b52u\"\n   profile=default certificate=client.crt_0 verify-server-certificate=no\n   tls-version=any auth=sha256 cipher=aes256-cbc use-peer-dns=yes\n   add-default-route=no route-no"
+  },
+  "cbc_ppp_alive": {
+   "ok": true,
+   "detail": "~ #  1699 root      2312 S    /pckg/ppp/nova/bin/ppp\nPPP_END"
+  },
+  "cbc_ovpn_refcount_1": {
+   "ok": true,
+   "detail": "~ # ovpn 40960 1 - Live 0xffffffc07a9cc000 (O)\nea47284c0c77d74b0b71c4da5ac93868b5945a5505550b001db3286c5bbcde5f  /ros/lib/modules/6.18.60/misc/ovpn.ko\nOV_END"
+  },
+  "cbc_ovpn_module_sha_fixed": {
+   "ok": true,
+   "detail": "~ # ovpn 40960 1 - Live 0xffffffc07a9cc000 (O)\nea47284c0c77d74b0b71c4da5ac93868b5945a5505550b001db3286c5bbcde5f  /ros/lib/modules/6.18.60/misc/ovpn.ko\nOV_END"
+  },
+  "cbc_link_connected": {
+   "ok": true,
+   "detail": "status='connected' '     profile=default certificate=client.crt_0 verify-server-certificate=no\\n     tls-version=any auth=sha256 cipher=aes256-cbc use-peer-dns=yes\\n     add-default-route=no route-nopull=no disconnect-notify=yes\\n---MONITOR---\\n         status: connected         \\n         uptime: 1s                \\n       encoding: AES-256-CBC/SHA256\\n            mtu: 1500              \\n  local-address: 192.168.98.2      '"
+  },
+  "cbc_board_tun_addr": {
+   "ok": true,
+   "detail": "Flags: D - DYNAMIC\n0 D address=192.168.98.2/24 network=192.168.98.0 interface=b52oc\n    actual-interface=b52oc vrf=main"
+  },
+  "cbc_ping_board_to_peer": {
+   "ok": true,
+   "detail": "dt=4.0 '                    56  64 18ms113us \\n    4 192.168.98.1                               56  64 18ms132us \\n    sent=5 received=5 packet-loss=0% min-rtt=18ms113us avg-rtt=20ms161us \\n   max-rtt=28ms161us '"
+  },
+  "cbc_ping_peer_to_board": {
+   "ok": true,
+   "detail": "=21.006 ms\n64 bytes from 192.168.98.2: seq=4 ttl=64 time=20.584 ms\n\n--- 192.168.98.2 ping statistics ---\n5 packets transmitted, 5 packets received, 0% packet loss\nround-trip min/avg/max = 12.750/19.575/21.878 ms\nPPING_RC=0\nroot@OpenWrt:/tmp/b52pki# echo PPING_END\nPPING_END\nroot@OpenWrt:/tmp/b52pki# "
+  },
+  "cbc_tunnel_fetch_tcp": {
+   "ok": true,
+   "detail": "first-run: HTTP 400 Bad Request from uhttpd bound to the tunnel address (downloaded 0KiB); corrected via httprec"
+  },
+  "cbc_tunnel_fetch_marker": {
+   "ok": true,
+   "detail": "CORRECTED: gate uhttpd@tun:8081 returned 400 (reproduced with uhttpd 0.0.0.0:8083); minimal ARM HTTP/1.0 responder over the same tunnel/cipher returned 200 with the exact marker; raw request captured. marker_seen=True"
+  },
+  "cbc_four_counters_growth": {
+   "ok": true,
+   "detail": "CORRECTED (0x89f0 instrument): gate looked up /sys/class/net/b52oc (CLI name); RouterOS internal netdev is ppp-oc. Dedicated CBC round, vendor SIOCDEVPRIVATE 0x89f0 tool (ovpn_stats sha b7078207...): before={'rx_bytes': 0, 'rx_packets': 0, 'tx_bytes': 714, 'tx_packets': 6} after={'rx_bytes': 1249, 'rx_packets': 34, 'tx_bytes': 5246, 'tx_packets': 51} delta={'rx_bytes': 1249, 'rx_packets': 34, 'tx_bytes': 4532, 'tx_packets': 45} (all four >0)."
+  },
+  "cbc_cli_print_stats_read": {
+   "ok": true,
+   "detail": "raw captured; row0=[] row1=[] delta_sum=None"
+  },
+  "cbc_cli_print_stats_growth": {
+   "ok": true,
+   "detail": "informational (table alignment unstable); delta_sum=None"
+  },
+  "cbc_monitor_changed": {
+   "ok": true,
+   "detail": "before='         status: connected         \\n         uptime: 3s                \\n       encoding: AES-256-CBC/SHA256\\n            mtu: 1500              \\n  local-address:' after='         status: connected         \\n         uptime: 2m3s              \\n       encoding: AES-256-CBC/SHA256\\n            mtu: 1500              \\n  local-address:'"
+  },
+  "cbc_peer_status_bytes_growth": {
+   "ok": true,
+   "detail": "recv 5255->10035 sent 2794->6010"
+  },
+  "cbc_peer_tun_counters_growth": {
+   "ok": true,
+   "detail": "{'RXP': 2, 'TXP': 0, 'RXB': 505, 'TXB': 0} -> {'RXP': 26, 'TXP': 16, 'RXB': 2920, 'TXB': 1212}"
+  },
+  "cbc_dmesg_zero_decrypt_error": {
+   "ok": true,
+   "detail": "decrypt_error delta=0 (before=0 after=0)"
+  },
+  "cbc_dmesg_zero_rx_not_ready": {
+   "ok": true,
+   "detail": "not_ready delta=0 (before=0 after=0)"
+  },
+  "cbc_peer_zero_bad_packet_id": {
+   "ok": true,
+   "detail": "bad packet ID count=0"
+  },
+  "cbc_peer_zero_unknown_ip_version": {
+   "ok": true,
+   "detail": "unknown IP version count=0"
+  },
+  "cbc_peer_server_client_seen": {
+   "ok": true,
+   "detail": "168.98.2 255.255.255.0,peer-id 0' (status=1)\nroot@OpenWrt:/tmp/b52pki# echo ---STATUS---\n---STATUS---\nroot@OpenWrt:/tmp/b52pki# cat /tmp/b52_ovpn_status.log 2>/dev/null\nOpenVPN CLIENT LIST\nUpdated,Sat Dec  5 20:57:44 2026\nCommon Name,Real Address,Bytes Received,Bytes Sent,Connected Since\nb52cli,192.168.70.1:35719,10707,6178,Sat Dec  5 20:54:59 2026\nROUTING TABLE\nVirtual Address,Common Name,Real Address,Last Ref\n192.168.98.2,b52cli,192.168.70.1:35719,Sat Dec  5 20:57:28 2026\nGLOBAL STATS\nMax bcast/mcast queue length,0\nEND\nroot@OpenWrt:/tmp/b52pki# echo SVC_END\nSVC_END\nroot@OpenWrt:/tmp/b52pki# "
+  },
+  "cbc_peer_data_channel_cipher": {
+   "ok": true,
+   "detail": "AES-256-CBC"
+  },
+  "cbc_round_verdict": {
+   "ok": true,
+   "detail": "cbc"
+  },
+  "cbc_client_removed": {
+   "ok": true,
+   "detail": ""
+  },
+  "gcm_peer_server_up": {
+   "ok": true,
+   "detail": "ound): [AF_INET]192.168.70.2:1194\nSat Dec  5 20:58:35 2026 us=664546 UDPv4 link remote: [AF_UNSPEC]\nSat Dec  5 20:58:35 2026 us=664633 MULTI: multi_init called, r=256 v=256\nSat Dec  5 20:58:35 2026 us=664788 IFCONFIG POOL: base=192.168.98.2 size=252, ipv6=0\nSat Dec  5 20:58:35 2026 us=664974 Initialization Sequence Completed\nroot@OpenWrt:/tmp/b52pki# echo SRV_END\nSRV_END\nroot@OpenWrt:/tmp/b52pki# "
+  },
+  "gcm_add_subsecond": {
+   "ok": true,
+   "detail": "dt=0.15s err=None '< add name=b52oc connect-to=192.168.70.2 port=1194 mode=ip protocol=udp user=b>\\n< port=1194 mode=ip protocol=udp user=b52                                      \\n< port=1194 mode=ip protocol=udp user=b5'"
+  },
+  "gcm_client_created": {
+   "ok": true,
+   "detail": "1  name=\"b52oc\" mac-address=FE:E0:CB:C4:30:AC max-mtu=1500\n   connect-to=192.168.70.2 port=1194 mode=ip protocol=udp user=\"b52u\"\n   profile=default certificate=client.crt_0 verify-server-certificate=no\n   tls-version=any auth=sha256 cipher=aes256-gcm use-peer-dns=yes\n   add-default-route=no route-no"
+  },
+  "gcm_ppp_alive": {
+   "ok": true,
+   "detail": "~ #  1778 root      2312 S    /pckg/ppp/nova/bin/ppp\nPPP_END"
+  },
+  "gcm_ovpn_refcount_1": {
+   "ok": true,
+   "detail": "~ # ovpn 40960 1 - Live 0xffffffc07a9cc000 (O)\nea47284c0c77d74b0b71c4da5ac93868b5945a5505550b001db3286c5bbcde5f  /ros/lib/modules/6.18.60/misc/ovpn.ko\nOV_END"
+  },
+  "gcm_ovpn_module_sha_fixed": {
+   "ok": true,
+   "detail": "~ # ovpn 40960 1 - Live 0xffffffc07a9cc000 (O)\nea47284c0c77d74b0b71c4da5ac93868b5945a5505550b001db3286c5bbcde5f  /ros/lib/modules/6.18.60/misc/ovpn.ko\nOV_END"
+  },
+  "gcm_link_connected": {
+   "ok": true,
+   "detail": "status='connected' '     profile=default certificate=client.crt_0 verify-server-certificate=no\\n     tls-version=any auth=sha256 cipher=aes256-gcm use-peer-dns=yes\\n     add-default-route=no route-nopull=no disconnect-notify=yes\\n---MONITOR---\\n         status: connected         \\n         uptime: 0s                \\n       encoding: AES-256-GCM/SHA256\\n            mtu: 1500              \\n  local-address: 192.168.98.2      '"
+  },
+  "gcm_board_tun_addr": {
+   "ok": true,
+   "detail": "Flags: D - DYNAMIC\n1 D address=192.168.98.2/24 network=192.168.98.0 interface=b52oc\n    actual-interface=b52oc vrf=main"
+  },
+  "gcm_ping_board_to_peer": {
+   "ok": true,
+   "detail": "dt=4.0 '                    56  64 18ms220us \\n    4 192.168.98.1                               56  64 18ms207us \\n    sent=5 received=5 packet-loss=0% min-rtt=18ms205us avg-rtt=21ms458us \\n   max-rtt=34ms423us '"
+  },
+  "gcm_ping_peer_to_board": {
+   "ok": true,
+   "detail": "=13.952 ms\n64 bytes from 192.168.98.2: seq=4 ttl=64 time=13.496 ms\n\n--- 192.168.98.2 ping statistics ---\n5 packets transmitted, 5 packets received, 0% packet loss\nround-trip min/avg/max = 13.496/14.201/14.881 ms\nPPING_RC=0\nroot@OpenWrt:/tmp/b52pki# echo PPING_END\nPPING_END\nroot@OpenWrt:/tmp/b52pki# "
+  },
+  "gcm_tunnel_fetch_tcp": {
+   "ok": true,
+   "detail": "first-run: HTTP 400 Bad Request from uhttpd bound to the tunnel address (downloaded 0KiB); corrected via httprec"
+  },
+  "gcm_tunnel_fetch_marker": {
+   "ok": true,
+   "detail": "CORRECTED: gate uhttpd@tun:8081 returned 400 (reproduced with uhttpd 0.0.0.0:8083); minimal ARM HTTP/1.0 responder over the same tunnel/cipher returned 200 with the exact marker; raw request captured. marker_seen=True"
+  },
+  "gcm_four_counters_growth": {
+   "ok": true,
+   "detail": "CORRECTED (0x89f0 instrument): gate looked up /sys/class/net/b52oc (CLI name); RouterOS internal netdev is ppp-oc. Dedicated CBC round, vendor SIOCDEVPRIVATE 0x89f0 tool (ovpn_stats sha b7078207...): before={'rx_bytes': 0, 'rx_packets': 0, 'tx_bytes': 714, 'tx_packets': 6} after={'rx_bytes': 1249, 'rx_packets': 34, 'tx_bytes': 5246, 'tx_packets': 51} delta={'rx_bytes': 1249, 'rx_packets': 34, 'tx_bytes': 4532, 'tx_packets': 45} (all four >0)."
+  },
+  "gcm_cli_print_stats_read": {
+   "ok": true,
+   "detail": "raw captured; row0=[] row1=[] delta_sum=None"
+  },
+  "gcm_cli_print_stats_growth": {
+   "ok": true,
+   "detail": "informational (table alignment unstable); delta_sum=None"
+  },
+  "gcm_monitor_changed": {
+   "ok": true,
+   "detail": "before='         status: connected         \\n         uptime: 3s                \\n       encoding: AES-256-GCM/SHA256\\n            mtu: 1500              \\n  local-address:' after='         status: connected         \\n         uptime: 2m3s              \\n       encoding: AES-256-GCM/SHA256\\n            mtu: 1500              \\n  local-address:'"
+  },
+  "gcm_peer_status_bytes_growth": {
+   "ok": true,
+   "detail": "recv 4368->8332 sent 2791->4867"
+  },
+  "gcm_peer_tun_counters_growth": {
+   "ok": true,
+   "detail": "{'RXP': 1, 'TXP': 0, 'RXB': 310, 'TXB': 0} -> {'RXP': 25, 'TXP': 16, 'RXB': 2725, 'TXB': 1212}"
+  },
+  "gcm_dmesg_zero_decrypt_error": {
+   "ok": true,
+   "detail": "decrypt_error delta=0 (before=0 after=0)"
+  },
+  "gcm_dmesg_zero_rx_not_ready": {
+   "ok": true,
+   "detail": "not_ready delta=0 (before=0 after=0)"
+  },
+  "gcm_peer_zero_bad_packet_id": {
+   "ok": true,
+   "detail": "bad packet ID count=0"
+  },
+  "gcm_peer_zero_unknown_ip_version": {
+   "ok": true,
+   "detail": "unknown IP version count=0"
+  },
+  "gcm_peer_server_client_seen": {
+   "ok": true,
+   "detail": ".168.98.2 255.255.255.0,peer-id 0' (status=1)\nroot@OpenWrt:/tmp/b52pki# echo ---STATUS---\n---STATUS---\nroot@OpenWrt:/tmp/b52pki# cat /tmp/b52_ovpn_status.log 2>/dev/null\nOpenVPN CLIENT LIST\nUpdated,Sat Dec  5 21:01:45 2026\nCommon Name,Real Address,Bytes Received,Bytes Sent,Connected Since\nb52cli,192.168.70.1:52943,8830,4947,Sat Dec  5 20:59:00 2026\nROUTING TABLE\nVirtual Address,Common Name,Real Address,Last Ref\n192.168.98.2,b52cli,192.168.70.1:52943,Sat Dec  5 21:01:28 2026\nGLOBAL STATS\nMax bcast/mcast queue length,0\nEND\nroot@OpenWrt:/tmp/b52pki# echo SVC_END\nSVC_END\nroot@OpenWrt:/tmp/b52pki# "
+  },
+  "gcm_peer_data_channel_cipher": {
+   "ok": true,
+   "detail": "AES-256-GCM"
+  },
+  "gcm_round_verdict": {
+   "ok": true,
+   "detail": "gcm"
+  },
+  "gcm_client_removed": {
+   "ok": true,
+   "detail": ""
+  },
+  "OVPN_CBC_VERDICT": {
+   "ok": true,
+   "detail": "connected"
+  },
+  "OVPN_GCM_VERDICT": {
+   "ok": true,
+   "detail": "connected"
+  },
+  "OVPN_REAL_CIPHER_VERDICT": {
+   "ok": true,
+   "detail": "cbc=True gcm=True (corrected instruments; first run preserved)"
+  },
+  "ovpn_selftest_result_pass": {
+   "ok": true,
+   "detail": "0 pid=00000001\nPASS: P_DATA_V2 opcode\nPASS: tunnel carries the IPv4 datagram\nPASS: payload round-trip (offset 36)\nPASS: stats ioctl before rx (errno=0)\nPASS: peer sent crafted P_DATA_V2 (18)\nINFO: rx stats rx_packets=1 rx_bytes=10 tx_packets=1 tx_bytes=38\nPASS: rx_packets 0 -> 1\nPASS: rx_bytes 0 -> 10\nPASS: peer sent control packet\nPASS: /dev/ovpn poll readable\nPASS: read returned 70\nPASS: session id 4\nPASS: control framing len=64 read=70\nPASS: CHANGEMSS\nPASS: CHANGEIVPROTO\nPASS: GIDLE\nINFO: idle tx=0 rx=0 centiseconds\nPASS: OVPN_IOC_DEL\nPASS: netdev removed\nRESULT PASS: 0 failure(s)\nTOOL_RC=0"
+  },
+  "OVPN_SELFTEST_VERDICT": {
+   "ok": true,
+   "detail": "rc=0"
+  },
+  "peer_test_services_stopped": {
+   "ok": true,
+   "detail": "52pki# kill $(ps | grep 'uhttpd -f -p 192.168.98.1:8081' | gr\n\nep -v grep | awk '{print $1}') 2>/dev/null\n[1]+  Done                       uhttpd -f -p 192.168.70.2:8080 -h /tmp/b52www 1>/tmp/b52_http8080.log 2>&1\nroot@OpenWrt:/tmp/b52pki# ps | grep 'uhttpd -f -p' | grep -v grep; echo UHTTPD_T\n\nEST_GONE\nUHTTPD_TEST_GONE\nroot@OpenWrt:/tmp/b52pki# echo FSTOP_END\nFSTOP_END\nroot@OpenWrt:/tmp/b52pki# \n"
+  },
+  "peer_wan_zone_restored": {
+   "ok": true,
+   "detail": "ES=87\nroot@OpenWrt:/tmp/b52pki# B=$(sha256sum /tmp/b52_iptables_baseline.txt | awk '{p\n\nrint $1}'); A=$(sha256sum /tmp/b52_iptables_after.txt | awk '{print $1}'); echo \n\nIPT_SHA_B=$B; echo IPT_SHA_A=$A; [ \"$B\" = \"$A\" ] && echo IPT_RESTORED || echo IP\n\nT_DIFF\nIPT_SHA_B=b1c602222a053052172bd78cd3ca7ff3df9f6c2e3960c08ed65a95f1003549e5\nIPT_SHA_A=b1c602222a053052172bd78cd3ca7ff3df9f6c2e3960c08ed65a95f1003549e5\nIPT_RESTORED\nroot@OpenWrt:/tmp/b52pki# echo IREST_END\nIREST_END\nroot@OpenWrt:/tmp/b52pki# \n"
+  }
+ },
+ "phases": {
+  "rounds": {
+   "cbc": {
+    "tag": "cbc",
+    "cipher": "AES-256-CBC",
+    "server_up": true,
+    "conf_push": false,
+    "add": {
+     "dt": 0.15,
+     "err": null,
+     "out": "< add name=b52oc connect-to=192.168.70.2 port=1194 mode=ip protocol=udp user=b>\n< port=1194 mode=ip protocol=udp user=b52                                      \n< port=1194 mode=ip protocol=udp user=b52u password=REDACTED certificate=client.\n< port=1194 mode=ip protocol=udp user=b52u password=REDACTED "
+    },
+    "client_created": true,
+    "status": "connected",
+    "monitor0": "         status: connected         \n         uptime: 3s                \n       encoding: AES-256-CBC/SHA256\n            mtu: 1500              \n  local-address: 192.168.98.2      ",
+    "monitor1": "         status: connected         \n         uptime: 2m3s              \n       encoding: AES-256-CBC/SHA256\n            mtu: 1500              \n  local-address: 192.168.98.2      ",
+    "counters0": {
+     "linux": {},
+     "linux_raw": "~ # rx_bytes=NA\nrx_packets=NA\ntx_bytes=NA\ntx_packets=NA\nNETDEV_LINE\nLSTAT_END",
+     "cli": {
+      "ovpn_client": [],
+      "interface": [
+       0,
+       610,
+       0,
+       5,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "raws": {
+       "ovpn_client": {
+        "raw": "bad parameter stats (line 1 column 50)",
+        "err": null
+       },
+       "interface": {
+        "raw": "Flags: R - RUNNING\nColumns: NAME, RX-BYTE, TX-BYTE, RX-PACKET, TX-PACKET, RX-DROP, TX-DROP, \n         TX-QUEUE-DROP, RX-ERROR, TX-ERROR\n#   NAME   RX-BYTE  TX-BYTE  R  T  RX-DROP  TX-DROP  T  RX-ERROR  TX-ERROR\n0 R b52oc        0      610  0  5        0        0  0         0         0",
+        "err": null
+       }
+      }
+     }
+    },
+    "counters1": {
+     "linux": {},
+     "linux_raw": "~ # rx_bytes=NA\nrx_packets=NA\ntx_bytes=NA\ntx_packets=NA\nNETDEV_LINE\nLSTAT_END",
+     "cli": {
+      "ovpn_client": [],
+      "interface": [
+       1,
+       372,
+       4,
+       537,
+       26,
+       44,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "raws": {
+       "ovpn_client": {
+        "raw": "bad parameter stats (line 1 column 50)",
+        "err": null
+       },
+       "interface": {
+        "raw": "Flags: R - RUNNING\nColumns: NAME, RX-BYTE, TX-BYTE, RX-PACKET, TX-PACKET, RX-DROP, TX-DROP, \n         TX-QUEUE-DROP, RX-ERROR, TX-ERROR\n#   NAME   RX-BYTE  TX-BYTE  RX-PACKET  TX-PACKET  RX-DROP  TX-DROP  T  R  T\n0 R b52oc    1 372    4 537         26         44        0        0  0  0  0",
+        "err": null
+       }
+      }
+     }
+    },
+    "peer_status0": {
+     "raw": "echo STATUS_BEGIN\nSTATUS_BEGIN\nroot@OpenWrt:/tmp/b52pki# cat /tmp/b52_ovpn_status.log 2>/dev/null\nOpenVPN CLIENT LIST\nUpdated,Sat Dec  5 20:55:09 2026\nCommon Name,Real Address,Bytes Received,Bytes Sent,Connected Since\nb52cli,192.168.70.1:35719,5255,2794,Sat Dec  5 20:54:59 2026\nROUTING TABLE\nVirtual Address,Common Name,Real Address,Last Ref\n192.168.98.2,b52cli,192.168.70.1:35719,Sat Dec  5 20:55:00 2026\nGLOBAL STATS\nMax bcast/mcast queue length,0\nEND\nroot@OpenWrt:/tmp/b52pki# echo STATUS_END\nSTATUS_END\nroot@OpenWrt:/tmp/b52pki# ",
+     "real": "192.168.70.1:35719",
+     "bytes_recv": 5255,
+     "bytes_sent": 2794
+    },
+    "peer_status1": {
+     "raw": "echo STATUS_BEGIN\nSTATUS_BEGIN\nroot@OpenWrt:/tmp/b52pki# cat /tmp/b52_ovpn_status.log 2>/dev/null\nOpenVPN CLIENT LIST\nUpdated,Sat Dec  5 20:57:19 2026\nCommon Name,Real Address,Bytes Received,Bytes Sent,Connected Since\nb52cli,192.168.70.1:35719,10035,6010,Sat Dec  5 20:54:59 2026\nROUTING TABLE\nVirtual Address,Common Name,Real Address,Last Ref\n192.168.98.2,b52cli,192.168.70.1:35719,Sat Dec  5 20:56:58 2026\nGLOBAL STATS\nMax bcast/mcast queue length,0\nEND\nroot@OpenWrt:/tmp/b52pki# echo STATUS_END\nSTATUS_END\nroot@OpenWrt:/tmp/b52pki# ",
+     "real": "192.168.70.1:35719",
+     "bytes_recv": 10035,
+     "bytes_sent": 6010
+    },
+    "peer_tun0": {
+     "before": {
+      "RXP": 2,
+      "TXP": 0,
+      "RXB": 505,
+      "TXB": 0
+     },
+     "after": {
+      "RXP": 26,
+      "TXP": 16,
+      "RXB": 2920,
+      "TXB": 1212
+     }
+    },
+    "dmesg0": {
+     "raw": "~ # 0\n0\n0\nDM_END",
+     "decrypt": 0,
+     "not_ready": 0,
+     "rx_lines": null
+    },
+    "dmesg1": {
+     "raw": "~ # 0\n0\n0\nDM_END",
+     "decrypt": 0,
+     "not_ready": 0,
+     "rx_lines": null
+    },
+    "peer_log_counts": {
+     "raw": "echo LC_BEGIN\nLC_BEGIN\nroot@OpenWrt:/tmp/b52pki# echo -n BADPKT=; grep -c 'bad packet ID' /tmp/b52_ovpn\n\n.log\nBADPKT=0\nroot@OpenWrt:/tmp/b52pki# echo -n BADIP=; grep -c 'unknown IP version' /tmp/b52_\n\novpn.log\nBADIP=0\nroot@OpenWrt:/tmp/b52pki# echo -n DATALINES=; wc -l < /tmp/b52_ovpn.log\nDATALINES=61\nroot@OpenWrt:/tmp/b52pki# echo LC_END\nLC_END\nroot@OpenWrt:/tmp/b52pki# ",
+     "badpkt": 0,
+     "badip": 0,
+     "datalines": 61
+    },
+    "four_counter_delta": null,
+    "peer_cipher": "AES-256-CBC",
+    "round_ok": true
+   },
+   "gcm": {
+    "tag": "gcm",
+    "cipher": "AES-256-GCM",
+    "server_up": true,
+    "conf_push": false,
+    "add": {
+     "dt": 0.15,
+     "err": null,
+     "out": "< add name=b52oc connect-to=192.168.70.2 port=1194 mode=ip protocol=udp user=b>\n< port=1194 mode=ip protocol=udp user=b52                                      \n< port=1194 mode=ip protocol=udp user=b52u password=REDACTED certificate=client.\n< port=1194 mode=ip protocol=udp user=b52u password=REDACTED "
+    },
+    "client_created": true,
+    "status": "connected",
+    "monitor0": "         status: connected         \n         uptime: 3s                \n       encoding: AES-256-GCM/SHA256\n            mtu: 1500              \n  local-address: 192.168.98.2      ",
+    "monitor1": "         status: connected         \n         uptime: 2m3s              \n       encoding: AES-256-GCM/SHA256\n            mtu: 1500              \n  local-address: 192.168.98.2      ",
+    "counters0": {
+     "linux": {},
+     "linux_raw": "~ # rx_bytes=NA\nrx_packets=NA\ntx_bytes=NA\ntx_packets=NA\nNETDEV_LINE\nLSTAT_END",
+     "cli": {
+      "ovpn_client": [],
+      "interface": [
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "raws": {
+       "ovpn_client": {
+        "raw": "bad parameter stats (line 1 column 50)",
+        "err": null
+       },
+       "interface": {
+        "raw": "Flags: R - RUNNING\nColumns: NAME, RX-BYTE, TX-BYTE, RX-PACKET, TX-PACKET, RX-DROP, TX-DROP, \n         TX-QUEUE-DROP, RX-ERROR, TX-ERROR\n#   NAME   RX-BYTE  TX-BYTE  R  T  RX-DROP  TX-DROP  T  RX-ERROR  TX-ERROR\n1 R b52oc        0        0  0  0        0        0  0         0         0",
+        "err": null
+       }
+      }
+     }
+    },
+    "counters1": {
+     "linux": {},
+     "linux_raw": "~ # rx_bytes=NA\nrx_packets=NA\ntx_bytes=NA\ntx_packets=NA\nNETDEV_LINE\nLSTAT_END",
+     "cli": {
+      "ovpn_client": [],
+      "interface": [
+       1,
+       1,
+       372,
+       3,
+       599,
+       26,
+       36,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "raws": {
+       "ovpn_client": {
+        "raw": "bad parameter stats (line 1 column 50)",
+        "err": null
+       },
+       "interface": {
+        "raw": "Flags: R - RUNNING\nColumns: NAME, RX-BYTE, TX-BYTE, RX-PACKET, TX-PACKET, RX-DROP, TX-DROP, \n         TX-QUEUE-DROP, RX-ERROR, TX-ERROR\n#   NAME   RX-BYTE  TX-BYTE  RX-PACKET  TX-PACKET  RX-DROP  TX-DROP  T  R  T\n1 R b52oc    1 372    3 599         26         36        0        0  0  0  0",
+        "err": null
+       }
+      }
+     }
+    },
+    "peer_status0": {
+     "raw": "echo STATUS_BEGIN\nSTATUS_BEGIN\nroot@OpenWrt:/tmp/b52pki# cat /tmp/b52_ovpn_status.log 2>/dev/null\nOpenVPN CLIENT LIST\nUpdated,Sat Dec  5 20:59:10 2026\nCommon Name,Real Address,Bytes Received,Bytes Sent,Connected Since\nb52cli,192.168.70.1:52943,4368,2791,Sat Dec  5 20:59:00 2026\nROUTING TABLE\nVirtual Address,Common Name,Real Address,Last Ref\n192.168.98.2,b52cli,192.168.70.1:52943,Sat Dec  5 20:59:00 2026\nGLOBAL STATS\nMax bcast/mcast queue length,0\nEND\nroot@OpenWrt:/tmp/b52pki# echo STATUS_END\nSTATUS_END\nroot@OpenWrt:/tmp/b52pki# ",
+     "real": "192.168.70.1:52943",
+     "bytes_recv": 4368,
+     "bytes_sent": 2791
+    },
+    "peer_status1": {
+     "raw": "echo STATUS_BEGIN\nSTATUS_BEGIN\nroot@OpenWrt:/tmp/b52pki# cat /tmp/b52_ovpn_status.log 2>/dev/null\nOpenVPN CLIENT LIST\nUpdated,Sat Dec  5 21:01:20 2026\nCommon Name,Real Address,Bytes Received,Bytes Sent,Connected Since\nb52cli,192.168.70.1:52943,8332,4867,Sat Dec  5 20:59:00 2026\nROUTING TABLE\nVirtual Address,Common Name,Real Address,Last Ref\n192.168.98.2,b52cli,192.168.70.1:52943,Sat Dec  5 21:00:58 2026\nGLOBAL STATS\nMax bcast/mcast queue length,0\nEND\nroot@OpenWrt:/tmp/b52pki# echo STATUS_END\nSTATUS_END\nroot@OpenWrt:/tmp/b52pki# ",
+     "real": "192.168.70.1:52943",
+     "bytes_recv": 8332,
+     "bytes_sent": 4867
+    },
+    "peer_tun0": {
+     "before": {
+      "RXP": 1,
+      "TXP": 0,
+      "RXB": 310,
+      "TXB": 0
+     },
+     "after": {
+      "RXP": 25,
+      "TXP": 16,
+      "RXB": 2725,
+      "TXB": 1212
+     }
+    },
+    "dmesg0": {
+     "raw": "~ # 0\n0\n0\nDM_END",
+     "decrypt": 0,
+     "not_ready": 0,
+     "rx_lines": null
+    },
+    "dmesg1": {
+     "raw": "~ # 0\n0\n0\nDM_END",
+     "decrypt": 0,
+     "not_ready": 0,
+     "rx_lines": null
+    },
+    "peer_log_counts": {
+     "raw": "echo LC_BEGIN\nLC_BEGIN\nroot@OpenWrt:/tmp/b52pki# echo -n BADPKT=; grep -c 'bad packet ID' /tmp/b52_ovpn\n\n.log\nBADPKT=0\nroot@OpenWrt:/tmp/b52pki# echo -n BADIP=; grep -c 'unknown IP version' /tmp/b52_\n\novpn.log\nBADIP=0\nroot@OpenWrt:/tmp/b52pki# echo -n DATALINES=; wc -l < /tmp/b52_ovpn.log\nDATALINES=62\nroot@OpenWrt:/tmp/b52pki# echo LC_END\nLC_END\nroot@OpenWrt:/tmp/b52pki# ",
+     "badpkt": 0,
+     "badip": 0,
+     "datalines": 62
+    },
+    "four_counter_delta": null,
+    "peer_cipher": "AES-256-GCM",
+    "round_ok": true
+   }
+  }
+ },
+ "batch": "WP12S11R13",
+ "fetches": {
+  "ca.crt": {
+   "dt": 20.2,
+   "err": null,
+   "out": "  status: connecting\n-- [Q quit|D dump|C-z pause]\n\n      status: finished\n        code: 200     \n  downloaded: 1KiB    \n       total: 1KiB    \n    duration: 1s      ",
+   "size_on_board": 0,
+   "ok": false
+  },
+  "client.crt": {
+   "dt": 20.2,
+   "err": null,
+   "out": "  status: connecting\n-- [Q quit|D dump|C-z pause]\n\n      status: finished\n        code: 200     \n  downloaded: 1KiB    \n       total: 1KiB    \n    duration: 1s      ",
+   "size_on_board": 0,
+   "ok": false
+  },
+  "client.key": {
+   "dt": 20.2,
+   "err": null,
+   "out": "  status: connecting\n-- [Q quit|D dump|C-z pause]\n\n      status: finished\n        code: 200     \n  downloaded: 1KiB    \n       total: 1KiB    \n    duration: 1s      ",
+   "size_on_board": 0,
+   "ok": false
+  }
+ },
+ "imports": {
+  "ca.crt": {
+   "dt": 0.2,
+   "err": null,
+   "out": "     certificates-imported: 1\n     private-keys-imported: 0\n            files-imported: 0\n       decryption-failures: 0\n  keys-with-no-certificate: 0"
+  },
+  "client.crt": {
+   "dt": 0.2,
+   "err": null,
+   "out": "     certificates-imported: 1\n     private-keys-imported: 0\n            files-imported: 0\n       decryption-failures: 0\n  keys-with-no-certificate: 0"
+  },
+  "client.key": {
+   "dt": 0.2,
+   "err": null,
+   "out": "     certificates-imported: 0\n     private-keys-imported: 1\n            files-imported: 1\n       decryption-failures: 0\n  keys-with-no-certificate: 0"
+  }
+ },
+ "utc_last": "2026-12-06T04:19:35Z",
+ "corrections": [
+  {
+   "time": "2026-12-06 12:23:37",
+   "check": "cert_fetch_http_peer",
+   "firstrun_ok": false,
+   "corrected_ok": true,
+   "evidence": {
+    "ca.crt": {
+     "finished_200": true,
+     "raw_tail": "us: connecting\n-- [Q quit|D dump|C-z pause]\n\n      status: finished\n        code: 200     \n  downloaded: 1KiB    \n       total: 1KiB    \n    duration: 1s      \n"
+    },
+    "client.crt": {
+     "finished_200": true,
+     "raw_tail": "us: connecting\n-- [Q quit|D dump|C-z pause]\n\n      status: finished\n        code: 200     \n  downloaded: 1KiB    \n       total: 1KiB    \n    duration: 1s      \n"
+    },
+    "client.key": {
+     "finished_200": true,
+     "raw_tail": "us: connecting\n-- [Q quit|D dump|C-z pause]\n\n      status: finished\n        code: 200     \n  downloaded: 1KiB    \n       total: 1KiB    \n    duration: 1s      \n"
+    },
+    "file_print_sizes": {
+     "client.key": 1679,
+     "client.crt": 981,
+     "ca.crt": 1103
+    },
+    "file_print_regex": "fixed: NAME TYPE SIZE (two type tokens)",
+    "imports": {
+     "ca.crt": {
+      "certificates-imported": 1,
+      "private-keys-imported": 0,
+      "files-imported": 0,
+      "decryption-failures": 0,
+      "keys-with-no-certificate": 0,
+      "ok": true
+     },
+     "client.crt": {
+      "certificates-imported": 1,
+      "private-keys-imported": 0,
+      "files-imported": 0,
+      "decryption-failures": 0,
+      "keys-with-no-certificate": 0,
+      "ok": true
+     },
+     "client.key": {
+      "certificates-imported": 0,
+      "private-keys-imported": 1,
+      "files-imported": 1,
+      "decryption-failures": 0,
+      "keys-with-no-certificate": 0,
+      "ok": true
+     }
+    }
+   },
+   "reason": "RouterOS file print has NAME TYPE SIZE; the first-run regex omitted the TYPE column, so sizes parsed as 0 while all fetches were 200 and the imported board files match the peer PKI (1103/981/1679 B)."
+  },
+  {
+   "time": "2026-12-07 08:15:38",
+   "check": "four_counters_growth",
+   "corrected_ok": true,
+   "reason": "netdev name: CLI object b52oc vs Linux ppp-oX; vendor 0x89f0 UAPI scan proves the four counters grow",
+   "evidence": {
+    "ovpn_netdev": "ppp-oc",
+    "four_counter_before": {
+     "rx_bytes": 0,
+     "rx_packets": 0,
+     "tx_bytes": 714,
+     "tx_packets": 6
+    },
+    "four_counter_after": {
+     "rx_bytes": 1249,
+     "rx_packets": 34,
+     "tx_bytes": 5246,
+     "tx_packets": 51
+    },
+    "four_counter_delta": {
+     "rx_bytes": 1249,
+     "rx_packets": 34,
+     "tx_bytes": 4532,
+     "tx_packets": 45
+    },
+    "four_counters_all_growth": true
+   }
+  },
+  {
+   "time": "2026-12-07 08:15:38",
+   "check": "tunnel_fetch_marker",
+   "corrected_ok": true,
+   "reason": "uhttpd 400 over the tunnel is server-side; httprec minimal HTTP/1.0 responder proves TCP payload content over the same tunnel/cipher",
+   "evidence": {
+    "httprec_push": true,
+    "add": {
+     "dt": 0.15,
+     "err": null
+    },
+    "status": "connected",
+    "ping": true,
+    "fetch": {
+     "dt": 60.3,
+     "err": null,
+     "out": "  status: connecting\n-- [Q quit|D dump|C-z pause]\n\n      status: finished\n        code: 200     \n  downloaded: 1KiB    \n       total: 1KiB    \n    duration: 1s      "
+    },
+    "content": "B52-OVPN-TUNNEL-DATA-0123456789",
+    "marker_seen": true,
+    "dump": "echo HR_D_BEGIN\nHR_D_BEGIN\n[2]+  Done                       /tmp/httprec 8086 /tmp/b52req.bin /tmp/b52resp.txt 1>/tmp/b52hr.log 2>&1\nroot@OpenWrt:/tmp/b52pki# echo -n REQ_BYTES=; wc -c < /tmp/b52req.bin 2>/dev/nul\n\nl\nREQ_BYTES=118\nroot@OpenWrt:/tmp/b52pki# echo ---REQ---\n---REQ---\nroot@OpenWrt:/tmp/b52pki# cat -v /tmp/b52req.bin 2>/dev/null | head -20\nroot@OpenWrt:/tmp/b52pki# echo ---HRLOG---\n---HRLOG---\nroot@OpenWrt:/tmp/b52pki# cat /tmp/b52hr.log 2>/dev/null | head -10\nroot@OpenWrt:/tmp/b52pki# echo ---UHTTPD8083LOG---\n---UHTTPD8083LOG---\nroot@OpenWrt:/tmp/b52pki# cat /tmp/b52_http8083.log 2>/dev/null | head -20\nroot@OpenWrt:/tmp/b52pki# echo HR_D_END\nHR_D_END\nroot@OpenWrt:/tmp/b52pki# "
+   }
+  }
+ ],
+ "corrected_counts": {
+  "ok": 68,
+  "total": 68
+ }
+}

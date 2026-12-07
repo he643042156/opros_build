@@ -1,0 +1,4 @@
+Flags: A - ACTIVE
+Columns: MESH, TYPE, MAC-ADDRESS, AGE
+  MESH   TYPE   MAC-ADDRESS        AGE  
+A b52ma  local  02:DD:57:D4:B6:A2  1m37s

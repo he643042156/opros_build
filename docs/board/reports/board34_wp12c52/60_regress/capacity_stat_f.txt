@@ -1,0 +1,10 @@
+~ #   File: "/"
+    ID: 93a0f013c9950a61 Namelen: 255     Type: tmpfs
+Block size: 4096      
+Blocks: Total: 39068      Free: 4001       Available: 4001
+Inodes: Total: 39068      Free: 36334
+STAT_END
+Filesystem           1K-blocks      Used Available Use% Mounted on
+devtmpfs                156272         0    156272   0% /dev
+tmpfs                   223076        28    223048   0% /ros/ram
+DF_END

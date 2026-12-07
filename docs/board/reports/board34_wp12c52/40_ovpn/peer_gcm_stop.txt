@@ -1,0 +1,9 @@
+echo SRVSTOP_BEGIN
+SRVSTOP_BEGIN
+root@OpenWrt:/tmp/b52pki# killall openvpn 2>/dev/null; sleep 1
+[2]+  Done                       /usr/sbin/openvpn --config /tmp/b52ovpn/b52srv.conf 1>/tmp/b52_ovpn.log 2>&1
+root@OpenWrt:/tmp/b52pki# ps | grep /usr/sbin/openvpn | grep -v grep; echo SRVST
+
+OP_END
+SRVSTOP_END
+root@OpenWrt:/tmp/b52pki# 

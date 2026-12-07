@@ -1,0 +1,5 @@
+Boot #51 cleanup removed peer /tmp MACsec assets.  Boot #52 re-stage plan:
+1) base64 push noecho_r11 + ttyrecv_r11 (small)
+2) peer: ttyrecv_r11 /dev/ttyMSM0 /tmp/<file> with rawsend.pl raw WPR1 protocol
+3) files: macsec1155.ko 2ff346c5, wpa_supplicant_r11 4394a355, macsec_probe_r11 8ee56ba3, ttyrecv_r11 6bfc07a5, noecho_r11 1ee6fd83; scripts/wpa_eth4.conf from mom_impl/macsec_peer/scripts
+4) verify sha256 on peer before the macsec spot

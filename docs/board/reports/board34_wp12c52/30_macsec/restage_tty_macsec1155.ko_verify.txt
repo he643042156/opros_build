@@ -1,0 +1,7 @@
+chmod 755 /tmp/macsec1155.ko; sha256sum /tmp/macsec115
+
+5.ko; ls -l /tmp/macsec1155.ko; echo VER_END
+2ff346c5ae70683a65342369cb48e54bdaeb1df42ad0a159d331803273bdcc05  /tmp/macsec1155.ko
+-rwxr-xr-x    1 root     root         34648 Dec  5 21:26 [1;32m/tmp/macsec1155.ko[m
+VER_END
+root@OpenWrt:/tmp/b52pki# 

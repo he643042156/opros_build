@@ -1,0 +1,15 @@
+echo LC_BEGIN
+LC_BEGIN
+root@OpenWrt:/tmp/b52pki# echo -n BADPKT=; grep -c 'bad packet ID' /tmp/b52_ovpn
+
+.log
+BADPKT=0
+root@OpenWrt:/tmp/b52pki# echo -n BADIP=; grep -c 'unknown IP version' /tmp/b52_
+
+ovpn.log
+BADIP=0
+root@OpenWrt:/tmp/b52pki# echo -n DATALINES=; wc -l < /tmp/b52_ovpn.log
+DATALINES=62
+root@OpenWrt:/tmp/b52pki# echo LC_END
+LC_END
+root@OpenWrt:/tmp/b52pki# 

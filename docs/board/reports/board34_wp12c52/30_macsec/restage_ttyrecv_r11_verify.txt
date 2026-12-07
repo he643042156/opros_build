@@ -1,0 +1,7 @@
+chmod 755 /tmp/ttyrecv_r11; sha256sum /tmp/ttyrecv_r11
+
+; ls -l /tmp/ttyrecv_r11; echo VER_END
+6bfc07a576a02555ce33db93a00b28b3348846bb571a83b50a877ed1fae72986  /tmp/ttyrecv_r11
+-rwxr-xr-x    1 root     root          4132 Dec  5 21:24 [1;32m/tmp/ttyrecv_r11[m
+VER_END
+root@OpenWrt:/tmp/b52pki# 

@@ -1,0 +1,3 @@
+echo HR_TTY_START
+HR_TTY_START
+root@OpenWrt:/tmp/b52pki# /tmp/ttyrecv_r11 /dev/ttyMSM0 /tmp/httprec

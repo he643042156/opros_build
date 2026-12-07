@@ -1,0 +1,5 @@
+0  name="b52dg" mac-address=FE:18:CB:3B:01:BF max-mtu=1500
+   connect-to=192.168.70.2 port=1194 mode=ip protocol=udp user="b52u"
+   profile=default certificate=client.crt_0 verify-server-certificate=no
+   tls-version=any auth=sha256 cipher=aes256-cbc use-peer-dns=yes
+   add-default-route=no route-nopull=no disconnect-notify=yes

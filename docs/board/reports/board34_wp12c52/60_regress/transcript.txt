@@ -1,0 +1,280 @@
+>>> /interface bridge port remove [find where bridge~"b52"]
+
+>>> /interface bridge vlan remove [find where bridge~"b52"]
+
+>>> /interface bridge remove [find where name~"b52"]
+
+>>> /interface bridge port remove [find where bridge~"s51"]
+
+>>> /interface bridge vlan remove [find where bridge~"s51"]
+
+>>> /interface bridge mdb remove [find where bridge~"s51"]
+
+>>> /interface bridge remove [find where name~"s51"]
+
+>>> /interface vlan remove [find where name~"b52"]
+
+>>> /ip address remove [find where address~"192.168.74"]
+
+>>> /ip address remove [find where address~"192.168.100"]
+
+>>> /interface bridge port remove [find where bridge=s51bd]
+
+>>> /interface bridge vlan remove [find where bridge=s51bd]
+
+>>> /interface bridge msti remove [find where bridge=s51bd]
+
+>>> /interface bridge mdb remove [find where bridge=s51bd]
+
+>>> /interface bridge remove [find where name=s51bd]
+
+>>> /ip address print detail
+Flags: I - INVALID
+0  I ;;; lab
+     address=10.0.2.15/24 network=10.0.2.0 interface=*2 actual-interface=*2
+     vrf=main
+>>> /interface bridge print detail
+
+>>> /interface bridge port remove [find where bridge=s51mdb]
+
+>>> /interface bridge vlan remove [find where bridge=s51mdb]
+
+>>> /interface bridge msti remove [find where bridge=s51mdb]
+
+>>> /interface bridge mdb remove [find where bridge=s51mdb]
+
+>>> /interface bridge remove [find where name=s51mdb]
+
+>>> /ip address print detail
+Flags: I - INVALID
+0  I ;;; lab
+     address=10.0.2.15/24 network=10.0.2.0 interface=*2 actual-interface=*2
+     vrf=main
+>>> /interface bridge print detail
+
+>>> /ip address remove [find where address~"192.168.181"]
+
+>>> /interface bridge port remove [find where bridge=s51v]
+
+>>> /interface bridge vlan remove [find where bridge=s51v]
+
+>>> /interface bridge msti remove [find where bridge=s51v]
+
+>>> /interface bridge mdb remove [find where bridge=s51v]
+
+>>> /interface bridge remove [find where name=s51v]
+
+>>> /ip address print detail
+Flags: I - INVALID
+0  I ;;; lab
+     address=10.0.2.15/24 network=10.0.2.0 interface=*2 actual-interface=*2
+     vrf=main
+>>> /interface bridge print detail
+
+>>> /interface bridge remove [find where name~"s11"]
+
+>>> /ip address remove [find where address~"192.168.71.1"]
+
+>>> /ip address remove [find where address~"192.168.72.1"]
+
+>>> /ip address remove [find where address~"192.168.181"]
+
+>>> /ip address remove [find where address~"192.168.71"]
+
+>>> /interface bridge port remove [find where bridge=s51bd]
+
+>>> /interface bridge vlan remove [find where bridge=s51bd]
+
+>>> /interface bridge msti remove [find where bridge=s51bd]
+
+>>> /interface bridge mdb remove [find where bridge=s51bd]
+
+>>> /interface bridge remove [find where name=s51bd]
+
+>>> /ip address print detail
+Flags: I - INVALID
+0  I ;;; lab
+     address=10.0.2.15/24 network=10.0.2.0 interface=*2 actual-interface=*2
+     vrf=main
+>>> /interface bridge print detail
+
+>>> /ip address remove [find where address~"192.168.72.1"]
+
+>>> /interface bridge add name=s51bd protocol-mode=none auto-mac=no admin-mac=02:11:22:33:44:55 comment=b52-b01
+<name=s51bd protocol-mode=none auto-mac=no admin-mac=02:11:22:33:44:55 comment>
+<no admin-mac=02:11:22:33:44:55 comment=b                                      
+<no admin-mac=02:11:22:33:44:55 comment=b52-b01
+<no admin-mac=02:11:22:33:44:55 comment=b52-b01
+>>> /interface bridge port add bridge=s51bd interface=lan2 comment=b52-b01
+
+>>> /ip address add address=192.168.71.1/24 interface=s51bd comment=b52-b01
+
+>>> /ip address add address=192.168.72.1/24 interface=lan3 comment=b52-b01
+
+>>> /interface ethernet monitor ether3,lan2,lan3,lan4 once
+       name: ether3  lan2    lan3    lan4   
+     status: link-ok link-ok no-link link-ok
+  supported:                                
+>>> DBG cat /sys/kernel/debug/en7581_gsw/matrix; echo ---VTU---; cat /sys/kernel/debug/en7581_gsw/vtu; echo ---ATU---; cat /sys/kernel/debug/en7581_gsw/atu
+~ # cat: can't open '/sys/kernel/debug/en7581_gsw/matrix': No such file or directory
+---VTU---
+cat: can't open '/sys/kernel/debug/en7581_gsw/vtu': No such file or directory
+---ATU---
+cat: can't open '/sys/kernel/debug/en7581_gsw/atu': No such file or directory
+>>> DBG echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null); echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo br0.rx_packets=$(busybox cat /sys/class/net/br0/statistics/rx_packets 2>/dev/null); echo br0.tx_packets=$(busybox cat /sys/class/net/br0/statistics/tx_packets 2>/dev/null); echo br0.rx_bytes=$(busybox cat /sys/class/net/br0/statistics/rx_bytes 2>/dev/null); echo br0.tx_bytes=$(busybox cat /sys/class/net/br0/statistics/tx_bytes 2>/dev/null); echo br0.rx_dropped=$(busybox cat /sys/class/net/br0/statistics/rx_dropped 2>/dev/null); echo br0.tx_dropped=$(busybox cat /sys/class/net/br0/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth2.rx_packets=1
+eth2.tx_packets=169
+eth2.rx_bytes=94
+eth2.tx_bytes=15690
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+eth3.rx_packets=0
+eth3.tx_packets=0
+eth3.rx_bytes=0
+eth3.tx_bytes=0
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+br0.rx_packets=0
+br0.tx_packets=8
+br0.rx_bytes=0
+br0.tx_bytes=808
+br0.rx_dropped=0
+br0.tx_dropped=0
+>>> DBG busybox dd if=/dev/zero bs=1200 count=100 2>/dev/null | busybox timeout 6 busybox nc -u -b -w 2 -s 192.168.72.1 192.168.72.255 5233; echo UDP_RC=$?
+~ # UDP_RC=0
+>>> DBG echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null); echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo br0.rx_packets=$(busybox cat /sys/class/net/br0/statistics/rx_packets 2>/dev/null); echo br0.tx_packets=$(busybox cat /sys/class/net/br0/statistics/tx_packets 2>/dev/null); echo br0.rx_bytes=$(busybox cat /sys/class/net/br0/statistics/rx_bytes 2>/dev/null); echo br0.tx_bytes=$(busybox cat /sys/class/net/br0/statistics/tx_bytes 2>/dev/null); echo br0.rx_dropped=$(busybox cat /sys/class/net/br0/statistics/rx_dropped 2>/dev/null); echo br0.tx_dropped=$(busybox cat /sys/class/net/br0/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth2.rx_packets=1
+eth2.tx_packets=170
+eth2.rx_bytes=94
+eth2.tx_bytes=15690
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+eth3.rx_packets=0
+eth3.tx_packets=0
+eth3.rx_bytes=0
+eth3.tx_bytes=0
+eth3.rx_dropped=0
+eth3.tx_dropped=17
+br0.rx_packets=0
+br0.tx_packets=8
+br0.rx_bytes=0
+br0.tx_bytes=808
+br0.rx_dropped=0
+br0.tx_dropped=0
+>>> DBG echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null); echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo br0.rx_packets=$(busybox cat /sys/class/net/br0/statistics/rx_packets 2>/dev/null); echo br0.tx_packets=$(busybox cat /sys/class/net/br0/statistics/tx_packets 2>/dev/null); echo br0.rx_bytes=$(busybox cat /sys/class/net/br0/statistics/rx_bytes 2>/dev/null); echo br0.tx_bytes=$(busybox cat /sys/class/net/br0/statistics/tx_bytes 2>/dev/null); echo br0.rx_dropped=$(busybox cat /sys/class/net/br0/statistics/rx_dropped 2>/dev/null); echo br0.tx_dropped=$(busybox cat /sys/class/net/br0/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth2.rx_packets=1
+eth2.tx_packets=170
+eth2.rx_bytes=94
+eth2.tx_bytes=15690
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+eth3.rx_packets=0
+eth3.tx_packets=0
+eth3.rx_bytes=0
+eth3.tx_bytes=0
+eth3.rx_dropped=0
+eth3.tx_dropped=17
+br0.rx_packets=0
+br0.tx_packets=8
+br0.rx_bytes=0
+br0.tx_bytes=808
+br0.rx_dropped=0
+br0.tx_dropped=0
+>>> /ping 192.168.72.255 count=10 interface=s51bd
+  SEQ HOST                                     SIZE TTL TIME       STATUS      
+    0 192.168.72.255                                               timeout     
+    1 192.168.72.255                                               timeout     
+    2 192.168.72.255                                               timeout     
+    3 192.168.72.255                                               timeout     
+    4 192.168.72.255                                               timeout     
+    5 192.168.72.255                                               timeout     
+    6 192.168.72.255                                               timeout     
+    7 192.168.72.255                                               timeout     
+    8 192.168.72.255                                               timeout     
+    9 192.168.72.255                                               timeout     
+    sent=10 received=0 packet-loss=100% 
+>>> DBG echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null); echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo br0.rx_packets=$(busybox cat /sys/class/net/br0/statistics/rx_packets 2>/dev/null); echo br0.tx_packets=$(busybox cat /sys/class/net/br0/statistics/tx_packets 2>/dev/null); echo br0.rx_bytes=$(busybox cat /sys/class/net/br0/statistics/rx_bytes 2>/dev/null); echo br0.tx_bytes=$(busybox cat /sys/class/net/br0/statistics/tx_bytes 2>/dev/null); echo br0.rx_dropped=$(busybox cat /sys/class/net/br0/statistics/rx_dropped 2>/dev/null); echo br0.tx_dropped=$(busybox cat /sys/class/net/br0/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth2.rx_packets=1
+eth2.tx_packets=190
+eth2.rx_bytes=94
+eth2.tx_bytes=16390
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+eth3.rx_packets=0
+eth3.tx_packets=0
+eth3.rx_bytes=0
+eth3.tx_bytes=0
+eth3.rx_dropped=0
+eth3.tx_dropped=17
+br0.rx_packets=0
+br0.tx_packets=18
+br0.rx_bytes=0
+br0.tx_bytes=1508
+br0.rx_dropped=0
+br0.tx_dropped=0
+>>> /ip address remove [find where address~"192.168.71"]
+
+>>> /interface bridge port remove [find where bridge=s51bd]
+
+>>> /interface bridge vlan remove [find where bridge=s51bd]
+
+>>> /interface bridge msti remove [find where bridge=s51bd]
+
+>>> /interface bridge mdb remove [find where bridge=s51bd]
+
+>>> /interface bridge remove [find where name=s51bd]
+
+>>> /ip address print detail
+Flags: I - INVALID
+0  I ;;; lab
+     address=10.0.2.15/24 network=10.0.2.0 interface=*2 actual-interface=*2
+     vrf=main
+ 
+1    ;;; b52-b01
+     address=192.168.72.1/24 network=192.168.72.0 interface=lan3
+     actual-interface=lan3 vrf=main
+>>> /interface bridge print detail
+
+>>> /ip address remove [find where address~"192.168.72.1"]
+
+>>> /interface bridge port remove [find where bridge=s51mdb]
+
+>>> /interface bridge vlan remove [find where bridge=s51mdb]
+
+>>> /interface bridge msti remove [find where bridge=s51mdb]
+
+>>> /interface bridge mdb remove [find where bridge=s51mdb]
+
+>>> /interface bridge remove [find where name=s51mdb]
+
+>>> /ip address print detail
+Flags: I - INVALID
+0  I ;;; lab
+     address=10.0.2.15/24 network=10.0.2.0 interface=*2 actual-interface=*2
+     vrf=main
+>>> /interface bridge print detail
+
+>>> /interface bridge add name=s51mdb protocol-mode=none igmp-snooping=yes comment=b52-if07
+
+>>> /interface bridge port add bridge=s51mdb interface=lan2 comment=b52-if07
+
+>>> /interface bridge mdb add bridge=s51mdb group=239.1.1.1 vid=1 interface=lan2 comment=b52-if07
+
+>>> /interface bridge mdb print detail where bridge=s51mdb
+Flags: D - DYNAMIC
+0 D group=ff02::2 interface="" bridge=s51mdb on-interface=s51mdb
+ 
+1 D group=ff02::6a interface="" bridge=s51mdb on-interface=s51mdb
+ 
+2 D group=ff02::1:ff00:0 interface="" bridge=s51mdb on-interface=s51mdb
+ 
+3 D group=ff02::1:ffd4:b6a2 interface="" bridge=s51mdb on-interface=s51mdb
+ 
+4   ;;; b52-if07
+    group=239.1.1.1 interface=lan2 bridge=s51mdb vid=1 on-interface=lan2
+>>> /interface bridge mdb remove [find where group=239.1.1.1]
+
+>>> /interface bridge mdb add bridge=s51mdb group=239.1.1.1 vid=1 interface=lan2 comment=b52-if07
+
+>>> /interface bridge mdb remove [find where group=239.1.1.1]
+

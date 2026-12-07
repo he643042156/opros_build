@@ -1,0 +1,4 @@
+0  name="client1" interface=b52ma add-default-route=no
+   default-route-tables=default check-gateway=none use-peer-dns=yes
+   use-peer-ntp=yes allow-reconfigure=no use-broadcast=both
+   dhcp-options=hostname,clientid status=searching...

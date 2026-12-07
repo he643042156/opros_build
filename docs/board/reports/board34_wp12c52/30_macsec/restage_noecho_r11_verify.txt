@@ -1,0 +1,7 @@
+chmod 755 /tmp/noecho_r11; sha256sum /tmp/noecho_r11; 
+
+ls -l /tmp/noecho_r11; echo VER_END
+1ee6fd834e6e1c1388685425779b3f09e1de97afe92bced96139a91ed901a6b0  /tmp/noecho_r11
+-rwxr-xr-x    1 root     root          3196 Dec  5 21:25 [1;32m/tmp/noecho_r11[m
+VER_END
+root@OpenWrt:/tmp/b52pki# 

@@ -1,0 +1,4 @@
+sha256sum /tmp/peer_mka_down.sh; echo VER_END
+79ed7a2fa91ee525a0f8e70949eb1b84f35e90e4fc8f37e04d4a84b262a5b6fd  /tmp/peer_mka_down.sh
+VER_END
+root@OpenWrt:/tmp/b52pki# 

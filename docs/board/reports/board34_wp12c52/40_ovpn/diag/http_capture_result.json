@@ -1,0 +1,17 @@
+{
+ "utc": "2026-12-06T04:30:48Z",
+ "steps": {
+  "add": {
+   "dt": 0.15,
+   "err": null
+  },
+  "status": "connected",
+  "ping": true,
+  "fetch": {
+   "dt": 40.2,
+   "err": null,
+   "out": "  status: connecting\n-- [Q quit|D dump|C-z pause]\n\n      status: failed\n  downloaded: 0KiB  \n\nfailure: Connection refused"
+  },
+  "dump": "echo CAP_D_BEGIN\nCAP_D_BEGIN\nroot@OpenWrt:/tmp/b52pki# kill $(ps | grep 'nc -l -p 8086' | grep -v grep | awk \n\n'{print $1}') 2>/dev/null\nroot@OpenWrt:/tmp/b52pki# echo -n REQ_BYTES=; wc -c < /tmp/b52req.bin 2>/dev/nul\n\nl\nREQ_BYTES=0\nroot@OpenWrt:/tmp/b52pki# echo ---OD---\n---OD---\nroot@OpenWrt:/tmp/b52pki# od -c /tmp/b52req.bin 2>/dev/null | head -40\nroot@OpenWrt:/tmp/b52pki# echo ---TEXT---\n---TEXT---\nroot@OpenWrt:/tmp/b52pki# cat -v /tmp/b52req.bin 2>/dev/null | head -20\nroot@OpenWrt:/tmp/b52pki# echo ---NCERR---\n---NCERR---\nroot@OpenWrt:/tmp/b52pki# cat /tmp/b52nc_err.txt 2>/dev/null | head -5\nBusyBox v1.30.1 () multi-call binary.\n\nUsage: nc [IPADDR PORT]\n\nOpen a pipe to IP:PORT\nroot@OpenWrt:/tmp/b52pki# echo ---UHTTPD8083LOG---\n---UHTTPD8083LOG---\nroot@OpenWrt:/tmp/b52pki# cat /tmp/b52_http8083.log 2>/dev/null | head -20\nroot@OpenWrt:/tmp/b52pki# echo CAP_D_END\nCAP_D_END\nroot@OpenWrt:/tmp/b52pki# "
+ }
+}

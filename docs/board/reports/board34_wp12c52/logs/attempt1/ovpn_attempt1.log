@@ -1,0 +1,5 @@
+external_lock_held                                         PASS
+peer_pki_generated_ram                                     PASS
+peer_pki_verify_ok                                         FAIL
+peer_http_8080_started                                     PASS
+peer_wan_zone_temp_accept                                  PASS

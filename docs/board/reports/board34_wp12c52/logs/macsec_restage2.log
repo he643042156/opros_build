@@ -1,0 +1,29 @@
+external_lock_held                                         PASS
+peer_console_ready                                         PASS
+peer_console_tty_MSM0                                      PASS
+rawsend_sender_staged                                      PASS
+restage_ttyrecv_r11                                        PASS
+restage_noecho_r11                                         PASS
+restage_wpa_eth4_conf                                      PASS
+restage_peer_mka_up                                        PASS
+restage_peer_mka_down                                      PASS
+Pushing /var/lib/snapd/hostfs/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/mom_impl/macsec_peer/build/macsec1155.ko to /root/b52_push.bin: 95% (79.15GB/s)Pushing /var/lib/snapd/hostfs/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/mom_impl/macsec_peer/build/macsec1155.ko to /root/b52_push.bin: 100% (371.56MB/s)                                                                                                                                                                                                 Traceback (most recent call last):
+  File "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board34_wp12c52/tools/b52_macsec_restage.py", line 150, in <module>
+    ok, snd, ver = tty_push(name, local, "/tmp/" + name, want_sha, want_size)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board34_wp12c52/tools/b52_macsec_restage.py", line 100, in tty_push
+    p = subprocess.run(
+        ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 2153, in _communicate
+    stdout = self._translate_newlines(stdout,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1086, in _translate_newlines
+    data = data.decode(encoding, errors)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xfe in position 0: invalid start byte

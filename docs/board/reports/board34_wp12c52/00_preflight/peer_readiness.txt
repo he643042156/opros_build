@@ -1,0 +1,58 @@
+echo B52_PEER_BEGIN
+B52_PEER_BEGIN
+root@OpenWrt:/# uname -a
+Linux OpenWrt 4.4.60 #116 SMP PREEMPT Fri Apr 7 03:22:38 UTC 2023 armv7l GNU/Linux
+root@OpenWrt:/# uptime
+ 23:50:37 up  3:05,  load average: 0.00, 0.00, 0.00
+root@OpenWrt:/# date
+Sat Dec  5 23:50:40 UTC 2026
+root@OpenWrt:/# command -v openssl; command -v openvpn; command -v nc; command -
+
+v sha256sum; command -v ip; command -v tcpdump; command -v timeout
+/usr/bin/openssl
+/usr/sbin/openvpn
+/usr/bin/nc
+/usr/bin/sha256sum
+/usr/sbin/ip
+root@OpenWrt:/# ip -4 addr show eth4; ip link show eth4 | head -2
+7: eth4: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc mq state DOWN group default qlen 1000
+    inet 192.168.70.2/24 scope global eth4
+       valid_lft forever preferred_lft forever
+7: eth4: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc mq state DOWN mode DEFAULT group default qlen 1000
+    link/ether a8:80:38:39:54:36 brd ff:ff:ff:ff:ff:ff
+root@OpenWrt:/# ps > /tmp/b52_ps_pre.txt; echo -n 'PROC_OVPN='; grep -c '/usr/sb
+
+in/openvpn' /tmp/b52_ps_pre.txt; echo -n 'PROC_WPA_TEST='; grep -c 'wpa_supplica
+
+nt_r11' /tmp/b52_ps_pre.txt; rm -f /tmp/b52_ps_pre.txt; echo PS_DONE
+PROC_OVPN=0
+PROC_WPA_TEST=0
+PS_DONE
+root@OpenWrt:/# echo -n 'PKI_INDEX_BYTES='; wc -c < /etc/easy-rsa/keys/index.txt
+
+; echo -n 'PKI_SERIAL='; cat /etc/easy-rsa/keys/serial; echo -n 'PKI_FILES='; ls
+
+ /etc/easy-rsa/keys | wc -l
+PKI_INDEX_BYTES=0
+PKI_SERIAL=01
+PKI_FILES=2
+root@OpenWrt:/# iptables -S > /tmp/b52_iptables_baseline.txt; echo -n 'IPT_LINES
+
+='; wc -l < /tmp/b52_iptables_baseline.txt; echo -n 'IPT_SHA='; sha256sum /tmp/b
+
+52_iptables_baseline.txt | awk '{print $1}'; echo -n 'REDIRECT_HTTPS='; uci get 
+
+uhttpd.main.redirect_https
+IPT_LINES=87
+IPT_SHA=b1c602222a053052172bd78cd3ca7ff3df9f6c2e3960c08ed65a95f1003549e5
+REDIRECT_HTTPS=1
+root@OpenWrt:/# ls -l /tmp/macsec1155.ko /tmp/wpa_supplicant_r11 /tmp/peer_mka_u
+
+p.sh 2>&1 | head -4; echo ASSETS_CHECK_DONE
+ls: /tmp/macsec1155.ko: No such file or directory
+ls: /tmp/wpa_supplicant_r11: No such file or directory
+ls: /tmp/peer_mka_up.sh: No such file or directory
+ASSETS_CHECK_DONE
+root@OpenWrt:/# echo B52_PEER_END
+B52_PEER_END
+root@OpenWrt:/# 

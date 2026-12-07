@@ -1,0 +1,13 @@
+echo H85_BEGIN
+H85_BEGIN
+root@OpenWrt:/tmp/b52pki# kill $(ps | grep 'nc -l -p 8085' | grep -v grep | awk 
+
+'{print $1}') 2>/dev/null
+root@OpenWrt:/tmp/b52pki# nc -l -p 8085 < /tmp/b52resp.txt > /tmp/b52nc.log 2>&1
+
+ & echo H85_PID=$!
+H85_PID=5200
+root@OpenWrt:/tmp/b52pki# sleep 1; echo H85_END
+H85_END
+[3]+  Done(1)                    nc -l -p 8085 0</tmp/b52resp.txt 1>/tmp/b52nc.log 2>&1
+root@OpenWrt:/tmp/b52pki# 

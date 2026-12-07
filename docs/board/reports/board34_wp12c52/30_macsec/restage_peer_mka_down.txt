@@ -1,0 +1,22 @@
+mkdir -p $(dirname /tmp/peer_mka_down.sh); rm -f /tmp/
+
+b52_upload.b64
+root@OpenWrt:/tmp/b52pki# printf %s IyEvYmluL3NoCiMgQm9vdCAjNTEgcGVlci1zaWRlIGNs
+
+ZWFudXA6IHN0b3AgTUtBLCBkZWxldGUgbWFjc2VjIG5ldGRldiwgdW5sb2FkIG1vZHVsZS4KaWYgWyAt
+
+ZiAvdG1wL3dwYV9ldGg0LnBpZCBdOyB0aGVuCglraWxsICIkKGNhdCAv >> /tmp/b52_upload.b64
+root@OpenWrt:/tmp/b52pki# printf %s dG1wL3dwYV9ldGg0LnBpZCkiIDI+L2Rldi9udWxsCmZp
+
+CnNsZWVwIDIKcm0gLWYgL3RtcC93cGFfZXRoNC5waWQKaXAgbGluayBkZWwgbWFjc2VjMCAyPi9kZXYv
+
+bnVsbApybW1vZCBtYWNzZWMgMj4vZGV2L251bGwKZWNobyBNS0FfQ0xF >> /tmp/b52_upload.b64
+root@OpenWrt:/tmp/b52pki# printf %s QU5fRE9ORQo= >> /tmp/b52_upload.b64
+root@OpenWrt:/tmp/b52pki# base64 -d /tmp/b52_upload.b64 > /tmp/peer_mka_down.sh;
+
+ rm -f /tmp/b52_upload.b64; wc -c /tmp/peer_mka_down.sh; sha256sum /tmp/peer_mka
+
+_down.sh
+278 /tmp/peer_mka_down.sh
+79ed7a2fa91ee525a0f8e70949eb1b84f35e90e4fc8f37e04d4a84b262a5b6fd  /tmp/peer_mka_down.sh
+root@OpenWrt:/tmp/b52pki# 

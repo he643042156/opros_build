@@ -1,0 +1,40 @@
+FIT file: build/xg-md-fwdfast-p0-wp12s11r13-boot52.itb
+FIT size: 126,866,115 B = 0x078FD2C3
+FIT load base: 0x87000000 (U-Boot tftpboot/bootm address)
+DRAM: [0x80000000, 0xA0000000) 512 MiB
+
+Region table (half-open intervals):
+region          start  end(excl)      end-1           size    in DRAM
+uboot-low  0x80000000 0x82000000 0x81FFFFFF     33,554,432       True
+fit-src    0x87000000 0x8E8FD2C3 0x8E8FD2C2    126,866,115       True
+kernel-gz  0x82000000 0x8304C2DB 0x8304C2DA     17,089,243       True
+kernel     0x82000000 0x84850000 0x8484FFFF     42,270,720       True
+fdt        0x8FC00000 0x8FC05EE5 0x8FC05EE4         24,293       True
+ramdisk    0x90000000 0x968AA9EC 0x968AA9EB    109,750,764       True
+
+Pairwise overlap matrix:
+  uboot-low  vs fit-src   : OK
+  uboot-low  vs kernel-gz : OK
+  uboot-low  vs kernel    : OK
+  uboot-low  vs fdt       : OK
+  uboot-low  vs ramdisk   : OK
+  fit-src    vs kernel-gz : OK
+  fit-src    vs kernel    : OK
+  fit-src    vs fdt       : OK
+  fit-src    vs ramdisk   : OK
+  kernel-gz  vs kernel    : CONTAINED (phase-coincident, allowed)
+  kernel-gz  vs fdt       : OK
+  kernel-gz  vs ramdisk   : OK
+  kernel     vs fdt       : OK
+  kernel     vs ramdisk   : OK
+  fdt        vs ramdisk   : OK
+
+Margins:
+  kernel end -> fit-src start    : 41,615,360 B (0x027B0000)
+  FIT src end -> fdt start       : 19,934,525 B (0x01302D3D)
+  fdt end -> ramdisk start       : 4,170,011 B (0x003FA11B)
+  ramdisk end -> DRAM top        : 158,684,692 B
+  Boot #50 proven FIT end        : 0x8F3A5D6F (new FIT contained: True)
+
+checks: fit_end==base+size=True, fit_end<fdt=True, fit_base>=kernel_end=True, fdt<=ramdisk=True, all_in_dram=True, image_size=True, within_boot50_proven=True, no_overlap=True
+VERDICT: PASS

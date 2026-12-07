@@ -1,0 +1,12 @@
+echo VF_BEGIN
+VF_BEGIN
+root@OpenWrt:/tmp/b52pki# cd /tmp/b52pki; openssl verify -CAfile ca.crt b52srv.c
+
+rt b52cli.crt > /tmp/b52_vf.txt 2>&1; echo VF_RC=$?; cat /tmp/b52_vf.txt; echo V
+
+F_END
+VF_RC=0
+b52srv.crt: OK
+b52cli.crt: OK
+VF_END
+root@OpenWrt:/tmp/b52pki# 

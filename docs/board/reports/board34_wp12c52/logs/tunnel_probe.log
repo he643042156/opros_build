@@ -1,0 +1,158 @@
+{
+ "server_up": true,
+ "add": {
+  "dt": 0.15,
+  "err": null
+ },
+ "status": null,
+ "scan_before": {
+  "raw": "~ # IF eth4 rx_bytes=0 rx_packets=0 tx_bytes=0 tx_packets=0\nIF eth2 rx_bytes=0 rx_packets=0 tx_bytes=0 tx_packets=0\nIF gre0 rx_bytes=0 rx_packets=0 tx_bytes=0 tx_packets=69\nIF switch0 rx_bytes=0 rx_packets=0 tx_bytes=0 tx_packets=0\nIF ip6gre0 rx_bytes=3171698 rx_packets=0 tx_bytes=0 tx_packets=0\nIF tunl0 rx_bytes=48 rx_packets=0 tx_bytes=0 tx_packets=69\nIF eth3 rx_bytes=0 rx_packets=0 tx_bytes=0 tx_packets=0\nIF sit0 rx_bytes=0 rx_packets=0 tx_bytes=0 tx_packets=69\nIF ip6tnl0 rx_bytes=3173486 rx_packets=0 tx_bytes=0 tx_packets=0\nSCAN_END",
+  "ifs": {
+   "eth4": {
+    "rx_bytes": 0,
+    "rx_packets": 0,
+    "tx_bytes": 0,
+    "tx_packets": 0
+   },
+   "eth2": {
+    "rx_bytes": 0,
+    "rx_packets": 0,
+    "tx_bytes": 0,
+    "tx_packets": 0
+   },
+   "gre0": {
+    "rx_bytes": 0,
+    "rx_packets": 0,
+    "tx_bytes": 0,
+    "tx_packets": 69
+   },
+   "switch0": {
+    "rx_bytes": 0,
+    "rx_packets": 0,
+    "tx_bytes": 0,
+    "tx_packets": 0
+   },
+   "ip6gre0": {
+    "rx_bytes": 3171698,
+    "rx_packets": 0,
+    "tx_bytes": 0,
+    "tx_packets": 0
+   },
+   "tunl0": {
+    "rx_bytes": 48,
+    "rx_packets": 0,
+    "tx_bytes": 0,
+    "tx_packets": 69
+   },
+   "eth3": {
+    "rx_bytes": 0,
+    "rx_packets": 0,
+    "tx_bytes": 0,
+    "tx_packets": 0
+   },
+   "sit0": {
+    "rx_bytes": 0,
+    "rx_packets": 0,
+    "tx_bytes": 0,
+    "tx_packets": 69
+   },
+   "ip6tnl0": {
+    "rx_bytes": 3173486,
+    "rx_packets": 0,
+    "tx_bytes": 0,
+    "tx_packets": 0
+   }
+  },
+  "candidates": []
+ },
+ "ping_ok": false,
+ "peer_ping_ok": true,
+ "fetch_8081": {
+  "dt": 0.2,
+  "err": null,
+  "out": "failure: Invalid argument"
+ },
+ "fetch_8083": {
+  "dt": 0.2,
+  "err": null,
+  "out": "failure: Invalid argument"
+ },
+ "fetch_8084": {
+  "dt": 0.2,
+  "err": null,
+  "out": "failure: Invalid argument"
+ },
+ "fetch_8085_nc": {
+  "dt": 0.2,
+  "err": null,
+  "out": "failure: Invalid argument"
+ },
+ "contents": {
+  "dg1.txt": "no such item",
+  "dg2.txt": "no such item",
+  "dg3.txt": "no such item",
+  "dg4.txt": "no such item"
+ },
+ "scan_after": {
+  "raw": "~ # IF eth4 rx_bytes=0 rx_packets=0 tx_bytes=0 tx_packets=0\nIF eth2 rx_bytes=0 rx_packets=0 tx_bytes=0 tx_packets=0\nIF gre0 rx_bytes=0 rx_packets=0 tx_bytes=0 tx_packets=69\nIF switch0 rx_bytes=0 rx_packets=0 tx_bytes=0 tx_packets=0\nIF ip6gre0 rx_bytes=3171698 rx_packets=0 tx_bytes=0 tx_packets=0\nIF tunl0 rx_bytes=48 rx_packets=0 tx_bytes=0 tx_packets=69\nIF eth3 rx_bytes=0 rx_packets=0 tx_bytes=0 tx_packets=0\nIF sit0 rx_bytes=0 rx_packets=0 tx_bytes=0 tx_packets=69\nIF ip6tnl0 rx_bytes=3173486 rx_packets=0 tx_bytes=0 tx_packets=0\nSCAN_END",
+  "ifs": {
+   "eth4": {
+    "rx_bytes": 0,
+    "rx_packets": 0,
+    "tx_bytes": 0,
+    "tx_packets": 0
+   },
+   "eth2": {
+    "rx_bytes": 0,
+    "rx_packets": 0,
+    "tx_bytes": 0,
+    "tx_packets": 0
+   },
+   "gre0": {
+    "rx_bytes": 0,
+    "rx_packets": 0,
+    "tx_bytes": 0,
+    "tx_packets": 69
+   },
+   "switch0": {
+    "rx_bytes": 0,
+    "rx_packets": 0,
+    "tx_bytes": 0,
+    "tx_packets": 0
+   },
+   "ip6gre0": {
+    "rx_bytes": 3171698,
+    "rx_packets": 0,
+    "tx_bytes": 0,
+    "tx_packets": 0
+   },
+   "tunl0": {
+    "rx_bytes": 48,
+    "rx_packets": 0,
+    "tx_bytes": 0,
+    "tx_packets": 69
+   },
+   "eth3": {
+    "rx_bytes": 0,
+    "rx_packets": 0,
+    "tx_bytes": 0,
+    "tx_packets": 0
+   },
+   "sit0": {
+    "rx_bytes": 0,
+    "rx_packets": 0,
+    "tx_bytes": 0,
+    "tx_packets": 69
+   },
+   "ip6tnl0": {
+    "rx_bytes": 3173486,
+    "rx_packets": 0,
+    "tx_bytes": 0,
+    "tx_packets": 0
+   }
+  },
+  "candidates": []
+ },
+ "ovpn_netdev": null
+}
+DIAG_DONE

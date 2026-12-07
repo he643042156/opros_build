@@ -1,0 +1,11 @@
+echo H84_BEGIN
+H84_BEGIN
+root@OpenWrt:/tmp/b52pki# command -v httpd || echo NO_HTTPD
+NO_HTTPD
+root@OpenWrt:/tmp/b52pki# httpd -p 0.0.0.0:8084 -h /tmp/b52www 2>/dev/null; echo
+
+ H84_RC=$?
+H84_RC=127
+root@OpenWrt:/tmp/b52pki# sleep 1; echo H84_END
+H84_END
+root@OpenWrt:/tmp/b52pki# 

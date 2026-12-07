@@ -33,3 +33,7 @@ __pycache__/
 !docs/board/reports/board32_wp12c50/**/*.log
 !docs/board/reports/board33_wp12c51/*.log
 !docs/board/reports/board33_wp12c51/**/*.log
+
+# Boot #52 board evidence logs are tracked
+!docs/board/reports/board34_wp12c52/*.log
+!docs/board/reports/board34_wp12c52/**/*.log

@@ -1,0 +1,31 @@
+mkdir -p $(dirname /tmp/peer_mka_up.sh); rm -f /tmp/b5
+
+2_upload.b64
+root@OpenWrt:/tmp/b52pki# printf %s IyEvYmluL3NoCiMgQm9vdCAjNTIgcGVlciBzdGFuZGFy
+
+ZC1NQUNzZWMgTUtBIGVuZHBvaW50IG92ZXIgZXRoNCAoUkFNLW9ubHkpLgojIHdwYV9zdXBwbGljYW50
+
+IDIuMTAgaGFzIG5vIC1mIChob3N0YXBkLW9ubHkpOiByZWRpcmVjdCB0 >> /tmp/b52_upload.b64
+root@OpenWrt:/tmp/b52pki# printf %s byB0aGUgbG9nLgppbnNtb2QgL3RtcC9tYWNzZWMxMTU1
+
+LmtvIDI+L2Rldi9udWxsCmNobW9kIDc1NSAvdG1wL3dwYV9zdXBwbGljYW50X3IxMQpbIC1mIC90bXAv
+
+d3BhX2V0aDQucGlkIF0gJiYga2lsbCAiJChjYXQgL3RtcC93cGFfZXRo >> /tmp/b52_upload.b64
+root@OpenWrt:/tmp/b52pki# printf %s NC5waWQpIiAyPi9kZXYvbnVsbApzbGVlcCAxCi90bXAv
+
+d3BhX3N1cHBsaWNhbnRfcjExIC1EIG1hY3NlY19saW51eCAtaSBldGg0IC1jIC90bXAvd3BhX2V0aDQu
+
+Y29uZiAtQiAtUCAvdG1wL3dwYV9ldGg0LnBpZCAtZCA+IC90bXAvd3Bh >> /tmp/b52_upload.b64
+root@OpenWrt:/tmp/b52pki# printf %s X2V0aDQubG9nIDI+JjEKZWNobyBNS0FfU1RBUlRFRCBw
+
+aWQ9IiQoY2F0IC90bXAvd3BhX2V0aDQucGlkIDI+L2Rldi9udWxsKSIKc2xlZXAgMwppcCAtbyBsaW5r
+
+IHwgZ3JlcCAtaSBtYWNzZWMK >> /tmp/b52_upload.b64
+root@OpenWrt:/tmp/b52pki# base64 -d /tmp/b52_upload.b64 > /tmp/peer_mka_up.sh; r
+
+m -f /tmp/b52_upload.b64; wc -c /tmp/peer_mka_up.sh; sha256sum /tmp/peer_mka_up.
+
+sh
+516 /tmp/peer_mka_up.sh
+a3409f04fc18bfd43b9327ded88b582ac7d1493c2e2cab9446d38c2b3cb022e4  /tmp/peer_mka_up.sh
+root@OpenWrt:/tmp/b52pki# 

@@ -1,0 +1,70 @@
+{
+ "itb": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board34_wp12c52/build/xg-md-fwdfast-p0-wp12s11r13-boot52.itb",
+ "itb_sha": "014e441586ab74acea2433067f9f0327dc9be413b343897222f8cd25128431ed",
+ "itb_size": 126866115,
+ "errors": [],
+ "fit_members": {
+  "kernel": {
+   "size": 17089243,
+   "sha256": "1d9d8c86f71ce388c4511e8d8bf58f4e6eda9c73440a627c724d943cc1dc25a5",
+   "match": true
+  },
+  "fdt": {
+   "size": 24293,
+   "sha256": "83ba0217c931c0115f9da549663cd678ee8fff9b0731c7c9ff303ab7d76f7d08",
+   "match": true
+  },
+  "ramdisk": {
+   "size": 109750764,
+   "sha256": "a1e80016912f03b0e9bb8a080f1d5bf80939a91935428e9589b02ecbf61a0921",
+   "match": true
+  }
+ },
+ "initrd_new": {
+  "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board34_wp12c52/build/initrd-boot52-k147-ovpnfix-r13.cpio",
+  "sha256": "a1e80016912f03b0e9bb8a080f1d5bf80939a91935428e9589b02ecbf61a0921",
+  "size": 109750764
+ },
+ "initrd_old": {
+  "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/mom_impl/fit_rebuild/fit/initrd-boot51-k147-ovpnfix-trim563.cpio",
+  "sha256": "b6c836f26a597af49a601e7f4e38ef2b03178f33cb7fc7286297e40bc5ecc658",
+  "size": 109750828
+ },
+ "new_members": 1178,
+ "old_members": 1178,
+ "identical_members": 1176,
+ "changed_members": [
+  {
+   "name": "lib/modules/6.18.60/misc/ovpn.ko",
+   "old": {
+    "size": 511408,
+    "mode": 33188,
+    "sha256": "e59b61cf3e29d11a9bd20cd7d9b2dd846b85a302cb5c27da6166a9b094aeb141"
+   },
+   "new": {
+    "size": 511376,
+    "mode": 33188,
+    "sha256": "ea47284c0c77d74b0b71c4da5ac93868b5945a5505550b001db3286c5bbcde5f"
+   }
+  },
+  {
+   "name": "ros/lib/modules/6.18.60/misc/ovpn.ko",
+   "old": {
+    "size": 511408,
+    "mode": 33188,
+    "sha256": "e59b61cf3e29d11a9bd20cd7d9b2dd846b85a302cb5c27da6166a9b094aeb141"
+   },
+   "new": {
+    "size": 511376,
+    "mode": 33188,
+    "sha256": "ea47284c0c77d74b0b71c4da5ac93868b5945a5505550b001db3286c5bbcde5f"
+   }
+  }
+ ],
+ "init": {
+  "size": 847120,
+  "mode": 33277,
+  "sha256": "a61e2478c6b48bb354b24723f0bb065161e6437ba7da453c04f70261e53eef20"
+ },
+ "verdict": "PASS"
+}

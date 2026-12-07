@@ -1,0 +1,11 @@
+external_lock_held                                         PASS
+board_cli_reachable                                        PASS
+cli_login_ok                                               PASS
+export_diff_0_0                                            PASS
+write_sect_0_0                                             PASS
+no_test_residue                                            PASS
+dmesg_no_crash                                             PASS
+mgmt_alive                                                 PASS
+serial_no_crash                                            PASS
+G6VERIFY_verdict                                           PASS
+G6VERIFY_DONE fails=0

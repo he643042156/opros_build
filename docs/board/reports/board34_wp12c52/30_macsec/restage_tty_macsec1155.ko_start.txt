@@ -1,0 +1,3 @@
+echo TTY_START macsec1155.ko
+TTY_START macsec1155.ko
+root@OpenWrt:/tmp/b52pki# /tmp/ttyrecv_r11 /dev/ttyMSM0 /tmp/macsec1155.ko

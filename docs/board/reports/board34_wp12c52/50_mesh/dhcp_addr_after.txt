@@ -1,0 +1,12 @@
+Flags: I - INVALID
+0  I ;;; lab
+     address=10.0.2.15/24 network=10.0.2.0 interface=*2 actual-interface=*2
+     vrf=main
+ 
+1    ;;; b52-mesh
+     address=192.168.111.1/24 network=192.168.111.0 interface=b52ma
+     actual-interface=b52ma vrf=main
+ 
+2    ;;; b52-mesh
+     address=192.168.111.2/24 network=192.168.111.0 interface=b52mb
+     actual-interface=b52mb vrf=main

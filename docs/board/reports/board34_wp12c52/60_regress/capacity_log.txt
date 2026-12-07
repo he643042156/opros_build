@@ -1,0 +1,62 @@
+ 2026-11-18 12:13:35 system,error,critical router was rebooted without proper shu
+tdown
+ 2026-11-18 12:13:35 interface,info lo link up
+ 2026-11-18 12:13:36 system,error,critical open /dev/panics failed
+ 2026-11-18 12:13:36 interface,info lan2 link up
+ 2026-11-18 12:13:37 interface,info ether3 link up
+ 2026-11-18 12:13:59 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:14:10 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:14:24 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:15:13 system,info device added by ssh:admin@192.168.50.112 (*9 = /
+interface mesh add name=b52ma)
+ 2026-11-18 12:15:13 system,info device added by ssh:admin@192.168.50.112 (*A = /
+interface mesh add name=b52mb)
+ 2026-11-18 12:15:14 system,info mesh port added by ssh:admin@192.168.50.112 (*80
+000001 = /interface mesh port add interface=lan2 mesh=b52ma)
+ 2026-11-18 12:15:14 system,info mesh port added by ssh:admin@192.168.50.112 (*80
+000002 = /interface mesh port add interface=lan3 mesh=b52mb)
+ 2026-11-18 12:15:14 system,info address added by ssh:admin@192.168.50.112 (*2 = 
+/ip address add address=192.168.111.1/24 comment=b52-mesh interface=b52ma)
+ 2026-11-18 12:15:15 system,info address added by ssh:admin@192.168.50.112 (*3 = 
+/ip address add address=192.168.111.2/24 comment=b52-mesh interface=b52mb)
+ 2026-11-18 12:15:15 system,info pool b52pool added by ssh:admin@192.168.50.112 (
+*1 = /ip pool add name=b52pool ranges=192.168.111.100-192.168.111.110)
+ 2026-11-18 12:15:15 system,info dhcp server b52ds added by ssh:admin@192.168.50.
+112 (*1 = /ip dhcp-server add address-pool=b52pool disabled=no interface=b52mb n
+ame=b52ds)
+ 2026-11-18 12:15:15 system,info dhcp network added by ssh:admin@192.168.50.112 (
+*1 = /ip dhcp-server network add address=192.168.111.0/24 dns-server=192.168.111
+.2 gateway=192.168.111.2)
+ 2026-11-18 12:15:16 system,info dhcp client added by ssh:admin@192.168.50.112 (*
+1 = /ip dhcp-client add add-default-route=no disabled=no interface=b52ma)
+ 2026-11-18 12:16:51 system,info dhcp client removed by ssh:admin@192.168.50.112/
+action:8 (/ip dhcp-client remove *1)
+ 2026-11-18 12:16:51 system,info dhcp server b52ds removed by ssh:admin@192.168.5
+0.112/action:9 (/ip dhcp-server remove *1)
+ 2026-11-18 12:16:51 system,info dhcp network removed by ssh:admin@192.168.50.112
+/action:10 (/ip dhcp-server network remove *1)
+ 2026-11-18 12:16:51 system,info pool b52pool removed by ssh:admin@192.168.50.112
+/action:11 (/ip pool remove *1)
+ 2026-11-18 12:16:51 system,info address removed by ssh:admin@192.168.50.112/acti
+on:12 (/ip address remove *2)
+ 2026-11-18 12:16:51 system,info address removed by ssh:admin@192.168.50.112/acti
+on:12 (/ip address remove *3)
+ 2026-11-18 12:16:51 system,info mesh port removed by ssh:admin@192.168.50.112/ac
+tion:13 (/interface mesh port remove *80000001)
+ 2026-11-18 12:16:52 system,info mesh port removed by ssh:admin@192.168.50.112/ac
+tion:14 (/interface mesh port remove *80000002)
+ 2026-11-18 12:16:52 system,info device removed by ssh:admin@192.168.50.112/actio
+n:15 (/interface mesh remove *9)
+ 2026-11-18 12:16:52 system,info device removed by ssh:admin@192.168.50.112/actio
+n:15 (/interface mesh remove *A)
+ 2026-11-18 12:16:52 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:16:53 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:17:03 system,info changed system note settings by ssh:admin@192.16
+8.50.112 (/system note set note=xg040g-b51-capcheck)
+ 2026-11-18 12:17:03 system,info changed system note settings by ssh:admin@192.16
+8.50.112 (/system note set note="")
