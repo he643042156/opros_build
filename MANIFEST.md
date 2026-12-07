@@ -41,23 +41,27 @@
 | `harness/sw13_20261207/`、`harness/mesh_89f1/` | **新增** SW-13 `.mem` 回退工具链与 mesh 0x89f1 套件（源文件/脚本/结果；二进制/cpio/`.mem` 不入库） | 见 `SHA256SUMS` |
 | 子模块 pin `opros_dev` / `opros_fwdfast` | 维持 `ab24ed6…` / `f1cda93…`；本波新提交待用户推送后再 re-pin（R-09） | — |
 
+- **凭据纪律**：Boot #53/#55 的两份 ovpn PKI 导入 JSON 含实验用 RSA 私钥
+  （`pki_import_boot54.json` `6ce48eb0…`、`pki_import.json` `09b84364…`），按凭据纪律
+  **不入库**；对应证据包 `SHA256SUMS` 保留哈希（hash-only provenance）。
+
 ## 内容统计
 
 | 目录 | 文件数 |
 |---|---:|
 | `base/` | 2 |
 | `build/`（含 `build_modules.sh`、`fit/gen_its.py`） | 41 |
-| `docs/` | 2534 |
+| `docs/` | 2532 |
 | `harness/`（含 `gate/run_gate.sh`） | 120 |
 | 顶层（README/MANIFEST/SPLIT/.gitignore/SHA256SUMS） | 5 |
-| **合计（tracked 内容 + SHA256SUMS，不含子模块工作树）** | **2703** |
+| **合计（tracked 内容 + SHA256SUMS，不含子模块工作树）** | **2701** |
 
 - 从单仓迁入的 tracked 内容：**1828** 文件。
 - 拆分支持新增：**3**（`SPLIT.md`、`build/fit/gen_its.py`、`harness/gate/run_gate.sh`）；
   `build/build_modules.sh` 由单仓 `modules/build_final.sh` 改造（同路径计数）。
-- wp12s11r14 新增 tracked 内容：**491** 文件（Boot #53/#54 证据 174 + Boot #55 证据 217 +
-  harness kit 87 + 晋级/闭合/豁免文档 13）。
-- 内容字节数（2702 个内容文件，不含 `.git` 与子模块工作树）：**35,496,083 B**。
+- wp12s11r14 新增 tracked 内容：**489** 文件（Boot #53/#54 证据 173 + Boot #55 证据 216 +
+  harness kit 87 + 晋级/闭合/豁免文档 13；另有两份含实验私钥的 PKI JSON 按凭据纪律排除）。
+- 内容字节数（2700 个内容文件，不含 `.git` 与子模块工作树）：**35,480,434 B**。
 
 ## 校验
 
