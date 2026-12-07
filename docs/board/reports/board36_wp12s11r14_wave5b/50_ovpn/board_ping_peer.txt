@@ -1,0 +1,9 @@
+~ # PING 192.168.50.114 (192.168.50.114): 56 data bytes
+64 bytes from 192.168.50.114: seq=0 ttl=64 time=0.444 ms
+64 bytes from 192.168.50.114: seq=1 ttl=64 time=0.587 ms
+64 bytes from 192.168.50.114: seq=2 ttl=64 time=0.458 ms
+
+--- 192.168.50.114 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.444/0.496/0.587 ms
+P114_END

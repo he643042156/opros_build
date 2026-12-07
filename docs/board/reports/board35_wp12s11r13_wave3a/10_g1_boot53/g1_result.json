@@ -1,0 +1,162 @@
+{
+  "utc": "2026-12-07T02:48:08Z",
+  "checks": {
+    "external_lock_held": {
+      "ok": true,
+      "detail": "external holder"
+    },
+    "ev_relay_C001_pre": {
+      "ok": true,
+      "detail": "['EV relay_C001 wrote=2 reply_len=13 hex=c1100000000100000000000000']"
+    },
+    "ev_power_off_hold_ge_32": {
+      "ok": true,
+      "detail": "power_off_hold=32s console_bytes_during_off=0"
+    },
+    "ev_tftp_bytes_boot53": {
+      "ok": true,
+      "detail": "131488271"
+    },
+    "ev_loadaddr_0x87000000": {
+      "ok": true,
+      "detail": "['EV CMD tftpboot 0x87000000 xg-md/xg-md-fwdfast-p0-wp12s11r13-boot53.itb']"
+    },
+    "ev_phy10_readback": {
+      "ok": true,
+      "detail": "['EV phy10_readback_bmcr_ok=1 pmsr_link_down_ok=1']"
+    },
+    "serial_no_oops_bug_panic": {
+      "ok": true,
+      "detail": "{'Oops': 0, 'BUG': 0, 'panic': 0, 'calltrace': 0, 'warn': 0, 'symget': 0, 'ebadmsg': 0, 'enospc': 0}"
+    },
+    "kernel_147": {
+      "ok": true,
+      "detail": "~ # Linux ax3-lab 6.18.60 #147 SMP Sat Dec  5 23:41:18 CST 2026 aarch64 GNU/Linux"
+    },
+    "init_sha_a61e2478": {
+      "ok": true,
+      "detail": "~ # a61e2478c6b48bb354b24723f0bb065161e6437ba7da453c04f70261e53eef20  /init\n---\n77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2  /ros/nova/lib/console/1073741824.mem\n-rwxr-xr-x    1 root     root       2162712 Jan  1  1970 /ros/nova/lib/console/1073741824.mem\nMEM_END"
+    },
+    "mem_sha_77810ccc": {
+      "ok": true,
+      "detail": "~ # a61e2478c6b48bb354b24723f0bb065161e6437ba7da453c04f70261e53eef20  /init\n---\n77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2  /ros/nova/lib/console/1073741824.mem\n-rwxr-xr-x    1 root     root       2162712 Jan  1  1970 /ros/nova/lib/console/1073741824.mem\nMEM_END"
+    },
+    "modules_insmod_all_live": {
+      "ok": true,
+      "detail": "20 live missing=[]"
+    },
+    "order_packet_hook_phy_switch_bridge2": {
+      "ok": true,
+      "detail": "ph=18 phy=17 sw=16 br2=15"
+    },
+    "order_bridge2_before_air_fp": {
+      "ok": true,
+      "detail": "br2=15 air=14 fp=13"
+    },
+    "dmesg_zero_crash": {
+      "ok": true,
+      "detail": "~ # 0\n0\nCRASH_END"
+    },
+    "board_5_6_3_trees_absent": {
+      "ok": true,
+      "detail": "~ # ls: /ros/lib/modules/5.6.3: No such file or directory\nls: /ros/bndl/ppp/lib/modules/5.6.3: No such file or directory\nls: /ros/bndl/security/lib/modules/5.6.3: No such file or directory\nls: /ros/bndl/wifi/lib/modules/5.6.3: No such file or directory\nls: /ros/bndl/hotspot/lib/modules/5.6.3: No such file or directory\nREF_END"
+    },
+    "fp_sha": {
+      "ok": true,
+      "detail": ""
+    },
+    "switch_sha": {
+      "ok": true,
+      "detail": ""
+    },
+    "bridge2_both": {
+      "ok": true,
+      "detail": ""
+    },
+    "packet_hook_both": {
+      "ok": true,
+      "detail": ""
+    },
+    "bonding_sha": {
+      "ok": true,
+      "detail": ""
+    },
+    "ppp_both": {
+      "ok": true,
+      "detail": ""
+    },
+    "mesh_both": {
+      "ok": true,
+      "detail": ""
+    },
+    "ovpn_both_w2c": {
+      "ok": true,
+      "detail": ""
+    },
+    "macsec_both": {
+      "ok": true,
+      "detail": ""
+    },
+    "mesh_tool_hashes": {
+      "ok": true,
+      "detail": ""
+    },
+    "switch_symbols_visible": {
+      "ok": true,
+      "detail": "~ # ffffffc07a8bba60 t switch_port_siocdevprivate\t[switch]\nffffffc07a8ba6b0 T switch_ioctl\t[switch]\nSYM_END"
+    },
+    "cli_resource_rc0": {
+      "ok": true,
+      "detail": ""
+    },
+    "write_sect_0_0": {
+      "ok": true,
+      "detail": "0/0"
+    },
+    "board_name_xg040g": {
+      "ok": true,
+      "detail": ""
+    },
+    "switch_s1_present": {
+      "ok": true,
+      "detail": "Columns: NAME, TYPE\n# NAME     TYPE             \n0 switch1  MediaTek-MT7531AE\n\n"
+    }
+  },
+  "batch": "BOOT53-W3A",
+  "serial_counts": {
+    "Oops": 0,
+    "BUG": 0,
+    "panic": 0,
+    "calltrace": 0,
+    "warn": 0,
+    "symget": 0,
+    "ebadmsg": 0,
+    "enospc": 0
+  },
+  "modules_live": [
+    "air_en8811h",
+    "bridge2",
+    "cls_fw",
+    "cls_linear",
+    "ebtable_filter",
+    "ebtable_nat",
+    "ebtables",
+    "en7581_fp",
+    "imq",
+    "ip6_gre",
+    "ip6_tunnel",
+    "ipip",
+    "packet_hook",
+    "phy_helper",
+    "portinfo_eth5",
+    "roscompat",
+    "sch_htb",
+    "sit",
+    "switch",
+    "xt_misc"
+  ],
+  "modules_missing": [],
+  "write_sect_since_reboot": 0,
+  "write_sect_total": 0,
+  "eth_detail": "Flags: R - RUNNING\n0  R name=\"ether2\" default-name=\"ether1\" mtu=1500 l2mtu=1600\n     mac-address=02:DD:57:D4:B6:F6 orig-mac-address=02:DD:57:D4:B6:F6\n     arp=enabled arp-timeout=auto arp-accept=no loop-protect=default\n     loop-protect-status=off loop-protect-send-interval=5s\n     loop-protect-disable-time=5m auto-negotiation=yes\n     advertise=10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,\n        100M-baseFX-half,100M-baseFX-full,1G-baseT-half,1G-baseT-full,1G-baseX,\n        2.5G-baseT,2.5G-baseX,5G-baseT,10G-baseT,10G-baseSR-LR,10G-baseCR,40G-\n        baseSR4-LR4,40G-baseCR4,25G-baseSR-LR,25G-baseCR,50G-baseSR2-LR2,50G-\n        baseCR2,100G-baseSR4-LR4,100G-baseCR4,50G-baseSR-LR,50G-baseCR,100G-\n        baseSR2-LR2,100G-baseCR2,200G-baseSR4-LR4,200G-baseCR4,400G-baseSR8-\n        LR8,400G-baseCR8\n \n1  R name=\"ether3\" default-name=\"ether2\" mtu=1500 l2mtu=1600\n     mac-address=02:DD:57:D4:B6:F8 orig-mac-address=02:DD:57:D4:B6:F8\n     arp=enabled arp-timeout=auto arp-accept=no loop-protect=default\n     loop-protect-status=off loop-protect-send-interval=5s\n     loop-protect-disable-time=5m auto-negotiation=yes advertise=\"\"\n \n2  R name=\"lan2\" default-name=\"lan2\" mtu=1500 l2mtu=1500\n     mac-address=02:DD:57:D4:B6:A2 orig-mac-address=02:DD:57:D4:B6:A2\n     arp=enabled arp-timeout=auto arp-accept=no loop-protect=default\n     loop-protect-status=off loop-protect-send-interval=5s\n     loop-protect-disable-time=5m auto-negotiation=yes advertise=\"\"\n     tx-flow-control=off rx-flow-control=off switch=switch1\n \n3    name=\"lan3\" default-name=\"lan3\" mtu=1500 l2mtu=1500\n     mac-address=02:DD:57:D4:B6:A3 orig-mac-address=02:DD:57:D4:B6:A3\n     arp=enabled arp-timeout=auto arp-accept=no loop-protect=default\n     loop-protect-status=off loop-protect-send-interval=5s\n     loop-protect-disable-time=5m auto-negotiation=yes advertise=\"\"\n     tx-flow-control=off rx-flow-control=off switch=switch1\n \n4  R name=\"lan4\" default-name=\"lan4\" mtu=1500 l2mtu=1500\n     mac-address=02:DD:57:D4:B6:A4 orig-mac-address=02:DD:57:D4:B6:A4\n     arp=enabled arp-timeout=auto arp-accept=no loop-protect=default\n     loop-protect-status=off loop-protect-send-interval=5s\n     loop-protect-disable-time=5m auto-negotiation=yes advertise=\"\"\n     tx-flow-control=off rx-flow-control=off switch=switch1\n \n5    name=\"pon1\" default-name=\"pon1\" mtu=1500 l2mtu=1600\n     mac-address=02:DD:57:D4:B6:F7 orig-mac-address=02:DD:57:D4:B6:F7\n     arp=enabled arp-timeout=auto arp-accept=no loop-protect=default\n     loop-protect-status=off loop-protect-send-interval=5s\n     loop-protect-disable-time=5m auto-negotiation=yes advertise=\"\"\n     sfp-shutdown-temperature=95C loid=\"\" vendor-id=\"QCOM\"\n     serial-number=\"57D4B6F7\" equipment-id=\"\" registration-id=\"57D4B6F7\"\n     sw-version=\"v7.99\" hw-version=\"v1.1\" omcc-version=v1.1-ext\n\n"
+}

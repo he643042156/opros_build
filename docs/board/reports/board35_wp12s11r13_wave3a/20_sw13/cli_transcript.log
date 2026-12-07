@@ -1,0 +1,649 @@
+<<< [9999B[9999BZ  [6n
+<<< 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  MMM      MMM       KKK                          TTTTTTTTTTT      KKK
+  MMMM    MMMM       KKK                          TTTTTTTTTTT      KKK
+  MMM MMMM MMM  III  KKK  KKK  RRRRRR     OOOOOO      TTT     III  KKK  KKK
+  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK
+  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK
+  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK
+
+  MikroTik RouterOS 7.26beta7 (c) 1999-2026       https://www.mikrotik.com/
+
+
+Press F1 for help
+
+<<< 
+
+
+<<< (38 messages not shown)
+2026-10-08 11:16:45 system,error,critical router was rebooted without proper shut
+down
+2026-10-08 11:16:46 system,error,critical router was rebooted without proper shut
+down
+2026-10-08 11:16:44 system,error,critical router was rebooted without proper shut
+down
+2026-10-08 11:16:44 system,error,critical router was rebooted without proper shut
+down
+2026-10-08 11:16:46 system,error,critical router was rebooted without proper shut
+down
+2026-10-08 11:16:44 system,error,critical 
+<<< router was rebooted without proper shut
+down
+2026-11-18 12:13:35 system,error,critical router was rebooted without proper shut
+down
+2026-11-18 12:13:36 system,error,critical open /dev/panics failed
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /system identity print without-paging
+>>> :put "###MK000001###"
+<<< /system identity print without-paging[admin@ax3-lab] > /system identity print without-paging
+  name: ax3-lab
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000001###"[admin@ax3-lab] > :put "###MK000001###"
+
+<<< ###MK000001###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> :put "__TAB_B__"
+<<< :put "__TAB_B__"[admin@ax3-lab] > :put "__TAB_B__"
+
+>>> /interface ethernet switch 	
+<<< __TAB_B__
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< /interface ethernet switch host               rule     export  
+   reset              unset   
+port               vlan     find       reset-counters     
+port-isolation     edit     print      set                
+[admin@ax3-lab] > /interface ethernet switch                                   [admin@ax3-lab] > /interface ethernet switch 
+>>> 
+<<< [admin@ax3-lab] > /interface ethernet switch 
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> :put "__TAB_E__"
+>>> :put "###MK000002###"
+<<< :put "__TAB_E__"[admin@ax3-lab] > :put "__TAB_E__"
+__TAB_E__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000002###"[admin@ax3-lab] > :put "###MK000002###"
+
+<<< ###MK000002###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch acl print without-paging
+>>> :put "###MK000003###"
+<<< /interface ethernet switch acl print without-paging[admin@ax3-lab] > /interface ethernet switch acl print without-paging
+bad command name acl (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000003###"[admin@ax3-lab] > :put "###MK000003###"
+
+<<< ###MK000003###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch acl/policer print without-paging
+>>> :put "###MK000004###"
+<<< /interface ethernet switch acl/policer print without-paging[admin@ax3-lab] > /interface ethernet switch acl/policer print without-paging
+syntax error (line 1 column 31)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000004###"[admin@ax3-lab] > :put "###MK000004###"
+
+<<< ###MK000004###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch dscp-qos-map print without-paging
+>>> :put "###MK000005###"
+<<< /interface ethernet switch dscp-qos-map print without-paging[admin@ax3-lab] > /interface ethernet switch dscp-qos-map print without-paging
+bad command name dscp-qos-map (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000005###"[admin@ax3-lab] > :put "###MK000005###"
+
+<<< ###MK000005###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch dscp-to-dscp print without-paging
+>>> :put "###MK000006###"
+<<< /interface ethernet switch dscp-to-dscp print without-paging[admin@ax3-lab] > /interface ethernet switch dscp-to-dscp print without-paging
+bad command name dscp-to-dscp (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000006###"[admin@ax3-lab] > :put "###MK000006###"
+
+<<< ###MK000006###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch egress-vlan-tag print without-paging
+>>> :put "###MK000007###"
+<<< /interface ethernet switch egress-vlan-tag print without-pagi[admin@ax3-lab] > /interface ethernet switch egress-vlan-tag print without-pag><itch egress-vlan-tag print without-pagin                                      <itch egress-vlan-tag print without-paging<itch egress-vlan-tag print without-paging
+bad command name egress-vlan-tag (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000007###"[admin@ax3-lab] > :put "###MK000007###"
+
+<<< ###MK000007###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch egress-vlan-translation print without-paging
+>>> :put "###MK000008###"
+<<< /interface ethernet switch egress-vlan-translation print with[admin@ax3-lab] > /interface ethernet switch egress-vlan-translation print wit><itch egress-vlan-translation print witho                                      <itch egress-vlan-translation print without-paging<itch egress-vlan-translation print without-paging
+bad command name egress-vlan-translation (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000008###"[admin@ax3-lab] > :put "###MK000008###"
+
+<<< ###MK000008###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch ingress-port-policer print without-paging
+>>> :put "###MK000009###"
+<<< /interface ethernet switch ingress-port-policer print without[admin@ax3-lab] > /interface ethernet switch ingress-port-policer print withou><itch ingress-port-policer print without-                                      <itch ingress-port-policer print without-paging<itch ingress-port-policer print without-paging
+bad command name ingress-port-policer (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000009###"[admin@ax3-lab] > :put "###MK000009###"
+
+<<< ###MK000009###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch ingress-vlan-translation print without-paging
+>>> :put "###MK000010###"
+<<< /interface ethernet switch ingress-vlan-translation print wit[admin@ax3-lab] > /interface ethernet switch ingress-vlan-translation print wi><itch ingress-vlan-translation print with                                      <itch ingress-vlan-translation print without-paging<itch ingress-vlan-translation print without-paging
+bad command name ingress-vlan-translation (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000010###"[admin@ax3-lab] > :put "###MK000010###"
+
+<<< ###MK000010###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch l3hw-settings print without-paging
+>>> :put "###MK000011###"
+<<< /interface ethernet switch l3hw-settings print without-paging[admin@ax3-lab] > /interface ethernet switch l3hw-settings print without-paging
+bad command name l3hw-settings (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000011###"[admin@ax3-lab] > :put "###MK000011###"
+
+<<< ###MK000011###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch l3hw-settings/advanced print without-paging
+>>> :put "###MK000012###"
+<<< /interface ethernet switch l3hw-settings/advanced print witho[admin@ax3-lab] > /interface ethernet switch l3hw-settings/advanced print with><itch l3hw-settings/advanced print withou                                      <itch l3hw-settings/advanced print without-paging<itch l3hw-settings/advanced print without-paging
+syntax error (line 1 column 41)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000012###"[admin@ax3-lab] > :put "###MK000012###"
+
+<<< ###MK000012###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch l3hw-settings/advanced/monitor print without-paging
+>>> :put "###MK000013###"
+<<< /interface ethernet switch l3hw-settings/advanced/monitor pri[admin@ax3-lab] > /interface ethernet switch l3hw-settings/advanced/monitor pr><itch l3hw-settings/advanced/monitor prin                                      <itch l3hw-settings/advanced/monitor print without-paging<itch l3hw-settings/advanced/monitor print without-paging
+syntax error (line 1 column 41)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000013###"[admin@ax3-lab] > :put "###MK000013###"
+
+<<< ###MK000013###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch l3hw-settings/monitor print without-paging
+>>> :put "###MK000014###"
+<<< /interface ethernet switch l3hw-settings/monitor print withou[admin@ax3-lab] > /interface ethernet switch l3hw-settings/monitor print witho><itch l3hw-settings/monitor print without                                      <itch l3hw-settings/monitor print without-paging<itch l3hw-settings/monitor print without-paging
+syntax error (line 1 column 41)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000014###"[admin@ax3-lab] > :put "###MK000014###"
+
+<<< ###MK000014###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch mac-based-vlan print without-paging
+>>> :put "###MK000015###"
+<<< /interface ethernet switch mac-based-vlan print without-pagin[admin@ax3-lab] > /interface ethernet switch mac-based-vlan print without-pagi><itch mac-based-vlan print without-paging                                      <itch mac-based-vlan print without-paging<itch mac-based-vlan print without-paging
+bad command name mac-based-vlan (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000015###"[admin@ax3-lab] > :put "###MK000015###"
+
+<<< ###MK000015###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch multicast-fdb print without-paging
+>>> :put "###MK000016###"
+<<< /interface ethernet switch multicast-fdb print without-paging[admin@ax3-lab] > /interface ethernet switch multicast-fdb print without-paging
+bad command name multicast-fdb (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000016###"[admin@ax3-lab] > :put "###MK000016###"
+
+<<< ###MK000016###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch one2one-vlan-switching print without-paging
+>>> :put "###MK000017###"
+<<< /interface ethernet switch one2one-vlan-switching print witho[admin@ax3-lab] > /interface ethernet switch one2one-vlan-switching print with><itch one2one-vlan-switching print withou                                      <itch one2one-vlan-switching print without-paging<itch one2one-vlan-switching print without-paging
+bad command name one2one-vlan-switching (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000017###"[admin@ax3-lab] > :put "###MK000017###"
+
+<<< ###MK000017###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch policer-qos-map print without-paging
+>>> :put "###MK000018###"
+<<< /interface ethernet switch policer-qos-map print without-pagi[admin@ax3-lab] > /interface ethernet switch policer-qos-map print without-pag><itch policer-qos-map print without-pagin                                      <itch policer-qos-map print without-paging<itch policer-qos-map print without-paging
+bad command name policer-qos-map (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000018###"[admin@ax3-lab] > :put "###MK000018###"
+
+<<< ###MK000018###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch port-leakage print without-paging
+>>> :put "###MK000019###"
+<<< /interface ethernet switch port-leakage print without-paging[admin@ax3-lab] > /interface ethernet switch port-leakage print without-paging
+bad command name port-leakage (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000019###"[admin@ax3-lab] > :put "###MK000019###"
+
+<<< ###MK000019###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch protocol-based-vlan print without-paging
+>>> :put "###MK000020###"
+<<< /interface ethernet switch protocol-based-vlan print without-[admin@ax3-lab] > /interface ethernet switch protocol-based-vlan print without><itch protocol-based-vlan print without-p                                      <itch protocol-based-vlan print without-paging<itch protocol-based-vlan print without-paging
+bad command name protocol-based-vlan (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000020###"[admin@ax3-lab] > :put "###MK000020###"
+
+<<< ###MK000020###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch qos print without-paging
+>>> :put "###MK000021###"
+<<< /interface ethernet switch qos print without-paging[admin@ax3-lab] > /interface ethernet switch qos print without-paging
+bad command name qos (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000021###"[admin@ax3-lab] > :put "###MK000021###"
+
+<<< ###MK000021###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch qos-group print without-paging
+>>> :put "###MK000022###"
+<<< /interface ethernet switch qos-group print without-paging[admin@ax3-lab] > /interface ethernet switch qos-group print without-paging
+bad command name qos-group (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000022###"[admin@ax3-lab] > :put "###MK000022###"
+
+<<< ###MK000022###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch qos/map print without-paging
+>>> :put "###MK000023###"
+<<< /interface ethernet switch qos/map print without-paging[admin@ax3-lab] > /interface ethernet switch qos/map print without-paging
+syntax error (line 1 column 31)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000023###"[admin@ax3-lab] > :put "###MK000023###"
+
+<<< ###MK000023###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch qos/map/ip print without-paging
+>>> :put "###MK000024###"
+<<< /interface ethernet switch qos/map/ip print without-paging[admin@ax3-lab] > /interface ethernet switch qos/map/ip print without-paging
+syntax error (line 1 column 31)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000024###"[admin@ax3-lab] > :put "###MK000024###"
+
+<<< ###MK000024###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch qos/map/vlan print without-paging
+>>> :put "###MK000025###"
+<<< /interface ethernet switch qos/map/vlan print without-paging[admin@ax3-lab] > /interface ethernet switch qos/map/vlan print without-paging
+syntax error (line 1 column 31)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000025###"[admin@ax3-lab] > :put "###MK000025###"
+
+<<< ###MK000025###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch qos/monitor print without-paging
+>>> :put "###MK000026###"
+<<< /interface ethernet switch qos/monitor print without-paging[admin@ax3-lab] > /interface ethernet switch qos/monitor print without-paging
+syntax error (line 1 column 31)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000026###"[admin@ax3-lab] > :put "###MK000026###"
+
+<<< ###MK000026###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch qos/port print without-paging
+>>> :put "###MK000027###"
+<<< /interface ethernet switch qos/port print without-paging[admin@ax3-lab] > /interface ethernet switch qos/port print without-paging
+syntax error (line 1 column 31)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000027###"[admin@ax3-lab] > :put "###MK000027###"
+
+<<< ###MK000027###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch qos/port/reset-counters print without-paging
+>>> :put "###MK000028###"
+<<< /interface ethernet switch qos/port/reset-counters print with[admin@ax3-lab] > /interface ethernet switch qos/port/reset-counters print wit><itch qos/port/reset-counters print witho                                      <itch qos/port/reset-counters print without-paging<itch qos/port/reset-counters print without-paging
+syntax error (line 1 column 31)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000028###"[admin@ax3-lab] > :put "###MK000028###"
+
+<<< ###MK000028###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch qos/priority-flow-control print without-paging
+>>> :put "###MK000029###"
+<<< /interface ethernet switch qos/priority-flow-control print wi[admin@ax3-lab] > /interface ethernet switch qos/priority-flow-control print w><itch qos/priority-flow-control print wit                                      <itch qos/priority-flow-control print without-paging<itch qos/priority-flow-control print without-paging
+syntax error (line 1 column 31)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000029###"[admin@ax3-lab] > :put "###MK000029###"
+
+<<< ###MK000029###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch qos/profile print without-paging
+>>> :put "###MK000030###"
+<<< /interface ethernet switch qos/profile print without-paging[admin@ax3-lab] > /interface ethernet switch qos/profile print without-paging
+syntax error (line 1 column 31)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000030###"[admin@ax3-lab] > :put "###MK000030###"
+
+<<< ###MK000030###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch qos/reset-counters print without-paging
+>>> :put "###MK000031###"
+<<< /interface ethernet switch qos/reset-counters print without-p[admin@ax3-lab] > /interface ethernet switch qos/reset-counters print without-><itch qos/reset-counters print without-pa                                      <itch qos/reset-counters print without-paging<itch qos/reset-counters print without-paging
+syntax error (line 1 column 31)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000031###"[admin@ax3-lab] > :put "###MK000031###"
+
+<<< ###MK000031###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch qos/settings print without-paging
+>>> :put "###MK000032###"
+<<< /interface ethernet switch qos/settings print without-paging[admin@ax3-lab] > /interface ethernet switch qos/settings print without-paging
+syntax error (line 1 column 31)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000032###"[admin@ax3-lab] > :put "###MK000032###"
+
+<<< ###MK000032###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch qos/tx-manager print without-paging
+>>> :put "###MK000033###"
+<<< /interface ethernet switch qos/tx-manager print without-pagin[admin@ax3-lab] > /interface ethernet switch qos/tx-manager print without-pagi><itch qos/tx-manager print without-paging                                      <itch qos/tx-manager print without-paging<itch qos/tx-manager print without-paging
+syntax error (line 1 column 31)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000033###"[admin@ax3-lab] > :put "###MK000033###"
+
+<<< ###MK000033###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch qos/tx-manager/queue print without-paging
+>>> :put "###MK000034###"
+<<< /interface ethernet switch qos/tx-manager/queue print without[admin@ax3-lab] > /interface ethernet switch qos/tx-manager/queue print withou><itch qos/tx-manager/queue print without-                                      <itch qos/tx-manager/queue print without-paging<itch qos/tx-manager/queue print without-paging
+syntax error (line 1 column 31)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000034###"[admin@ax3-lab] > :put "###MK000034###"
+
+<<< ###MK000034###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch reserved-fdb print without-paging
+>>> :put "###MK000035###"
+<<< /interface ethernet switch reserved-fdb print without-paging[admin@ax3-lab] > /interface ethernet switch reserved-fdb print without-paging
+bad command name reserved-fdb (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000035###"[admin@ax3-lab] > :put "###MK000035###"
+
+<<< ###MK000035###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch rule/reset-counters print without-paging
+>>> :put "###MK000036###"
+<<< /interface ethernet switch rule/reset-counters print without-[admin@ax3-lab] > /interface ethernet switch rule/reset-counters print without><itch rule/reset-counters print without-p                                      <itch rule/reset-counters print without-paging<itch rule/reset-counters print without-paging
+bad command name reset-counters (line 1 column 33)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000036###"[admin@ax3-lab] > :put "###MK000036###"
+
+<<< ###MK000036###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch rule/reset-counters-all print without-paging
+>>> :put "###MK000037###"
+<<< /interface ethernet switch rule/reset-counters-all print with[admin@ax3-lab] > /interface ethernet switch rule/reset-counters-all print wit><itch rule/reset-counters-all print witho                                      <itch rule/reset-counters-all print without-paging<itch rule/reset-counters-all print without-paging
+bad command name reset-counters-all (line 1 column 33)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000037###"[admin@ax3-lab] > :put "###MK000037###"
+
+<<< ###MK000037###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch shaper print without-paging
+>>> :put "###MK000038###"
+<<< /interface ethernet switch shaper print without-paging[admin@ax3-lab] > /interface ethernet switch shaper print without-paging
+bad command name shaper (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000038###"[admin@ax3-lab] > :put "###MK000038###"
+
+<<< ###MK000038###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch stats print without-paging
+>>> :put "###MK000039###"
+<<< /interface ethernet switch stats print without-paging[admin@ax3-lab] > /interface ethernet switch stats print without-paging
+bad command name stats (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000039###"[admin@ax3-lab] > :put "###MK000039###"
+
+<<< ###MK000039###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch trunk print without-paging
+>>> :put "###MK000040###"
+<<< /interface ethernet switch trunk print without-paging[admin@ax3-lab] > /interface ethernet switch trunk print without-paging
+bad command name trunk (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000040###"[admin@ax3-lab] > :put "###MK000040###"
+
+<<< ###MK000040###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch unicast-fdb print without-paging
+>>> :put "###MK000041###"
+<<< /interface ethernet switch unicast-fdb print without-paging[admin@ax3-lab] > /interface ethernet switch unicast-fdb print without-paging
+bad command name unicast-fdb (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000041###"[admin@ax3-lab] > :put "###MK000041###"
+
+<<< ###MK000041###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch unicast-fdb/flush print without-paging
+>>> :put "###MK000042###"
+<<< /interface ethernet switch unicast-fdb/flush print without-pa[admin@ax3-lab] > /interface ethernet switch unicast-fdb/flush print without-p><itch unicast-fdb/flush print without-pag                                      <itch unicast-fdb/flush print without-paging<itch unicast-fdb/flush print without-paging
+syntax error (line 1 column 39)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000042###"[admin@ax3-lab] > :put "###MK000042###"
+
+<<< ###MK000042###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch definitelynotamenu print without-paging
+>>> :put "###MK000043###"
+<<< /interface ethernet switch definitelynotamenu print without-p[admin@ax3-lab] > /interface ethernet switch definitelynotamenu print without-><itch definitelynotamenu print without-pa                                      <itch definitelynotamenu print without-paging<itch definitelynotamenu print without-paging
+bad command name definitelynotamenu (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000043###"[admin@ax3-lab] > :put "###MK000043###"
+
+<<< ###MK000043###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch print without-paging
+>>> :put "###MK000044###"
+<<< /interface ethernet switch print without-paging[admin@ax3-lab] > /interface ethernet switch print without-paging
+Columns: NAME, TYPE
+# NAME     TYPE             
+0 switch1  MediaTek-MT7531AE
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000044###"[admin@ax3-lab] > :put "###MK000044###"
+
+<<< ###MK000044###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch host print without-paging
+>>> :put "###MK000045###"
+<<< /interface ethernet switch host print without-paging[admin@ax3-lab] > /interface ethernet switch host print without-paging
+Flags: D - DYNAMIC
+Columns: SWITCH, MAC-ADDRESS, TIMEOUT, VLAN-ID
+#   SWITCH   MAC-ADDRESS        TIMEOUT  VLAN-ID
+0 D switch1  00:00:00:00:00:00  0s             0
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000045###"[admin@ax3-lab] > :put "###MK000045###"
+
+<<< ###MK000045###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch port print without-paging
+>>> :put "###MK000046###"
+<<< /interface ethernet switch port print without-paging[admin@ax3-lab] > /interface ethernet switch port print without-paging
+Flags: R - RUNNING
+Columns: NAME, SWITCH, DEFAULT-VLAN-ID
+#   NAME         SWITCH   DEFAULT-VLAN-ID
+0 R lan2         switch1                1
+1   lan3         switch1                1
+2 R lan4         switch1                1
+3 R switch1-cpu  switch1                1
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000046###"[admin@ax3-lab] > :put "###MK000046###"
+
+<<< ###MK000046###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch port-isolation print without-paging
+>>> :put "###MK000047###"
+<<< /interface ethernet switch port-isolation print without-pagin[admin@ax3-lab] > /interface ethernet switch port-isolation print without-pagi><itch port-isolation print without-paging                                      <itch port-isolation print without-paging<itch port-isolation print without-paging
+0  name="lan2" switch=switch1 current-forwarding-override=""
+ 
+1  name="lan3" switch=switch1 current-forwarding-override=""
+ 
+2  name="lan4" switch=switch1 current-forwarding-override=""
+ 
+3  name="switch1-cpu" switch=switch1 current-forwarding-override=""
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000047###"[admin@ax3-lab] > :put "###MK000047###"
+
+<<< ###MK000047###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch rule print without-paging
+>>> :put "###MK000048###"
+<<< /interface ethernet switch rule print without-paging[admin@ax3-lab] > /interface ethernet switch rule print without-paging
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000048###"[admin@ax3-lab] > :put "###MK000048###"
+
+<<< ###MK000048###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch vlan print without-paging
+>>> :put "###MK000049###"
+<<< /interface ethernet switch vlan print without-paging[admin@ax3-lab] > /interface ethernet switch vlan print without-paging
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000049###"[admin@ax3-lab] > :put "###MK000049###"
+
+<<< ###MK000049###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch reset-counters numbers=0
+>>> :put "###MK000050###"
+<<< /interface ethernet switch reset-counters numbers=0[admin@ax3-lab] > /interface ethernet switch reset-counters numbers=0
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000050###"[admin@ax3-lab] > :put "###MK000050###"
+
+<<< ###MK000050###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface bridge add name=br-b53 protocol-mode=none comment=c53
+>>> :put "###MK000051###"
+<<< /interface bridge add name=br-b53 protocol-mode=none comment=[admin@ax3-lab] > /interface bridge add name=br-b53 protocol-mode=none comment><name=br-b53 protocol-mode=none comment=c                                      <name=br-b53 protocol-mode=none comment=c53<name=br-b53 protocol-mode=none comment=c53
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "###MK000051###"[admin@ax3-lab] > :put "###MK000051###"
+
+<<< ###MK000051###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface bridge port add bridge=br-b53 interface=lan2 comment=c53
+>>> :put "###MK000052###"
+<<< /interface bridge port add bridge=br-b53 interface=lan2 comme[admin@ax3-lab] > /interface bridge port add bridge=br-b53 interface=lan2 comm>< add bridge=br-b53 interface=lan2 commen                                      < add bridge=br-b53 interface=lan2 comment=c53< add bridge=br-b53 interface=lan2 comment=c53
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000052###"[admin@ax3-lab] > :put "###MK000052###"
+
+<<< ###MK000052###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface bridge host add mac-address=02:dd:57:38:c6:01 bridge=br-b53 interface=lan2 comment=c53
+>>> :put "###MK000053###"
+<<< /interface bridge host add mac-address=02:dd:57:38:c6:01 brid[admin@ax3-lab] > /interface bridge host add mac-address=02:dd:57:38:c6:01 bri>< add mac-address=02:dd:57:38:c6:01 bridg                                      < add mac-address=02:dd:57:38:c6:01 bridge=br-b53 interface=lan2 comment=c53< add mac-address=02:dd:57:38:c6:01 bridge=br-b53 interface=lan2 comment=c53
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000053###"[admin@ax3-lab] > :put "###MK000053###"
+
+<<< ###MK000053###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface bridge host remove [find mac-address=02:dd:57:38:c6:01]
+>>> :put "###MK000054###"
+<<< /interface bridge host remove [find mac-address=02:dd:57:38:c[admin@ax3-lab] > /interface bridge host remove [find mac-address=02:dd:57:38:>< remove [find mac-address=02:dd:57:38:c6                                      < remove [find mac-address=02:dd:57:38:c6:01]< remove [find mac-address=02:dd:57:38:c6:01]
+no such item (4) (/interface/bridge/host/remove *0)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000054###"[admin@ax3-lab] > :put "###MK000054###"
+
+<<< ###MK000054###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface bridge host remove [find mac-address=02:dd:57:38:c6:01]
+>>> :put "###MK000055###"
+<<< /interface bridge host remove [find mac-address=02:dd:57:38:c[admin@ax3-lab] > /interface bridge host remove [find mac-address=02:dd:57:38:>< remove [find mac-address=02:dd:57:38:c6                                      < remove [find mac-address=02:dd:57:38:c6:01]< remove [find mac-address=02:dd:57:38:c6:01]
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000055###"[admin@ax3-lab] > :put "###MK000055###"
+
+<<< ###MK000055###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface bridge port remove [find where comment=c53]
+>>> :put "###MK000056###"
+<<< /interface bridge port remove [find where comment=c53][admin@ax3-lab] > /interface bridge port remove [find where comment=c53]
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000056###"[admin@ax3-lab] > :put "###MK000056###"
+
+<<< ###MK000056###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface bridge remove [find name=br-b53]
+>>> :put "###MK000057###"
+<<< /interface bridge remove [find name=br-b53][admin@ax3-lab] > /interface bridge remove [find name=br-b53]
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000057###"[admin@ax3-lab] > :put "###MK000057###"
+
+<<< ###MK000057###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface bridge print without-paging
+>>> :put "###MK000058###"
+<<< /interface bridge print without-paging[admin@ax3-lab] > /interface bridge print without-paging
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000058###"[admin@ax3-lab] > :put "###MK000058###"
+
+<<< ###MK000058###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 

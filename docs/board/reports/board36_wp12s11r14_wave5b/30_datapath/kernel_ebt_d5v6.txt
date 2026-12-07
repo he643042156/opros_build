@@ -1,0 +1,6 @@
+~ # ebt filter GET_INFO: No such file or directory
+ebt table=nat nentries=1 entries_size=312 valid_hooks=0x19 num_counters=0
+  chain 'dstnat' policy=-1 nentries=0 counter_offset=0
+  chain 'output' policy=-1 nentries=0 counter_offset=0
+  chain 'srcnat' policy=-1 nentries=1 counter_offset=0
+    [0] bitmask=0x1 ethproto=0x86dd in='' out='' woff=112 toff=112 noff=168 target='snat' tsize=16

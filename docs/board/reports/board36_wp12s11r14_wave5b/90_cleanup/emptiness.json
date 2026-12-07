@@ -1,0 +1,9 @@
+{
+ "ovpn_client": "",
+ "bridge": "",
+ "mesh": "",
+ "certificates": "",
+ "files": "",
+ "ip_firewall": "",
+ "ipv6_firewall": ""
+}

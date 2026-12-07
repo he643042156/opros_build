@@ -1,0 +1,9 @@
+              use-ip-firewall: yes
+     use-ip-firewall-for-vlan: no 
+    use-ip-firewall-for-pppoe: no 
+              allow-fast-path: no 
+      bridge-fast-path-active: no 
+     bridge-fast-path-packets: 0  
+       bridge-fast-path-bytes: 0  
+  bridge-fast-forward-packets: 0  
+    bridge-fast-forward-bytes: 0  

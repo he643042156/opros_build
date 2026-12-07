@@ -1,0 +1,28 @@
+D0_tap_fixture_forwarding                                PASS
+D0_peer_arp_prep_reply                                   PASS
+D1_filter_cli_accepted_no_error                          PASS
+D1_kernel_filter_nentries_1                              PASS
+D1_kernel_forward_standard_drop                          PASS
+D2_filter_drop_l2_real_frame                             PASS
+D2_filter_drop_ipv4_real_frame                           PASS
+D2_filter_counters_advance                               PASS
+D2_kernel_rule_still_1                                   PASS
+D3_kernel_in_eth2_installed                              PASS
+D3_wrong_port_forwards                                   FAIL
+D3_wrong_port_counter_zero                               PASS
+D4_filter_removed_kernel_empty                           PASS
+D4_forwarding_restored                                   FAIL
+D5_nat_kernel_nentries_1_target_snat                     PASS
+Traceback (most recent call last):
+  File "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board55_w5b/tools/b55_datapath.py", line 786, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board55_w5b/tools/b55_datapath.py", line 759, in main
+    row_ebt_nat(s)
+  File "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board55_w5b/tools/b55_datapath.py", line 464, in row_ebt_nat
+    bool(ip_out) and src_mac(ip_out[0]) == NAT_MAC,
+                     ^^^^^^^^^^^^^^^^^^
+  File "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board55_w5b/tools/b55_datapath.py", line 257, in src_mac
+    return b[6:12].hex()
+           ~^^^^^^
+KeyError: slice(6, 12, None)

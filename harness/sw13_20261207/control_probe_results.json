@@ -1,0 +1,252 @@
+{
+ "label": "control",
+ "counts": {
+  "empty": 20,
+  "table": 0,
+  "absent": 20
+ },
+ "control": "bad command name definitelynotamenu (line 1 column 28)",
+ "control_class": "bad_command",
+ "probes": {
+  "acl": {
+   "class": "empty",
+   "out": "",
+   "clean": "",
+   "cmd": "/interface ethernet switch acl print"
+  },
+  "acl/policer": {
+   "class": "empty",
+   "out": "",
+   "clean": "",
+   "cmd": "/interface ethernet switch acl/policer print"
+  },
+  "dscp-qos-map": {
+   "class": "empty",
+   "out": "",
+   "clean": "",
+   "cmd": "/interface ethernet switch dscp-qos-map print"
+  },
+  "dscp-to-dscp": {
+   "class": "empty",
+   "out": "",
+   "clean": "",
+   "cmd": "/interface ethernet switch dscp-to-dscp print"
+  },
+  "egress-vlan-tag": {
+   "class": "empty",
+   "out": "",
+   "clean": "",
+   "cmd": "/interface ethernet switch egress-vlan-tag print"
+  },
+  "egress-vlan-translation": {
+   "class": "empty",
+   "out": "",
+   "clean": "",
+   "cmd": "/interface ethernet switch egress-vlan-translation print"
+  },
+  "ingress-port-policer": {
+   "class": "empty",
+   "out": "",
+   "clean": "",
+   "cmd": "/interface ethernet switch ingress-port-policer print"
+  },
+  "ingress-vlan-translation": {
+   "class": "empty",
+   "out": "",
+   "clean": "",
+   "cmd": "/interface ethernet switch ingress-vlan-translation print"
+  },
+  "l3hw-settings": {
+   "class": "bad_command",
+   "out": "bad command name l3hw-settings (line 1 column 28)",
+   "clean": "bad command name l3hw-settings (line 1 column 28)",
+   "cmd": "/interface ethernet switch l3hw-settings print"
+  },
+  "l3hw-settings/advanced": {
+   "class": "syntax_error",
+   "out": "syntax error (line 1 column 41)",
+   "clean": "syntax error (line 1 column 41)",
+   "cmd": "/interface ethernet switch l3hw-settings/advanced print"
+  },
+  "l3hw-settings/advanced/monitor": {
+   "class": "syntax_error",
+   "out": "syntax error (line 1 column 41)",
+   "clean": "syntax error (line 1 column 41)",
+   "cmd": "/interface ethernet switch l3hw-settings/advanced/monitor print"
+  },
+  "l3hw-settings/monitor": {
+   "class": "syntax_error",
+   "out": "syntax error (line 1 column 41)",
+   "clean": "syntax error (line 1 column 41)",
+   "cmd": "/interface ethernet switch l3hw-settings/monitor print"
+  },
+  "mac-based-vlan": {
+   "class": "empty",
+   "out": "",
+   "clean": "",
+   "cmd": "/interface ethernet switch mac-based-vlan print"
+  },
+  "multicast-fdb": {
+   "class": "empty",
+   "out": "",
+   "clean": "",
+   "cmd": "/interface ethernet switch multicast-fdb print"
+  },
+  "one2one-vlan-switching": {
+   "class": "empty",
+   "out": "",
+   "clean": "",
+   "cmd": "/interface ethernet switch one2one-vlan-switching print"
+  },
+  "policer-qos-map": {
+   "class": "empty",
+   "out": "",
+   "clean": "",
+   "cmd": "/interface ethernet switch policer-qos-map print"
+  },
+  "port-leakage": {
+   "class": "empty",
+   "out": "",
+   "clean": "",
+   "cmd": "/interface ethernet switch port-leakage print"
+  },
+  "protocol-based-vlan": {
+   "class": "empty",
+   "out": "",
+   "clean": "",
+   "cmd": "/interface ethernet switch protocol-based-vlan print"
+  },
+  "qos": {
+   "class": "empty",
+   "out": "",
+   "clean": "",
+   "cmd": "/interface ethernet switch qos print"
+  },
+  "qos-group": {
+   "class": "empty",
+   "out": "",
+   "clean": "",
+   "cmd": "/interface ethernet switch qos-group print"
+  },
+  "qos/map": {
+   "class": "bad_command",
+   "out": "bad command name map (line 1 column 32)",
+   "clean": "bad command name map (line 1 column 32)",
+   "cmd": "/interface ethernet switch qos/map print"
+  },
+  "qos/map/ip": {
+   "class": "syntax_error",
+   "out": "syntax error (line 1 column 35)",
+   "clean": "syntax error (line 1 column 35)",
+   "cmd": "/interface ethernet switch qos/map/ip print"
+  },
+  "qos/map/vlan": {
+   "class": "syntax_error",
+   "out": "syntax error (line 1 column 35)",
+   "clean": "syntax error (line 1 column 35)",
+   "cmd": "/interface ethernet switch qos/map/vlan print"
+  },
+  "qos/monitor": {
+   "class": "bad_command",
+   "out": "bad command name monitor (line 1 column 32)",
+   "clean": "bad command name monitor (line 1 column 32)",
+   "cmd": "/interface ethernet switch qos/monitor print"
+  },
+  "qos/port": {
+   "class": "bad_command",
+   "out": "bad command name port (line 1 column 32)",
+   "clean": "bad command name port (line 1 column 32)",
+   "cmd": "/interface ethernet switch qos/port print"
+  },
+  "qos/port/reset-counters": {
+   "class": "syntax_error",
+   "out": "syntax error (line 1 column 36)",
+   "clean": "syntax error (line 1 column 36)",
+   "cmd": "/interface ethernet switch qos/port/reset-counters print"
+  },
+  "qos/priority-flow-control": {
+   "class": "bad_command",
+   "out": "bad command name priority-flow-control (line 1 column 32)",
+   "clean": "bad command name priority-flow-control (line 1 column 32)",
+   "cmd": "/interface ethernet switch qos/priority-flow-control print"
+  },
+  "qos/profile": {
+   "class": "bad_command",
+   "out": "bad command name profile (line 1 column 32)",
+   "clean": "bad command name profile (line 1 column 32)",
+   "cmd": "/interface ethernet switch qos/profile print"
+  },
+  "qos/reset-counters": {
+   "class": "bad_command",
+   "out": "bad command name reset-counters (line 1 column 32)",
+   "clean": "bad command name reset-counters (line 1 column 32)",
+   "cmd": "/interface ethernet switch qos/reset-counters print"
+  },
+  "qos/settings": {
+   "class": "bad_command",
+   "out": "bad command name settings (line 1 column 32)",
+   "clean": "bad command name settings (line 1 column 32)",
+   "cmd": "/interface ethernet switch qos/settings print"
+  },
+  "qos/tx-manager": {
+   "class": "bad_command",
+   "out": "bad command name tx-manager (line 1 column 32)",
+   "clean": "bad command name tx-manager (line 1 column 32)",
+   "cmd": "/interface ethernet switch qos/tx-manager print"
+  },
+  "qos/tx-manager/queue": {
+   "class": "syntax_error",
+   "out": "syntax error (line 1 column 42)",
+   "clean": "syntax error (line 1 column 42)",
+   "cmd": "/interface ethernet switch qos/tx-manager/queue print"
+  },
+  "reserved-fdb": {
+   "class": "empty",
+   "out": "",
+   "clean": "",
+   "cmd": "/interface ethernet switch reserved-fdb print"
+  },
+  "rule/reset-counters": {
+   "class": "bad_command",
+   "out": "bad command name reset-counters (line 1 column 33)",
+   "clean": "bad command name reset-counters (line 1 column 33)",
+   "cmd": "/interface ethernet switch rule/reset-counters print"
+  },
+  "rule/reset-counters-all": {
+   "class": "bad_command",
+   "out": "bad command name reset-counters-all (line 1 column 33)",
+   "clean": "bad command name reset-counters-all (line 1 column 33)",
+   "cmd": "/interface ethernet switch rule/reset-counters-all print"
+  },
+  "shaper": {
+   "class": "empty",
+   "out": "",
+   "clean": "",
+   "cmd": "/interface ethernet switch shaper print"
+  },
+  "stats": {
+   "class": "bad_command",
+   "out": "bad command name stats (line 1 column 28)",
+   "clean": "bad command name stats (line 1 column 28)",
+   "cmd": "/interface ethernet switch stats print"
+  },
+  "trunk": {
+   "class": "empty",
+   "out": "",
+   "clean": "",
+   "cmd": "/interface ethernet switch trunk print"
+  },
+  "unicast-fdb": {
+   "class": "empty",
+   "out": "",
+   "clean": "",
+   "cmd": "/interface ethernet switch unicast-fdb print"
+  },
+  "unicast-fdb/flush": {
+   "class": "bad_command_variant",
+   "out": "bad parameter print (line 1 column 51)",
+   "clean": "bad parameter print (line 1 column 51)",
+   "cmd": "/interface ethernet switch unicast-fdb/flush print"
+  }
+ }
+}

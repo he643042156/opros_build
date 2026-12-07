@@ -1,0 +1,8 @@
+export_post_vs_baseline_0_0                          PASS
+export_post_no_b55_residue                           PASS
+objects_empty_after_cleanup                          PASS
+write_sect_final_0_0                                 PASS
+tap0_removed_tun_unloaded                            PASS
+dmesg_final_0_crash                                  PASS
+serial_final_0_crash                                 PASS
+CLEANUP PASS (7/7)

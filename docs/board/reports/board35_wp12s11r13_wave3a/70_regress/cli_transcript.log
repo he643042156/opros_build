@@ -1,0 +1,158 @@
+<<< [9999B[9999BZ  [6n
+<<< 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  MMM      MMM       KKK                          TTTTTTTTTTT      KKK
+  MMMM    MMMM       KKK                          TTTTTTTTTTT      KKK
+  MMM MMMM MMM  III  KKK  KKK  RRRRRR     OOOOOO      TTT     III  KKK  KKK
+  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK
+  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK
+  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK
+
+  MikroTik RouterOS 7.26beta7 (c) 1999-2026       https://www.mikrotik.com/
+
+
+Press F1 for help
+
+<<< 
+
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface bridge add name=br-b53r protocol-mode=none comment=c53r
+>>> :put "###MK000001###"
+<<< /interface bridge add name=br-b53r protocol-mode=none comment[admin@ax3-lab] > /interface bridge add name=br-b53r protocol-mode=none commen><name=br-b53r protocol-mode=none comment=                                      <name=br-b53r protocol-mode=none comment=c53r<name=br-b53r protocol-mode=none comment=c53r
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000001###"[admin@ax3-lab] > :put "###MK000001###"
+
+<<< ###MK000001###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface bridge port add bridge=br-b53r interface=b53va comment=c53r
+>>> :put "###MK000002###"
+<<< /interface bridge port add bridge=br-b53r interface=b53va com[admin@ax3-lab] > /interface bridge port add bridge=br-b53r interface=b53va co>< add bridge=br-b53r interface=b53va comm                                      < add bridge=br-b53r interface=b53va comment=c53r< add bridge=br-b53r interface=b53va comment=c53r
+invalid value for argument interface:
+    input does not match any value of interface
+    input does not match any value of interface-list
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000002###"[admin@ax3-lab] > :put "###MK000002###"
+
+<<< ###MK000002###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface bridge port add bridge=br-b53r interface=b53vb comment=c53r
+>>> :put "###MK000003###"
+<<< /interface bridge port add bridge=br-b53r interface=b53vb com[admin@ax3-lab] > /interface bridge port add bridge=br-b53r interface=b53vb co>< add bridge=br-b53r interface=b53vb comm                                      < add bridge=br-b53r interface=b53vb comment=c53r< add bridge=br-b53r interface=b53vb comment=c53r
+invalid value for argument interface:
+    input does not match any value of interface
+    input does not match any value of interface-list
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000003###"[admin@ax3-lab] > :put "###MK000003###"
+
+<<< ###MK000003###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface bridge port print detail without-paging where bridge=br-b53r
+>>> :put "###MK000004###"
+<<< /interface bridge port print detail without-paging where brid[admin@ax3-lab] > /interface bridge port print detail without-paging where bri>< print detail without-paging where bridg                                      < print detail without-paging where bridge=br-b53r< print detail without-paging where bridge=br-b53r
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000004###"[admin@ax3-lab] > :put "###MK000004###"
+
+<<< ###MK000004###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface bridge host print detail without-paging where bridge=br-b53r
+>>> :put "###MK000005###"
+<<< /interface bridge host print detail without-paging where brid[admin@ax3-lab] > /interface bridge host print detail without-paging where bri>< print detail without-paging where bridg                                      < print detail without-paging where bridge=br-b53r< print detail without-paging where bridge=br-b53r
+Flags: D - DYNAMIC; L - LOCAL
+0 DL mac-address=2A:C2:9B:DB:F6:D6 interface=br-b53r bridge=br-b53r
+     on-interface=br-b53r
+ 
+1 DL mac-address=2A:C2:9B:DB:F6:D6 vid=1 interface=br-b53r bridge=br-b53r
+     on-interface=br-b53r
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000005###"[admin@ax3-lab] > :put "###MK000005###"
+
+<<< ###MK000005###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface mesh add name=b53m
+>>> :put "###MK000006###"
+<<< /interface mesh add name=b53m[admin@ax3-lab] > /interface mesh add name=b53m
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000006###"[admin@ax3-lab] > :put "###MK000006###"
+
+<<< ###MK000006###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface mesh port add interface=b53va mesh=b53m comment=c53r
+>>> :put "###MK000007###"
+<<< /interface mesh port add interface=b53va mesh=b53m comment=c5[admin@ax3-lab] > /interface mesh port add interface=b53va mesh=b53m comment=c><dd interface=b53va mesh=b53m comment=c53                                      <dd interface=b53va mesh=b53m comment=c53r<dd interface=b53va mesh=b53m comment=c53r
+input does not match any value of interface
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000007###"[admin@ax3-lab] > :put "###MK000007###"
+
+<<< ###MK000007###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface mesh port print detail without-paging
+>>> :put "###MK000008###"
+<<< /interface mesh port print detail without-paging[admin@ax3-lab] > /interface mesh port print detail without-paging
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000008###"[admin@ax3-lab] > :put "###MK000008###"
+
+<<< ###MK000008###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface mesh port remove [find where comment=c53r]
+>>> :put "###MK000009###"
+<<< /interface mesh port remove [find where comment=c53r][admin@ax3-lab] > /interface mesh port remove [find where comment=c53r]
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000009###"[admin@ax3-lab] > :put "###MK000009###"
+
+<<< ###MK000009###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface mesh remove [find name=b53m]
+>>> :put "###MK000010###"
+<<< /interface mesh remove [find name=b53m][admin@ax3-lab] > /interface mesh remove [find name=b53m]
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000010###"[admin@ax3-lab] > :put "###MK000010###"
+
+<<< ###MK000010###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface bridge print without-paging
+>>> :put "###MK000011###"
+<<< /interface bridge print without-paging[admin@ax3-lab] > /interface bridge print without-paging
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000011###"[admin@ax3-lab] > :put "###MK000011###"
+
+<<< ###MK000011###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface mesh print without-paging
+>>> :put "###MK000012###"
+<<< /interface mesh print without-paging[admin@ax3-lab] > /interface mesh print without-paging
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000012###"[admin@ax3-lab] > :put "###MK000012###"
+
+<<< ###MK000012###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 

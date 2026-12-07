@@ -1,0 +1,4 @@
+~ # ip: RTNETLINK answers: Not supported
+VETH_RC=2
+ip: can't find device 'b53va'
+VETH_END

@@ -27,21 +27,37 @@
 | `docs/campaign/ledger/results.jsonl` | 台账副本（1489 行，batch `WP12S11R13`） | `91044c815cd237feffa24babf591b29298bd33a572078f0842d901e0589635cc` |
 | 子模块 pin `opros_fwdfast` | f1cda932df07e69e41e3604a13c61bc725506947（ovpn 修复波次） | — |
 
+### 1.1 本次追加快照（Boot #53–#55 / wp12s11r14，2026-12-07）
+
+| 文件 | 变更 | sha256 / 说明 |
+|---|---|---|
+| `docs/board/reports/board35_wp12s11r13_wave3a/` | **新增** Boot #53/#54 Wave 3A 证据（SW-13 `.mem` 回退、mesh 0x89f1、ovpn V1/TCP、RA/IT-BR-01/回归） | report `02dcc55f…`、SHA256SUMS `54450eee…` |
+| `docs/board/reports/board36_wp12s11r14_wave5b/` | **新增** Boot #55 内核 #149 晋级真机回归证据（G1/sysctl/数据面 56/56/spot/ovpn/清理） | report `d3c4b6ff…`、SHA256SUMS `28a12c4e…` |
+| `docs/board/BOARD_BOOT_LEDGER.md` | 追加 Boot #53/#54/#55 条目（至 Boot #55） | 见 `SHA256SUMS` |
+| `docs/campaign/ledger/results.jsonl` | 台账副本刷新（1494 行，batch `WP12S11R14`） | `02b0e41021af9012338ffcce36ed287ed4c20bb7db92c80c54ee8fab75549c69` |
+| `docs/recovery/wp12s11r14_promotion/` | **新增** W4-B2/W5-A 晋级准备、封装、bootargs、模块清单、内核清单（6 文件） | 见 `SHA256SUMS` |
+| `docs/campaign/campaign/wp12s11r14_closures_20261207/` | **新增** RA-renew REA、三小项处置、SW-13 `.mem` 回退、R-08 镜像闭合（6 文件） | 见 `SHA256SUMS` |
+| `docs/exemptions/wp12s11r14_ovpn_v1tcp_exemptions.md` | **新增** ovpn V1/TCP 两条 S-1 豁免 APPLIED 记录 | `5857afd4…` |
+| `harness/sw13_20261207/`、`harness/mesh_89f1/` | **新增** SW-13 `.mem` 回退工具链与 mesh 0x89f1 套件（源文件/脚本/结果；二进制/cpio/`.mem` 不入库） | 见 `SHA256SUMS` |
+| 子模块 pin `opros_dev` / `opros_fwdfast` | 维持 `ab24ed6…` / `f1cda93…`；本波新提交待用户推送后再 re-pin（R-09） | — |
+
 ## 内容统计
 
 | 目录 | 文件数 |
 |---|---:|
 | `base/` | 2 |
 | `build/`（含 `build_modules.sh`、`fit/gen_its.py`） | 41 |
-| `docs/` | 2130 |
-| `harness/`（含 `gate/run_gate.sh`） | 33 |
+| `docs/` | 2534 |
+| `harness/`（含 `gate/run_gate.sh`） | 120 |
 | 顶层（README/MANIFEST/SPLIT/.gitignore/SHA256SUMS） | 5 |
-| **合计（tracked 内容 + SHA256SUMS，不含子模块工作树）** | **2212** |
+| **合计（tracked 内容 + SHA256SUMS，不含子模块工作树）** | **2703** |
 
 - 从单仓迁入的 tracked 内容：**1828** 文件。
 - 拆分支持新增：**3**（`SPLIT.md`、`build/fit/gen_its.py`、`harness/gate/run_gate.sh`）；
   `build/build_modules.sh` 由单仓 `modules/build_final.sh` 改造（同路径计数）。
-- 内容字节数（2211 个内容文件，不含 `.git` 与子模块工作树）：**32,077,538 B**。
+- wp12s11r14 新增 tracked 内容：**491** 文件（Boot #53/#54 证据 174 + Boot #55 证据 217 +
+  harness kit 87 + 晋级/闭合/豁免文档 13）。
+- 内容字节数（2702 个内容文件，不含 `.git` 与子模块工作树）：**35,496,083 B**。
 
 ## 校验
 
@@ -57,15 +73,34 @@
   仅引用 `$ROS_USER`/`$ROS_PASSWORD` 环境变量。PONWRT 子模块内的 `chap-secrets`
   等为上游内容，不在本仓 tracked 集。
 
-## 关键基线（#147）
+## 最近变更（2026-12-07 wp12s11r14 / 内核 #149 晋级）
+
+- **Boot #53/#54（Wave 3A）**：SW-13 `.mem` 回退板级 PASS（13 官方项/0 Music）、mesh 0x89f1
+  19/19 PASS、ovpn V1/TCP 5 行矩阵 PASS；RA-renew PARTIAL（转 REA 闭环）、IT-BR-01
+  NOT-CLOSED（lan3 排除）；事故与替换如实记录在 board35 报告。
+- **Boot #55（Wave 5-B）**：内核 **#149**（`Image.gz 5402b2ba…`、config `0e24335f…`）
+  晋级真机回归 **PASS**：G1 28/28、sysctl/D-B PASS、硬件数据面 **56/56**、spot 13/13、
+  ovpn 18/18、清理 7/7；`bridge2_netfilter` 首次上板；write-sect 0/0、板卡 OFF、锁 FREE。
+- **RA-renew 闭环**：`/certificate/scep-server/ra/renew` 根因为参数索引空间与执行查找空间
+  分属两个 store（REA）；SW-13 `.mem` 采用官方文件回退；R-08 Windows 镜像 39 目录/738 源文件
+  0-diff（DRIFT-FIXED）。
+- 台账：`results.jsonl` 1489 → **1494** 行（batch `WP12S11R10-MESH-SEQNUM`、
+  `WP12S11R13-OVPN-V1TCP`、`WP12S11R14-K149-PROMO`，append-only）。
+
+## 关键基线（#149 晋级 / #147 历史）
 
 | 项 | 值 |
 |---|---|
-| 内核 `Image.gz` | `1d9d8c86f71ce388c4511e8d8bf58f4e6eda9c73440a627c724d943cc1dc25a5` |
-| defconfig | `3751ad06a53c52f20f7953f4f01ff6eab583a14e091d52a9a4b6ff4e4e5a76d1` |
-| `Module.symvers` | `b2d2f7c81da1dc42e8ec57c07081a56504f136dcf1211a874a24f853e3b2754b` |
-| Boot #51 FIT | `e9b97f202b37f81b6f60ff51f229b8cdca4df3a24496280580cc1b2922115c18` |
-| Boot #51 initrd | `b6c836f26a597af49a601e7f4e38ef2b03178f33cb7fc7286297e40bc5ecc658` |
-| Boot #52 FIT | `014e441586ab74acea2433067f9f0327dc9be413b343897222f8cd25128431ed` |
-| Boot #52 initrd | `a1e80016912f03b0e9bb8a080f1d5bf80939a91935428e9589b02ecbf61a0921` |
-| `ovpn.ko`（修复） | `ea47284c0c77d74b0b71c4da5ac93868b5945a5505550b001db3286c5bbcde5f` / 511,376 B |
+| 内核 #149 `Image.gz` | `5402b2baef0a377be21e0d56fc92d52a3ca6ef359882dc9f3978b6ee91f651ea` / 17,088,104 B |
+| defconfig #149 | `0e24335f99e5b4e3c76962b1022ff535640b03cfb6aced24eb2f67d60090bc78` |
+| 补丁 0005 / 0006 | `2ac07b9b…` / `807ab4e3…`（opros_dev） |
+| Boot #55 FIT | `122e793caf3fee01f8c52a964defa2a6d8fbebf7a65781a3bf407eb1f972cfe4` / 116,846,255 B |
+| Boot #55 initrd | `9573d4e1…` / 99,732,056 B |
+| 内核 #147 `Image.gz`（历史） | `1d9d8c86f71ce388c4511e8d8bf58f4e6eda9c73440a627c724d943cc1dc25a5` / 17,089,243 B |
+| defconfig #147（历史） | `3751ad06a53c52f20f7953f4f01ff6eab583a14e091d52a9a4b6ff4e4e5a76d1` |
+| `Module.symvers`（未变） | `b2d2f7c81da1dc42e8ec57c07081a56504f136dcf1211a874a24f853e3b2754b` |
+| Boot #51 FIT（历史） | `e9b97f202b37f81b6f60ff51f229b8cdca4df3a24496280580cc1b2922115c18` |
+| Boot #51 initrd（历史） | `b6c836f26a597af49a601e7f4e38ef2b03178f33cb7fc7286297e40bc5ecc658` |
+| Boot #52 FIT（历史） | `014e441586ab74acea2433067f9f0327dc9be413b343897222f8cd25128431ed` |
+| Boot #52 initrd（历史） | `a1e80016912f03b0e9bb8a080f1d5bf80939a91935428e9589b02ecbf61a0921` |
+| `ovpn.ko` #147（历史） | `ea47284c0c77d74b0b71c4da5ac93868b5945a5505550b001db3286c5bbcde5f` / 511,376 B |

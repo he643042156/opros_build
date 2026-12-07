@@ -1,0 +1,15 @@
+{
+  "itb": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board53_wave3a/build/xg-md-fwdfast-p0-wp12s11r13-boot53.itb",
+  "size": 131488271,
+  "sha256": "7dad4eddf3b7950182e02d1c888a0afc26cc518b8cd819c163b65a5c7b0fac48",
+  "fit_base": "0x87000000",
+  "fit_end": "0x8ed65a0f",
+  "fdt_start": "0x8fc00000",
+  "margin_fit_end_to_fdt": 15312369,
+  "boot50_proven_end": "0x8f3a5d6f",
+  "within_boot50_proven": true,
+  "ramdisk_end": "0x96d13138",
+  "dram_top": "0xa0000000",
+  "overlaps": [],
+  "verdict": "PASS"
+}

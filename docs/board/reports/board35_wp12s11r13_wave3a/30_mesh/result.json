@@ -1,0 +1,92 @@
+{
+  "utc": "2026-12-07T02:57:11Z",
+  "checks": {
+    "external_lock_held": {
+      "ok": true,
+      "detail": "external holder"
+    },
+    "lan2_is_switch_port": {
+      "ok": true,
+      "detail": "Flags: R - RUNNING\n0  R name=\"lan2\" default-name=\"lan2\" mtu=1500 l2mtu=1500\n     mac-address=02:DD:57:D4:B6:A2 orig-mac-address=02:DD:57:D4:B6:A2\n     arp=enabled arp-timeout=auto arp-accept=no loop-protect=default\n     loop-protect-status=off loop-protect-send-interval=5s\n     loop-protect-disable-time=5m auto-negotiation=yes advertise=\"\"\n     tx-flow-control=off rx-flow-control=off switch=switch"
+    },
+    "probe_insmod_ok": {
+      "ok": true,
+      "detail": "~ # INSMOD_RC=0\n[  709.792037] M89F1 enter tag=port dev=eth2 cmd=0x89f1 ifr=0xffffffc084393d90 arg2=0x7fe5a31e00\n[  709.800632] M89F1 ret tag=port dev=eth2 cmd=0x89f1 rc=0 (0x0)\n[  709.835307] M89F1 enter tag=master dev=switch0 cmd=0x89f1 ifr=0xffffffc082e7bd90 arg2=0x89f1\n[  709.843794] M89F1 ret tag=master dev=switch0 cmd=0x89f1 rc=0 (0x0)\n[  710.073245] M89F1 probe exit hits=8 rets=8\n[  782.553"
+    },
+    "probe_ready_ports_master": {
+      "ok": true,
+      "detail": "~ # INSMOD_RC=0\n[  709.792037] M89F1 enter tag=port dev=eth2 cmd=0x89f1 ifr=0xffffffc084393d90 arg2=0x7fe5a31e00\n[  709.800632] M89F1 ret tag=port dev=eth2 cmd=0x89f1 rc=0 (0x0)\n[  709.835307] M89F1 enter tag=master dev=switch0 cmd=0x89f1 ifr=0xffffffc082e7bd90 arg2=0x89f1\n[  709.843794] M89F1 ret tag=master dev=switch0 cmd=0x89f1 rc=0 (0x0)\n[  710.073245] M89F1 probe exit hits=8 rets=8\n[  782.553528] M89F1 probe tag=port sym=switch_port_siocdevprivate cmd_arg=3 addr=ffffffc07a8bba60\n[  782.562567] M89F1 probe tag=master sym=switch_ioctl cmd_arg=2 addr=ffffffc07a8ba6b0\n[  782.570237] M89F1 pro"
+    },
+    "mesh_port_add_ok": {
+      "ok": true,
+      "detail": "0  interface=lan2 mesh=m89f1a path-cost=10 hello-interval=10s port-type=auto\n   active-port-type=ethernet-bridge"
+    },
+    "mesh_active_port_type": {
+      "ok": true,
+      "detail": "0  interface=lan2 mesh=m89f1a path-cost=10 hello-interval=10s port-type=auto\n   active-port-type=ethernet-bridge"
+    },
+    "tool_ptr_switch_port_rc0": {
+      "ok": true,
+      "detail": "eth2"
+    },
+    "tool_ptr_master_rc0": {
+      "ok": true,
+      "detail": "switch0"
+    },
+    "tool_switch_index_consistent_port_master": {
+      "ok": true,
+      "detail": "{'port': 0, 'master': 0}"
+    },
+    "tool_switch_index_vs_cli_naming": {
+      "ok": true,
+      "detail": "{'cli': 'switch1', 'kernel_out0': 0, 'interpretation': 'kernel 0-based index; CLI 1-based display'}"
+    },
+    "tool_negative_control_95": {
+      "ok": true,
+      "detail": "eth1"
+    },
+    "tool_inline_einval_22": {
+      "ok": true,
+      "detail": "['M89F1TOOL mode=inline ifname=eth2 value=0 rc=-1 errno=22 abi=32 ifreq_size=32', 'M89F1TOOL mode=inline ifname=eth2 value=1 rc=-1 errno=22 abi=32 ifreq_size=32']"
+    },
+    "tool_aarch64_ptr_ok": {
+      "ok": true,
+      "detail": "['M89F1TOOL mode=ptr ifname=eth2 rc=0 errno=0 out0=0 out1=0 abi=64 ifreq_size=40', 'M89F1TOOL mode=ptr ifname=switch0 rc=0 errno=0 out0=0 out1=0 abi=64 ifreq_size=40']"
+    },
+    "kprobe_cmd_0x89f1_seen": {
+      "ok": true,
+      "detail": "{'cmd_0x89f1': 32, 'rc0': 12, 'rc22': 4}"
+    },
+    "kprobe_both_rc_classes": {
+      "ok": true,
+      "detail": "{'cmd_0x89f1': 32, 'rc0': 12, 'rc22': 4}"
+    },
+    "daemon_0x89f1_observability_recorded": {
+      "ok": true,
+      "detail": "observed"
+    },
+    "cleanup_no_mesh": {
+      "ok": true,
+      "detail": ""
+    },
+    "probe_rmmod_ok": {
+      "ok": true,
+      "detail": "~ # RMMOD_RC=0\n[  710.073245] M89F1 probe exit hits=8 rets=8\n[  784.923246] M89F1 probe exit hits=8 rets=8\nRM_END"
+    },
+    "zero_crash_after_mesh": {
+      "ok": true,
+      "detail": "~ # 0\nMCR_END"
+    }
+  },
+  "batch": "BOOT53-W3A",
+  "switch_name": "switch1",
+  "port_netdev": "eth2",
+  "master_netdev": "switch0",
+  "switch_index_tool": 0,
+  "kprobe": {
+    "cmd_0x89f1": 32,
+    "rc0": 12,
+    "rc22": 4
+  },
+  "daemon_0x89f1_observed": true
+}

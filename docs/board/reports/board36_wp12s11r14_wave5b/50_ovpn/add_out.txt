@@ -1,0 +1,10 @@
+< add name=b55ug connect-to=192.168.50.114 port=1194 protocol=udp mode=ip user>
+<14 port=1194 protocol=udp mode=ip user=b                                      
+<14 port=1194 protocol=udp mode=ip user=b55 password=b55test auth=sha256 cipher
+<14 port=1194 protocol=udp mode=ip user=b55 password=b55test auth=sha256 ciphe>
+<b55 password=b55test auth=sha256 cipher=                                      
+<b55 password=b55test auth=sha256 cipher=aes256-gcm verify-server-certificate=n
+<b55 password=b55test auth=sha256 cipher=aes256-gcm verify-server-certificate=>
+<=aes256-gcm verify-server-certificate=no                                      
+<=aes256-gcm verify-server-certificate=no certificate=client.crt_0
+<=aes256-gcm verify-server-certificate=no certificate=client.crt_0

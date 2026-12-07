@@ -1,0 +1,6 @@
+{
+  "add": "",
+  "port_add": "",
+  "port_print": "0  interface=lan2 mesh=m89f1a path-cost=10 hello-interval=10s port-type=auto\n   active-port-type=ethernet-bridge",
+  "mesh_print": "Flags: R - RUNNING\n0 R ;;; same mac-address as lan2\n    name=\"m89f1a\" mtu=1500 arp=enabled arp-timeout=auto\n    mac-address=02:DD:57:D4:B6:A2 auto-mac=yes admin-mac=00:00:00:00:00:00\n    mesh-portal=no hwmp-default-hoplimit=32 hwmp-preq-waiting-time=4s\n    hwmp-preq-retries=2 hwmp-preq-destination-only=yes\n    hwmp-preq-reply-and-forward=yes hwmp-prep-lifetime=5m\n    hwmp-rann-interval=10s hwmp-rann-propagation-delay=0.5\n    hwmp-rann-lifetime=22s reoptimize-paths=no"
+}

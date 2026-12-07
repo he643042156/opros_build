@@ -1,0 +1,2 @@
+BANNER b'sh: '
+RAW b"can't access tty; job control turned off\n~ # __M89B__\nLinux ax3-lab 6.18.60 #147 SMP Sat Dec  5 23:41:18 CST 2026 aarch64 GNU/Linux\n__M89E__\n~ # "

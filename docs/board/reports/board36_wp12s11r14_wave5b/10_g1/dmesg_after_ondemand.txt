@@ -1,0 +1,256 @@
+~ # [    0.000000] Booting Linux on physical CPU 0x0000000000 [0x410fd034]
+[    0.000000] Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST 2026
+[    0.000000] KASLR disabled due to lack of seed
+[    0.000000] Machine model: Nokia XG-040G-MD (UBI)
+[    0.000000] printk: debug: ignoring loglevel setting.
+[    0.000000] OF: reserved mem: Reserved memory: failed to reserve memory for node 'npu-binary@84000000': base 0x0000000084000000, size 10 MiB
+[    0.000000] OF: reserved mem: 0x0000000080000000..0x00000000801fffff (2048 KiB) nomap non-reusable atf@80000000
+[    0.000000] OF: reserved mem: 0x0000000084000000..0x00000000849fffff (10240 KiB) nomap non-reusable npu-binary@84000000
+[    0.000000] OF: reserved mem: 0x0000000087000000..0x0000000088ffffff (32768 KiB) nomap non-reusable qdma0-buf@87000000
+[    0.000000] OF: reserved mem: 0x0000000089000000..0x0000000089ffffff (16384 KiB) nomap non-reusable qdma1-buf@89000000
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000080000000-0x000000009fffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000080000000-0x00000000801fffff]
+[    0.000000]   node   0: [mem 0x0000000080200000-0x0000000086ffffff]
+[    0.000000]   node   0: [mem 0x0000000087000000-0x0000000089ffffff]
+[    0.000000]   node   0: [mem 0x000000008a000000-0x000000009fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000080000000-0x000000009fffffff]
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] psci: SMC Calling Convention v1.2
+[    0.000000] percpu: Embedded 58 pages/cpu s76952 r131072 d29544 u237568
+[    0.000000] pcpu-alloc: s76952 r131072 d29544 u237568 alloc=58*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: detected: GICv3 CPU interface
+[    0.000000] CPU features: kernel page table isolation disabled by kernel configuration
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: console=ttyS0,115200 ignore_loglevel rdinit=/init mtdram.total_size=8192 mtdparts=mtdram0:64k(boot),64k(p1),-(p2) ros.elf=/nova/bin/loader ros.keepinit=1 ros.bg=/nova/bin/sstore,/nova/bin/mode,/nova/bin/crossfig ros.boardname=xg-040g-md ros.nicup=1 ros.novirtiotest=1 ros.ueventinject=1 ros.netif=eth4 ros.cpuhide=1 ros.norename=1 ros.dbgsh=2222 ros.ip=192.168.50.136 ros.netmask=255.255.255.0 ros.gw=192.168.50.1 ros.insmoddelay=1 ros.insmod=/packet_hook.ko,/phy_helper.ko,/switch.ko,/bridge2.ko,/bridge2_netfilter.ko,/nf_tables.ko,/xt_physdev.ko,/xt_misc.ko,/ebtables.ko,/ebtable_filter.ko,/ebtable_nat.ko,/air_en8811h.ko,/en7581_fp.ko,/portinfo.ko,/ipip.ko ros.insmodlate=/sit.ko,/ip6_tunnel.ko,/ip6_gre.ko,/sch_htb.ko,/cls_linear.ko,/cls_fw.ko,/imq.ko sysrq_always_enabled=1 ros.netlater=10 panic=0 panic_on_warn=0 ubi.fm_autoconvert=1 ubi.fm_autoconvert=1
+[    0.000000] sysrq: sysrq always enabled.
+[    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.000000] Dentry cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted to 0MB
+[    0.000000] software IO TLB: area num 4.
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size roundup to 1MB
+[    0.000000] software IO TLB: mapped [mem 0x000000009f418000-0x000000009f518000] (1MB)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 131072
+[    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[    0.000000] RCU Tasks Trace: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] GICv3: GIC: Using split EOI/Deactivate mode
+[    0.000000] GICv3: 256 SPIs implemented
+[    0.000000] GICv3: 0 Extended SPIs implemented
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv3: GICv3 features: 16 PPIs
+[    0.000000] GICv3: GICD_CTLR.DS=0, SCR_EL3.FIQ=0
+[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x0000000009080000
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.000000] arch_timer: cp15 timer running at 25.00MHz (phys).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x5c40939b5, max_idle_ns: 440795202646 ns
+[    0.000000] sched_clock: 56 bits at 25MHz, resolution 40ns, wraps every 4398046511100ns
+[    0.000154] Calibrating delay loop (skipped), value calculated using timer frequency.. 50.00 BogoMIPS (lpj=250000)
+[    0.000163] pid_max: default: 32768 minimum: 301
+[    0.002977] Mount-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
+[    0.002986] Mountpoint-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
+[    0.009704] rcu: Hierarchical SRCU implementation.
+[    0.009712] rcu: 	Max phase no-delay instances is 1000.
+[    0.009948] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.010434] smp: Bringing up secondary CPUs ...
+[    0.010866] Detected VIPT I-cache on CPU1
+[    0.010958] GICv3: CPU1: found redistributor 1 region 0:0x00000000090a0000
+[    0.010991] CPU1: Booted secondary processor 0x0000000001 [0x410fd034]
+[    0.011485] Detected VIPT I-cache on CPU2
+[    0.011559] GICv3: CPU2: found redistributor 2 region 0:0x00000000090c0000
+[    0.011577] CPU2: Booted secondary processor 0x0000000002 [0x410fd034]
+[    0.012035] Detected VIPT I-cache on CPU3
+[    0.012105] GICv3: CPU3: found redistributor 3 region 0:0x00000000090e0000
+[    0.012121] CPU3: Booted secondary processor 0x0000000003 [0x410fd034]
+[    0.012180] smp: Brought up 1 node, 4 CPUs
+[    0.012186] SMP: Total of 4 processors activated.
+[    0.012188] CPU: All CPU(s) started at EL2
+[    0.012191] CPU features: detected: 32-bit EL0 Support
+[    0.012194] CPU features: detected: CRC32 instructions
+[    0.012224] alternatives: applying system-wide alternatives
+[    0.012384] CPU features: emulated: Privileged Access Never (PAN) using TTBR0_EL1 switching
+[    0.012961] Memory: 318948K/524288K available (10048K kernel code, 1346K rwdata, 2932K rodata, 26432K init, 322K bss, 201960K reserved, 0K cma-reserved)
+[    0.013622] devtmpfs: initialized
+[    0.017843] posixtimers hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.017973] futex hash table entries: 1024 (65536 bytes on 1 NUMA nodes, total 64 KiB, linear).
+[    0.018042] 22448 pages in range for non-PLT usage
+[    0.018045] 513968 pages in range for PLT usage
+[    0.019387] pinctrl core: initialized pinctrl subsystem
+[    0.020657] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.021191] DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
+[    0.021218] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.021252] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.021512] thermal_sys: Registered thermal governor 'step_wise'
+[    0.021731] ASID allocator initialised with 65536 entries
+[    0.021787] Serial: AMBA PL011 UART driver
+[    0.024130] /soc/interrupt-controller@9000000: Fixed dependency cycle(s) with /soc/interrupt-controller@9000000
+[    0.053345] clocksource: Switched to clocksource arch_sys_counter
+[    0.114305] NET: Registered PF_INET protocol family
+[    0.114434] IP idents hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.116133] tcp_listen_portaddr_hash hash table entries: 256 (order: 0, 4096 bytes, linear)
+[    0.116148] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.116163] TCP established hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.116196] TCP bind hash table entries: 4096 (order: 5, 131072 bytes, linear)
+[    0.116345] TCP: Hash tables configured (established 4096 bind 4096)
+[    0.116573] MPTCP token hash table entries: 512 (order: 2, 12288 bytes, linear)
+[    0.116691] UDP hash table entries: 256 (order: 2, 16384 bytes, linear)
+[    0.116716] UDP-Lite hash table entries: 256 (order: 2, 16384 bytes, linear)
+[    0.117096] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.117125] PCI: CLS 0 bytes, default 64
+[    0.134559] workingset: timestamp_bits=46 max_order=17 bucket_order=0
+[    0.141780] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.141795] jffs2: version 2.2 (NAND) (SUMMARY) (LZMA) (RTIME) (CMODE_PRIORITY) (c) 2001-2006 Red Hat, Inc.
+[    0.206023] Serial: 8250/16550 driver, 5 ports, IRQ sharing enabled
+[    0.208666] printk: legacy console [ttyS0] disabled
+[    0.209283] 1fbf0000.serial: ttyS0 at MMIO 0x1fbf0000 (irq = 15, base_baud = 115200) is a 16550
+[    0.209329] printk: legacy console [ttyS0] enabled
+[    0.219716] Unpacking initramfs...
+[    0.234770] random: crng init done
+[    0.526040] Freeing initrd memory: 97392K
+[    1.069846] spi-nand spi0.0: SkyHigh SPI NAND was found.
+[    1.075192] spi-nand spi0.0: 256 MiB, block size: 128 KiB, page size: 2048, OOB size: 128
+[    1.083501] 3 fixed-partitions partitions found on MTD device spi0.0
+[    1.090042] Creating 3 MTD partitions on "spi0.0":
+[    1.094836] 0x000000000000-0x000010000000 : "all_flash"
+[    1.662180] 0x000000000000-0x000000020000 : "bl2"
+[    1.667381] 0x000000020000-0x000010000000 : "ubi"
+[    1.672969] ubi0: default fastmap pool size: 100
+[    1.677604] ubi0: default fastmap WL pool size: 50
+[    1.682388] ubi0: attaching mtd3
+[    1.895789] ubi0: fixable bit-flip detected at PEB 257
+[    2.124666] ubi0 error: scan_peb: bad image sequence number 1755713388 in PEB 741, expected 1854686369
+[    2.133985] Erase counter header dump:
+[    2.137727] 	magic          0x55424923
+[    2.141468] 	version        1
+[    2.144434] 	ec             1
+[    2.147397] 	vid_hdr_offset 2048
+[    2.150618] 	data_offset    4096
+[    2.153843] 	image_seq      1755713388
+[    2.157588] 	hdr_crc        0x6a64864b
+[    2.161329] erase counter header hexdump:
+[    2.165340] 00000000: 55 42 49 23 01 00 00 00 00 00 00 00 00 00 00 01 00 00 08 00 00 00 10 00 68 a6 0f 6c 00 00 00 00  UBI#....................h..l....
+[    2.178905] 00000020: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 6a 64 86 4b  ............................jd.K
+[    2.192570] ubi0 error: ubi_attach_mtd_dev: failed to attach mtd3, error -22
+[    2.203087] i2c_dev: i2c /dev entries driver
+[    2.208004] i2c-mt7621 1fbf8000.i2c0: clock 100 kHz
+[    2.226554] cpufreq: cpufreq_policy_online: ->get() failed
+[    2.232117] cpufreq: cpufreq_policy_online: ->get() failed
+[    2.237702] cpufreq: cpufreq_policy_online: ->get() failed
+[    2.243242] cpufreq: cpufreq_policy_online: ->get() failed
+[    2.248776] cpufreq-dt cpufreq-dt: failed register driver: -19
+[    2.255630] SMCCC: SOC_ID: ARCH_SOC_ID not implemented, skipping ....
+[    2.262765] xt_time: kernel timezone is -0000
+[    2.267259] gre: GRE over IPv4 demultiplexer driver
+[    2.272139] ip_gre: GRE over IPv4 tunneling driver
+[    2.277843] Initializing XFRM netlink socket
+[    2.282135] IPsec XFRM device driver
+[    2.285837] NET: Registered PF_INET6 protocol family
+[    2.291684] Segment Routing with IPv6
+[    2.295396] In-situ OAM (IOAM) with IPv6
+[    2.299434] NET: Registered PF_PACKET protocol family
+[    2.304558] NET: Registered PF_KEY protocol family
+[    2.309614] 8021q: 802.1Q VLAN Support v1.8
+[    2.328496] clk: Disabling unused clocks
+[    2.334459] PM: genpd: Disabling unused power domains
+[    2.355681] Freeing unused kernel memory: 26432K
+[    2.360471] Run /init as init process
+[    2.364160]   with arguments:
+[    2.367119]     /init
+[    2.369385]   with environment:
+[    2.372518]     HOME=/
+[    2.374878]     TERM=linux
+[    2.495288] /dev/vda: Can't lookup blockdev
+[    2.499678] /dev/vda: Can't lookup blockdev
+[    2.529372] roscompat: flash license seed loaded
+[    2.561039] roscompat: logring at 60:0..255
+[    2.565278] roscompat: NETLINK_NFLOG stub registered
+[    2.570505] roscompat: openflow/mpls fp counters + arpn/proc ready; shared fp_* owned by packet_hook/bridge
+[    2.580274] roscompat: soft watchdog not registered (-16)
+[    2.585691] roscompat: flash(10:248) jiffies(10:61) logring(60:0..255) rb/ticker/fastpath/watchdog/nflog ready
+[    2.598537] packet_hook: loading out-of-tree module taints kernel.
+[    2.606467] packet_hook: tunnel fast path loaded
+[    2.611184] packet_hook: IPv4 FastTrack engine initialised
+[    2.616791] packet_hook: IPv6 FastTrack engine initialised
+[    2.623780] packet_hook: fast path framework loaded
+[    2.631632] sizeof(struct phy):784
+[    2.637372] switch: RouterOS NETLINK 31 control plane up
+[    2.652524] Bridge firewalling registered
+[    2.672656] en7581_fp 1fb50000.ethernet: DT: switch /soc/switch@1fb58000 data {51,39}, GDM1=1 GDM4=1, 4 MDIO PHY(s), qdma0-buf=1 qdma1-buf=1
+[    2.779380] en7581_fp 1fb50000.ethernet: GSW id: CREV[0x7ffc]=0x75300000 (name 0x7530) CREV[0x781c]=0xdeadbeef (name 0xdead) -> MT7530
+[    2.793427] en7581_fp 1fb50000.ethernet: GSW MT7530 static setup applied (DSA common + ffsw halves)
+[    2.804149] en7581_fp 1fb50000.ethernet: dp ready: eth0=eth0 eth1=eth1 master=switch0
+[    2.813544] en7581_fp 1fb50000.ethernet: GSW MT7530 static setup applied (DSA common + ffsw halves)
+[    2.822816] switch0: max_tx_buffers_per_port=681, tx_buffer_count=2048, cpu_port_count=1, stat_count=1, port_count=3, max_tx_buffers_per_pack=1, num_tx_queues:4
+[    2.837720] en7581_fp 1fb50000.ethernet: eth5 ready: GDM2 PON netdev MAC 02:dd:57:d4:b6:f7, carrier off, no QDMA1/data path
+[    7.515073] Airoha EN8811H en7581-gsw:0f: MD32 firmware version: 25062302
+[    7.529781] en7581_fp 1fb50000.ethernet: GSW MDIO bus registered, EN8811H at 15
+[    7.537160] en7581_fp 1fb50000.ethernet: GDM4 phylink created (2500base-x, PCS yes)
+[    7.544941] en7581_fp 1fb50000.ethernet: MDIO 10: id 03a2:94c1
+[    7.550897] en7581_fp 1fb50000.ethernet: MDIO 11: id 03a2:94c1
+[    7.556856] en7581_fp 1fb50000.ethernet: MDIO 12: id 03a2:94c1
+[    7.562806] en7581_fp 1fb50000.ethernet: MDIO 15: id 03a2:a411 (GDM4)
+[    7.569337] en7581_fp 1fb50000.ethernet: GSW MT7530 static setup applied (DSA common + ffsw halves)
+[    7.578386] en7581_fp 1fb50000.ethernet: GSW id: CREV[0x7ffc]=0x75300000 (name 0x7530) CREV[0x781c]=0xdeadbeef (name 0xdead) -> MT7530
+[    7.590534] en7581_fp: LAG ready (group 0 pair 3+4, notifier up)
+[    7.596567] en7581_fp 1fb50000.ethernet: en7581_fp ready: switch0 id=51 variant=39 ports=3 CPU port GSW6 -> GDM1
+[    7.606931] en7581_fp: loaded (switch_type id 51)
+[    7.612833] portinfo: loading (flags=0x1 extra=0x0 ifname='eth5' pon_scan=0)
+[    7.619943] portinfo: hooked eth5 flags=0x1 extra=0x0 magic=0xafaf4554
+[    7.626479] portinfo: 1 port(s) hooked
+[    7.631124] ipip: IPv4 and MPLS over IPv4 tunneling driver
+[    7.645946] mtdblock: MTD device 'bl2' is NAND, please consider using UBI block devices instead.
+[    8.638970] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    8.649199] ip6_gre: GRE over IPv6 tunneling driver
+[    8.667058] imq: 24 devices imq0..imq23, hooks=on, self-retained
+[   12.379513] skb_bin: max frame length 2112
+[   12.385332] en7581_fp 1fb50000.ethernet: QDMA0 started: 32 RX rings, 4 TX rings, RX slot capacity 1664 B
+[   12.395267] eth4: phy reg access: 61120ns
+[   12.399273] eth4: phy already enabled
+[   13.895160] en7581_fp 1fb50000.ethernet eth1: PHY [en7581-gsw:0f] driver [Airoha EN8811H] (irq=POLL)
+[   13.904565] en7581_fp 1fb50000.ethernet eth1: configuring for phy/2500base-x link mode
+[   14.456771] eth2: phy already enabled
+[   14.461273] eth3: phy already enabled
+[   14.724986] eth4: phy link up (1000/full)
+[   15.819351] roscompat: flash unknown ioctl 0x4631
+[   15.824299] roscompat: flash unknown ioctl 0x4639
+[   15.869111] en7581_fp: first SIOCDEVPRIVATE cmd=0x89f1 on switch0
+[   15.881251] portinfo: get_drvinfo #1 dev=eth5 cmd=3 driver='en7581_fp' -> flags=0x1
+[   15.889120] portinfo: get_drvinfo #2 dev=eth5 cmd=3 driver='en7581_fp' -> flags=0x1
+[   15.897452] portinfo: get_drvinfo #3 dev=eth5 cmd=3 driver='en7581_fp' -> flags=0x1
+[   16.009561] en7581_fp 1fb50000.ethernet eth1: Caught tx_queue_len zero misconfig
+[   16.017249] eth2: Caught tx_queue_len zero misconfig
+[   16.022415] eth3: Caught tx_queue_len zero misconfig
+[   16.027600] eth4: Caught tx_queue_len zero misconfig
+[   16.032730] en7581_fp 1fb50000.ethernet eth0: Caught tx_queue_len zero misconfig
+[   16.040296] en7581_fp 1fb50000.ethernet eth5: Caught tx_queue_len zero misconfig
+[   16.290840] roscompat: flash unknown ioctl 0x4624
+[   17.473808] eth2: phy link up (1000/full)
+[   17.604512] en7581_fp 1fb50000.ethernet eth1: Link is Up - 1Gbps/Full - flow control rx/tx
+[   17.763509] platform fitblk: deferred probe pending: (reason unknown)
+[   32.483354] usb-5v: disabling
+[  161.246925] roscompat: flash unknown ioctl 0x4631
+[  163.693650] ppp_generic: Unknown symbol slhc_toss (err -2)
+[  163.699182] ppp_generic: Unknown symbol slhc_compress (err -2)
+[  163.705095] ppp_generic: Unknown symbol slhc_free (err -2)
+[  163.710663] ppp_generic: Unknown symbol slhc_uncompress (err -2)
+[  163.716686] ppp_generic: Unknown symbol slhc_remember (err -2)
+[  163.722528] ppp_generic: Unknown symbol slhc_init (err -2)
+[  163.868186] MACsec IEEE 802.1AE
+[  297.835151] roscompat: flash unknown ioctl 0x4631
+[  300.167252] PPP generic driver version 2.4.2
+[  381.338689] roscompat: flash unknown ioctl 0x4631

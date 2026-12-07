@@ -1,0 +1,4 @@
+~ # RMMOD_RC=0
+[  710.073245] M89F1 probe exit hits=8 rets=8
+[  784.923246] M89F1 probe exit hits=8 rets=8
+RM_END

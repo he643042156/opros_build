@@ -1,0 +1,6 @@
+Columns: CHAIN, ACTION, BYTES, PACKETS
+# CHAIN    ACTION  BYTES  PACKETS
+;;; b55-c4
+0 forward  drop       60        1
+;;; b55-xo
+1 forward  drop        0        0

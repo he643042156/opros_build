@@ -1,0 +1,11 @@
+PING 192.168.98.2 (192.168.98.2) 56(84) bytes of data.
+64 bytes from 192.168.98.2: icmp_seq=1 ttl=64 time=20.8 ms
+64 bytes from 192.168.98.2: icmp_seq=2 ttl=64 time=18.7 ms
+64 bytes from 192.168.98.2: icmp_seq=3 ttl=64 time=16.9 ms
+64 bytes from 192.168.98.2: icmp_seq=4 ttl=64 time=15.8 ms
+64 bytes from 192.168.98.2: icmp_seq=5 ttl=64 time=14.6 ms
+
+--- 192.168.98.2 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4006ms
+rtt min/avg/max/mdev = 14.617/17.372/20.782/2.171 ms
+PEER_PING_END

@@ -1,0 +1,22 @@
+~ # IPv4 table=filter entries=5 size=784 hooks valid=0xe in=0 fwd=152 out=456
+  [0] off=0 in='' out='' pcnt=16 bcnt=1459 target= verdict=0
+  [1] off=152 in='' out='' pcnt=0 bcnt=0 target= verdict=0
+  [2] off=304 in='' out='' pcnt=0 bcnt=0 target= verdict=0
+  [3] off=456 in='' out='' pcnt=16 bcnt=2649 target= verdict=0
+  [4] off=608 in='' out='' pcnt=0 bcnt=0 target=ERROR 
+IPv6 table=filter entries=4 size=856 hooks valid=0xe in=0 fwd=208 out=416
+  [0] off=0 in='' out='' pcnt=35 bcnt=6728 target= verdict=0
+  [1] off=208 in='' out='' pcnt=0 bcnt=0 target= verdict=0
+  [2] off=416 in='' out='' pcnt=32 bcnt=6368 target= verdict=0
+  [3] off=624 in='' out='' pcnt=0 bcnt=0 target=ERROR 
+ebtables table=filter nentries=0 entries_size=144 num_counters=0 valid_hooks=0xe
+ebtables GET_ENTRIES: Invalid argument
+---
+ebt table=filter nentries=0 entries_size=144 valid_hooks=0xe num_counters=0
+  chain 'INPUT' policy=-1 nentries=0 counter_offset=0
+  chain 'FORWARD' policy=-1 nentries=0 counter_offset=0
+  chain 'OUTPUT' policy=-1 nentries=0 counter_offset=0
+ebt table=nat nentries=0 entries_size=144 valid_hooks=0x19 num_counters=0
+  chain 'PREROUTING' policy=-1 nentries=0 counter_offset=0
+  chain 'OUTPUT' policy=-1 nentries=0 counter_offset=0
+  chain 'POSTROUTING' policy=-1 nentries=0 counter_offset=0

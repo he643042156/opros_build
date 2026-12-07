@@ -1,0 +1,188 @@
+<<< [9999B[9999BZ  [6n
+<<< 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  MMM      MMM       KKK                          TTTTTTTTTTT      KKK
+  MMMM    MMMM       KKK                          TTTTTTTTTTT      KKK
+  MMM MMMM MMM  III  KKK  KKK  RRRRRR     OOOOOO      TTT     III  KKK  KKK
+  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK
+  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK
+  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK
+
+  MikroTik RouterOS 7.26beta7 (c) 1999-2026       https://www.mikrotik.com/
+
+
+Press F1 for help
+
+<<< 
+
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /certificate add name=c53ra-ca common-name=c53ra-ca days=1
+>>> :put "###MK000001###"
+<<< /certificate add name=c53ra-ca common-name=c53ra-ca days=1[admin@ax3-lab] > /certificate add name=c53ra-ca common-name=c53ra-ca days=1
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000001###"[admin@ax3-lab] > :put "###MK000001###"
+
+<<< ###MK000001###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /certificate add name=c53tpl common-name=c53tpl days=1
+>>> :put "###MK000002###"
+<<< /certificate add name=c53tpl common-name=c53tpl days=1[admin@ax3-lab] > /certificate add name=c53tpl common-name=c53tpl days=1
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000002###"[admin@ax3-lab] > :put "###MK000002###"
+
+<<< ###MK000002###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /certificate scep-server add ca-cert=c53ra-ca path=/scep/c53 days-valid=1 request-lifetime=1h
+>>> :put "###MK000003###"
+<<< /certificate scep-server add ca-cert=c53ra-ca path=/scep/c53 [admin@ax3-lab] > /certificate scep-server add ca-cert=c53ra-ca path=/scep/c53><er add ca-cert=c53ra-ca path=/scep/c53 d                                      <er add ca-cert=c53ra-ca path=/scep/c53 days-valid=1 request-lifetime=1h<er add ca-cert=c53ra-ca path=/scep/c53 days-valid=1 request-lifetime=1h
+input does not match any value of ca-cert
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000003###"[admin@ax3-lab] > :put "###MK000003###"
+
+<<< ###MK000003###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /certificate scep-server print detail without-paging
+>>> :put "###MK000004###"
+<<< /certificate scep-server print detail without-paging[admin@ax3-lab] > /certificate scep-server print detail without-paging
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000004###"[admin@ax3-lab] > :put "###MK000004###"
+
+<<< ###MK000004###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /certificate scep-server ra add name=c53ra server-url=http://192.168.50.114:18085/scep/c53 template=c53tpl
+>>> :put "###MK000005###"
+<<< /certificate scep-server ra add name=c53ra server-url=http://[admin@ax3-lab] > /certificate scep-server ra add name=c53ra server-url=http:/><er ra add name=c53ra server-url=http://1                                      <er ra add name=c53ra server-url=http://192.168.50.114:18085/scep/c53 template=<er ra add name=c53ra server-url=http://192.168.50.114:18085/scep/c53 template><192.168.50.114:18085/scep/c53 template=c                                      <192.168.50.114:18085/scep/c53 template=c53tpl<192.168.50.114:18085/scep/c53 template=c53tpl
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000005###"[admin@ax3-lab] > :put "###MK000005###"
+
+<<< ###MK000005###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /certificate scep-server ra print detail without-paging
+>>> :put "###MK000006###"
+<<< /certificate scep-server ra print detail without-paging[admin@ax3-lab] > /certificate scep-server ra print detail without-paging
+0  name="c53ra" server-url="http://192.168.50.114:18085/scep/c53"
+   template=c53tpl ca-identity="DummyCAIdentity" fingerprint-algorithm=sha256
+   req-fingerprint="" ca-fingerprint=""
+   status="requesting-ca-capabilities-failed" ra-path=""
+   ra-transaction-lifetime=1h on-smart-card=no
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000006###"[admin@ax3-lab] > :put "###MK000006###"
+
+<<< ###MK000006###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /certificate scep-server ra renew numbers=0
+>>> :put "###MK000007###"
+<<< /certificate scep-server ra renew numbers=0[admin@ax3-lab] > /certificate scep-server ra renew numbers=0
+no such item (4)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000007###"[admin@ax3-lab] > :put "###MK000007###"
+
+<<< ###MK000007###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /certificate scep-server ra print detail without-paging
+>>> :put "###MK000008###"
+<<< /certificate scep-server ra print detail without-paging[admin@ax3-lab] > /certificate scep-server ra print detail without-paging
+0  name="c53ra" server-url="http://192.168.50.114:18085/scep/c53"
+   template=c53tpl ca-identity="DummyCAIdentity" fingerprint-algorithm=sha256
+   req-fingerprint="" ca-fingerprint=""
+   status="requesting-ca-capabilities-failed" ra-path=""
+   ra-transaction-lifetime=1h on-smart-card=no
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000008###"[admin@ax3-lab] > :put "###MK000008###"
+
+<<< ###MK000008###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /certificate scep-server requests print detail without-paging
+>>> :put "###MK000009###"
+<<< /certificate scep-server requests print detail without-paging[admin@ax3-lab] > /certificate scep-server requests print detail without-paging
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000009###"[admin@ax3-lab] > :put "###MK000009###"
+
+<<< ###MK000009###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /certificate scep-server ra renew numbers=99
+>>> :put "###MK000010###"
+<<< /certificate scep-server ra renew numbers=99[admin@ax3-lab] > /certificate scep-server ra renew numbers=99
+no such item
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000010###"[admin@ax3-lab] > :put "###MK000010###"
+
+<<< ###MK000010###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /log print without-paging where topics~"cert"
+>>> :put "###MK000011###"
+<<< /log print without-paging where topics~"cert"[admin@ax3-lab] > /log print without-paging where topics~"cert"
+ 2026-11-18 12:28:56 certificate,error scep client failure: requesting-ca-capabil
+ities-failed
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000011###"[admin@ax3-lab] > :put "###MK000011###"
+
+<<< ###MK000011###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /certificate scep-server ra remove [find where name=c53ra]
+>>> :put "###MK000012###"
+<<< /certificate scep-server ra remove [find where name=c53ra][admin@ax3-lab] > /certificate scep-server ra remove [find where name=c53ra]
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000012###"[admin@ax3-lab] > :put "###MK000012###"
+
+<<< ###MK000012###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /certificate scep-server remove [find]
+>>> :put "###MK000013###"
+<<< /certificate scep-server remove [find][admin@ax3-lab] > /certificate scep-server remove [find]
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000013###"[admin@ax3-lab] > :put "###MK000013###"
+
+<<< ###MK000013###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /certificate remove [find where name=c53ra-ca]
+>>> :put "###MK000014###"
+<<< /certificate remove [find where name=c53ra-ca][admin@ax3-lab] > /certificate remove [find where name=c53ra-ca]
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000014###"[admin@ax3-lab] > :put "###MK000014###"
+###MK000014###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /certificate remove [find where name=c53tpl]
+>>> :put "###MK000015###"
+<<< /certificate remove [find where name=c53tpl][admin@ax3-lab] > /certificate remove [find where name=c53tpl]
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000015###"[admin@ax3-lab] > :put "###MK000015###"
+
+<<< ###MK000015###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 

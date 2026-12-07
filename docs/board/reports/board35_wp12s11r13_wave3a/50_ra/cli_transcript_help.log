@@ -1,0 +1,72 @@
+<<< [9999B[9999BZ  [6n
+<<< 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  MMM      MMM       KKK                          TTTTTTTTTTT      KKK
+  MMMM    MMMM       KKK                          TTTTTTTTTTT      KKK
+  MMM MMMM MMM  III  KKK  KKK  RRRRRR     OOOOOO      TTT     III  KKK  KKK
+  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK
+  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK
+  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK
+
+  MikroTik RouterOS 7.26beta7 (c) 1999-2026       https://www.mikrotik.com/
+
+
+
+<<< Press F1 for help
+
+<<< 
+
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /certificate scep-server ra add ?
+>>> :put "###MK000001###"
+<<< /certificate scep-server ra add ?[admin@ax3-lab] > /certificate scep-server ra add ?
+expected end of command (line 1 column 33)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000001###"[admin@ax3-lab] > :put "###MK000001###"
+
+<<< ###MK000001###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /certificate scep-server add ?
+>>> :put "###MK000002###"
+<<< /certificate scep-server add ?[admin@ax3-lab] > /certificate scep-server add ?
+expected end of command (line 1 column 30)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000002###"[admin@ax3-lab] > :put "###MK000002###"
+
+<<< ###MK000002###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /certificate scep-server ra print without-paging
+>>> :put "###MK000003###"
+<<< /certificate scep-server ra print without-paging[admin@ax3-lab] > /certificate scep-server ra print without-paging
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000003###"[admin@ax3-lab] > :put "###MK000003###"
+
+<<< ###MK000003###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 

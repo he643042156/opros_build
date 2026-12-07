@@ -1,0 +1,62 @@
+Warning: Permanently added '[127.0.0.1]:19884' (RSA) to the list of known hosts.
+Z  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  MMM      MMM       KKK                          TTTTTTTTTTT      KKK
+  MMMM    MMMM       KKK                          TTTTTTTTTTT      KKK
+  MMM MMMM MMM  III  KKK  KKK  RRRRRR     OOOOOO      TTT     III  KKK  KKK
+  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK
+  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK
+  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK
+
+  MikroTik RouterOS 7.26beta7 (c) 1999-2026       https://www.mikrotik.com/
+
+
+Press F1 for help
+
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > [admin@ax3-lab] > 
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > [admin@ax3-lab] > 
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > [admin@ax3-lab] > 
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B0__"[admin@ax3-lab] > :put "__B0__"
+__B0__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch[admin@ax3-lab] > /interface ethernet switch/                                  [admin@ax3-lab] > /interface ethernet switch/acl                          policer
+-qos-map         vlan             
+dscp-qos-map                 port                    edit             
+dscp-to-dscp                 port-isolation          export           
+egress-vlan-tag              port-leakage            find             
+egress-vlan-translation      protocol-based-vlan     print            
+host                         qos-group               reset            
+ingress-port-policer         reserved-fdb            reset-counters   
+ingress-vlan-translation     rule                    set              
+mac-based-vlan               shaper                  unset            
+multicast-fdb                trunk                   
+one2one-vlan-switching       unicast-fdb             
+[admin@ax3-lab] > /interface ethernet switch/                                  [admin@ax3-lab] > /interface ethernet switch/[admin@ax3-lab] > /interface ethernet switch/
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E0__"[admin@ax3-lab] > :put "__E0__"
+__E0__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__ZZ__"[admin@ax3-lab] > :put "__ZZ__"
+__ZZ__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 

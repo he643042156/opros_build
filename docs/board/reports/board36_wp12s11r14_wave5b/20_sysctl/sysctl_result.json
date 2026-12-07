@@ -1,0 +1,73 @@
+{
+ "checks": {
+  "six_files_present": {
+   "ok": true,
+   "detail": "['bridge-nf-call-arptables', 'bridge-nf-call-ip6tables', 'bridge-nf-call-iptables', 'bridge-nf-filter-pppoe-tagged', 'bridge-nf-filter-vlan-tagged', 'bridge-nf-pass-vlan-input-dev']"
+  },
+  "visible_contract_1_0_0_0_0_0": {
+   "ok": false,
+   "detail": "{\"bridge-nf-call-arptables\": 1, \"bridge-nf-call-ip6tables\": 0, \"bridge-nf-filter-vlan-tagged\": 0, \"bridge-nf-filter-pppoe-tagged\": 0, \"bridge-nf-pass-vlan-input-dev\": 0, \"bridge-nf-call-iptables\": 1}"
+  },
+  "files_mode_0644": {
+   "ok": true,
+   "detail": "~ # -rw-r--r--    1 root     root             0 Nov 18 12:26 bridge-nf-call-arptables\n-rw-r--r--    1 root     root             0 Nov 18 12:20 bridge-nf-call-ip6tables\n-rw-r--r--    1 root     root             0 Nov 18 12:26 bridge-nf-call-iptables\n-rw-r--r--    1 root     root             0 Nov 18 12:20 bridge-nf-filter-pppoe-tagged\n-rw-r--r--    1 root     root             0 Nov 18 12:20 bridge-nf-filter-vlan-tagged\n-rw-r--r--    1 root     root             0 Nov 18 12:26 bridge-nf-pass-vlan-input-dev"
+  },
+  "bridge2_netfilter_rmmod_gone": {
+   "ok": true,
+   "detail": "~ # RM=0\nls: /proc/sys/net/bridge: No such file or directory"
+  },
+  "bridge2_netfilter_reinsmod_registered": {
+   "ok": true,
+   "detail": "~ # IN=0\n[  593.891064] br0: port 3(tap0) entered forwarding state\n[  598.747652] br0: port 3(tap0) entered disabled state\n[  763.728826] admin_enable br_netfilter\n[ 1089.842860] Bridge firewalling registered\n6"
+  },
+  "db_intrinsic_defaults_1_1_1_0_0_0": {
+   "ok": true,
+   "detail": "{\"bridge-nf-call-arptables\": 1, \"bridge-nf-call-ip6tables\": 1, \"bridge-nf-filter-vlan-tagged\": 0, \"bridge-nf-filter-pppoe-tagged\": 0, \"bridge-nf-pass-vlan-input-dev\": 0, \"bridge-nf-call-iptables\": 1}"
+  },
+  "db_lazy_read_trigger_enable": {
+   "ok": true,
+   "detail": "admin_enable 1 -> 2"
+  },
+  "db_write0_admin_disable": {
+   "ok": true,
+   "detail": "~ # W0=0\n0"
+  },
+  "db_write1_admin_enable": {
+   "ok": true,
+   "detail": "~ # W1=0\n1"
+  },
+  "sysfs_nf_call_iptables_present": {
+   "ok": true,
+   "detail": "~ # ageing_time\nbridge_id\ndefault_pvid\nflush\nforward_delay\ngc_timer\ngroup_addr\ngroup_fwd_mask\nhash_elasticity\nhash_max\nhello_time\nhello_timer\nmax_age\nmulticast_igmp_version\nmulticast_last_member_count\nmulticast_last_member_interval\nmulticast_membership_interval\nmulticast_mld_version\nmulticast_querie"
+  },
+  "sysfs_1junk_rejected": {
+   "ok": true,
+   "detail": "~ # ageing_time\nbridge_id\ndefault_pvid\nflush\nforward_delay\ngc_timer\ngroup_addr\ngroup_fwd_mask\nhash_elasticity\nhash_max\nhello_time\nhello_timer\nmax_age\nmulticast_igmp_version\nmulticast_last_member_count\nmulticast_last_member_interval\nmulticast_membership_interval\nmulticast_mld_version\nmulticast_querier\nmulticast_querier_interval\nmulticast_query_interval\nmulticast_query_response_interval\nmulticast_query_use_ifaddr\nmulticast_router\nmulticast_snooping\nmulticast_startup_query_count\nmulticast_startup_query_interval\nmulticast_stats_enabled\nnf_call_arptables\nnf_call_ip6tables\nnf_call_iptables\nno_linklocal_learn\npriority\nroot_id\nroot_path_cost\nroot_port\nstp_state\ntcn_timer\ntopology_change\ntopology_change_detected\ntopology_change_timer\nvlan_filtering\nvlan_protocol\nvlan_stats_enabled\nvlan_stats_per_port\n---\n1\nJRC=1\n1\nZRC=0\n0\nORC=0\n1"
+  },
+  "sysfs_0_1_writable": {
+   "ok": true,
+   "detail": "~ # ageing_time\nbridge_id\ndefault_pvid\nflush\nforward_delay\ngc_timer\ngroup_addr\ngroup_fwd_mask\nhash_elasticity\nhash_max\nhello_time\nhello_timer\nmax_age\nmulticast_igmp_version\nmulticast_last_member_count\nmulticast_last_member_interval\nmulticast_membership_interval\nmulticast_mld_version\nmulticast_querier\nmulticast_querier_interval\nmulticast_query_interval\nmulticast_query_response_interval\nmulticast_query_use_ifaddr\nmulticast_router\nmulticast_snooping\nmulticast_startup_query_count\nmulticast_startup_query_interval\nmulticast_stats_enabled\nnf_call_arptables\nnf_call_ip6tables\nnf_call_iptables\nno_linklocal_learn\npriority\nroot_id\nroot_path_cost\nroot_port\nstp_state\ntcn_timer\ntopology_change\ntopology_change_detected\ntopology_change_timer\nvlan_filtering\nvlan_protocol\nvlan_stats_enabled\nvlan_stats_per_port\n---\n1\nJRC=1\n1\nZRC=0\n0\nORC=0\n1"
+  }
+ },
+ "raw": {},
+ "utc": "2026-12-07T07:38:07Z",
+ "visible_values": {
+  "bridge-nf-call-arptables": 1,
+  "bridge-nf-call-ip6tables": 0,
+  "bridge-nf-filter-vlan-tagged": 0,
+  "bridge-nf-filter-pppoe-tagged": 0,
+  "bridge-nf-pass-vlan-input-dev": 0,
+  "bridge-nf-call-iptables": 1
+ },
+ "intrinsic_values": {
+  "bridge-nf-call-arptables": 1,
+  "bridge-nf-call-ip6tables": 1,
+  "bridge-nf-filter-vlan-tagged": 0,
+  "bridge-nf-filter-pppoe-tagged": 0,
+  "bridge-nf-pass-vlan-input-dev": 0,
+  "bridge-nf-call-iptables": 1
+ },
+ "admin_enable_before_read": 1,
+ "admin_enable_after_read": 2,
+ "ok": false
+}

@@ -1,0 +1,51 @@
+# kernel149 (Wave 2-D1) module + artifact manifest
+# generated 2026-12-07; all modules built against scratch kernel #149
+# columns: sha256 size path
+
+## external modules (canonical source snapshot)
+10d7909bd17cda1fcb313991a52434121c80fc67341ef7b96e1f8aa86d184fd7 1309512 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/modsrc/packet_hook/packet_hook.ko
+0a2ba9f9ca834a7282ad030a89c15ffb679fc2c23e54f918fcd8789e5cce4a21 744856 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/modsrc/phy_helper/phy_helper.ko
+eb1b254aabbe280f2038ec618b2f78c1faacd682a1da6af2d0fc0c9c3c63be2d 549736 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/modsrc/switch_work_c6/switch.ko
+a1234cfa1ce1325398bca9f8e26b03863e293d165a2167a7eaf89a27cde70753 3282264 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/modsrc/bridge2/bridge2.ko
+5718d9c4432f1ab9d2e3738d346962ea751f24326173ec2b5592de0d95a52091 1360416 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/modsrc/en7581_fp_work_lag/en7581_fp.ko
+d19049e7d84176912608fad9d9fb7ca5b76f56681e6de15aee1419e01c5646ff 147168 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/modsrc/xt_misc/xt_misc.ko
+36a69be9c70e4fc69c1fad305870589290834735724fbb36846398097b93b2e1 132688 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/modsrc/cls_linear/cls_linear.ko
+1c089aba74e93b971966364a6d9ebb55196ec8d307c18da34000820e4aa1bba8 117696 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/modsrc/cls_fw/cls_fw.ko
+033a58c3d7b473f98373b46b9f50dd1b8daac68cd470099f258800e95d7a3b60 104304 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/modsrc/imq/imq.ko
+10eb30b5501b28f4aa3dcc56909b4f141bfbef83b45235f128f58ebc0f49d80c 321248 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/modsrc/mesh/mesh.ko
+32b82f5f3e714bf08ec73218a8c00b0aa056609767b9d66f8c54abad24cecd9e 511840 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/modsrc/ovpn/ovpn.ko
+ed8b6625526a6894d33ea654ef0260ca6c918a76ddf4d2262a01e79390ed4e4f 101968 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/modbuild/portinfo/portinfo-board/portinfo_eth5.ko
+
+## in-tree =m modules from the #149 build
+40d6485cf9ab3770391307e538d9865bb9147731cdf87f0793aceb7526145ca7 110720 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/build149/drivers/net/phy/air_en8811h.ko
+3467c6a54b6e47557ce1463aeab05a259871787cd6ef1939425ac86ea20cc0bf 119296 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/build149/net/ipv4/ipip.ko
+c251425e1f92cf5aa112447dc9075186984c48dfdadfd4a3184ac4248bb12a3c 268096 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/build149/net/ipv6/sit.ko
+ab4590b78b2de6598412b43c12f5fdcc8539ba140287b7666172ee13394a1814 360600 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/build149/net/ipv6/ip6_tunnel.ko
+09f3de3c78b16131c8e876b2dd389ee01d2903792eadb7dbbe0c78301d5457eb 312504 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/build149/net/ipv6/ip6_gre.ko
+90b9bd423fd28dca8e81750227ceee4f9b94a1de72472c13bc49ed69ba313f78 244120 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/build149/net/sched/sch_htb.ko
+dac722de03f66112e4feee7ba7d3930fd00319541a105bbde1a27d7cc80ea822 455920 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/build149/drivers/net/macsec.ko
+912134929a6c73fed4e577dca6b76e984c8896b30109a61d193c7ccc78195bf1 558360 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/build149/drivers/net/ppp/ppp_generic.ko
+f063fdd3609403f8dfec722fce2abb61cd216f173ba89b0c858a5689cb27d950 1282456 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/build149/drivers/net/bonding/bonding.ko
+8f7d2815dea695201f2120999a2076924882dbe3993a6fc7c2959b58929e0564 563488 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/build149/drivers/net/tun.ko
+ca0ae9f88773e99d072ecea037aa8a2906c67cc0b9f59740dfa146d1d8f02573 52128 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/build149/net/netfilter/xt_physdev.ko
+
+## ebtables trio (in-tree sources, command-line config overrides)
+332834e5cddbca9022fdee34c7bba35d7ecb40b160a25bf4ee1d38adaf1afa2a 327352 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/linux-6.18.60-149-src/net/bridge/netfilter/ebtables.ko
+719b5f83c6a00ecb1e0d377f3ed6e456ac4072f431c0aab7de6494e09296be35 47768 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/linux-6.18.60-149-src/net/bridge/netfilter/ebtable_filter.ko
+1da822e66f03513ec00472e9c07e4b0a8f8d504d62652fd4f2ae8b0c480d3f5d 47664 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/linux-6.18.60-149-src/net/bridge/netfilter/ebtable_nat.ko
+
+## kernel / build artifacts
+5402b2baef0a377be21e0d56fc92d52a3ca6ef359882dc9f3978b6ee91f651ea 17088104 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/build149/arch/arm64/boot/Image.gz
+86f50f847b249020e0c4f90ff3ee27f463531ccb90bca92f963059f3946748e8 41879560 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/build149/arch/arm64/boot/Image
+b2d2f7c81da1dc42e8ec57c07081a56504f136dcf1211a874a24f853e3b2754b 565219 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/build149/Module.symvers
+0e24335f99e5b4e3c76962b1022ff535640b03cfb6aced24eb2f67d60090bc78 134188 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/build149/.config
+
+## qemu local artifacts
+06f4bb05373c780f4fc5911d486d73f5cc5f8c79ff326cdeb6a454221153fe8d 111606068 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/qemu/initrd-k149.cpio
+6647d467aa1d2d728567c2cb0624c77bb35be338df28883d3030971e30ff19bf 1091 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/qemu/fit/xg-md-k149-qemu-local.its
+c5873520bcac5d8f9aa13a5397629a43a7157632a78e39347ddf3afac754da59 128703675 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/qemu/fit/xg-md-k149-qemu-local.itb
+a8fe594cd0f05fb3f9b40f8ad403dc49408a8b6424a8197f1af94912d68bca18 4111 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/qemu/k149_run.sh
+e8e7acd9c054de91841a6ebf18770d7f87f4c3d11c2368e33057e5b2db865dc0 296752 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/qemu/k149bridge
+8a6abcd5757e96ab78daac50cc1578c0a69378154cecef73f83be68790b1e533 41748 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/qemu/console.log
+18a9fcaad1a9514d34ce344084b04348c7af3315aef596e9cccf611fda27dea0 1650 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/qemu/smoke_dbgsh.log
+36b393303cbcaf4a10146b9bd0ddf295fafd6961b37c5dedc1a35e66f5ff7862 324 /home/free/xg-040g-md/fwdfast_rea/work/kernel149/qemu/smoke_bridge_test.log

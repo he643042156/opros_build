@@ -1,0 +1,3 @@
+{
+ "TAB:/interface ethernet switch": "   reset              unset   \nport               vlan     find       reset-counters     \nport-isolation     edit     print      set                "
+}

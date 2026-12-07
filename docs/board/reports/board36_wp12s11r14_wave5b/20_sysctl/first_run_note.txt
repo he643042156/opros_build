@@ -1,0 +1,11 @@
+[Boot #55 sysctl first-run evidence note — 2026-12-07]
+The FIRST sysctl run (started 15:26 CST, before any harness writes) captured the
+post-boot official-userspace visible contract and PASSED:
+  bridge-nf-call-arptables=1, bridge-nf-call-iptables=0, bridge-nf-call-ip6tables=0,
+  bridge-nf-filter-vlan-tagged=0, bridge-nf-filter-pppoe-tagged=0,
+  bridge-nf-pass-vlan-input-dev=0.
+The same run then reloaded bridge2_netfilter for the D-B intrinsic row and left
+call-iptables=1; the rerun therefore records call-iptables=1 in its first read
+(visible_contract FAIL in the rerun JSON is a harness-ordering artifact, not a
+platform finding). The rerun still proves intrinsic defaults 1/1/1/0/0/0, the
+read-trigger, and both write transitions on hardware.

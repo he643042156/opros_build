@@ -1,0 +1,55 @@
+{
+  "base": {
+    "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/mesh_89f1/qemu/initrd-bootq-m89f1-k147.cpio",
+    "size": 114372584,
+    "sha256": "9d0f3dceed7e3808d2b2b136ac804c1a772aff9678fec9892cbd0e86803ec001"
+  },
+  "output": {
+    "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board53_wave3a/build/initrd-boot53-k147-mesh-ovpnw2c.cpio",
+    "size": 114372920,
+    "sha256": "4ac4d9c9886ebfeb9591b2a8d7116ed1e4dff00bd493a837959c15124bde7700"
+  },
+  "new_ko": {
+    "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/ovpn/ovpn.ko",
+    "size": 511544,
+    "sha256": "c7f06dab5919f807a593888a4bb995298ea6bf74b7ecac87521dfe631f2a3b0b"
+  },
+  "replaced": [
+    {
+      "name": "lib/modules/6.18.60/misc/ovpn.ko",
+      "old_sha256": "ea47284c0c77d74b0b71c4da5ac93868b5945a5505550b001db3286c5bbcde5f",
+      "old_size": 511376,
+      "new_sha256": "c7f06dab5919f807a593888a4bb995298ea6bf74b7ecac87521dfe631f2a3b0b",
+      "new_size": 511544
+    },
+    {
+      "name": "ros/lib/modules/6.18.60/misc/ovpn.ko",
+      "old_sha256": "ea47284c0c77d74b0b71c4da5ac93868b5945a5505550b001db3286c5bbcde5f",
+      "old_size": 511376,
+      "new_sha256": "c7f06dab5919f807a593888a4bb995298ea6bf74b7ecac87521dfe631f2a3b0b",
+      "new_size": 511544
+    }
+  ],
+  "mem_members": [
+    {
+      "name": "ros/nova/lib/console/1073741824.mem",
+      "sha256": "77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2"
+    }
+  ],
+  "init_sha256": "a61e2478c6b48bb354b24723f0bb065161e6437ba7da453c04f70261e53eef20",
+  "mesh_tail_members": {
+    "ros/m89f1": "235107b1314aef11a83c39fb54f0a2e942b34bb5eea03d98b8f1e7e28b018bd3",
+    "ros/m89f1.aarch64": "a52e35cec08fbb1373b7850a103f10d5489519e6630da73796db1c41c865a2fe",
+    "ros/m89f1_probe.ko": "b982b92d235488dc9af143ece2fed465ff20f0dc612500dd5ca8bf6de2e9b741",
+    "ros/m89f1_qemu.ko": "373b9c82d5d53fb4fdca8bba6ae216d7388da8b58980e5a408768ee04ba8afda",
+    "ros/kprobe_tracefs_m89f1.sh": "78a36a675c10009e2bc762f03a51edf1e759f2280b64bbbaa3c7c63b61095cf9"
+  },
+  "assertions": {
+    "base_sha_ok": true,
+    "only_two_ovpn_changed": true,
+    "tail_raw_identical": true,
+    "mem_sha_77810ccc": true,
+    "init_sha_a61e2478": true,
+    "mesh_tail_hashes_ok": true
+  }
+}

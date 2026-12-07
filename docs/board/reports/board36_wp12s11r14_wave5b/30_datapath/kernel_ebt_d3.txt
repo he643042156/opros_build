@@ -1,0 +1,6 @@
+~ # ebt table=filter nentries=1 entries_size=304 valid_hooks=0xe num_counters=0
+  chain 'input' policy=-1 nentries=0 counter_offset=0
+  chain 'forward' policy=-1 nentries=1 counter_offset=0
+    [0] bitmask=0x3 ethproto=0x0000 in='eth2' out='' woff=112 toff=112 noff=160 target='standard' tsize=8 verdict=-2
+  chain 'output' policy=-1 nentries=0 counter_offset=1
+ebt nat GET_INFO: No such file or directory

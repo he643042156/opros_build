@@ -1,0 +1,7 @@
+-rwxr-xr-x    1 root     root       4215796 Jan  1 00:00 /ros/m89f1
+-rwxr-xr-x    1 root     root        284464 Jan  1 00:00 /ros/m89f1.aarch64
+-rw-r--r--    1 root     root         59624 Jan  1 00:00 /ros/m89f1_probe.ko
+-rw-r--r--    1 root     root         59136 Jan  1 00:00 /ros/m89f1_qemu.ko
+-rw-rw-r--    1 root     root       1308744 Jan  1 00:00 /ros/packet_hook.ko
+-rw-rw-r--    1 root     root        744336 Jan  1 00:00 /ros/phy_helper.ko
+-rw-rw-r--    1 root     root        549336 Jan  1 00:00 /ros/switch.ko

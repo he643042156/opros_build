@@ -1,0 +1,9 @@
+== kill supervisor host pid 343713
+KRC=0
+== remove macvlan device
+Device eth1 removed from xgser
+== container net after
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0@if15        UP             fe80::216:3eff:fe2d:35eb/64 
+== procs after
+NO_SUPERVISOR

@@ -1,0 +1,6 @@
+~ # IN=0
+[  593.891064] br0: port 3(tap0) entered forwarding state
+[  598.747652] br0: port 3(tap0) entered disabled state
+[  763.728826] admin_enable br_netfilter
+[ 1089.842860] Bridge firewalling registered
+6

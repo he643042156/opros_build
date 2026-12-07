@@ -1,0 +1,10 @@
+~ # INSMOD_RC=0
+[  709.792037] M89F1 enter tag=port dev=eth2 cmd=0x89f1 ifr=0xffffffc084393d90 arg2=0x7fe5a31e00
+[  709.800632] M89F1 ret tag=port dev=eth2 cmd=0x89f1 rc=0 (0x0)
+[  709.835307] M89F1 enter tag=master dev=switch0 cmd=0x89f1 ifr=0xffffffc082e7bd90 arg2=0x89f1
+[  709.843794] M89F1 ret tag=master dev=switch0 cmd=0x89f1 rc=0 (0x0)
+[  710.073245] M89F1 probe exit hits=8 rets=8
+[  782.553528] M89F1 probe tag=port sym=switch_port_siocdevprivate cmd_arg=3 addr=ffffffc07a8bba60
+[  782.562567] M89F1 probe tag=master sym=switch_ioctl cmd_arg=2 addr=ffffffc07a8ba6b0
+[  782.570237] M89F1 probe ready port=1 master=1
+INS_END

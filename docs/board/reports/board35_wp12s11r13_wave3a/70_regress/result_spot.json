@@ -1,0 +1,31 @@
+{
+  "utc": "2026-12-07T03:20:47Z",
+  "checks": {
+    "external_lock_held": {
+      "ok": true,
+      "detail": "external holder"
+    },
+    "bridge_port_lan2_present": {
+      "ok": true,
+      "detail": "Flags: H - HW-OFFLOAD\n0 H ;;; c53g\n    interface=lan2 bridge=br-b53g priority=0x80 edge=auto point-to-point=auto\n    learn=auto horizon=none hw=yes auto-isolate=no restricted-role=no\n    restricted-tcn=no pvid=1 frame-types=admit-all ingress-filtering=yes\n    unknown-unicast-flood=yes unknown-multic"
+    },
+    "bridge_host_config_present": {
+      "ok": true,
+      "detail": "Flags: D - DYNAMIC\n0   ;;; c53g\n    mac-address=02:DD:57:38:C6:02 interface=lan2 bridge=br-b53g\n    on-interface=lan2\n \n1 D mac-address=02:DD:57:38:C6:02 vid=1 interface=lan2 bridge=br-b53g\n    on-interface=lan2"
+    },
+    "bridge_atu_static_add": {
+      "ok": true,
+      "detail": "['02:dd:57:38:c6:02    1 0x04 255 1']"
+    },
+    "bridge_atu_gone_remove": {
+      "ok": true,
+      "detail": "[]"
+    },
+    "mesh_port_control_plane": {
+      "ok": false,
+      "detail": ""
+    }
+  },
+  "batch": "BOOT54-W3A",
+  "mesh_data_plane": "E: lan3 NO-CARRIER (user directive: ignore lan3); kernel veth unsupported (RTNETLINK Not supported); no substitute L2 pair"
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "ifname": "eth2",
+    "mode": "ptr",
+    "val": null,
+    "raw": "~ # M89F1TOOL mode=ptr ifname=eth2 rc=0 errno=0 out0=0 out1=0 abi=64 ifreq_size=40\nTOOL_RC=0",
+    "err": null,
+    "line": "M89F1TOOL mode=ptr ifname=eth2 rc=0 errno=0 out0=0 out1=0 abi=64 ifreq_size=40"
+  },
+  {
+    "ifname": "switch0",
+    "mode": "ptr",
+    "val": null,
+    "raw": "~ # M89F1TOOL mode=ptr ifname=switch0 rc=0 errno=0 out0=0 out1=0 abi=64 ifreq_size=40\nTOOL_RC=0",
+    "err": null,
+    "line": "M89F1TOOL mode=ptr ifname=switch0 rc=0 errno=0 out0=0 out1=0 abi=64 ifreq_size=40"
+  }
+]

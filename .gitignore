@@ -37,3 +37,13 @@ __pycache__/
 # Boot #52 board evidence logs are tracked
 !docs/board/reports/board34_wp12c52/*.log
 !docs/board/reports/board34_wp12c52/**/*.log
+
+# Boot #53/#54 and Boot #55 board evidence logs are tracked
+!docs/board/reports/board35_wp12s11r13_wave3a/*.log
+!docs/board/reports/board35_wp12s11r13_wave3a/**/*.log
+!docs/board/reports/board36_wp12s11r14_wave5b/*.log
+!docs/board/reports/board36_wp12s11r14_wave5b/**/*.log
+
+# wp12s11r14 harness kit logs are tracked
+!harness/sw13_20261207/*.log
+!harness/mesh_89f1/**/*.log

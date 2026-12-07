@@ -1,0 +1,19 @@
+{
+ "/interface ovpn-client remove [find where name~\"b55\"]": "",
+ "/interface mesh port remove [find where mesh~\"b55\"]": "",
+ "/interface mesh remove [find where name~\"b55\"]": "",
+ "/interface bridge port remove [find where bridge~\"b55\"]": "",
+ "/interface bridge vlan remove [find where bridge~\"b55\"]": "",
+ "/interface bridge mdb remove [find where bridge~\"b55\"]": "",
+ "/interface bridge host remove [find where bridge~\"b55\"]": "",
+ "/interface bridge remove [find where name~\"b55\"]": "",
+ "/interface vlan remove [find where name~\"b55\"]": "",
+ "/ip firewall filter remove [find where comment~\"b55\"]": "",
+ "/ipv6 firewall filter remove [find where comment~\"b55\"]": "",
+ "/ip address remove [find where comment~\"b55\"]": "",
+ "/certificate remove [find]": "",
+ "/file remove [find]": "",
+ "/interface bridge settings set use-ip-firewall=no": "",
+ "/interface bridge settings set allow-fast-path=yes": "",
+ "/system keymat-provider remove [find where name=default]": ""
+}

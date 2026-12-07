@@ -1,0 +1,19 @@
+M89F1 QEMU RESULT: QEMU-PASS
+port=eth1 master=switch7 switch_index=7
+  [PASS] inline eth1 0 abi32 rc/errno expected=rc=-1 errno=22 ifreq_size=32 actual=(-1, 22, 32)
+  [PASS] inline eth1 1 abi32 rc/errno expected=rc=-1 errno=22 ifreq_size=32 actual=(-1, 22, 32)
+  [PASS] ptr eth1 abi32 rc/out expected=rc=0 errno=0 out0=7 out1=0 ifreq_size=32 actual=(0, 0, 7, 0, 32)
+  [PASS] ptr switch7 abi32 rc/out expected=rc=0 errno=0 out0=7 out1=0 ifreq_size=32 actual=(0, 0, 7, 0, 32)
+  [PASS] inline eth1 0 abi64 rc/errno expected=rc=-1 errno=22 ifreq_size=40 actual=(-1, 22, 40)
+  [PASS] inline eth1 1 abi64 rc/errno expected=rc=-1 errno=22 ifreq_size=40 actual=(-1, 22, 40)
+  [PASS] ptr eth1 abi64 rc/out expected=rc=0 errno=0 out0=7 out1=0 ifreq_size=40 actual=(0, 0, 7, 0, 40)
+  [PASS] ptr switch7 abi64 rc/out expected=rc=0 errno=0 out0=7 out1=0 ifreq_size=40 actual=(0, 0, 7, 0, 40)
+  [PASS] inline lo 0 (no siocdevprivate) expected=(-1, 95, 32) actual=(-1, 95, 32)
+  [PASS] ptr lo (no siocdevprivate) expected=(-1, 95, 0, 0, 32) actual=(-1, 95, 0, 0, 32)
+  [PASS] kprobe port cmd=0x89f1 enter expected=present actual=True
+  [PASS] kprobe port ret -EINVAL expected=rc=-22 present actual=True
+  [PASS] kprobe port ret success expected=rc=0 present actual=True
+  [PASS] kprobe master cmd=0x89f1 enter expected=present actual=True
+  [PASS] kprobe master ret success expected=rc=0 present actual=True
+  [PASS] dmesg crash scan expected=empty actual=[]
+json: /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/mesh_89f1/transcripts/qemu_result.json

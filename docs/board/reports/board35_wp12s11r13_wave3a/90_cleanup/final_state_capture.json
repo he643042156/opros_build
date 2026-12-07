@@ -1,0 +1,20 @@
+{
+  "captured_at": "2026-12-07 11:25 UTC (before power-off)",
+  "source": "official interactive CLI over SSH (ros_pty) and board dbgsh; transcribed from the board-session tool transcript",
+  "system_resource": {
+    "version": "7.26beta7",
+    "board_name": "xg-040g-md",
+    "uptime_at_capture": "17m29s",
+    "write_sect_since_reboot": 0,
+    "write_sect_total": 0,
+    "free_hdd_space": "9.0MiB",
+    "total_hdd_space": "150.4MiB"
+  },
+  "export_terse": {"length_bytes": 791, "first_300_chars": "# 2026-11-18 12:30:49 by RouterOS 7.26beta7\n# software id = IEMK-2YU4\n#\n# model = xg-040g-md\n# serial number = \n/ip settings set ipv4-high-fragment-thresh=32.0MiB\n/ipv6 settings set max-neighbor-entries=16384 min-neighbor-entries=4096 soft-max-neighbor-entries=8192\n/ip ssh set host-key-type=rsa know", "note": "size equals the Boot #52 791 B baseline; full byte diff was not recaptured before power-off"},
+  "menus_empty_after_cleanup": ["/interface bridge print", "/interface mesh print", "/interface ovpn-client print", "/file print", "/certificate print"],
+  "dmesg_crash_count": 0,
+  "debugfs": "unmounted",
+  "residue": "switch host soft-cache dynamic entry 02:DD:57:38:C6:02 lan2 timeout=4m15s (ATU had no such MAC; cleared by power-off)",
+  "power_off": {"relay_c0_01_reply": "c1100000000100000000000000", "dwell_seconds": 33, "ping_loss": "100%"},
+  "single_flight_lock": {"content": "boot54", "state": "FREE"}
+}

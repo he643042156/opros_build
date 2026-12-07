@@ -1,0 +1,231 @@
+{
+ "checks": {
+  "D0_tap_fixture_forwarding": {
+   "ok": true,
+   "detail": "eth_out_marker=0"
+  },
+  "D0_peer_arp_prep_reply": {
+   "ok": true,
+   "detail": "icmp_replies_on_tap=1"
+  },
+  "D1_filter_cli_accepted_no_error": {
+   "ok": true,
+   "detail": ""
+  },
+  "D1_kernel_filter_nentries_1": {
+   "ok": true,
+   "detail": "~ # ebt table=filter nentries=1 entries_size=304 valid_hooks=0xe num_counters=0\n  chain 'input' policy=-1 nentries=0 counter_offset=0\n  chain 'forward' policy=-1 nentries=1 counter_offset=0\n    [0] bitmask=0x3 ethproto=0x0000 in='' out='' woff=112 toff=112 noff=160 target='standard' tsize=8 verdict=-2\n  chain 'output' policy=-1 nentries=0 counter_offset=1\nebt nat GET_INFO: No such file or director"
+  },
+  "D1_kernel_forward_standard_drop": {
+   "ok": true,
+   "detail": "~ # ebt table=filter nentries=1 entries_size=304 valid_hooks=0xe num_counters=0\n  chain 'input' policy=-1 nentries=0 counter_offset=0\n  chain 'forward' policy=-1 nentries=1 counter_offset=0\n    [0] bitmask=0x3 ethproto=0x0000 in='' out='' woff=112 toff=112 noff=160 target='standard' tsize=8 verdict=-2\n  chain 'output' policy=-1 nentries=0 counter_offset=1\nebt nat GET_INFO: No such file or directory"
+  },
+  "D2_filter_drop_l2_real_frame": {
+   "ok": true,
+   "detail": "eth1_out_marker=0"
+  },
+  "D2_filter_drop_ipv4_real_frame": {
+   "ok": true,
+   "detail": "eth1_out_ipv4=0"
+  },
+  "D2_filter_counters_advance": {
+   "ok": true,
+   "detail": "bytes/packets delta=(734, 4)"
+  },
+  "D2_kernel_rule_still_1": {
+   "ok": true,
+   "detail": "~ # ebt table=filter nentries=1 entries_size=304 valid_hooks=0xe num_counters=0\n  chain 'input' policy=-1 nentries=0 counter_offset=0\n  chain 'forward' policy=-1 nentries=1 counter_offset=0\n    [0] bi"
+  },
+  "D3_kernel_in_eth2_installed": {
+   "ok": true,
+   "detail": "~ # ebt table=filter nentries=1 entries_size=304 valid_hooks=0xe num_counters=0\n  chain 'input' policy=-1 nentries=0 counter_offset=0\n  chain 'forward' policy=-1 nentries=1 counter_offset=0\n    [0] bitmask=0x3 ethproto=0x0000 in='eth2' out='' woff=112 toff=112 noff=160 target='standard' tsize=8 verdict=-2\n  chain 'output' policy=-1 nentries=0 counter_offset=1\nebt nat GET_INFO: No such file or directory"
+  },
+  "D3_wrong_port_forwards": {
+   "ok": true,
+   "detail": "eth1_out_neg_marker=1"
+  },
+  "D3_wrong_port_counter_zero": {
+   "ok": true,
+   "detail": "delta=(0, 0)"
+  },
+  "D4_filter_removed_kernel_empty": {
+   "ok": true,
+   "detail": "~ # ebt filter GET_INFO: Protocol not available\nebt nat GET_INFO: Protocol not available"
+  },
+  "D4_forwarding_restored": {
+   "ok": true,
+   "detail": "out=1"
+  },
+  "D5_nat_kernel_nentries_1_target_snat": {
+   "ok": true,
+   "detail": "~ # ebt filter GET_INFO: No such file or directory\nebt table=nat nentries=1 entries_size=312 valid_hooks=0x19 num_counters=0\n  chain 'dstnat' policy=-1 nentries=0 counter_offset=0\n  chain 'output' policy=-1 nentries=0 counter_offset=0\n  chain 'srcnat' policy=-1 nentries=1 counter_offset=0\n    [0] bitmask=0x1 ethproto=0x0800 in='' out='' woff=112 toff=112 noff=168 target='snat' tsize=16"
+  },
+  "D5_nat_ipv4_src_mac_rewritten": {
+   "ok": true,
+   "detail": "src=021122334455 n=1"
+  },
+  "D5_nat_l2_negative_untouched": {
+   "ok": true,
+   "detail": "src=025500000001"
+  },
+  "D5_nat_counter_advances": {
+   "ok": true,
+   "detail": "delta=(776, 4)"
+  },
+  "D5_nat_ethproto_86dd": {
+   "ok": true,
+   "detail": "~ # ebt filter GET_INFO: No such file or directory\nebt table=nat nentries=1 entries_size=312 valid_hooks=0x19 num_counters=0\n  chain 'dstnat' policy=-1 nentries=0 counter_offset=0\n  chain 'output' policy=-1 nentries=0 counter_offset=0\n  chain 'srcnat' policy=-1 nentries=1 counter_offset=0\n    [0] bitmask=0x1 ethproto=0x86dd in='' out='' woff=112 toff=112 noff=168 target='snat' tsize=16"
+  },
+  "D5_nat_ipv6_negative_ipv4_untouched": {
+   "ok": true,
+   "detail": "src=025500000001"
+  },
+  "D5_nat_ipv6_positive_rewritten": {
+   "ok": true,
+   "detail": "src=0266778899aa n=1"
+  },
+  "D5_nat_removal_no_rewrite": {
+   "ok": true,
+   "detail": "src=025500000001"
+  },
+  "D6_physdev_autoloaded_by_rule": {
+   "ok": true,
+   "detail": "loaded=True match=True"
+  },
+  "D6_rule_installed_kernel_entries_ge5": {
+   "ok": true,
+   "detail": "entries=5"
+  },
+  "D6_in_bridge_port_ether3_request_egress": {
+   "ok": true,
+   "detail": "out=1"
+  },
+  "D6_in_bridge_port_ether3_reply_dropped": {
+   "ok": true,
+   "detail": "tap_replies=0"
+  },
+  "D6_in_bridge_port_ether3_counter": {
+   "ok": true,
+   "detail": "packet_delta=1"
+  },
+  "D6_wrong_port_reply_forwarded": {
+   "ok": true,
+   "detail": "tap_replies=1"
+  },
+  "D6_wrong_port_counter_zero": {
+   "ok": true,
+   "detail": "packet_delta=0"
+  },
+  "D6_out_rule_valid_not_invalid": {
+   "ok": true,
+   "detail": "(0, 0)"
+  },
+  "D6_out_bridge_port_request_dropped": {
+   "ok": true,
+   "detail": "out=0"
+  },
+  "D6_out_bridge_port_counter": {
+   "ok": true,
+   "detail": "packet_delta=1"
+  },
+  "D6_out_wrong_port_forwarded": {
+   "ok": true,
+   "detail": "out=1"
+  },
+  "D6_out_wrong_port_counter_zero": {
+   "ok": true,
+   "detail": "packet_delta=0"
+  },
+  "D6_reload_parity_unload_at_refcnt0": {
+   "ok": true,
+   "detail": "loaded=False match=False"
+  },
+  "D6_reload_parity_autoreload": {
+   "ok": true,
+   "detail": "loaded=True match=True"
+  },
+  "D6_reload_parity_matcher_works": {
+   "ok": true,
+   "detail": "tap_replies=0 delta=1"
+  },
+  "D7_ipv4_enabled_visible_in_kernel": {
+   "ok": true,
+   "detail": "entries=5"
+  },
+  "D7_ipv4_enabled_drops_forwarded": {
+   "ok": true,
+   "detail": "out=0"
+  },
+  "D7_ipv4_enabled_peer_reply_blocked": {
+   "ok": true,
+   "detail": "tap_replies=0"
+  },
+  "D7_ipv4_enabled_counter_advances": {
+   "ok": true,
+   "detail": "packet_delta=3"
+  },
+  "D7_ipv4_disabled_forwarded": {
+   "ok": true,
+   "detail": "out=1"
+  },
+  "D7_ipv4_disabled_peer_reply_visible": {
+   "ok": true,
+   "detail": "tap_replies=1"
+  },
+  "D7_ipv4_disabled_counter_static": {
+   "ok": true,
+   "detail": "packet_delta=0"
+  },
+  "D8_ipv6_enabled_visible_in_kernel": {
+   "ok": true,
+   "detail": "entries=5"
+  },
+  "D8_ipv6_enabled_drops_forwarded": {
+   "ok": true,
+   "detail": "out=0"
+  },
+  "D8_ipv6_enabled_counter_advances": {
+   "ok": true,
+   "detail": "packet_delta=1"
+  },
+  "D8_ipv6_disabled_forwarded": {
+   "ok": true,
+   "detail": "out=1"
+  },
+  "D8_ipv6_disabled_counter_static": {
+   "ok": true,
+   "detail": "packet_delta=0"
+  },
+  "D9_arptables_sysctl_no_db_lazy": {
+   "ok": true,
+   "detail": "admin_enable 15 -> 15"
+  },
+  "D9_arp_reply_ingress_real_port": {
+   "ok": true,
+   "detail": "eth_in_arp_reply=1"
+  },
+  "D9_arp_reply_forwarded_to_tap": {
+   "ok": true,
+   "detail": "tap_arp_reply=1"
+  },
+  "D10_bridge_mtu_1200_active": {
+   "ok": true,
+   "detail": "~ # 1200"
+  },
+  "D10_fragment_1196_mf1_off0": {
+   "ok": true,
+   "detail": "[(1196, True, 0, 1), (1196, True, 0, 1)]"
+  },
+  "D10_fragment_452_mf0_off1176": {
+   "ok": true,
+   "detail": "[(452, False, 1176, 1), (452, False, 1176, 1)]"
+  },
+  "D10_peer_reassembled_and_replied": {
+   "ok": true,
+   "detail": "tap_replies=1"
+  }
+ },
+ "utc": "2026-12-07T07:57:15Z",
+ "arp_prep_ok": true,
+ "ok": true
+}

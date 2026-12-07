@@ -1,0 +1,26 @@
+[   14.572056] M89F1 probe tag=port sym=switch_port_siocdevprivate cmd_arg=3 addr=ffffffda718d4cc0
+[   14.572765] M89F1 probe tag=master sym=switch_ioctl cmd_arg=2 addr=ffffffda718d3910
+[   14.572808] M89F1 probe ready port=1 master=1
+[   15.226666] M89F1H ready master=switch7 port=eth1 port_id=2 switch_index=7
+[   15.228328] M89F1 enter tag=master dev=switch7 cmd=0x89f1 ifr=0xffffffc0810b3d10 arg2=0x89f1
+[   15.229175] M89F1 ret tag=master dev=switch7 cmd=0x89f1 rc=0 (0x0)
+[   15.240776] M89F1 enter tag=port dev=eth1 cmd=0x89f1 ifr=0xffffffc0810b3d10 arg2=0xff85f958
+[   15.240903] M89F1 ret tag=port dev=eth1 cmd=0x89f1 rc=0 (0x0)
+[   15.255351] M89F1 enter tag=port dev=eth1 cmd=0x89f1 ifr=0xffffffc0810b3d10 arg2=0xff85fb90
+[   15.255470] M89F1 ret tag=port dev=eth1 cmd=0x89f1 rc=0 (0x0)
+[   16.660300] M89F1 enter tag=port dev=eth1 cmd=0x89f1 ifr=0xffffffc080d23d10 arg2=0x0
+[   16.660382] M89F1 ret tag=port dev=eth1 cmd=0x89f1 rc=-22 (0xffffffea)
+[   16.925135] M89F1 enter tag=port dev=eth1 cmd=0x89f1 ifr=0xffffffc080db3d10 arg2=0x1
+[   16.925417] M89F1 ret tag=port dev=eth1 cmd=0x89f1 rc=-22 (0xffffffea)
+[   17.187164] M89F1 enter tag=port dev=eth1 cmd=0x89f1 ifr=0xffffffc080d23d10 arg2=0xffb01208
+[   17.187296] M89F1 ret tag=port dev=eth1 cmd=0x89f1 rc=0 (0x0)
+[   17.448762] M89F1 enter tag=master dev=switch7 cmd=0x89f1 ifr=0xffffffc080db3d10 arg2=0x89f1
+[   17.448876] M89F1 ret tag=master dev=switch7 cmd=0x89f1 rc=0 (0x0)
+[   18.237046] M89F1 enter tag=port dev=eth1 cmd=0x89f1 ifr=0xffffffc080d23d90 arg2=0x0
+[   18.237121] M89F1 ret tag=port dev=eth1 cmd=0x89f1 rc=-22 (0xffffffea)
+[   18.505459] M89F1 enter tag=port dev=eth1 cmd=0x89f1 ifr=0xffffffc080db3d90 arg2=0x1
+[   18.505643] M89F1 ret tag=port dev=eth1 cmd=0x89f1 rc=-22 (0xffffffea)
+[   18.767533] M89F1 enter tag=port dev=eth1 cmd=0x89f1 ifr=0xffffffc080dbbd90 arg2=0x7ffd664720
+[   18.767653] M89F1 ret tag=port dev=eth1 cmd=0x89f1 rc=0 (0x0)
+[   19.030376] M89F1 enter tag=master dev=switch7 cmd=0x89f1 ifr=0xffffffc080dc3d90 arg2=0x89f1
+[   19.030499] M89F1 ret tag=master dev=switch7 cmd=0x89f1 rc=0 (0x0)

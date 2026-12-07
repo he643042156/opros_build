@@ -1,0 +1,297 @@
+{
+ "task": "SW-13 console .mem revert",
+ "date": "2026-12-07",
+ "mode": "whole-file replace (disposition option 1) + byte-level inverse record",
+ "official_source": "/home/free/xg-040g-md/fwdfast_rea/work/rootfs/nova/lib/console/1073741824.mem",
+ "official_sha256": "77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2",
+ "official_size": 2162712,
+ "rollback_original": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/switch/mem_experiment/1073741824.mem",
+ "rollback_original_sha256": "5a566ab8d959db12f317ed55a3b80462d2e18b94ac044a50f45b2f7619200b13",
+ "output": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/sw13_20261207/reverted/1073741824.mem",
+ "output_sha256": "77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2",
+ "differing_runs": [
+  {
+   "start": "0x227c0",
+   "end": "0x227c2",
+   "len": 3
+  },
+  {
+   "start": "0x227c4",
+   "end": "0x227c4",
+   "len": 1
+  },
+  {
+   "start": "0x1f9000",
+   "end": "0x1f9087",
+   "len": 136
+  },
+  {
+   "start": "0x1f9089",
+   "end": "0x1f9093",
+   "len": 11
+  }
+ ],
+ "total_differing_bytes": 151,
+ "structure_analysis": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/switch/wp12t_console_mem_structure.md",
+ "s8": true,
+ "edits": [
+  {
+   "file_offset": 141248,
+   "va": 1073883056,
+   "record": "/interface/ethernet/switch[S1]",
+   "field": "record+0x10 child vector pointer (low 3 bytes differ; 0x40 high byte same)",
+   "old_hex": "00901f40",
+   "new_hex": "58a10340",
+   "old_value": "0x401f9000",
+   "new_value": "0x4003a158",
+   "reason": "revert Lever B appended child vector pointer 0x401f9000 -> original 0x4003a158",
+   "evidence": "wp12t \u00a76 Lever B; mem_experiment manifest edit for +0x10"
+  },
+  {
+   "file_offset": 141252,
+   "va": 1073883060,
+   "record": "/interface/ethernet/switch[S1]",
+   "field": "record+0x14 child vector byte length",
+   "old_hex": "94000000",
+   "new_hex": "4c000000",
+   "old_value": "0x00000094",
+   "new_value": "0x0000004c",
+   "reason": "revert Lever B child vector length 0x94 (37*4) -> 0x4c (19*4)",
+   "evidence": "wp12t \u00a76 Lever B; mem_experiment manifest edit for +0x14"
+  },
+  {
+   "file_offset": 2068480,
+   "va": 1075810304,
+   "record": "/interface/ethernet/switch[S1] appended child vector (Lever B free-area copy)",
+   "field": "vector[0..36] (148 B); revert to all-zero free area",
+   "old_hex": "d43d0940303e0940609a0140583e09408c3e0940b83202406c2502408c300240183102402c320240a4a10340a4ec03408c9a0140c03e0940e83e0940d833024020a20340403f094044330240304c0240f04702406847024080400240a0420240584e024090410240b0430240403d0240c0440240684f0240204b0240d0450240303c0240503e024000490240203b0240103a0240",
+   "new_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "reason": "remove the 37-entry vector appended into the zero-filled free area; official file has all-zero spare area here",
+   "evidence": "wp12t \u00a76 (0x1f9000 free-area proof, 32,588 free bytes, zero references)",
+   "vector": [
+    {
+     "index": 0,
+     "file_offset": "0x1f9000",
+     "patched_u32": "0x40093dd4",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 1,
+     "file_offset": "0x1f9004",
+     "patched_u32": "0x40093e30",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 2,
+     "file_offset": "0x1f9008",
+     "patched_u32": "0x40019a60",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 3,
+     "file_offset": "0x1f900c",
+     "patched_u32": "0x40093e58",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 4,
+     "file_offset": "0x1f9010",
+     "patched_u32": "0x40093e8c",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 5,
+     "file_offset": "0x1f9014",
+     "patched_u32": "0x400232b8",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 6,
+     "file_offset": "0x1f9018",
+     "patched_u32": "0x4002256c",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 7,
+     "file_offset": "0x1f901c",
+     "patched_u32": "0x4002308c",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 8,
+     "file_offset": "0x1f9020",
+     "patched_u32": "0x40023118",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 9,
+     "file_offset": "0x1f9024",
+     "patched_u32": "0x4002322c",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 10,
+     "file_offset": "0x1f9028",
+     "patched_u32": "0x4003a1a4",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 11,
+     "file_offset": "0x1f902c",
+     "patched_u32": "0x4003eca4",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 12,
+     "file_offset": "0x1f9030",
+     "patched_u32": "0x40019a8c",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 13,
+     "file_offset": "0x1f9034",
+     "patched_u32": "0x40093ec0",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 14,
+     "file_offset": "0x1f9038",
+     "patched_u32": "0x40093ee8",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 15,
+     "file_offset": "0x1f903c",
+     "patched_u32": "0x400233d8",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 16,
+     "file_offset": "0x1f9040",
+     "patched_u32": "0x4003a220",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 17,
+     "file_offset": "0x1f9044",
+     "patched_u32": "0x40093f40",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 18,
+     "file_offset": "0x1f9048",
+     "patched_u32": "0x40023344",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 19,
+     "file_offset": "0x1f904c",
+     "patched_u32": "0x40024c30",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 20,
+     "file_offset": "0x1f9050",
+     "patched_u32": "0x400247f0",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 21,
+     "file_offset": "0x1f9054",
+     "patched_u32": "0x40024768",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 22,
+     "file_offset": "0x1f9058",
+     "patched_u32": "0x40024080",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 23,
+     "file_offset": "0x1f905c",
+     "patched_u32": "0x400242a0",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 24,
+     "file_offset": "0x1f9060",
+     "patched_u32": "0x40024e58",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 25,
+     "file_offset": "0x1f9064",
+     "patched_u32": "0x40024190",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 26,
+     "file_offset": "0x1f9068",
+     "patched_u32": "0x400243b0",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 27,
+     "file_offset": "0x1f906c",
+     "patched_u32": "0x40023d40",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 28,
+     "file_offset": "0x1f9070",
+     "patched_u32": "0x400244c0",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 29,
+     "file_offset": "0x1f9074",
+     "patched_u32": "0x40024f68",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 30,
+     "file_offset": "0x1f9078",
+     "patched_u32": "0x40024b20",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 31,
+     "file_offset": "0x1f907c",
+     "patched_u32": "0x400245d0",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 32,
+     "file_offset": "0x1f9080",
+     "patched_u32": "0x40023c30",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 33,
+     "file_offset": "0x1f9084",
+     "patched_u32": "0x40023e50",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 34,
+     "file_offset": "0x1f9088",
+     "patched_u32": "0x40024900",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 35,
+     "file_offset": "0x1f908c",
+     "patched_u32": "0x40023b20",
+     "official_u32": "0x00000000"
+    },
+    {
+     "index": 36,
+     "file_offset": "0x1f9090",
+     "patched_u32": "0x40023a10",
+     "official_u32": "0x00000000"
+    }
+   ]
+  }
+ ]
+}

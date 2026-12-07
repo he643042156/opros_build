@@ -1,0 +1,3 @@
+0  ;;; b55-mesh
+   interface=lan2 mesh=b55m path-cost=10 hello-interval=10s port-type=auto
+   active-port-type=ethernet-bridge

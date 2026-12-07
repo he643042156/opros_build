@@ -1,0 +1,1 @@
+Linux ax3-lab 6.18.60 #147 SMP Sat Dec  5 23:41:18 CST 2026 aarch64 GNU/Linux

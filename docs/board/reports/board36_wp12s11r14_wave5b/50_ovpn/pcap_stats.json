@@ -1,0 +1,24 @@
+{
+ "sniff": {
+  "link": 1,
+  "packets": 72,
+  "opcodes": {
+   "7": 1,
+   "8": 1,
+   "5": 8,
+   "4": 10,
+   "9": 51
+  },
+  "marker_in_ciphertext": 0,
+  "icmp": 0
+ },
+ "tun0": {
+  "link": 101,
+  "packets": 36,
+  "opcodes": {
+   "0": 4
+  },
+  "marker_in_ciphertext": 2,
+  "icmp": 20
+ }
+}

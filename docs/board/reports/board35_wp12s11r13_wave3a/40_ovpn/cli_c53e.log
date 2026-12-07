@@ -1,0 +1,147 @@
+<<< [9999B[9999BZ  [6n
+<<< 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  MMM      MMM       KKK                          TTTTTTTTTTT      KKK
+  MMMM    MMMM       KKK                          TTTTTTTTTTT      KKK
+  MMM MMMM MMM  III  KKK  KKK  RRRRRR     OOOOOO      TTT     III  KKK  KKK
+  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK
+  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK
+  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK
+
+  MikroTik RouterOS 7.26beta7 (c) 1999-2026       https://www.mikrotik.com/
+
+
+Press F1 for help
+
+<<< 
+
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ovpn-client add name=c53e connect-to=192.168.50.114 port=1195 protocol=tcp mode=ip user=c53 password=REDACTED auth=sha256 cipher=aes256-cbc verify-server-certificate=no certificate=client.crt_0
+>>> :put "###MK000001###"
+<<< /interface ovpn-client add name=c53e connect-to=192.168.50.11[admin@ax3-lab] > /interface ovpn-client add name=c53e connect-to=192.168.50.1>< add name=c53e connect-to=192.168.50.114                                      < add name=c53e connect-to=192.168.50.114 port=1195 protocol=tcp mode=ip user=c< add name=c53e connect-to=192.168.50.114 port=1195 protocol=tcp mode=ip user=><4 port=1195 protocol=tcp mode=ip user=c5                                      <4 port=1195 protocol=tcp mode=ip user=c53 password=REDACTED auth=sha256 cipher=<4 port=1195 protocol=tcp mode=ip user=c53 password=REDACTED auth=sha256 cipher><53 password=REDACTED auth=sha256 cipher=a                                      <53 password=REDACTED auth=sha256 cipher=aes256-cbc verify-server-certificate=no<53 password=REDACTED auth=sha256 cipher=aes256-cbc verify-server-certificate=n><aes256-cbc verify-server-certificate=no                                       <aes256-cbc verify-server-certificate=no certificate=client.crt_0<aes256-cbc verify-server-certificate=no certificate=client.crt_0
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000001###"[admin@ax3-lab] > :put "###MK000001###"
+
+<<< ###MK000001###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ovpn-client monitor [find name=c53e] once
+>>> :put "###MK000002###"
+<<< /interface ovpn-client monitor [find name=c53e] once[admin@ax3-lab] > /interface ovpn-client monitor [find name=c53e] once
+         status: connected         
+         uptime: 4s                
+       encoding: AES-256-CBC/SHA256
+            mtu: 1500              
+  local-address: 192.168.98.2      
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000002###"[admin@ax3-lab] > :put "###MK000002###"
+
+<<< ###MK000002###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /ping 192.168.98.1 count=5
+>>> :put "###MK000003###"
+<<< /ping 192.168.98.1 count=5[admin@ax3-lab] > /ping 192.168.98.1 count=5
+  SEQ HOST                                     SIZE TTL TIME       STATUS      
+    0 192.168.98.1                               56  64 15ms586us 
+
+<<<     1 192.168.98.1                               56  64 18ms122us 
+
+<<<     2 192.168.98.1                               56  64 18ms132us 
+
+<<<     3 192.168.98.1                               56  64 18ms140us 
+
+<<<     4 192.168.98.1                               56  64 18ms144us 
+    sent=5 received=5 packet-loss=0% min-rtt=15ms586us avg-rtt=17ms624us 
+   max-rtt=18ms144us 
+
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "###MK000003###"[admin@ax3-lab] > :put "###MK000003###"
+
+<<< ###MK000003###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /tool fetch url="http://192.168.98.1:8088/marker.txt" dst-path=m_c53e.txt
+>>> :put "###MK000004###"
+<<< /tool fetch url="http://192.168.98.1:8088/marker.txt" dst-pat[admin@ax3-lab] > /tool fetch url="http://192.168.98.1:8088/marker.txt" dst-pa><//192.168.98.1:8088/marker.txt" dst-path                                      <//192.168.98.1:8088/marker.txt" dst-path=m_c53e.txt<//192.168.98.1:8088/marker.txt" dst-path=m_c53e.txt
+  status: connecting
+-- [Q quit|D dump|C-z pause]
+>>>  
+<<<       status: finished
+        code: 200     
+  downloaded: 1KiB    
+       total: 1KiB    
+    duration: 1s      
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> :put "###MK000004###"
+<<< :put "###MK000004###"[admin@ax3-lab] > :put "###MK000004###"
+
+<<< ###MK000004###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /file print detail without-paging where name=m_c53e.txt
+>>> :put "###MK000005###"
+<<< /file print detail without-paging where name=m_c53e.txt[admin@ax3-lab] > /file print detail without-paging where name=m_c53e.txt
+0  name=m_c53e.txt type=.txt file size=29 last-modified=2026-11-18 12:18:20
+   contents=04040404-V1TCP-MARKER-0123456789
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000005###"[admin@ax3-lab] > :put "###MK000005###"
+
+<<< ###MK000005###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface print without-paging stats where name=c53e
+>>> :put "###MK000006###"
+<<< /interface print without-paging stats where name=c53e[admin@ax3-lab] > /interface print without-paging stats where name=c53e
+Flags: R - RUNNING
+Columns: NAME, RX-BYTE, TX-BYTE, RX-PACKET, TX-PACKET, RX-DROP, TX-DROP, 
+         TX-QUEUE-DROP, RX-ERROR, TX-ERROR
+#   NAME  RX-BYTE  TX-BYTE  RX-PACKET  TX-PACKET  RX-DROP  TX-DROP  T  R  T
+0 R c53e    1 242    1 969         19         22        0        0  0  0  0
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000006###"[admin@ax3-lab] > :put "###MK000006###"
+
+<<< ###MK000006###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ovpn-client remove [find name=c53e]
+>>> :put "###MK000007###"
+<<< /interface ovpn-client remove [find name=c53e][admin@ax3-lab] > /interface ovpn-client remove [find name=c53e]
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "###MK000007###"[admin@ax3-lab] > :put "###MK000007###"
+
+<<< ###MK000007###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface print without-paging where name=c53e
+>>> :put "###MK000008###"
+<<< /interface print without-paging where name=c53e[admin@ax3-lab] > /interface print without-paging where name=c53e
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000008###"[admin@ax3-lab] > :put "###MK000008###"
+
+<<< ###MK000008###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 

@@ -1,0 +1,10 @@
+~ # ip: SIOCGIFFLAGS: No such device
+ip: SIOCGIFFLAGS: No such device
+ip: can't find device 'b53va'
+ip: can't find device 'b53vb'
+ip: can't find device 'br-b53r'
+ip: can't find device 'br-b53r'
+IPSET_END
+~ # PING 192.168.123.2 (192.168.123.2): 56 data bytes
+ping: sendto: Invalid argument
+BR_PING_END

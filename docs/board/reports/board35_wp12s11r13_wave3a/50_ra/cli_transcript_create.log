@@ -1,0 +1,133 @@
+<<< [9999B[9999BZ  [6n
+<<< 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  MMM      MMM       KKK                          TTTTTTTTTTT      KKK
+  MMMM    MMMM       KKK                          TTTTTTTTTTT      KKK
+  MMM MMMM MMM  III  KKK  KKK  RRRRRR     OOOOOO      TTT     III  KKK  KKK
+  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK
+  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK
+  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK
+
+  MikroTik RouterOS 7.26beta7 (c) 1999-2026       https://www.mikrotik.com/
+
+
+Press F1 for help
+
+<<< 
+
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /certificate scep-server add name=c53ra server-url="http://192.168.50.114:18085/scep/c53"
+>>> :put "###MK000001###"
+<<< /certificate scep-server add name=c53ra server-url="http://19[admin@ax3-lab] > /certificate scep-server add name=c53ra server-url="http://1><er add name=c53ra server-url="http://192                                      <er add name=c53ra server-url="http://192.168.50.114:18085/scep/c53"<er add name=c53ra server-url="http://192.168.50.114:18085/scep/c53"
+bad parameter name (line 1 column 40)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000001###"[admin@ax3-lab] > :put "###MK000001###"
+
+<<< ###MK000001###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /certificate scep-server print detail without-paging
+>>> :put "###MK000002###"
+<<< /certificate scep-server print detail without-paging[admin@ax3-lab] > /certificate scep-server print detail without-paging
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000002###"[admin@ax3-lab] > :put "###MK000002###"
+
+<<< ###MK000002###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /certificate scep-server ra print detail without-paging
+>>> :put "###MK000003###"
+<<< /certificate scep-server ra print detail without-paging[admin@ax3-lab] > /certificate scep-server ra print detail without-paging
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000003###"[admin@ax3-lab] > :put "###MK000003###"
+
+<<< ###MK000003###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /certificate scep-server ra renew numbers=0
+>>> :put "###MK000004###"
+<<< /certificate scep-server ra renew numbers=0[admin@ax3-lab] > /certificate scep-server ra renew numbers=0
+no such item
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000004###"[admin@ax3-lab] > :put "###MK000004###"
+###MK000004###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /certificate scep-server ra print detail without-paging
+>>> :put "###MK000005###"
+<<< /certificate scep-server ra print detail without-paging[admin@ax3-lab] > /certificate scep-server ra print detail without-paging
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000005###"[admin@ax3-lab] > :put "###MK000005###"
+
+<<< ###MK000005###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /certificate scep-server requests print detail without-paging
+>>> :put "###MK000006###"
+<<< /certificate scep-server requests print detail without-paging[admin@ax3-lab] > /certificate scep-server requests print detail without-paging
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000006###"[admin@ax3-lab] > :put "###MK000006###"
+
+<<< ###MK000006###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /certificate scep-server ra renew numbers=99
+>>> :put "###MK000007###"
+<<< /certificate scep-server ra renew numbers=99[admin@ax3-lab] > /certificate scep-server ra renew numbers=99
+no such item
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000007###"[admin@ax3-lab] > :put "###MK000007###"
+
+<<< ###MK000007###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /log print without-paging where topics~"cert"
+>>> :put "###MK000008###"
+<<< /log print without-paging where topics~"cert"[admin@ax3-lab] > /log print without-paging where topics~"cert"
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000008###"[admin@ax3-lab] > :put "###MK000008###"
+
+<<< ###MK000008###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /certificate scep-server remove [find name=c53ra]
+>>> :put "###MK000009###"
+<<< /certificate scep-server remove [find name=c53ra][admin@ax3-lab] > /certificate scep-server remove [find name=c53ra]
+bad parameter name (line 1 column 49)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000009###"[admin@ax3-lab] > :put "###MK000009###"
+
+<<< ###MK000009###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /certificate scep-server print detail without-paging
+>>> :put "###MK000010###"
+<<< /certificate scep-server print detail without-paging[admin@ax3-lab] > /certificate scep-server print detail without-paging
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000010###"[admin@ax3-lab] > :put "###MK000010###"
+
+<<< ###MK000010###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 

@@ -1,0 +1,12 @@
+~ # IPv4 table=filter entries=5 size=784 hooks valid=0xe in=0 fwd=152 out=456
+  [0] off=0 in='' out='' pcnt=18 bcnt=1181 target= verdict=0
+  [1] off=152 in='' out='' pcnt=0 bcnt=0 target= verdict=0
+  [2] off=304 in='' out='' pcnt=0 bcnt=0 target= verdict=0
+  [3] off=456 in='' out='' pcnt=15 bcnt=1449 target= verdict=0
+  [4] off=608 in='' out='' pcnt=0 bcnt=0 target=ERROR 
+IPv6 table=filter entries=4 size=856 hooks valid=0xe in=0 fwd=208 out=416
+  [0] off=0 in='' out='' pcnt=21 bcnt=4560 target= verdict=0
+  [1] off=208 in='' out='' pcnt=9 bcnt=816 target= verdict=0
+  [2] off=416 in='' out='' pcnt=103 bcnt=13904 target= verdict=0
+  [3] off=624 in='' out='' pcnt=0 bcnt=0 target=ERROR 
+ebtables filter GET_INFO: Protocol not available

@@ -1,0 +1,10 @@
+OpenVPN CLIENT LIST
+Updated,Mon Dec  7 03:11:38 2026
+Common Name,Real Address,Bytes Received,Bytes Sent,Connected Since
+client1,192.168.50.136:42216,6522,4784,Mon Dec  7 03:10:54 2026
+ROUTING TABLE
+Virtual Address,Common Name,Real Address,Last Ref
+192.168.98.2,client1,192.168.50.136:42216,Mon Dec  7 03:11:23 2026
+GLOBAL STATS
+Max bcast/mcast queue length,1
+END

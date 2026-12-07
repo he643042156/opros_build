@@ -1,0 +1,2 @@
+~ # ebt filter GET_INFO: Protocol not available
+ebt nat GET_INFO: Protocol not available

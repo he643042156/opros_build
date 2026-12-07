@@ -1,0 +1,26 @@
+{
+  "/file remove [find name~\"m_c53\"]": {
+    "rc": 0,
+    "out": "",
+    "err": "",
+    "timeout": false
+  },
+  "/file print": {
+    "rc": 0,
+    "out": "\n",
+    "err": "",
+    "timeout": false
+  },
+  "/certificate remove [find]": {
+    "rc": 0,
+    "out": "",
+    "err": "",
+    "timeout": false
+  },
+  "/certificate print": {
+    "rc": 0,
+    "out": "\n",
+    "err": "",
+    "timeout": false
+  }
+}

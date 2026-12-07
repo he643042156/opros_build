@@ -1,0 +1,3 @@
+{
+ "TAB:/interface ethernet switch": "-qos-map         vlan             \ndscp-qos-map                 port                    edit             \ndscp-to-dscp                 port-isolation          export           \negress-vlan-tag              port-leakage            find             \negress-vlan-translation      protocol-based-vlan     print            \nhost                         qos-group               reset            \ningress-port-policer         reserved-fdb            reset-counters   \ningress-vlan-translation     rule                    set              \nmac-based-vlan               shaper                  unset            \nmulticast-fdb                trunk                   \none2one-vlan-switching       unicast-fdb             "
+}

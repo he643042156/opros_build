@@ -1,0 +1,30 @@
+{
+  "utc": "2026-12-07T03:08:02Z",
+  "checks": {
+    "external_lock_held": {
+      "ok": true,
+      "detail": "external holder"
+    },
+    "pki_push_all": {
+      "ok": true,
+      "detail": "{'ca.crt': '~ # 376ef06f642cb96509da25e48a46bf304ce135d5df258fd0506d4b66df7b4a49  /ros/flash/rw/pckg/ca.crt\\n-rw-r--r--    1 root     root          1139 Nov 18 12:14 /ros/flash/rw/pckg/ca.crt\\nUP_END', 'client.crt': '~ # ed3ef3c34f6275a074046c4c2f976f7ff7841963779cfe1d8bad8e2a74c80fc4  /ros/flash/rw/pckg/client.crt\\n-rw-r--r--    1 root     root          1147 Nov 18 12:14 /ros/flash/rw/pckg/client.crt\\nUP_END', 'client.key': '~ # d95d111d9f24cd32c7a695e6414a84b5c6aa22c9c3f624f72456e09cf232d1e3  /ros/flash/rw/pckg/client.key\\n-rw-r--r--    1 root     root          1679 Nov 18 12:14 /ros/flash/rw/pckg/client.key\\nUP_END'}"
+    },
+    "cert_ca_imported": {
+      "ok": true,
+      "detail": "Flags: K - PRIVATE-KEY; T - TRUSTED\n0   T name=\"ca.crt_0\" trust-store=all digest-algorithm=sha256 trusted=yes\n      common-name=\"OVPN-V1TCP-TEST-CA\" subject-alt-name=\"\"\n      issuer=CN=OVPN-V1TCP-TEST-CA key-type=rsa key-size=2048 days-valid=3650\n      invalid-before=2026-12-07 01:12:28 invalid-after=2036-12-04 01:12:28\n      serial-number=\"4728a74749e8903ba79e063f58983495c0f2bba7\"\n      akid=CEEBF2EC2F890335FFEDBF214902A8E097BBA272\n      skid=CEEBF2EC2F890335FFEDBF214902A8E097BBA272\n      fingerprint=\"2c4aa502627dd8e8e9d3d2c1af45a4204b5aaea86310500ce7bc5eaa3297\n         4194\" expires-after=524w12h58m8s\n \n1  KT name=\"client.crt_0\" trust-store=all digest-algorithm=sha256 trusted=yes\n      common-name=\"client1\" subject-alt-name=\"\" issuer=CN=OVPN-V1TCP-TEST-CA\n      key-type=rsa key-size=2048"
+    },
+    "cert_client_imported": {
+      "ok": true,
+      "detail": "Flags: K - PRIVATE-KEY; T - TRUSTED\n0   T name=\"ca.crt_0\" trust-store=all digest-algorithm=sha256 trusted=yes\n      common-name=\"OVPN-V1TCP-TEST-CA\" subject-alt-name=\"\"\n      issuer=CN=OVPN-V1TCP-TEST-CA key-type=rsa key-size=2048 days-valid=3650\n      invalid-before=2026-12-07 01:12:28 invalid-after=2036-12-04 01:12:28\n      serial-number=\"4728a74749e8903ba79e063f58983495c0f2bba7\"\n      akid=CEEBF2EC2F890335FFEDBF214902A8E097BBA272\n      skid=CEEBF2EC2F890335FFEDBF214902A8E097BBA272\n      fingerprint=\"2c4aa502627dd8e8e9d3d2c1af45a4204b5aaea86310500ce7bc5eaa3297\n         4194\" expires-after=524w12h58m8s\n \n1  KT name=\"client.crt_0\" trust-store=all digest-algorithm=sha256 trusted=yes\n      common-name=\"client1\" subject-alt-name=\"\" issuer=CN=OVPN-V1TCP-TEST-CA\n      key-type=rsa key-size=2048"
+    },
+    "cert_client_has_private_key": {
+      "ok": true,
+      "detail": "Flags: K - PRIVATE-KEY; T - TRUSTED\n0   T name=\"ca.crt_0\" trust-store=all digest-algorithm=sha256 trusted=yes\n      common-name=\"OVPN-V1TCP-TEST-CA\" subject-alt-name=\"\"\n      issuer=CN=OVPN-V1TCP-TEST-CA key-type=rsa key-size=2048 days-valid=3650\n      invalid-before=2026-12-07 01:12:28 invalid-after=2036-12-04 01:12:28\n      serial-number=\"4728a74749e8903ba79e063f58983495c0f2bba7\"\n      akid=CEEBF2EC2F890335FFEDBF214902A8E097BBA272\n      skid=CEEBF2EC2F890335FFEDBF214902A8E097BBA272\n      fingerprint=\"2c4aa502627dd8e8e9d3d2c1af45a4204b5aaea86310500ce7bc5eaa3297\n         4194\" expires-after=524w12h58m8s\n \n1  KT name=\"client.crt_0\" trust-store=all digest-algorithm=sha256 trusted=yes\n      common-name=\"client1\" subject-alt-name=\"\" issuer=CN=OVPN-V1TCP-TEST-CA\n      key-type=rsa key-size=2048"
+    },
+    "board_reaches_container_peer": {
+      "ok": false,
+      "detail": "~ # PING 192.168.50.114 (192.168.50.114): 56 data bytes\n64 bytes from 192.168.50.114: seq=0 ttl=64 time=0.796 ms\n64 bytes from 192.168.50.114: seq=1 ttl=64 time=0.804 ms\n64 bytes from 192.168.50.114: seq=2 ttl=64 time=0.470 ms\n\n--- 192.168.50.114 ping statistics ---\n3 packets transmitted, 3 packets "
+    }
+  },
+  "batch": "BOOT54-W3A"
+}

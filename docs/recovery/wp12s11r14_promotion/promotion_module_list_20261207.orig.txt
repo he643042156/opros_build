@@ -1,0 +1,30 @@
+# W4-B2 promotion module list (kernel #149 / 6.18.60), machine-usable TSV
+# columns: order group name relpath sha256 size deps boot_entry
+# group: base=ros.insmod; late=ros.insmodlate; on-demand=not in boot list
+0	base	packet_hook	drivers/net/packet_hook.ko	10d7909bd17cda1fcb313991a52434121c80fc67341ef7b96e1f8aa86d184fd7	1309512	-	/packet_hook.ko
+1	base	phy_helper	drivers/net/phy_helper.ko	0a2ba9f9ca834a7282ad030a89c15ffb679fc2c23e54f918fcd8789e5cce4a21	744856	-	/phy_helper.ko
+2	base	switch	drivers/net/switch.ko	eb1b254aabbe280f2038ec618b2f78c1faacd682a1da6af2d0fc0c9c3c63be2d	549736	phy_helper,packet_hook	/switch.ko
+3	base	bridge2	net/bridge/bridge2.ko	adfb1157956619a243652c6b86defcb1350df6f64752d671ea48454200c177ba	3282392	-	/bridge2.ko
+4	base	bridge2_netfilter	net/bridge/bridge2_netfilter.ko	630e08786e50e69a639143a5b7b01309332c21ef0e8c80d0144119a808d9417e	250736	bridge2	/bridge2_netfilter.ko
+5	base	nf_tables	kernel/net/netfilter/nf_tables.ko	82620a37c9185740dfa943fa914a1b8019bdc31533d00be255a36445cc6494a3	2915096	-	/nf_tables.ko
+6	base	xt_physdev	kernel/net/netfilter/xt_physdev.ko	ca0ae9f88773e99d072ecea037aa8a2906c67cc0b9f59740dfa146d1d8f02573	52128	-	/xt_physdev.ko
+7	base	xt_misc	net/netfilter/xt_misc.ko	d19049e7d84176912608fad9d9fb7ca5b76f56681e6de15aee1419e01c5646ff	147168	packet_hook	/xt_misc.ko
+8	base	ebtables	kernel/net/bridge/netfilter/ebtables.ko	332834e5cddbca9022fdee34c7bba35d7ecb40b160a25bf4ee1d38adaf1afa2a	327352	-	/ebtables.ko
+9	base	ebtable_filter	kernel/net/bridge/netfilter/ebtable_filter.ko	719b5f83c6a00ecb1e0d377f3ed6e456ac4072f431c0aab7de6494e09296be35	47768	ebtables	/ebtable_filter.ko
+10	base	ebtable_nat	kernel/net/bridge/netfilter/ebtable_nat.ko	1da822e66f03513ec00472e9c07e4b0a8f8d504d62652fd4f2ae8b0c480d3f5d	47664	ebtables	/ebtable_nat.ko
+11	base	air_en8811h	kernel/drivers/net/phy/air_en8811h.ko	40d6485cf9ab3770391307e538d9865bb9147731cdf87f0793aceb7526145ca7	110720	-	/air_en8811h.ko
+12	base	en7581_fp	drivers/net/en7581_fp.ko	5718d9c4432f1ab9d2e3738d346962ea751f24326173ec2b5592de0d95a52091	1360416	switch,packet_hook,phy_helper	/en7581_fp.ko
+13	base	portinfo	misc/portinfo.ko	ed8b6625526a6894d33ea654ef0260ca6c918a76ddf4d2262a01e79390ed4e4f	101968	-	/portinfo.ko
+14	base	ipip	kernel/net/ipv4/ipip.ko	3467c6a54b6e47557ce1463aeab05a259871787cd6ef1939425ac86ea20cc0bf	119296	-	/ipip.ko
+15	late	sit	kernel/net/ipv6/sit.ko	c251425e1f92cf5aa112447dc9075186984c48dfdadfd4a3184ac4248bb12a3c	268096	-	/sit.ko
+16	late	ip6_tunnel	kernel/net/ipv6/ip6_tunnel.ko	ab4590b78b2de6598412b43c12f5fdcc8539ba140287b7666172ee13394a1814	360600	-	/ip6_tunnel.ko
+17	late	ip6_gre	kernel/net/ipv6/ip6_gre.ko	09f3de3c78b16131c8e876b2dd389ee01d2903792eadb7dbbe0c78301d5457eb	312504	ip6_tunnel	/ip6_gre.ko
+18	late	sch_htb	kernel/net/sched/sch_htb.ko	90b9bd423fd28dca8e81750227ceee4f9b94a1de72472c13bc49ed69ba313f78	244120	-	/sch_htb.ko
+19	late	cls_linear	net/sched/cls_linear.ko	36a69be9c70e4fc69c1fad305870589290834735724fbb36846398097b93b2e1	132688	-	/cls_linear.ko
+20	late	cls_fw	net/sched/cls_fw.ko	1c089aba74e93b971966364a6d9ebb55196ec8d307c18da34000820e4aa1bba8	117696	-	/cls_fw.ko
+21	late	imq	drivers/net/imq.ko	033a58c3d7b473f98373b46b9f50dd1b8daac68cd470099f258800e95d7a3b60	104304	cls_linear,cls_fw	/imq.ko
+22	on-demand	mesh	misc/mesh.ko	10eb30b5501b28f4aa3dcc56909b4f141bfbef83b45235f128f58ebc0f49d80c	321248	packet_hook	-
+23	on-demand	ovpn	misc/ovpn.ko	32b82f5f3e714bf08ec73218a8c00b0aa056609767b9d66f8c54abad24cecd9e	511840	-	-
+24	on-demand	macsec	kernel/drivers/net/macsec.ko	dac722de03f66112e4feee7ba7d3930fd00319541a105bbde1a27d7cc80ea822	455920	-	-
+25	on-demand	ppp_generic	kernel/drivers/net/ppp/ppp_generic.ko	912134929a6c73fed4e577dca6b76e984c8896b30109a61d193c7ccc78195bf1	558360	-	-
+26	on-demand	bonding	kernel/drivers/net/bonding/bonding.ko	f063fdd3609403f8dfec722fce2abb61cd216f173ba89b0c858a5689cb27d950	1282456	-	-

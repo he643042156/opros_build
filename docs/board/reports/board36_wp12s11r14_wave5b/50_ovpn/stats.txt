@@ -1,0 +1,5 @@
+Flags: R - RUNNING
+Columns: NAME, RX-BYTE, TX-BYTE, RX-PACKET, TX-PACKET, RX-DROP, TX-DROP, 
+         TX-QUEUE-DROP, RX-ERROR, TX-ERROR
+#   NAME   RX-BYTE  TX-BYTE  RX-PACKET  TX-PACKET  RX-DROP  TX-DROP  T  R  T
+0 R b55ug    1 242    1 747         19         21        0        0  0  0  0

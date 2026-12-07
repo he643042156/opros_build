@@ -1,0 +1,6 @@
+err=None
+~ # a61e2478c6b48bb354b24723f0bb065161e6437ba7da453c04f70261e53eef20  /init
+---
+77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2  /ros/nova/lib/console/1073741824.mem
+-rwxr-xr-x    1 root     root       2162712 Jan  1  1970 /ros/nova/lib/console/1073741824.mem
+MEM_END

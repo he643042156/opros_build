@@ -1,0 +1,18 @@
+[
+  {
+    "ifname": "eth2",
+    "mode": "inline",
+    "val": 0,
+    "raw": "~ # M89F1TOOL mode=inline ifname=eth2 value=0 rc=-1 errno=22 abi=32 ifreq_size=32\nTOOL_RC=0",
+    "err": null,
+    "line": "M89F1TOOL mode=inline ifname=eth2 value=0 rc=-1 errno=22 abi=32 ifreq_size=32"
+  },
+  {
+    "ifname": "eth2",
+    "mode": "inline",
+    "val": 1,
+    "raw": "~ # M89F1TOOL mode=inline ifname=eth2 value=1 rc=-1 errno=22 abi=32 ifreq_size=32\nTOOL_RC=0",
+    "err": null,
+    "line": "M89F1TOOL mode=inline ifname=eth2 value=1 rc=-1 errno=22 abi=32 ifreq_size=32"
+  }
+]

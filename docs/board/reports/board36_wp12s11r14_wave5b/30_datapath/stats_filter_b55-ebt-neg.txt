@@ -1,0 +1,4 @@
+Columns: CHAIN, ACTION, BYTES, PACKETS
+# CHAIN    ACTION  BYTES  PACKETS
+;;; b55-ebt-neg
+0 forward  drop        0        0

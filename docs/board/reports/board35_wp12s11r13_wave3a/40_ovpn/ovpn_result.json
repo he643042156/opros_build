@@ -1,0 +1,768 @@
+{
+  "utc": "2026-12-07T03:09:42Z",
+  "checks": {
+    "external_lock_held": {
+      "ok": true,
+      "detail": "external holder"
+    },
+    "OVPN_V1TCP_VERDICT": {
+      "ok": false,
+      "detail": "{'c53c': 'FAIL', 'c53d': 'FAIL', 'c53e': 'FAIL', 'c53uc': 'FAIL', 'c53ug': 'FAIL'}"
+    }
+  },
+  "rows": {
+    "c53c": {
+      "tag": "c53c",
+      "conf": "tcp-cbc",
+      "port": 1195,
+      "protocol": "tcp",
+      "cipher": "cbc",
+      "v1": false,
+      "checks": {
+        "peer_server_up": {
+          "ok": true,
+          "detail": "tun0 up"
+        },
+        "add_subsecond": {
+          "ok": true,
+          "detail": 0.15371084213256836
+        },
+        "monitor_connected": {
+          "ok": true,
+          "detail": "         status: connected         \n         uptime: 4s                \n       encoding: AES-256-CBC/SHA256\n            mtu: 1500              \n  local-address: 192.168.98.2      "
+        },
+        "monitor_encoding": {
+          "ok": true,
+          "detail": "AES-256-CBC/SHA256"
+        },
+        "ping_board_to_peer_5_5": {
+          "ok": false,
+          "detail": "us \n    2 192.168.98.1                               56  64 18ms175us \n    3 192.168.98.1                               56  64 18ms177us \n    4 192.168.98.1                               56  64 18ms183us \n    sent=5 received=5 packet-loss=0% min-rtt=18ms152us avg-rtt=18ms380us \n   max-rtt=19ms214us "
+        },
+        "ping_peer_to_board_5_5": {
+          "ok": true,
+          "detail": " time=12.9 ms\n64 bytes from 192.168.98.2: icmp_seq=4 ttl=64 time=11.7 ms\n64 bytes from 192.168.98.2: icmp_seq=5 ttl=64 time=20.3 ms\n\n--- 192.168.98.2 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4005ms\nrtt min/avg/max/mdev = 11.749/14.922/20.275/2.959 ms\nPEER_PING_END\n"
+        },
+        "fetch_http_200_marker": {
+          "ok": true,
+          "detail": [
+            "  status: connecting\n-- [Q quit|D dump|C-z pause]\n\n      status: finished\n        code: 200     \n  downloaded: 1KiB    \n       total: 1KiB    \n    duration: 1s      ",
+            "0  name=m_c53c.txt type=.txt file size=29 last-modified=2026-11-18 12:16:20\n   contents=04040404-V1TCP-MARKER-0123456789"
+          ]
+        },
+        "stats_rx_tx_growth": {
+          "ok": false,
+          "detail": {
+            "rx": null,
+            "tx": null
+          }
+        },
+        "board_zero_ebadmsg": {
+          "ok": true,
+          "detail": "~ # DRX_END"
+        },
+        "peer_zero_crypto_errors": {
+          "ok": true,
+          "detail": "AEAD Decrypt error=0\nbad packet ID=0\nunknown IP version=0\nAuthenticate/Decrypt=0\nPLC_END\n"
+        },
+        "client_removed": {
+          "ok": true,
+          "detail": ""
+        },
+        "pcap_real_ciphertext_no_marker": {
+          "ok": true,
+          "detail": {
+            "link": 1,
+            "packets": 116,
+            "opcodes": {
+              "7": 1,
+              "8": 1,
+              "5": 8,
+              "4": 7,
+              "0": 1,
+              "14": 1,
+              "9": 43
+            },
+            "marker_in_ciphertext": 0,
+            "icmp": 0,
+            "http": 0
+          }
+        },
+        "pcap_data_opcode_9": {
+          "ok": true,
+          "detail": {
+            "7": 1,
+            "8": 1,
+            "5": 8,
+            "4": 7,
+            "0": 1,
+            "14": 1,
+            "9": 43
+          }
+        },
+        "pcap_tun_plaintext_marker": {
+          "ok": true,
+          "detail": {
+            "link": 101,
+            "packets": 37,
+            "opcodes": {
+              "30": 2,
+              "0": 3,
+              "12": 1,
+              "10": 3
+            },
+            "marker_in_ciphertext": 2,
+            "icmp": 20,
+            "http": 2
+          }
+        }
+      },
+      "add_out": "< add name=c53c connect-to=192.168.50.114 port=1195 protocol=tcp mode=ip user=>\n<4 port=1195 protocol=tcp mode=ip user=c5                                      \n<4 port=1195 protocol=tcp mode=ip user=c53 password=REDACTED auth=sha256 cipher=\n<4 port=1195 protocol=tcp mode=ip user=c53 password=REDACTED auth=sha256 cipher>\n<53 password=REDACTED auth=sha256 cipher=a                                      \n<53 password=REDACTED auth=sha256 cipher=aes256-cbc verify-server-certificate=no\n<53 password=REDACTED auth=sha256 cipher=aes256-cbc verify-server-certificate=n>\n<aes256-cbc verify-server-certificate=no                                       \n<aes256-cbc verify-server-certificate=no certificate=client.crt_0\n<aes256-cbc verify-server-certificate=no certificate=client.crt_0",
+      "add_seconds": 0.154,
+      "monitor": "         status: connected         \n         uptime: 4s                \n       encoding: AES-256-CBC/SHA256\n            mtu: 1500              \n  local-address: 192.168.98.2      ",
+      "ping_board_to_peer": "  SEQ HOST                                     SIZE TTL TIME       STATUS      \n    0 192.168.98.1                               56  64 19ms214us \n    1 192.168.98.1                               56  64 18ms152us \n    2 192.168.98.1                               56  64 18ms175us \n    3 192.168.98.1                               56  64 18ms177us \n    4 192.168.98.1                               56  64 18ms183us \n    sent=5 received=5 packet-loss=0% min-rtt=18ms152us avg-rtt=18ms380us \n   max-rtt=19ms214us ",
+      "ping_peer_to_board": "PING 192.168.98.2 (192.168.98.2) 56(84) bytes of data.\n64 bytes from 192.168.98.2: icmp_seq=1 ttl=64 time=15.6 ms\n64 bytes from 192.168.98.2: icmp_seq=2 ttl=64 time=14.1 ms\n64 bytes from 192.168.98.2: icmp_seq=3 ttl=64 time=12.9 ms\n64 bytes from 192.168.98.2: icmp_seq=4 ttl=64 time=11.7 ms\n64 bytes from 192.168.98.2: icmp_seq=5 ttl=64 time=20.3 ms\n\n--- 192.168.98.2 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4005ms\nrtt min/avg/max/mdev = 11.749/14.922/20.275/2.959 ms\nPEER_PING_END\n",
+      "fetch": "  status: connecting\n-- [Q quit|D dump|C-z pause]\n\n      status: finished\n        code: 200     \n  downloaded: 1KiB    \n       total: 1KiB    \n    duration: 1s      ",
+      "file_detail": "0  name=m_c53c.txt type=.txt file size=29 last-modified=2026-11-18 12:16:20\n   contents=04040404-V1TCP-MARKER-0123456789",
+      "stats": "Flags: R - RUNNING\nColumns: NAME, RX-BYTE, TX-BYTE, RX-PACKET, TX-PACKET, RX-DROP, TX-DROP, \n         TX-QUEUE-DROP, RX-ERROR, TX-ERROR\n#   NAME  RX-BYTE  TX-BYTE  RX-PACKET  TX-PACKET  RX-DROP  TX-DROP  T  R  T\n0 R c53c    1 242    1 969         19         22        0        0  0  0  0",
+      "board_dmesg_errors": "~ # DRX_END",
+      "peer_log_counts": "AEAD Decrypt error=0\nbad packet ID=0\nunknown IP version=0\nAuthenticate/Decrypt=0\nPLC_END\n",
+      "peer_status": "OpenVPN CLIENT LIST\nUpdated,Mon Dec  7 03:10:35 2026\nCommon Name,Real Address,Bytes Received,Bytes Sent,Connected Since\nclient1,192.168.50.136:57536,7581,5583,Mon Dec  7 03:09:55 2026\nROUTING TABLE\nVirtual Address,Common Name,Real Address,Last Ref\n192.168.98.2,client1,192.168.50.136:57536,Mon Dec  7 03:10:23 2026\nGLOBAL STATS\nMax bcast/mcast queue length,1\nEND\nPSTAT_END\n",
+      "remove": "",
+      "post_remove_print": "",
+      "pcap": {
+        "sniff": {
+          "link": 1,
+          "packets": 116,
+          "opcodes": {
+            "7": 1,
+            "8": 1,
+            "5": 8,
+            "4": 7,
+            "0": 1,
+            "14": 1,
+            "9": 43
+          },
+          "marker_in_ciphertext": 0,
+          "icmp": 0,
+          "http": 0
+        },
+        "tun0": {
+          "link": 101,
+          "packets": 37,
+          "opcodes": {
+            "30": 2,
+            "0": 3,
+            "12": 1,
+            "10": 3
+          },
+          "marker_in_ciphertext": 2,
+          "icmp": 20,
+          "http": 2
+        }
+      },
+      "verdict": "FAIL"
+    },
+    "c53d": {
+      "tag": "c53d",
+      "conf": "tcp-gcm",
+      "port": 1195,
+      "protocol": "tcp",
+      "cipher": "gcm",
+      "v1": false,
+      "checks": {
+        "peer_server_up": {
+          "ok": true,
+          "detail": "tun0 up"
+        },
+        "add_subsecond": {
+          "ok": true,
+          "detail": 0.15278315544128418
+        },
+        "monitor_connected": {
+          "ok": true,
+          "detail": "         status: connected         \n         uptime: 4s                \n       encoding: AES-256-GCM/SHA256\n            mtu: 1500              \n  local-address: 192.168.98.2      "
+        },
+        "monitor_encoding": {
+          "ok": true,
+          "detail": "AES-256-GCM/SHA256"
+        },
+        "ping_board_to_peer_5_5": {
+          "ok": false,
+          "detail": "6us \n    2 192.168.98.1                               56  64 18ms164us \n    3 192.168.98.1                               56  64 18ms153us \n    4 192.168.98.1                               56  64 18ms172us \n    sent=5 received=5 packet-loss=0% min-rtt=12ms42us avg-rtt=18ms945us \n   max-rtt=28ms196us "
+        },
+        "ping_peer_to_board_5_5": {
+          "ok": true,
+          "detail": " time=11.9 ms\n64 bytes from 192.168.98.2: icmp_seq=4 ttl=64 time=19.9 ms\n64 bytes from 192.168.98.2: icmp_seq=5 ttl=64 time=17.8 ms\n\n--- 192.168.98.2 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4007ms\nrtt min/avg/max/mdev = 11.874/15.395/19.877/2.987 ms\nPEER_PING_END\n"
+        },
+        "fetch_http_200_marker": {
+          "ok": true,
+          "detail": [
+            "  status: connecting\n-- [Q quit|D dump|C-z pause]\n\n      status: finished\n        code: 200     \n  downloaded: 1KiB    \n       total: 1KiB    \n    duration: 1s      ",
+            "0  name=m_c53d.txt type=.txt file size=29 last-modified=2026-11-18 12:17:20\n   contents=D0E3DBa-V1TCP-MARKER-0123456789"
+          ]
+        },
+        "stats_rx_tx_growth": {
+          "ok": false,
+          "detail": {
+            "rx": null,
+            "tx": null
+          }
+        },
+        "board_zero_ebadmsg": {
+          "ok": true,
+          "detail": "~ # DRX_END"
+        },
+        "peer_zero_crypto_errors": {
+          "ok": true,
+          "detail": "AEAD Decrypt error=0\nbad packet ID=0\nunknown IP version=0\nAuthenticate/Decrypt=0\nPLC_END\n"
+        },
+        "client_removed": {
+          "ok": true,
+          "detail": ""
+        },
+        "pcap_real_ciphertext_no_marker": {
+          "ok": true,
+          "detail": {
+            "link": 1,
+            "packets": 116,
+            "opcodes": {
+              "7": 1,
+              "8": 1,
+              "5": 8,
+              "4": 7,
+              "0": 2,
+              "6": 1,
+              "9": 43
+            },
+            "marker_in_ciphertext": 0,
+            "icmp": 0,
+            "http": 0
+          }
+        },
+        "pcap_data_opcode_9": {
+          "ok": true,
+          "detail": {
+            "7": 1,
+            "8": 1,
+            "5": 8,
+            "4": 7,
+            "0": 2,
+            "6": 1,
+            "9": 43
+          }
+        },
+        "pcap_tun_plaintext_marker": {
+          "ok": true,
+          "detail": {
+            "link": 101,
+            "packets": 37,
+            "opcodes": {
+              "20": 2,
+              "0": 3,
+              "12": 1,
+              "10": 3
+            },
+            "marker_in_ciphertext": 2,
+            "icmp": 20,
+            "http": 2
+          }
+        }
+      },
+      "add_out": "< add name=c53d connect-to=192.168.50.114 port=1195 protocol=tcp mode=ip user=>\n<4 port=1195 protocol=tcp mode=ip user=c5                                      \n<4 port=1195 protocol=tcp mode=ip user=c53 password=REDACTED auth=sha256 cipher=\n<4 port=1195 protocol=tcp mode=ip user=c53 password=REDACTED auth=sha256 cipher>\n<53 password=REDACTED auth=sha256 cipher=a                                      \n<53 password=REDACTED auth=sha256 cipher=aes256-gcm verify-server-certificate=no\n<53 password=REDACTED auth=sha256 cipher=aes256-gcm verify-server-certificate=n>\n<aes256-gcm verify-server-certificate=no                                       \n<aes256-gcm verify-server-certificate=no certificate=client.crt_0\n<aes256-gcm verify-server-certificate=no certificate=client.crt_0",
+      "add_seconds": 0.153,
+      "monitor": "         status: connected         \n         uptime: 4s                \n       encoding: AES-256-GCM/SHA256\n            mtu: 1500              \n  local-address: 192.168.98.2      ",
+      "ping_board_to_peer": "  SEQ HOST                                     SIZE TTL TIME       STATUS      \n    0 192.168.98.1                               56  64 12ms42us  \n    1 192.168.98.1                               56  64 28ms196us \n    2 192.168.98.1                               56  64 18ms164us \n    3 192.168.98.1                               56  64 18ms153us \n    4 192.168.98.1                               56  64 18ms172us \n    sent=5 received=5 packet-loss=0% min-rtt=12ms42us avg-rtt=18ms945us \n   max-rtt=28ms196us ",
+      "ping_peer_to_board": "PING 192.168.98.2 (192.168.98.2) 56(84) bytes of data.\n64 bytes from 192.168.98.2: icmp_seq=1 ttl=64 time=14.4 ms\n64 bytes from 192.168.98.2: icmp_seq=2 ttl=64 time=13.0 ms\n64 bytes from 192.168.98.2: icmp_seq=3 ttl=64 time=11.9 ms\n64 bytes from 192.168.98.2: icmp_seq=4 ttl=64 time=19.9 ms\n64 bytes from 192.168.98.2: icmp_seq=5 ttl=64 time=17.8 ms\n\n--- 192.168.98.2 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4007ms\nrtt min/avg/max/mdev = 11.874/15.395/19.877/2.987 ms\nPEER_PING_END\n",
+      "fetch": "  status: connecting\n-- [Q quit|D dump|C-z pause]\n\n      status: finished\n        code: 200     \n  downloaded: 1KiB    \n       total: 1KiB    \n    duration: 1s      ",
+      "file_detail": "0  name=m_c53d.txt type=.txt file size=29 last-modified=2026-11-18 12:17:20\n   contents=D0E3DBa-V1TCP-MARKER-0123456789",
+      "stats": "Flags: R - RUNNING\nColumns: NAME, RX-BYTE, TX-BYTE, RX-PACKET, TX-PACKET, RX-DROP, TX-DROP, \n         TX-QUEUE-DROP, RX-ERROR, TX-ERROR\n#   NAME  RX-BYTE  TX-BYTE  RX-PACKET  TX-PACKET  RX-DROP  TX-DROP  T  R  T\n0 R c53d    1 290    1 969         20         22        0        0  0  0  0",
+      "board_dmesg_errors": "~ # DRX_END",
+      "peer_log_counts": "AEAD Decrypt error=0\nbad packet ID=0\nunknown IP version=0\nAuthenticate/Decrypt=0\nPLC_END\n",
+      "peer_status": "OpenVPN CLIENT LIST\nUpdated,Mon Dec  7 03:11:35 2026\nCommon Name,Real Address,Bytes Received,Bytes Sent,Connected Since\nclient1,192.168.50.136:42216,6482,4742,Mon Dec  7 03:10:54 2026\nROUTING TABLE\nVirtual Address,Common Name,Real Address,Last Ref\n192.168.98.2,client1,192.168.50.136:42216,Mon Dec  7 03:11:23 2026\nGLOBAL STATS\nMax bcast/mcast queue length,1\nEND\nPSTAT_END\n",
+      "remove": "",
+      "post_remove_print": "",
+      "pcap": {
+        "sniff": {
+          "link": 1,
+          "packets": 116,
+          "opcodes": {
+            "7": 1,
+            "8": 1,
+            "5": 8,
+            "4": 7,
+            "0": 2,
+            "6": 1,
+            "9": 43
+          },
+          "marker_in_ciphertext": 0,
+          "icmp": 0,
+          "http": 0
+        },
+        "tun0": {
+          "link": 101,
+          "packets": 37,
+          "opcodes": {
+            "20": 2,
+            "0": 3,
+            "12": 1,
+            "10": 3
+          },
+          "marker_in_ciphertext": 2,
+          "icmp": 20,
+          "http": 2
+        }
+      },
+      "verdict": "FAIL"
+    },
+    "c53e": {
+      "tag": "c53e",
+      "conf": "tcp-cbc",
+      "port": 1195,
+      "protocol": "tcp",
+      "cipher": "cbc",
+      "v1": true,
+      "checks": {
+        "peer_server_up": {
+          "ok": true,
+          "detail": "tun0 up"
+        },
+        "add_subsecond": {
+          "ok": true,
+          "detail": 0.1531214714050293
+        },
+        "monitor_connected": {
+          "ok": true,
+          "detail": "         status: connected         \n         uptime: 4s                \n       encoding: AES-256-CBC/SHA256\n            mtu: 1500              \n  local-address: 192.168.98.2      "
+        },
+        "monitor_encoding": {
+          "ok": true,
+          "detail": "AES-256-CBC/SHA256"
+        },
+        "ping_board_to_peer_5_5": {
+          "ok": false,
+          "detail": "us \n    2 192.168.98.1                               56  64 18ms132us \n    3 192.168.98.1                               56  64 18ms140us \n    4 192.168.98.1                               56  64 18ms144us \n    sent=5 received=5 packet-loss=0% min-rtt=15ms586us avg-rtt=17ms624us \n   max-rtt=18ms144us "
+        },
+        "ping_peer_to_board_5_5": {
+          "ok": true,
+          "detail": " time=18.8 ms\n64 bytes from 192.168.98.2: icmp_seq=4 ttl=64 time=16.7 ms\n64 bytes from 192.168.98.2: icmp_seq=5 ttl=64 time=15.0 ms\n\n--- 192.168.98.2 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4006ms\nrtt min/avg/max/mdev = 10.884/16.193/19.553/3.092 ms\nPEER_PING_END\n"
+        },
+        "fetch_http_200_marker": {
+          "ok": true,
+          "detail": [
+            "  status: connecting\n-- [Q quit|D dump|C-z pause]\n\n      status: finished\n        code: 200     \n  downloaded: 1KiB    \n       total: 1KiB    \n    duration: 1s      ",
+            "0  name=m_c53e.txt type=.txt file size=29 last-modified=2026-11-18 12:18:20\n   contents=04040404-V1TCP-MARKER-0123456789"
+          ]
+        },
+        "stats_rx_tx_growth": {
+          "ok": false,
+          "detail": {
+            "rx": null,
+            "tx": null
+          }
+        },
+        "board_zero_ebadmsg": {
+          "ok": true,
+          "detail": "~ # DRX_END"
+        },
+        "peer_zero_crypto_errors": {
+          "ok": true,
+          "detail": "AEAD Decrypt error=0\nbad packet ID=0\nunknown IP version=0\nAuthenticate/Decrypt=0\nPLC_END\n"
+        },
+        "client_removed": {
+          "ok": true,
+          "detail": ""
+        },
+        "pcap_real_ciphertext_no_marker": {
+          "ok": true,
+          "detail": {
+            "link": 1,
+            "packets": 114,
+            "opcodes": {
+              "7": 1,
+              "8": 1,
+              "5": 8,
+              "4": 7,
+              "0": 1,
+              "22": 1,
+              "6": 43
+            },
+            "marker_in_ciphertext": 0,
+            "icmp": 0,
+            "http": 0
+          }
+        },
+        "pcap_data_opcode_6": {
+          "ok": true,
+          "detail": {
+            "7": 1,
+            "8": 1,
+            "5": 8,
+            "4": 7,
+            "0": 1,
+            "22": 1,
+            "6": 43
+          }
+        },
+        "pcap_tun_plaintext_marker": {
+          "ok": true,
+          "detail": {
+            "link": 101,
+            "packets": 37,
+            "opcodes": {
+              "24": 2,
+              "0": 3,
+              "12": 1,
+              "10": 3
+            },
+            "marker_in_ciphertext": 2,
+            "icmp": 20,
+            "http": 2
+          }
+        }
+      },
+      "add_out": "< add name=c53e connect-to=192.168.50.114 port=1195 protocol=tcp mode=ip user=>\n<4 port=1195 protocol=tcp mode=ip user=c5                                      \n<4 port=1195 protocol=tcp mode=ip user=c53 password=REDACTED auth=sha256 cipher=\n<4 port=1195 protocol=tcp mode=ip user=c53 password=REDACTED auth=sha256 cipher>\n<53 password=REDACTED auth=sha256 cipher=a                                      \n<53 password=REDACTED auth=sha256 cipher=aes256-cbc verify-server-certificate=no\n<53 password=REDACTED auth=sha256 cipher=aes256-cbc verify-server-certificate=n>\n<aes256-cbc verify-server-certificate=no                                       \n<aes256-cbc verify-server-certificate=no certificate=client.crt_0\n<aes256-cbc verify-server-certificate=no certificate=client.crt_0",
+      "add_seconds": 0.153,
+      "monitor": "         status: connected         \n         uptime: 4s                \n       encoding: AES-256-CBC/SHA256\n            mtu: 1500              \n  local-address: 192.168.98.2      ",
+      "ping_board_to_peer": "  SEQ HOST                                     SIZE TTL TIME       STATUS      \n    0 192.168.98.1                               56  64 15ms586us \n    1 192.168.98.1                               56  64 18ms122us \n    2 192.168.98.1                               56  64 18ms132us \n    3 192.168.98.1                               56  64 18ms140us \n    4 192.168.98.1                               56  64 18ms144us \n    sent=5 received=5 packet-loss=0% min-rtt=15ms586us avg-rtt=17ms624us \n   max-rtt=18ms144us ",
+      "ping_peer_to_board": "PING 192.168.98.2 (192.168.98.2) 56(84) bytes of data.\n64 bytes from 192.168.98.2: icmp_seq=1 ttl=64 time=10.9 ms\n64 bytes from 192.168.98.2: icmp_seq=2 ttl=64 time=19.6 ms\n64 bytes from 192.168.98.2: icmp_seq=3 ttl=64 time=18.8 ms\n64 bytes from 192.168.98.2: icmp_seq=4 ttl=64 time=16.7 ms\n64 bytes from 192.168.98.2: icmp_seq=5 ttl=64 time=15.0 ms\n\n--- 192.168.98.2 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4006ms\nrtt min/avg/max/mdev = 10.884/16.193/19.553/3.092 ms\nPEER_PING_END\n",
+      "fetch": "  status: connecting\n-- [Q quit|D dump|C-z pause]\n\n      status: finished\n        code: 200     \n  downloaded: 1KiB    \n       total: 1KiB    \n    duration: 1s      ",
+      "file_detail": "0  name=m_c53e.txt type=.txt file size=29 last-modified=2026-11-18 12:18:20\n   contents=04040404-V1TCP-MARKER-0123456789",
+      "stats": "Flags: R - RUNNING\nColumns: NAME, RX-BYTE, TX-BYTE, RX-PACKET, TX-PACKET, RX-DROP, TX-DROP, \n         TX-QUEUE-DROP, RX-ERROR, TX-ERROR\n#   NAME  RX-BYTE  TX-BYTE  RX-PACKET  TX-PACKET  RX-DROP  TX-DROP  T  R  T\n0 R c53e    1 242    1 969         19         22        0        0  0  0  0",
+      "board_dmesg_errors": "~ # DRX_END",
+      "peer_log_counts": "AEAD Decrypt error=0\nbad packet ID=0\nunknown IP version=0\nAuthenticate/Decrypt=0\nPLC_END\n",
+      "peer_status": "OpenVPN CLIENT LIST\nUpdated,Mon Dec  7 03:12:34 2026\nCommon Name,Real Address,Bytes Received,Bytes Sent,Connected Since\nclient1,192.168.50.136:43652,7506,5513,Mon Dec  7 03:11:54 2026\nROUTING TABLE\nVirtual Address,Common Name,Real Address,Last Ref\n192.168.98.2,client1,192.168.50.136:43652,Mon Dec  7 03:12:23 2026\nGLOBAL STATS\nMax bcast/mcast queue length,1\nEND\nPSTAT_END\n",
+      "remove": "",
+      "post_remove_print": "",
+      "pcap": {
+        "sniff": {
+          "link": 1,
+          "packets": 114,
+          "opcodes": {
+            "7": 1,
+            "8": 1,
+            "5": 8,
+            "4": 7,
+            "0": 1,
+            "22": 1,
+            "6": 43
+          },
+          "marker_in_ciphertext": 0,
+          "icmp": 0,
+          "http": 0
+        },
+        "tun0": {
+          "link": 101,
+          "packets": 37,
+          "opcodes": {
+            "24": 2,
+            "0": 3,
+            "12": 1,
+            "10": 3
+          },
+          "marker_in_ciphertext": 2,
+          "icmp": 20,
+          "http": 2
+        }
+      },
+      "verdict": "FAIL"
+    },
+    "c53uc": {
+      "tag": "c53uc",
+      "conf": "udp-cbc",
+      "port": 1194,
+      "protocol": "udp",
+      "cipher": "cbc",
+      "v1": false,
+      "checks": {
+        "peer_server_up": {
+          "ok": true,
+          "detail": "tun0 up"
+        },
+        "add_subsecond": {
+          "ok": true,
+          "detail": 0.1528778076171875
+        },
+        "monitor_connected": {
+          "ok": true,
+          "detail": "         status: connected         \n         uptime: 4s                \n       encoding: AES-256-CBC/SHA256\n            mtu: 1500              \n  local-address: 192.168.98.2      "
+        },
+        "monitor_encoding": {
+          "ok": true,
+          "detail": "AES-256-CBC/SHA256"
+        },
+        "ping_board_to_peer_5_5": {
+          "ok": false,
+          "detail": "us \n    2 192.168.98.1                               56  64 18ms98us  \n    3 192.168.98.1                               56  64 18ms149us \n    4 192.168.98.1                               56  64 18ms180us \n    sent=5 received=5 packet-loss=0% min-rtt=17ms134us avg-rtt=17ms951us \n   max-rtt=18ms195us "
+        },
+        "ping_peer_to_board_5_5": {
+          "ok": true,
+          "detail": " time=18.9 ms\n64 bytes from 192.168.98.2: icmp_seq=4 ttl=64 time=17.0 ms\n64 bytes from 192.168.98.2: icmp_seq=5 ttl=64 time=15.8 ms\n\n--- 192.168.98.2 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4005ms\nrtt min/avg/max/mdev = 11.275/16.591/19.954/3.025 ms\nPEER_PING_END\n"
+        },
+        "fetch_http_200_marker": {
+          "ok": true,
+          "detail": [
+            "  status: connecting\n-- [Q quit|D dump|C-z pause]\n\n      status: finished\n        code: 200     \n  downloaded: 1KiB    \n       total: 1KiB    \n    duration: 1s      ",
+            "0  name=m_c53uc.txt type=.txt file size=29 last-modified=2026-11-18 12:19:19\n   contents=04040404-V1TCP-MARKER-0123456789"
+          ]
+        },
+        "stats_rx_tx_growth": {
+          "ok": false,
+          "detail": {
+            "rx": null,
+            "tx": null
+          }
+        },
+        "board_zero_ebadmsg": {
+          "ok": true,
+          "detail": "~ # DRX_END"
+        },
+        "peer_zero_crypto_errors": {
+          "ok": true,
+          "detail": "AEAD Decrypt error=0\nbad packet ID=0\nunknown IP version=0\nAuthenticate/Decrypt=0\nPLC_END\n"
+        },
+        "client_removed": {
+          "ok": true,
+          "detail": ""
+        },
+        "pcap_real_ciphertext_no_marker": {
+          "ok": true,
+          "detail": {
+            "link": 1,
+            "packets": 68,
+            "opcodes": {
+              "7": 1,
+              "8": 1,
+              "5": 8,
+              "4": 10,
+              "6": 1,
+              "9": 47
+            },
+            "marker_in_ciphertext": 0,
+            "icmp": 0,
+            "http": 0
+          }
+        },
+        "pcap_data_opcode_9": {
+          "ok": true,
+          "detail": {
+            "7": 1,
+            "8": 1,
+            "5": 8,
+            "4": 10,
+            "6": 1,
+            "9": 47
+          }
+        },
+        "pcap_tun_plaintext_marker": {
+          "ok": true,
+          "detail": {
+            "link": 101,
+            "packets": 37,
+            "opcodes": {
+              "12": 3,
+              "0": 3,
+              "10": 3
+            },
+            "marker_in_ciphertext": 2,
+            "icmp": 20,
+            "http": 2
+          }
+        }
+      },
+      "add_out": "< add name=c53uc connect-to=192.168.50.114 port=1194 protocol=udp mode=ip user>\n<14 port=1194 protocol=udp mode=ip user=c                                      \n<14 port=1194 protocol=udp mode=ip user=c53 password=REDACTED auth=sha256 cipher\n<14 port=1194 protocol=udp mode=ip user=c53 password=REDACTED auth=sha256 ciphe>\n<c53 password=REDACTED auth=sha256 cipher=                                      \n<c53 password=REDACTED auth=sha256 cipher=aes256-cbc verify-server-certificate=n\n<c53 password=REDACTED auth=sha256 cipher=aes256-cbc verify-server-certificate=>\n<=aes256-cbc verify-server-certificate=no                                      \n<=aes256-cbc verify-server-certificate=no certificate=client.crt_0\n<=aes256-cbc verify-server-certificate=no certificate=client.crt_0",
+      "add_seconds": 0.153,
+      "monitor": "         status: connected         \n         uptime: 4s                \n       encoding: AES-256-CBC/SHA256\n            mtu: 1500              \n  local-address: 192.168.98.2      ",
+      "ping_board_to_peer": "  SEQ HOST                                     SIZE TTL TIME       STATUS      \n    0 192.168.98.1                               56  64 17ms134us \n    1 192.168.98.1                               56  64 18ms195us \n    2 192.168.98.1                               56  64 18ms98us  \n    3 192.168.98.1                               56  64 18ms149us \n    4 192.168.98.1                               56  64 18ms180us \n    sent=5 received=5 packet-loss=0% min-rtt=17ms134us avg-rtt=17ms951us \n   max-rtt=18ms195us ",
+      "ping_peer_to_board": "PING 192.168.98.2 (192.168.98.2) 56(84) bytes of data.\n64 bytes from 192.168.98.2: icmp_seq=1 ttl=64 time=11.3 ms\n64 bytes from 192.168.98.2: icmp_seq=2 ttl=64 time=20.0 ms\n64 bytes from 192.168.98.2: icmp_seq=3 ttl=64 time=18.9 ms\n64 bytes from 192.168.98.2: icmp_seq=4 ttl=64 time=17.0 ms\n64 bytes from 192.168.98.2: icmp_seq=5 ttl=64 time=15.8 ms\n\n--- 192.168.98.2 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4005ms\nrtt min/avg/max/mdev = 11.275/16.591/19.954/3.025 ms\nPEER_PING_END\n",
+      "fetch": "  status: connecting\n-- [Q quit|D dump|C-z pause]\n\n      status: finished\n        code: 200     \n  downloaded: 1KiB    \n       total: 1KiB    \n    duration: 1s      ",
+      "file_detail": "0  name=m_c53uc.txt type=.txt file size=29 last-modified=2026-11-18 12:19:19\n   contents=04040404-V1TCP-MARKER-0123456789",
+      "stats": "Flags: R - RUNNING\nColumns: NAME, RX-BYTE, TX-BYTE, RX-PACKET, TX-PACKET, RX-DROP, TX-DROP, \n         TX-QUEUE-DROP, RX-ERROR, TX-ERROR\n#   NAME   RX-BYTE  TX-BYTE  RX-PACKET  TX-PACKET  RX-DROP  TX-DROP  T  R  T\n0 R c53uc    1 242    1 973         19         22        0        0  0  0  0",
+      "board_dmesg_errors": "~ # DRX_END",
+      "peer_log_counts": "AEAD Decrypt error=0\nbad packet ID=0\nunknown IP version=0\nAuthenticate/Decrypt=0\nPLC_END\n",
+      "peer_status": "OpenVPN CLIENT LIST\nUpdated,Mon Dec  7 03:13:34 2026\nCommon Name,Real Address,Bytes Received,Bytes Sent,Connected Since\nclient1,192.168.50.136:37968,7584,5404,Mon Dec  7 03:12:54 2026\nROUTING TABLE\nVirtual Address,Common Name,Real Address,Last Ref\n192.168.98.2,client1,192.168.50.136:37968,Mon Dec  7 03:13:22 2026\nGLOBAL STATS\nMax bcast/mcast queue length,1\nEND\nPSTAT_END\n",
+      "remove": "",
+      "post_remove_print": "",
+      "pcap": {
+        "sniff": {
+          "link": 1,
+          "packets": 68,
+          "opcodes": {
+            "7": 1,
+            "8": 1,
+            "5": 8,
+            "4": 10,
+            "6": 1,
+            "9": 47
+          },
+          "marker_in_ciphertext": 0,
+          "icmp": 0,
+          "http": 0
+        },
+        "tun0": {
+          "link": 101,
+          "packets": 37,
+          "opcodes": {
+            "12": 3,
+            "0": 3,
+            "10": 3
+          },
+          "marker_in_ciphertext": 2,
+          "icmp": 20,
+          "http": 2
+        }
+      },
+      "verdict": "FAIL"
+    },
+    "c53ug": {
+      "tag": "c53ug",
+      "conf": "udp-gcm",
+      "port": 1194,
+      "protocol": "udp",
+      "cipher": "gcm",
+      "v1": false,
+      "checks": {
+        "peer_server_up": {
+          "ok": true,
+          "detail": "tun0 up"
+        },
+        "add_subsecond": {
+          "ok": true,
+          "detail": 0.15309786796569824
+        },
+        "monitor_connected": {
+          "ok": true,
+          "detail": "         status: connected         \n         uptime: 4s                \n       encoding: AES-256-GCM/SHA256\n            mtu: 1500              \n  local-address: 192.168.98.2      "
+        },
+        "monitor_encoding": {
+          "ok": true,
+          "detail": "AES-256-GCM/SHA256"
+        },
+        "ping_board_to_peer_5_5": {
+          "ok": false,
+          "detail": "7us \n    2 192.168.98.1                               56  64 17ms379us \n    3 192.168.98.1                               56  64 18ms186us \n    4 192.168.98.1                               56  64 18ms172us \n    sent=5 received=5 packet-loss=0% min-rtt=17ms379us avg-rtt=18ms59us \n   max-rtt=18ms372us "
+        },
+        "ping_peer_to_board_5_5": {
+          "ok": true,
+          "detail": " time=20.0 ms\n64 bytes from 192.168.98.2: icmp_seq=4 ttl=64 time=19.7 ms\n64 bytes from 192.168.98.2: icmp_seq=5 ttl=64 time=18.0 ms\n\n--- 192.168.98.2 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4003ms\nrtt min/avg/max/mdev = 10.879/15.924/19.973/4.071 ms\nPEER_PING_END\n"
+        },
+        "fetch_http_200_marker": {
+          "ok": true,
+          "detail": [
+            "  status: connecting\n-- [Q quit|D dump|C-z pause]\n\n      status: finished\n        code: 200     \n  downloaded: 1KiB    \n       total: 1KiB    \n    duration: 1s      ",
+            "0  name=m_c53ug.txt type=.txt file size=29 last-modified=2026-11-18 12:20:19\n   contents=CCCCCCCC-V1TCP-MARKER-0123456789"
+          ]
+        },
+        "stats_rx_tx_growth": {
+          "ok": false,
+          "detail": {
+            "rx": null,
+            "tx": null
+          }
+        },
+        "board_zero_ebadmsg": {
+          "ok": true,
+          "detail": "~ # DRX_END"
+        },
+        "peer_zero_crypto_errors": {
+          "ok": true,
+          "detail": "AEAD Decrypt error=0\nbad packet ID=0\nunknown IP version=0\nAuthenticate/Decrypt=0\nPLC_END\n"
+        },
+        "client_removed": {
+          "ok": true,
+          "detail": ""
+        },
+        "pcap_real_ciphertext_no_marker": {
+          "ok": true,
+          "detail": {
+            "link": 1,
+            "packets": 69,
+            "opcodes": {
+              "7": 1,
+              "8": 1,
+              "5": 8,
+              "4": 10,
+              "6": 1,
+              "9": 48
+            },
+            "marker_in_ciphertext": 0,
+            "icmp": 0,
+            "http": 0
+          }
+        },
+        "pcap_data_opcode_9": {
+          "ok": true,
+          "detail": {
+            "7": 1,
+            "8": 1,
+            "5": 8,
+            "4": 10,
+            "6": 1,
+            "9": 48
+          }
+        },
+        "pcap_tun_plaintext_marker": {
+          "ok": true,
+          "detail": {
+            "link": 101,
+            "packets": 37,
+            "opcodes": {
+              "3": 2,
+              "0": 3,
+              "12": 1,
+              "10": 3
+            },
+            "marker_in_ciphertext": 2,
+            "icmp": 20,
+            "http": 2
+          }
+        }
+      },
+      "add_out": "< add name=c53ug connect-to=192.168.50.114 port=1194 protocol=udp mode=ip user>\n<14 port=1194 protocol=udp mode=ip user=c                                      \n<14 port=1194 protocol=udp mode=ip user=c53 password=REDACTED auth=sha256 cipher\n<14 port=1194 protocol=udp mode=ip user=c53 password=REDACTED auth=sha256 ciphe>\n<c53 password=REDACTED auth=sha256 cipher=                                      \n<c53 password=REDACTED auth=sha256 cipher=aes256-gcm verify-server-certificate=n\n<c53 password=REDACTED auth=sha256 cipher=aes256-gcm verify-server-certificate=>\n<=aes256-gcm verify-server-certificate=no                                      \n<=aes256-gcm verify-server-certificate=no certificate=client.crt_0\n<=aes256-gcm verify-server-certificate=no certificate=client.crt_0",
+      "add_seconds": 0.153,
+      "monitor": "         status: connected         \n         uptime: 4s                \n       encoding: AES-256-GCM/SHA256\n            mtu: 1500              \n  local-address: 192.168.98.2      ",
+      "ping_board_to_peer": "  SEQ HOST                                     SIZE TTL TIME       STATUS      \n    0 192.168.98.1                               56  64 18ms372us \n    1 192.168.98.1                               56  64 18ms187us \n    2 192.168.98.1                               56  64 17ms379us \n    3 192.168.98.1                               56  64 18ms186us \n    4 192.168.98.1                               56  64 18ms172us \n    sent=5 received=5 packet-loss=0% min-rtt=17ms379us avg-rtt=18ms59us \n   max-rtt=18ms372us ",
+      "ping_peer_to_board": "PING 192.168.98.2 (192.168.98.2) 56(84) bytes of data.\n64 bytes from 192.168.98.2: icmp_seq=1 ttl=64 time=11.1 ms\n64 bytes from 192.168.98.2: icmp_seq=2 ttl=64 time=10.9 ms\n64 bytes from 192.168.98.2: icmp_seq=3 ttl=64 time=20.0 ms\n64 bytes from 192.168.98.2: icmp_seq=4 ttl=64 time=19.7 ms\n64 bytes from 192.168.98.2: icmp_seq=5 ttl=64 time=18.0 ms\n\n--- 192.168.98.2 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4003ms\nrtt min/avg/max/mdev = 10.879/15.924/19.973/4.071 ms\nPEER_PING_END\n",
+      "fetch": "  status: connecting\n-- [Q quit|D dump|C-z pause]\n\n      status: finished\n        code: 200     \n  downloaded: 1KiB    \n       total: 1KiB    \n    duration: 1s      ",
+      "file_detail": "0  name=m_c53ug.txt type=.txt file size=29 last-modified=2026-11-18 12:20:19\n   contents=CCCCCCCC-V1TCP-MARKER-0123456789",
+      "stats": "Flags: R - RUNNING\nColumns: NAME, RX-BYTE, TX-BYTE, RX-PACKET, TX-PACKET, RX-DROP, TX-DROP, \n         TX-QUEUE-DROP, RX-ERROR, TX-ERROR\n#   NAME   RX-BYTE  TX-BYTE  RX-PACKET  TX-PACKET  RX-DROP  TX-DROP  T  R  T\n0 R c53ug    1 242    1 973         19         22        0        0  0  0  0",
+      "board_dmesg_errors": "~ # DRX_END",
+      "peer_log_counts": "AEAD Decrypt error=0\nbad packet ID=0\nunknown IP version=0\nAuthenticate/Decrypt=0\nPLC_END\n",
+      "peer_status": "OpenVPN CLIENT LIST\nUpdated,Mon Dec  7 03:14:34 2026\nCommon Name,Real Address,Bytes Received,Bytes Sent,Connected Since\nclient1,192.168.50.136:59699,6491,4721,Mon Dec  7 03:13:54 2026\nROUTING TABLE\nVirtual Address,Common Name,Real Address,Last Ref\n192.168.98.2,client1,192.168.50.136:59699,Mon Dec  7 03:14:22 2026\nGLOBAL STATS\nMax bcast/mcast queue length,1\nEND\nPSTAT_END\n",
+      "remove": "",
+      "post_remove_print": "",
+      "pcap": {
+        "sniff": {
+          "link": 1,
+          "packets": 69,
+          "opcodes": {
+            "7": 1,
+            "8": 1,
+            "5": 8,
+            "4": 10,
+            "6": 1,
+            "9": 48
+          },
+          "marker_in_ciphertext": 0,
+          "icmp": 0,
+          "http": 0
+        },
+        "tun0": {
+          "link": 101,
+          "packets": 37,
+          "opcodes": {
+            "3": 2,
+            "0": 3,
+            "12": 1,
+            "10": 3
+          },
+          "marker_in_ciphertext": 2,
+          "icmp": 20,
+          "http": 2
+        }
+      },
+      "verdict": "FAIL"
+    }
+  },
+  "batch": "BOOT54-W3A"
+}

@@ -1,0 +1,6 @@
+{
+ "sniff-b55ug.pcap": true,
+ "tun0-b55ug.pcap": true,
+ "server-b55ug.log": true,
+ "http-b55ug.log": false
+}

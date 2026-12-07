@@ -1,0 +1,17 @@
+{
+ "ca.crt": {
+  "ok": true,
+  "sha256": "376ef06f642cb96509da25e48a46bf304ce135d5df258fd0506d4b66df7b4a49",
+  "verify": "~ # 376ef06f642cb96509da25e48a46bf304ce135d5df258fd0506d4b66df7b4a49  /ros/flash/rw/pckg/ca.crt\n-rw-r--r--    1 root     root          1139 Nov 18 12:58 /ros/flash/rw/pckg/ca.crt\nUP_END"
+ },
+ "client.crt": {
+  "ok": true,
+  "sha256": "ed3ef3c34f6275a074046c4c2f976f7ff7841963779cfe1d8bad8e2a74c80fc4",
+  "verify": "~ # ed3ef3c34f6275a074046c4c2f976f7ff7841963779cfe1d8bad8e2a74c80fc4  /ros/flash/rw/pckg/client.crt\n-rw-r--r--    1 root     root          1147 Nov 18 12:58 /ros/flash/rw/pckg/client.crt\nUP_END"
+ },
+ "client.key": {
+  "ok": true,
+  "sha256": "d95d111d9f24cd32c7a695e6414a84b5c6aa22c9c3f624f72456e09cf232d1e3",
+  "verify": "~ # d95d111d9f24cd32c7a695e6414a84b5c6aa22c9c3f624f72456e09cf232d1e3  /ros/flash/rw/pckg/client.key\n-rw-r--r--    1 root     root          1679 Nov 18 12:58 /ros/flash/rw/pckg/client.key\nUP_END"
+ }
+}

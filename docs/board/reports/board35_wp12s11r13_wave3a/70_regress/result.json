@@ -1,0 +1,50 @@
+{
+  "utc": "2026-12-07T03:19:57Z",
+  "checks": {
+    "external_lock_held": {
+      "ok": true,
+      "detail": "external holder"
+    },
+    "veth_pair_created": {
+      "ok": false,
+      "detail": "~ # ip: RTNETLINK answers: Not supported\nVETH_RC=2\nip: can't find device 'b53va'\nVETH_END"
+    },
+    "bridge_ports_added": {
+      "ok": false,
+      "detail": ""
+    },
+    "bridge_veth_ping_5_5": {
+      "ok": false,
+      "detail": "~ # PING 192.168.123.2 (192.168.123.2): 56 data bytes\nping: sendto: Invalid argument\nBR_PING_END"
+    },
+    "bridge_learned_hosts": {
+      "ok": true,
+      "detail": "Flags: D - DYNAMIC; L - LOCAL\n0 DL mac-address=2A:C2:9B:DB:F6:D6 interface=br-b53r bridge=br-b53r\n     on-interface=br-b53r\n \n1 DL mac-address=2A:C2:9B:DB:F6:D6 vid=1 interface=br-b53r bridge=br-b53r\n     on-interface=br-b53r"
+    },
+    "c5_atu_readable_after_debugfs": {
+      "ok": true,
+      "detail": "~ # count=0 table=2048 truncated=0 seq=1\nMAC               VID  port_mask aging static\nATU_END"
+    },
+    "mesh_veth_port_accepted": {
+      "ok": false,
+      "detail": ""
+    },
+    "mesh_veth_ping_5_5": {
+      "ok": false,
+      "detail": "mesh port not accepted"
+    },
+    "no_bridge_leftover": {
+      "ok": true,
+      "detail": ""
+    },
+    "no_mesh_leftover": {
+      "ok": true,
+      "detail": ""
+    },
+    "zero_crash_after_regress": {
+      "ok": true,
+      "detail": "~ # 0\nRCR_END"
+    }
+  },
+  "batch": "BOOT54-W3A"
+}

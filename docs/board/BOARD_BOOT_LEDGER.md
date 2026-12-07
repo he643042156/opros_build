@@ -1254,3 +1254,41 @@ dirs `07_rate_test/` and `08_cleanup_diff/` are empty — that evidence lives in
 - 异常（如实）：① MACsec 资产 ttyrecv 重推脚本缺 `/tmp/` 前缀，接收端未启动而 rawsend 阻塞于串口；以串口 SysRq `b` 重启 peer 恢复（peer 内核未 panic，网络侧 ping 正常），修正脚本后重推成功。② 串口读窗口导致首轮 PKI verify 判据未捕获输出，改为单命令 `openssl verify ... > file; echo VF_RC=$?` 后重跑。
 - 台账 +14 → `91044c815cd237feffa24babf591b29298bd33a572078f0842d901e0589635cc`（1489 行，batch `WP12S11R13`）。
 - 证据：`$S/board34_wp12c52/`；仓库 `docs/board/reports/board34_wp12c52/`。
+
+## Boot #53 — Wave 3A：SW-13 .mem 回退 + mesh 0x89f1 复验 + ovpn V1/TCP 板级首验（2026-12-07）
+
+- **镜像**：`xg-md-fwdfast-p0-wp12s11r13-boot53.itb` sha256 `7dad4eddf3b7950182e02d1c888a0afc26cc518b8cd819c163b65a5c7b0fac48` / 131,488,271 B（kernel **#147** `1d9d8c86…`/17,089,243；fdt `83ba0217…`/24,293；ramdisk `4ac4d9c9…`/114,372,920；基座 mesh kit `9d0f3dce…` + 双路径 `ovpn.ko` `c7f06dab…`/511,544；`ros/nova/lib/console/1073741824.mem`=`77810ccc…`；`/init` `a61e2478…`；mesh kit `m89f1 235107b1…`/`m89f1.aarch64 a52e35ce…`/`m89f1_probe.ko b982b92d…`）。装载 **0x87000000**（`tftp_bytes=131488271`），banner #147。
+- **G1 30/30**：19 模块按序、双路径 ovpn `c7f06dab`、`.mem 77810ccc`、5.6.3 树缺席、write-sect **0/0**、dmesg/串口 0 crash。
+- **SW-13 板级确认（PASS）**：TAB 补全恰 13 个官方 S1 项（host/port/port-isolation/rule/vlan/edit/export/find/print/reset/reset-counters/set/unset），Music 项 0；40 探针 absent=40（23 bad command name + 17 syntax error）、empty=0/table=0，负控 bad command；S1 官方菜单与 Boot #52 基线一致（六 print 为真实 switch1/lan2/lan3/lan4 官方数据；port 仅 lan3 的 R 标志随链路缺失；reset-counters numbers=0 板级基线为空输出=成功，与 Boot #44 `TC-INTERFACE-ETHERNET-SWITCH-RESET-COUNTERS` 一致）；C5 ATU 3 次 count/table=2048/truncated=0/seq 递增；C6 lan2 静态 FDB 加/删 ATU 命中/消失；0 crash。
+- **mesh 0x89f1 复验（PASS 19/19）**：`insmod /ros/m89f1_probe.ko` 后 `m89f1 inline eth2(=lan2) 0/1` → rc=-1 errno=22；`ptr eth2` 与 `ptr switch0`(master) → rc=0 out={0,0}（kernel `switch_index=0`；CLI 1 基显示 `switch1`，两路径一致）；负控 `eth1(=ether3)` → errno=95；aarch64 ptr 同结果；kprobe 观测 `cmd=0x89f1` 且返回 -22/0；daemon 在 mesh port add 时未观测到 0x89f1（runbook 允许，非失败）。台账同 id 追加 `WP12S11R10-MESH-SEQNUM` **PASS**（`results.jsonl` 1489→1490）。
+- **事故（如实记录）**：为 ovpn PKI 交付尝试 RouterOS `/tool fetch`，先 `/ip address add 192.168.50.136/24 interface=lan4`，随后 `/ip route add dst-address=192.168.50.112/32 gateway=192.168.50.1`；route 写入后官方用户态（user/sshd/parser/bridge2/led/mtget/fileman 等）级联 TRYTERM/DEAD，管理面失联。**内核无 Oops/BUG/panic**；串口 183,837 B sha256 `8a018ae0136e8709ea7fc6290126027dc8d98ee98c073642c1469dae5497bd01`。断电 ≥32 s 后以同一 FIT 启动 Boot #54 继续。后续改为 dbgsh 文件命名空间推送证书，不再改 RouterOS 路由。
+- **终态（Boot #53 段）**：板卡断电 ≥32 s、write-sect 0/0（失联前已核）、锁释放后由 Boot #54 重新持有。
+
+## Boot #54 — Wave 3A 续：ovpn V1/TCP 真密文 + RA-renew + IT-BR-01 窗口（2026-12-07）
+
+- **镜像**：同一 Boot #53 FIT `7dad4edd…`/131,488,271 B；装载 0x87000000，banner #147；G1 **30/30**、write-sect **0/0**。
+- **ovpn V1/TCP 板级确认（PASS，5 行矩阵）**：c V2/CBC/TCP、d V2/GCM/TCP、e V1/CBC/TCP、uc V2/CBC/UDP、ug V2/GCM/UDP。每行官方 add 亚秒、monitor connected/encoding 正确、双向 ICMP 5/5、隧道 fetch code 200 + 29 B marker（板 `/file` contents 一致）、板 dmesg 0 decrypt error/EBADMSG、peer 0 AEAD/bad packet ID/unknown IP version；真实密文 pcap（peer 侧）c/d opcode9 43 帧、e opcode6 43 帧、uc/ug opcode9 47/48 帧，密文无 marker，tun0 有 ICMP+HTTP+marker；PUSH_REPLY c/d 含 `peer-id 0`、e 不含（V1）；计数 rx/tx packet c 19/22、d 20/22、e 19/22、uc/ug 19/22。**peer 替换记录**：OpenWrt peer 控制通道不可用（CH341 串口缺失；板→peer TCP 22/23/80/443/2222/8080 全过滤/拒绝），使用同一 OpenVPN 2.4.7 静态二进制 `9fd9353f…` + 同 PKI/配置的特权 LXC `xgser`（lab LAN `192.168.50.114` macvlan），板经 lan4 管理网连接；真实密文仍走板 lan4 硬件路径。台账新行 `WP12S11R13-OVPN-V1TCP` **PASS**。
+- **RA-renew 重跑（PARTIAL）**：创建 RA `c53ra`（server-url `http://192.168.50.114:18085/scep/c53`、template `c53tpl`）后 `ra renew numbers=0` 仍 `no such item (4)`，post RA 状态不变、requests 空；负向 `numbers=99` → `no such item`；日志 `certificate,error scep client failure: requesting-ca-capabilities-failed`。官方同状态 parity 未建立，按处置文档进入后备 REA；台账行 `TC-CERTIFICATE-SCEP-SERVER-RA-RENEW` **PARTIAL**（测试对象已清理）。
+- **IT-BR-01（仍 NOT-CLOSED）**：预检因 `lan3=no-link` 失败；时间盒 3 迭代 steady 臂全部仅 `inject_tx`、无 wire/punt 跳；无 hop trace。按用户令 lan3 排除，不强行改判。
+- **回归 spot（lan3 排除）**：内核 veth 不支持（RTNETLINK Not supported）；改用 lan2 单口硬件 FDB spot：bridge/port/host 加→ATU 静态命中→删→ATU 消失（PASS）；mesh lan2 控制面 `active-port-type=ethernet-bridge`（PASS）；mesh 数据面 E（无 lan2↔lan3 短接可用）。Boot #51 仍为 mesh/bridge 硬件数据面权威。
+- **终态**：`/interface bridge|mesh|ovpn-client` 空、`/file` 空、`/certificate` 空、`/export terse` 791 B、write-sect **0/0**、dmesg/串口 0 Oops/BUG/panic；串口 242,102 B sha256 `4387019e7b5cc915eecfc5aaf79d43100ebedac921817761b8b800963cb2e9b5`；relay `D0 01` 断电 hold ≥32 s → `c110…`、ping 100% loss、**板卡 OFF**、单飞锁释放。残留：switch host 软缓存动态项 `02:DD:57:38:C6:02`/lan2 timeout=4m15s（ATU 无该 MAC；断电后不复存在）。
+- **台账**：Boot #53 mesh 行 + Boot #54 两行，`results.jsonl` 1489→1492，sha `91044c815cd237feffa24babf591b29298bd33a572078f0842d901e0589635cc` → `912f26fc54472a8d1f35fff89d91ff2a2491dbac3539e75dd5a3095569cfac37`。
+- **交付**：`$S/board53_wave3a/`（per-item 报告、证据、SHA256SUMS）。
+
+
+## Boot #55 — Wave 5-B：内核 #149 生产晋级真机回归（2026-12-07）
+
+- **镜像**：FIT `xg-md-fwdfast-p0-boot54-k149-promo.itb` sha256 `122e793caf3fee01f8c52a964defa2a6d8fbebf7a65781a3bf407eb1f972cfe4` / 116,846,255 B（kernel **#149** `5402b2baef0a377be21e0d56fc92d52a3ca6ef359882dc9f3978b6ee91f651ea`/17,088,104 B；fdt `83ba0217…`/24,293；ramdisk `9573d4e1…`/99,732,056）；装载 **0x87000000**（`tftp_bytes=116846255`），banner #149。
+- **G1 28/28**：22 boot 模块按序（15 base+7 late）、`bridge2_netfilter` 首次上板（`Bridge firewalling registered`）、27 件真实字节与清单全配平、on-demand 5 件（slhc→ppp_generic/mesh/ovpn/macsec/bonding）装载、串口/dmesg 0 Oops/WARN/BUG、write-sect **0/0**。
+- **sysctl/D-B**：首跑（测试写入前）官方用户态可见值 **1/0/0/0/0/0 PASS**；重载后 intrinsic **1/1/1/0/0/0**、读 `bridge-nf-call-iptables` 触发 `admin_enable`、写 0→`admin_disable`/写 1→`admin_enable` PASS；每桥 sysfs `1junk` 拒绝、0/1 可写。
+- **硬件数据面 56/56**（官方 `use-ip-firewall=yes`；promo `tun.ko` 建 TAP 仪器口 + 真实 `ether3`→OpenWrt peer 线，官方交互式 CLI 编程 + `/ros/iptdump2`/`/ros/iptdump` 内核真值）：ebtables filter 内核 `nentries=1/verdict=-2`、真实 L2+IPv4 帧丢弃（delta=(734,4)）与错端口负例（转发/计数 0）；nat snat `target=snat ethproto=0x0800`，IPv4 源 MAC→`02:11:22:33:44:55`、`mac-protocol=ipv6` 时 IPv6→`02:66:77:88:99:aa`；xt_physdev in/out-bridge-port 命中/负例 + **卸载→refcount0→重加规则自动重载 parity**；IPv4/IPv6 use-ip-firewall 开/关可见性；ARP 转发且 arptables 无 D-B；**metrics 1200/1500 → 分片 1196/452 + 对端重组回包（W4-B2 硬件待证闭环）**。
+- **spot 13/13**：bridge2 FDB/ATU、C5 `table=2048 truncated=0 seq` 递增、C6 静态 FDB、mesh 控制面 `ethernet-bridge`、S-11 生命周期。
+- **ovpn 18/18**：晋级件 `ovpn.ko 32b82f5f…` 已装载；UDP AES-256-GCM 官方 add 亚秒、monitor connected、双向 ICMP 5/5、隧道 HTTP 200 marker、密文 pcap opcode9=51 且明文 marker=0、板/对端 0 解密错误。
+- **清理/终态**：对象/证书/文件全清、`use-ip-firewall` 恢复 `no`、`allow-fast-path` 恢复默认、`keymat-provider default`（清证书时官方新建）删除；**/export 对基线 `board17_wp12y/11_attrib_b28/g1/ros_export_baseline.txt`（`a6fecc31…`）added=0/removed=0（断电前采集，补上一会话遗漏）**；write-sect 0/0；断电 hold 33 s → relay `c110…`、ping 100% loss、**板卡 OFF**；最终串口 378,346 B sha256 `12f6c2ff783931a54e46440b875b16b4c546b147c45d50f25ff6e7b7dec85f29`；Boot #56 **未用**；单飞锁释放；lab 对端容器 macvlan/进程/资产已移除。
+- **异常/判据修正（如实）**：① 准备报告 kernel 全称哈希第 51 位笔误（`…f3977b…` vs 实测 `…f3978b…`），以实测件为准；② `out-bridge-port` 规则必须官方 `/interface bridge settings set use-ip-firewall=yes` 才有效，手工写 `bridge-nf-call-iptables` 会被官方 net 守护进程在规则重建时改写（实测多次 admin_enable/disable 竞态），本波以官方开关为准；③ 首跑仪器缺陷（marker 过滤、stats/ping 解析、sysctl 复跑遗留值）保留于 `logs/g1_first_run.log`、`logs/g1_second_run.log`、`logs/datapath_run1..3`。
+- **证据**：`$S/board55_w5b/`（`report.md`、`SHA256SUMS`（220 件，`28a12c4e…`）、`10_g1/`、`20_sysctl/`、`30_datapath/`、`40_spot/`、`50_ovpn/`、`90_cleanup/`、`91_g6verify/`）。
+
+### 台账核对（Boot #55）
+
+- `results.jsonl` 新行 **`WP12S11R14-K149-PROMO` PASS**（batch `WP12S11R14`；append-only）。
+- 判定面板：G1 28/28、数据面 56/56、spot 13/13、ovpn 18/18、清理 7/7，均 PASS；无 FAIL/PARTIAL 终态行。

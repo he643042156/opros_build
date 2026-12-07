@@ -1,0 +1,16 @@
+make: Entering directory '/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/mesh_89f1/qemu_harness'
+make -C /home/free/xg-040g-md/fwdfast_rea/ros-kernel/linux-6.18.60-realdev M=/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/mesh_89f1/qemu_harness ARCH=arm64 CROSS_COMPILE=/home/free/xg-040g-md/src/ponwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.4.0_musl/bin/aarch64-openwrt-linux-musl- modules
+make[1]: Entering directory '/home/free/xg-040g-md/fwdfast_rea/ros-kernel/linux-6.18.60-realdev'
+make[2]: Entering directory '/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/mesh_89f1/qemu_harness'
+  CC [M]  m89f1_qemu.o
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+  MODPOST Module.symvers
+WARNING: modpost: missing MODULE_DESCRIPTION() in m89f1_qemu.o
+  CC [M]  m89f1_qemu.mod.o
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+  CC [M]  .module-common.o
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+  LD [M]  m89f1_qemu.ko
+make[2]: Leaving directory '/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/mesh_89f1/qemu_harness'
+make[1]: Leaving directory '/home/free/xg-040g-md/fwdfast_rea/ros-kernel/linux-6.18.60-realdev'
+make: Leaving directory '/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/mesh_89f1/qemu_harness'

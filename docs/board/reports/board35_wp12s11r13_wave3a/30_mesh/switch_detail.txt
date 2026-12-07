@@ -1,0 +1,1 @@
+0  name="switch1" type=MediaTek-MT7531AE mirror-source=none mirror-target=none

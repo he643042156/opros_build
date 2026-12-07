@@ -1,0 +1,31 @@
+[    0.000000] Kernel command line: console=ttyAMA0,115200 ignore_loglevel rdinit=/init mtdram.total_size=8192 mtdparts=mtdram0:64k(boot),64k(p1),-(p2) ros.elf=/nova/bin/loader ros.keepinit=1 ros.bg=/nova/bin/sstore,/nova/bin/mode,/nova/bin/crossfig ros.boardname=xg-040g-md ros.nicup=1 ros.novirtiotest=1 ros.norename=1 ros.ueventinject=1 ros.dbgsh=2222 panic=0 panic_on_warn=0 ros.insmod=/packet_hook.ko,/phy_helper.ko,/switch.ko,/bridge2.ko,/air_en8811h.ko,/en7581_fp.ko,/xt_misc.ko,/cls_linear.ko,/cls_fw.ko,/ebtables.ko,/ebtable_filter.ko,/ebtable_nat.ko,/portinfo.ko,/ipip.ko,/sit.ko,/ip6_tunnel.ko,/ip6_gre.ko,/sch_htb.ko,/imq.ko
+[    0.086431] CPU features: emulated: Privileged Access Never (PAN) using TTBR0_EL1 switching
+[    1.584401] switch: RouterOS NETLINK 31 control plane up
+[    1.607360] en7581_fp: loaded (switch_type id 51)
+[   14.572056] M89F1 probe tag=port sym=switch_port_siocdevprivate cmd_arg=3 addr=ffffffda718d4cc0
+[   14.572765] M89F1 probe tag=master sym=switch_ioctl cmd_arg=2 addr=ffffffda718d3910
+[   14.572808] M89F1 probe ready port=1 master=1
+[   15.226301] switch7: max_tx_buffers_per_port=2048, tx_buffer_count=2048, cpu_port_count=0, stat_count=0, port_count=1, max_tx_buffers_per_pack=0, num_tx_queues:1
+[   15.226666] M89F1H ready master=switch7 port=eth1 port_id=2 switch_index=7
+[   15.228328] M89F1 enter tag=master dev=switch7 cmd=0x89f1 ifr=0xffffffc0810b3d10 arg2=0x89f1
+[   15.229175] M89F1 ret tag=master dev=switch7 cmd=0x89f1 rc=0 (0x0)
+[   15.240776] M89F1 enter tag=port dev=eth1 cmd=0x89f1 ifr=0xffffffc0810b3d10 arg2=0xff85f958
+[   15.240903] M89F1 ret tag=port dev=eth1 cmd=0x89f1 rc=0 (0x0)
+[   15.255351] M89F1 enter tag=port dev=eth1 cmd=0x89f1 ifr=0xffffffc0810b3d10 arg2=0xff85fb90
+[   15.255470] M89F1 ret tag=port dev=eth1 cmd=0x89f1 rc=0 (0x0)
+[   16.660300] M89F1 enter tag=port dev=eth1 cmd=0x89f1 ifr=0xffffffc080d23d10 arg2=0x0
+[   16.660382] M89F1 ret tag=port dev=eth1 cmd=0x89f1 rc=-22 (0xffffffea)
+[   16.925135] M89F1 enter tag=port dev=eth1 cmd=0x89f1 ifr=0xffffffc080db3d10 arg2=0x1
+[   16.925417] M89F1 ret tag=port dev=eth1 cmd=0x89f1 rc=-22 (0xffffffea)
+[   17.187164] M89F1 enter tag=port dev=eth1 cmd=0x89f1 ifr=0xffffffc080d23d10 arg2=0xffb01208
+[   17.187296] M89F1 ret tag=port dev=eth1 cmd=0x89f1 rc=0 (0x0)
+[   17.448762] M89F1 enter tag=master dev=switch7 cmd=0x89f1 ifr=0xffffffc080db3d10 arg2=0x89f1
+[   17.448876] M89F1 ret tag=master dev=switch7 cmd=0x89f1 rc=0 (0x0)
+[   18.237046] M89F1 enter tag=port dev=eth1 cmd=0x89f1 ifr=0xffffffc080d23d90 arg2=0x0
+[   18.237121] M89F1 ret tag=port dev=eth1 cmd=0x89f1 rc=-22 (0xffffffea)
+[   18.505459] M89F1 enter tag=port dev=eth1 cmd=0x89f1 ifr=0xffffffc080db3d90 arg2=0x1
+[   18.505643] M89F1 ret tag=port dev=eth1 cmd=0x89f1 rc=-22 (0xffffffea)
+[   18.767533] M89F1 enter tag=port dev=eth1 cmd=0x89f1 ifr=0xffffffc080dbbd90 arg2=0x7ffd664720
+[   18.767653] M89F1 ret tag=port dev=eth1 cmd=0x89f1 rc=0 (0x0)
+[   19.030376] M89F1 enter tag=master dev=switch7 cmd=0x89f1 ifr=0xffffffc080dc3d90 arg2=0x89f1
+[   19.030499] M89F1 ret tag=master dev=switch7 cmd=0x89f1 rc=0 (0x0)

@@ -1,0 +1,25 @@
+{
+  "results_jsonl": "/home/free/xg-040g-md/fwdfast_rea/work/cli_test_726/results.jsonl",
+  "before_sha256": "91044c815cd237feffa24babf591b29298bd33a572078f0842d901e0589635cc",
+  "after_sha256": "912f26fc54472a8d1f35fff89d91ff2a2491dbac3539e75dd5a3095569cfac37",
+  "lines_before": 1489,
+  "lines_after": 1492,
+  "rows": [
+    {"id": "WP12S11R10-MESH-SEQNUM", "status": "PASS", "boot": 53, "intermediate_sha256": "ed329424ca39dd3c23f17fe76a2060e1ac4e346f1a0db14478160c0dc5cbe30c", "intermediate_lines": 1490},
+    {"id": "WP12S11R13-OVPN-V1TCP", "status": "PASS", "boot": 54},
+    {"id": "TC-CERTIFICATE-SCEP-SERVER-RA-RENEW", "status": "PARTIAL", "boot": 54}
+  ],
+  "authoritative_board_ledger": {
+    "path": "/home/free/xg-040g-md/fwdfast_rea/git/opros_build/docs/board/BOARD_BOOT_LEDGER.md",
+    "before_sha256": "4cbf00b8d6427c9f8a8fc51da1e8ecd833a3b66ab67863a3a3b31a460116ee01",
+    "after_sha256": "2a273d7174005b11f88ed5a321bbd25e2fda9aa8450964b2e90c2c0b9d05b014",
+    "lines_before": 1256,
+    "lines_after": 1276,
+    "git_operation": "none (working-tree append only)"
+  },
+  "staging_ledger_pointer": {
+    "path": "$S/BOARD_BOOT_LEDGER.md",
+    "before_sha256": "74eecc458b369cc3a89776c1a618ae57317b48fef45d74f3dd102349e761b8bc",
+    "after_sha256": "8e56e4de1d7b14a98ddab99a8d56bdf3599130b8304eab5cf47d46d2f5693726"
+  }
+}

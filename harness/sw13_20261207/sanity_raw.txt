@@ -1,0 +1,73 @@
+Warning: Permanently added '[127.0.0.1]:19884' (RSA) to the list of known hosts.
+Z  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  MMM      MMM       KKK                          TTTTTTTTTTT      KKK
+  MMMM    MMMM       KKK                          TTTTTTTTTTT      KKK
+  MMM MMMM MMM  III  KKK  KKK  RRRRRR     OOOOOO      TTT     III  KKK  KKK
+  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK
+  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK
+  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK
+
+  MikroTik RouterOS 7.26beta7 (c) 1999-2026       https://www.mikrotik.com/
+
+
+Press F1 for help
+
+
+(38 messages not shown)
+2026-10-08 11:16:45 system,error,critical router was rebooted without proper shut
+down
+2026-10-08 11:16:46 system,error,critical router was rebooted without proper shut
+down
+2026-10-08 11:16:44 system,error,critical router was rebooted without proper shut
+down
+2026-10-08 11:16:44 system,error,critical router was rebooted without proper shut
+down
+2026-10-08 11:16:46 system,error,critical router was rebooted without proper shut
+down
+2026-10-08 11:16:44 system,error,critical router was rebooted without proper shut
+down
+2026-11-18 12:13:36 system,error,critical router was rebooted without proper shut
+down
+2026-11-18 12:13:36 system,error,critical open /dev/panics failed
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > [admin@ax3-lab] > 
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > [admin@ax3-lab] > 
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > [admin@ax3-lab] > 
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B0__"[admin@ax3-lab] > :put "__B0__"
+__B0__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__HI__"[admin@ax3-lab] > :put "__HI__"
+__HI__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E0__"[admin@ax3-lab] > :put "__E0__"
+__E0__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B1__"[admin@ax3-lab] > :put "__B1__"
+__B1__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch print[admin@ax3-lab] > /interface ethernet switch print
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E1__"[admin@ax3-lab] > :put "__E1__"
+__E1__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__ZZ__"[admin@ax3-lab] > :put "__ZZ__"
+__ZZ__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 

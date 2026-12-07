@@ -1,0 +1,340 @@
+{
+ "checks": {
+  "board_ssh_reachable": {
+   "ok": true,
+   "detail": "after 0s"
+  },
+  "serial_banner_kernel_149": {
+   "ok": true,
+   "detail": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149"
+  },
+  "tftp_bytes_116846255": {
+   "ok": true,
+   "detail": "116846255"
+  },
+  "relay_identity_pre_c110": {
+   "ok": true,
+   "detail": "c1100000000100000000000000"
+  },
+  "serial_boot_0_oops_warn_bug": {
+   "ok": true,
+   "detail": ""
+  },
+  "write_sect_0_0": {
+   "ok": true,
+   "detail": "since=0 total=0"
+  },
+  "rootfs_capacity_visible": {
+   "ok": true,
+   "detail": "free-hdd-space: 30.5MiB"
+  },
+  "identity_boardname": {
+   "ok": true,
+   "detail": ""
+  },
+  "ether3_mac_identity": {
+   "ok": true,
+   "detail": "02:DD:57:D4:B6:F8"
+  },
+  "uname_6_18_60_149": {
+   "ok": true,
+   "detail": "~ # Linux ax3-lab 6.18.60 #149 SMP Mon Dec  7 10:11:46 CST 2026 aarch64 GNU/Linux"
+  },
+  "boot_modules_22_loaded_or_known_unload": {
+   "ok": true,
+   "detail": "present=20 missing=[] known_unload=['xt_physdev', 'xt_misc']"
+  },
+  "boot_order_subsequence_exact": {
+   "ok": true,
+   "detail": "got=packet_hook,phy_helper,switch,bridge2,bridge2_netfilter,nf_tables,ebtables,ebtable_filter,ebtable_nat,air_en8811h,en7581_fp,portinfo,ipip,sit,ip6_tunnel,ip6_gre,sch_htb,cls_linear,cls_fw,imq"
+  },
+  "xt_physdev_xt_misc_refcnt0_unload_known": {
+   "ok": true,
+   "detail": "known official unload after boot; reload parity in 30_datapath"
+  },
+  "bridge2_before_bridge2_netfilter": {
+   "ok": true,
+   "detail": "idx b2=4 bnf=5"
+  },
+  "switch_before_bridge2": {
+   "ok": true,
+   "detail": ""
+  },
+  "nf_tables_loaded_early": {
+   "ok": true,
+   "detail": "{'size': '221184', 'refcnt': '0', 'users': '-', 'state': 'Live', 'tail': '0xffffffc07a935000'}"
+  },
+  "bridge_firewalling_registered": {
+   "ok": true,
+   "detail": "found"
+  },
+  "dmesg_boot_0_oops_warn_bug": {
+   "ok": true,
+   "detail": ""
+  },
+  "modules_27_real_bytes_match": {
+   "ok": true,
+   "detail": "missing=[] mismatched=[]"
+  },
+  "critical_view_symlinks_ok": {
+   "ok": true,
+   "detail": "bad=[]"
+  },
+  "tun_ko_identity": {
+   "ok": true,
+   "detail": "8f7d2815dea695201f2120999a2076924882dbe3993a6fc7c2959b58929e0564"
+  },
+  "ondemand_5_loaded": {
+   "ok": true,
+   "detail": "missing=[]"
+  },
+  "ppp_generic_dep_slhc": {
+   "ok": true,
+   "detail": "slhc={'size': '16384', 'refcnt': '1', 'users': 'ppp_generic,', 'state': 'Live', 'tail': '0xffffffc07a886000'}"
+  },
+  "ovpn_module_sha32b82f5f_loaded": {
+   "ok": true,
+   "detail": "{'size': '40960', 'refcnt': '0', 'users': '-', 'state': 'Live', 'tail': '0xffffffc07a9f5000 (O)'}"
+  },
+  "ppp_generic_state_live": {
+   "ok": true,
+   "detail": "{'size': '49152', 'refcnt': '0', 'users': '-', 'state': 'Live', 'tail': '0xffffffc07aa30000'}"
+  },
+  "dmesg_after_loads_clean": {
+   "ok": true,
+   "detail": ""
+  },
+  "nf_tables_rule_add_accepted": {
+   "ok": true,
+   "detail": "Columns: CHAIN, ACTION, BYTES, PACKETS\n# CHAIN    ACTION  BYTES  PACKETS\n;;; b55-g1-nft\n0 forward  accept      0        0"
+  },
+  "ebt_tables_present_in_kernel": {
+   "ok": true,
+   "detail": "~ # IPv4 table=filter entries=5 size=784 hooks valid=0xe in=0 fwd=152 out=456\n  [0] off=0 in='' out='' pcnt=16 bcnt=1459 target= verdict=0\n  [1] off=152 in='' out='' pcnt=0 bcnt=0 target= verdict=0\n  [2] off=304 in='' out='' pcnt=0 bcnt=0 target= verdict=0\n  [3] off=456 in='' out='' pcnt=16 bcnt=264"
+  }
+ },
+ "errors": [],
+ "utc": "2026-12-07T07:26:08Z",
+ "module_order": [
+  "roscompat",
+  "packet_hook",
+  "phy_helper",
+  "switch",
+  "bridge2",
+  "bridge2_netfilter",
+  "nf_tables",
+  "ebtables",
+  "ebtable_filter",
+  "ebtable_nat",
+  "air_en8811h",
+  "en7581_fp",
+  "portinfo_eth5",
+  "ipip",
+  "sit",
+  "ip6_tunnel",
+  "ip6_gre",
+  "sch_htb",
+  "cls_linear",
+  "cls_fw",
+  "imq",
+  "mesh",
+  "ovpn",
+  "macsec",
+  "bonding",
+  "slhc",
+  "ppp_generic"
+ ],
+ "mods": {
+  "ppp_generic": {
+   "size": "49152",
+   "refcnt": "0",
+   "users": "-",
+   "state": "Live",
+   "tail": "0xffffffc07aa30000"
+  },
+  "slhc": {
+   "size": "16384",
+   "refcnt": "1",
+   "users": "ppp_generic,",
+   "state": "Live",
+   "tail": "0xffffffc07a886000"
+  },
+  "bonding": {
+   "size": "143360",
+   "refcnt": "0",
+   "users": "-",
+   "state": "Live",
+   "tail": "0xffffffc07aa0b000"
+  },
+  "macsec": {
+   "size": "49152",
+   "refcnt": "0",
+   "users": "-",
+   "state": "Live",
+   "tail": "0xffffffc07a9fc000"
+  },
+  "ovpn": {
+   "size": "40960",
+   "refcnt": "0",
+   "users": "-",
+   "state": "Live",
+   "tail": "0xffffffc07a9f5000 (O)"
+  },
+  "mesh": {
+   "size": "24576",
+   "refcnt": "0",
+   "users": "-",
+   "state": "Live",
+   "tail": "0xffffffc07a914000 (O)"
+  },
+  "imq": {
+   "size": "12288",
+   "refcnt": "1",
+   "users": "-",
+   "state": "Live",
+   "tail": "0xffffffc07a9ef000 (O)"
+  },
+  "cls_fw": {
+   "size": "20480",
+   "refcnt": "1",
+   "users": "imq,",
+   "state": "Live",
+   "tail": "0xffffffc07a9e2000 (O)"
+  },
+  "cls_linear": {
+   "size": "16384",
+   "refcnt": "1",
+   "users": "imq,",
+   "state": "Live",
+   "tail": "0xffffffc07a9a1000 (O)"
+  },
+  "sch_htb": {
+   "size": "28672",
+   "refcnt": "0",
+   "users": "-",
+   "state": "Live",
+   "tail": "0xffffffc07a9dc000"
+  },
+  "ip6_gre": {
+   "size": "32768",
+   "refcnt": "0",
+   "users": "-",
+   "state": "Live",
+   "tail": "0xffffffc07a973000"
+  },
+  "ip6_tunnel": {
+   "size": "36864",
+   "refcnt": "1",
+   "users": "ip6_gre,",
+   "state": "Live",
+   "tail": "0xffffffc07a919000"
+  },
+  "sit": {
+   "size": "28672",
+   "refcnt": "0",
+   "users": "-",
+   "state": "Live",
+   "tail": "0xffffffc07a8a9000"
+  },
+  "ipip": {
+   "size": "12288",
+   "refcnt": "0",
+   "users": "-",
+   "state": "Live",
+   "tail": "0xffffffc07a8ae000"
+  },
+  "portinfo_eth5": {
+   "size": "16384",
+   "refcnt": "0",
+   "users": "-",
+   "state": "Live",
+   "tail": "0xffffffc07a88c000 (O)"
+  },
+  "en7581_fp": {
+   "size": "118784",
+   "refcnt": "0",
+   "users": "-",
+   "state": "Live",
+   "tail": "0xffffffc07a9bb000 (O)"
+  },
+  "air_en8811h": {
+   "size": "16384",
+   "refcnt": "1",
+   "users": "-",
+   "state": "Live",
+   "tail": "0xffffffc07a9af000"
+  },
+  "ebtable_nat": {
+   "size": "12288",
+   "refcnt": "0",
+   "users": "-",
+   "state": "Live",
+   "tail": "0xffffffc07a9a5000 (O)"
+  },
+  "ebtable_filter": {
+   "size": "12288",
+   "refcnt": "0",
+   "users": "-",
+   "state": "Live",
+   "tail": "0xffffffc07a99b000 (O)"
+  },
+  "ebtables": {
+   "size": "36864",
+   "refcnt": "2",
+   "users": "ebtable_nat,ebtable_filter,",
+   "state": "Live",
+   "tail": "0xffffffc07a989000 (O)"
+  },
+  "nf_tables": {
+   "size": "221184",
+   "refcnt": "0",
+   "users": "-",
+   "state": "Live",
+   "tail": "0xffffffc07a935000"
+  },
+  "bridge2_netfilter": {
+   "size": "24576",
+   "refcnt": "0",
+   "users": "-",
+   "state": "Live",
+   "tail": "0xffffffc07a926000 (O)"
+  },
+  "bridge2": {
+   "size": "262144",
+   "refcnt": "1",
+   "users": "bridge2_netfilter,",
+   "state": "Live",
+   "tail": "0xffffffc07a8ce000 (O)"
+  },
+  "switch": {
+   "size": "65536",
+   "refcnt": "1",
+   "users": "en7581_fp,",
+   "state": "Live",
+   "tail": "0xffffffc07a8b1000 (O)"
+  },
+  "phy_helper": {
+   "size": "86016",
+   "refcnt": "2",
+   "users": "en7581_fp,switch,",
+   "state": "Live",
+   "tail": "0xffffffc07a893000 (O)"
+  },
+  "packet_hook": {
+   "size": "102400",
+   "refcnt": "18",
+   "users": "mesh,en7581_fp,switch,",
+   "state": "Live",
+   "tail": "0xffffffc07a869000 (O)"
+  },
+  "roscompat": {
+   "size": "61440",
+   "refcnt": "46",
+   "users": "-",
+   "state": "Live",
+   "tail": "0xffffffc07a850000"
+  }
+ },
+ "duration_s": 14.6,
+ "ok": true
+}

@@ -1,0 +1,9 @@
+{
+  "/certificate scep-server print detail": "",
+  "/certificate scep-server ra print detail": "",
+  "/certificate template print detail": "bad command name template (line 1 column 14)",
+  "/certificate scep-server ra renew numbers=0": "no such item",
+  "/certificate scep-server requests print detail": "",
+  "/certificate scep-server ra renew numbers=99": "no such item",
+  "/log print where topics~\"cert\"": ""
+}

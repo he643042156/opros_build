@@ -1,0 +1,10 @@
+Flags: R - RUNNING
+Columns: NAME, TYPE, ACTUAL-MTU, L2MTU, MAX-L2MTU, MAC-ADDRESS
+#   NAME    TYPE      ACTUAL-MTU  L2MTU  MAX-L2MTU  MAC-ADDRESS      
+0 R ether2  ether           1500   1600             02:DD:57:D4:B6:F6
+1 R ether3  ether           1500   1600             02:DD:57:D4:B6:F8
+2 R lan2    ether           1500   1500       9198  02:DD:57:D4:B6:A2
+3   lan3    ether           1500   1500       9198  02:DD:57:D4:B6:A3
+4 R lan4    ether           1500   1500       9198  02:DD:57:D4:B6:A4
+5   pon1    ether           1500   1600             02:DD:57:D4:B6:F7
+6 R lo      loopback       65536                    00:00:00:00:00:00

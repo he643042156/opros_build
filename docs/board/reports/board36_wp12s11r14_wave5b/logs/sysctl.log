@@ -1,0 +1,13 @@
+six_files_present                                    PASS
+visible_contract_1_0_0_0_0_0                         FAIL
+files_mode_0644                                      PASS
+bridge2_netfilter_rmmod_gone                         PASS
+bridge2_netfilter_reinsmod_registered                PASS
+db_intrinsic_defaults_1_1_1_0_0_0                    PASS
+db_lazy_read_trigger_enable                          PASS
+db_write0_admin_disable                              PASS
+db_write1_admin_enable                               PASS
+sysfs_nf_call_iptables_present                       PASS
+sysfs_1junk_rejected                                 PASS
+sysfs_0_1_writable                                   PASS
+SYSCTL FAIL (11/12)

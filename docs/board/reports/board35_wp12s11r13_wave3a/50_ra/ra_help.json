@@ -1,0 +1,5 @@
+{
+  "/certificate scep-server ra add ?": "expected end of command (line 1 column 33)",
+  "/certificate scep-server add ?": "expected end of command (line 1 column 30)",
+  "/certificate scep-server ra print": ""
+}

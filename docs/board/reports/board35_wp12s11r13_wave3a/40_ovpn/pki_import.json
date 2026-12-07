@@ -1,0 +1,50 @@
+{
+  "/tool fetch url=\"http://192.168.50.112:18085/ca.crt\" dst-path=ca.crt": {
+    "rc": 1,
+    "out": "      status: failed\n  downloaded: 0KiB  \n\nfailure: Host is unreachable (/tool/fetch; line 1)\n",
+    "err": "",
+    "timeout": false
+  },
+  "/tool fetch url=\"http://192.168.50.112:18085/client.crt\" dst-path=client.crt": {
+    "rc": 1,
+    "out": "      status: failed\n  downloaded: 0KiB  \n\nfailure: Host is unreachable (/tool/fetch; line 1)\n",
+    "err": "",
+    "timeout": false
+  },
+  "/tool fetch url=\"http://192.168.50.112:18085/client.key\" dst-path=client.key": {
+    "rc": 1,
+    "out": "      status: failed\n  downloaded: 0KiB  \n\nfailure: Host is unreachable (/tool/fetch; line 1)\n",
+    "err": "",
+    "timeout": false
+  },
+  "/certificate import file-name=ca.crt": {
+    "rc": 1,
+    "out": "input does not match any value of file-name (/certificate/import (file-name); line 1)\n",
+    "err": "",
+    "timeout": false
+  },
+  "/certificate import file-name=client.crt": {
+    "rc": 1,
+    "out": "input does not match any value of file-name (/certificate/import (file-name); line 1)\n",
+    "err": "",
+    "timeout": false
+  },
+  "/certificate import file-name=client.key": {
+    "rc": 1,
+    "out": "input does not match any value of file-name (/certificate/import (file-name); line 1)\n",
+    "err": "",
+    "timeout": false
+  },
+  "/certificate print detail": {
+    "rc": 0,
+    "out": "\n",
+    "err": "",
+    "timeout": false
+  },
+  "/file print detail where name~\"ca.crt|client\"": {
+    "rc": 0,
+    "out": "\n",
+    "err": "",
+    "timeout": false
+  }
+}

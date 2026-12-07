@@ -1,0 +1,6 @@
+Flags: I - INVALID
+Columns: CHAIN, ACTION, BYTES, PACKETS
+#   CHAIN    ACTION  BYTES  PACKETS
+;;; out-bridge-port matcher not possible when bridge use-ip-firewall is disable
+    d;;; b55-xo
+0 I forward  drop        0        0

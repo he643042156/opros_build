@@ -1,0 +1,22 @@
+Flags: K - PRIVATE-KEY; T - TRUSTED
+0   T name="ca.crt_0" trust-store=all digest-algorithm=sha256 trusted=yes
+      common-name="OVPN-V1TCP-TEST-CA" subject-alt-name=""
+      issuer=CN=OVPN-V1TCP-TEST-CA key-type=rsa key-size=2048 days-valid=3650
+      invalid-before=2026-12-07 01:12:28 invalid-after=2036-12-04 01:12:28
+      serial-number="4728a74749e8903ba79e063f58983495c0f2bba7"
+      akid=CEEBF2EC2F890335FFEDBF214902A8E097BBA272
+      skid=CEEBF2EC2F890335FFEDBF214902A8E097BBA272
+      fingerprint="2c4aa502627dd8e8e9d3d2c1af45a4204b5aaea86310500ce7bc5eaa3297
+         4194" expires-after=524w12h10m27s
+ 
+1  KT name="client.crt_0" trust-store=all digest-algorithm=sha256 trusted=yes
+      common-name="client1" subject-alt-name="" issuer=CN=OVPN-V1TCP-TEST-CA
+      key-type=rsa key-size=2048
+      key-usage=digital-signature,key-encipherment,tls-client days-valid=3650
+      invalid-before=2026-12-07 01:12:28 invalid-after=2036-12-04 01:12:28
+      serial-number="5949f67d9ed9a3a4c3abf3911ff91a6bcca03f6e"
+      akid=CEEBF2EC2F890335FFEDBF214902A8E097BBA272
+      skid=9EF1C6BDC58EC34BC6FB3689055F7E52FB43F089
+      fingerprint="70a6bff330d14982e5e3fdbe56e2ead5f4a755b2843162ffa9e9899296a3
+         501b" expires-after=524w12h10m27s
+

@@ -1,0 +1,87 @@
+{
+ "checks": {
+  "PKI_ca_imported": {
+   "ok": true,
+   "detail": "already imported (pre-probe)"
+  },
+  "PKI_client_imported": {
+   "ok": true,
+   "detail": "already imported (pre-probe)"
+  },
+  "PKI_client_private_key": {
+   "ok": true,
+   "detail": "already imported (pre-probe)"
+  },
+  "board_reaches_peer_114": {
+   "ok": true,
+   "detail": "~ # PING 192.168.50.114 (192.168.50.114): 56 data bytes\n64 bytes from 192.168.50.114: seq=0 ttl=64 time=0.444 ms\n64 bytes from 192.168.50.114: seq=1 ttl=64 time=0.587 ms\n64 bytes from 192.168.50.114: seq=2 ttl=64 time=0.458 ms\n\n--- 192.168.50.114 ping statistics ---\n3 packets transmitted, 3 packets "
+  },
+  "ovpn_add_subsecond": {
+   "ok": true,
+   "detail": "0.154s < add name=b55ug connect-to=192.168.50.114 port=1194 protocol=udp mode=ip user>\n<14 port=1194 protocol=udp mode=ip user=b                                      \n<14 port=1194 protocol=udp mode=ip user="
+  },
+  "ovpn_monitor_connected": {
+   "ok": true,
+   "detail": "         status: connected         \n         uptime: 4s                \n       encoding: AES-256-GCM/SHA256\n            mtu: 1500              \n  local-address: 192.168.98.2      "
+  },
+  "ovpn_monitor_encoding": {
+   "ok": true,
+   "detail": "         status: connected         \n         uptime: 4s                \n       encoding: AES-256-GCM/SHA256\n            mtu: 1500              \n  local-address: 192.168.98.2      "
+  },
+  "ovpn_ping_board_to_peer_5_5": {
+   "ok": true,
+   "detail": "us \n    2 192.168.98.1                               56  64 18ms217us \n    3 192.168.98.1                               56  64 18ms301us \n    4 192.168.98.1                               56  64 18ms151us \n    sent=5 received=5 packet-loss=0% min-rtt=18ms151us avg-rtt=18ms732us \n   max-rtt=20ms769us "
+  },
+  "ovpn_ping_peer_to_board_5_5": {
+   "ok": true,
+   "detail": " time=16.9 ms\n64 bytes from 192.168.98.2: icmp_seq=4 ttl=64 time=15.8 ms\n64 bytes from 192.168.98.2: icmp_seq=5 ttl=64 time=14.6 ms\n\n--- 192.168.98.2 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4006ms\nrtt min/avg/max/mdev = 14.617/17.372/20.782/2.171 ms\nPEER_PING_END\n"
+  },
+  "ovpn_tunnel_fetch_marker": {
+   "ok": true,
+   "detail": "('  status: connecting\\n-- [Q quit|D dump|C-z pause]\\n\\n      status: finished\\n        code: 200     \\n  downloaded: 1KiB    \\n       total: 1KiB    \\n    duration: 1s      ', '0  name=m_b55ug.txt type=.txt file size=29 last-modified=2026-11-18 13:02:26\\n   contents=02000000-V1TCP-MARKER-0123456789')"
+  },
+  "ovpn_stats_rx_tx_growth": {
+   "ok": true,
+   "detail": "{'rx_packets': 1, 'tx_packets': 747}"
+  },
+  "ovpn_board_zero_ebadmsg": {
+   "ok": true,
+   "detail": "~ # DRX_END"
+  },
+  "ovpn_peer_zero_crypto_errors": {
+   "ok": true,
+   "detail": "AEAD Decrypt error=0\nbad packet ID=0\nunknown IP version=0\nAuthenticate/Decrypt=0\nPLC_END\n"
+  },
+  "ovpn_promo_module_32b82f5f": {
+   "ok": true,
+   "detail": "{'sha': {'/ros/lib/modules/6.18.60/misc/ovpn.ko': '32b82f5f3e714bf08ec73218a8c00b0aa056609767b9d66f8c54abad24cecd9e'}, 'module': {'size': '40960', 'refcnt': '1', 'users': '-', 'state': 'Live', 'tail': '0xffffffc07a9f5000 (O)'}}"
+  },
+  "ovpn_client_removed": {
+   "ok": true,
+   "detail": ""
+  },
+  "ovpn_ciphertext_pcap_opcode9": {
+   "ok": true,
+   "detail": "{'link': 1, 'packets': 72, 'opcodes': {7: 1, 8: 1, 5: 8, 4: 10, 9: 51}, 'marker_in_ciphertext': 0, 'icmp': 0}"
+  },
+  "ovpn_ciphertext_no_marker": {
+   "ok": true,
+   "detail": "{'link': 1, 'packets': 72, 'opcodes': {7: 1, 8: 1, 5: 8, 4: 10, 9: 51}, 'marker_in_ciphertext': 0, 'icmp': 0}"
+  },
+  "ovpn_tunnel_plaintext_http_served": {
+   "ok": true,
+   "detail": "  status: connecting\n-- [Q quit|D dump|C-z pause]\n\n      status: finished\n        code: 200     \n  downloaded: 1KiB    \n       total: 1KiB    \n    duration: 1s      "
+  }
+ },
+ "rows": {},
+ "utc": "2026-12-07T08:08:39Z",
+ "tun0_pcap_info": {
+  "link": 101,
+  "packets": 36,
+  "opcodes": {
+   "0": 4
+  },
+  "marker_in_ciphertext": 2,
+  "icmp": 20
+ }
+}

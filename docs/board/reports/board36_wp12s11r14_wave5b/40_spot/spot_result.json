@@ -1,0 +1,58 @@
+{
+ "checks": {
+  "SPOT_bridge_port_lan2": {
+   "ok": true,
+   "detail": "Flags: H - HW-OFFLOAD\n0 H ;;; b55-fdb\n    interface=lan2 bridge=b55fdb priority=0x80 edge=auto point-to-point=auto\n    learn=auto horizon=none hw=yes auto-isolate=no restricted-role=no\n    restricted-tcn=no pvid=1 frame-types=admit-all ingress-filter"
+  },
+  "SPOT_bridge_host_config": {
+   "ok": true,
+   "detail": "Flags: D - DYNAMIC\n0   ;;; b55-fdb\n    mac-address=02:DD:57:38:C6:55 interface=lan2 bridge=b55fdb\n    on-interface=lan2\n \n1 D mac-address=02:DD:57:38:C6:55 vid=1 interface=lan2 bridge=b55fdb\n    on-interface=lan2"
+  },
+  "SPOT_bridge_atu_static_hit": {
+   "ok": true,
+   "detail": "['02:dd:57:38:c6:55    1 0x04 255 1']"
+  },
+  "SPOT_bridge_atu_gone": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "SPOT_C5_atu_table_2048_truncated_0": {
+   "ok": true,
+   "detail": "[{\"count\": 0, \"table\": 2048, \"truncated\": 0, \"seq\": 5}, {\"count\": 0, \"table\": 2048, \"truncated\": 0, \"seq\": 6}, {\"count\": 0, \"table\": 2048, \"truncated\": 0, \"seq\": 7}]"
+  },
+  "SPOT_C5_atu_seq_advances": {
+   "ok": true,
+   "detail": "[5, 6, 7]"
+  },
+  "SPOT_C6_static_fdb_atu": {
+   "ok": true,
+   "detail": ""
+  },
+  "SPOT_mesh_port_control_plane": {
+   "ok": true,
+   "detail": "0  ;;; b55-mesh\n   interface=lan2 mesh=b55m path-cost=10 hello-interval=10s port-type=auto\n   active-port-type=ethernet-bridge"
+  },
+  "SPOT_S11_bridge_lifecycle": {
+   "ok": true,
+   "detail": "Flags: R - RUNNING\n0 R ;;; b55-s11\n    name=\"b55s11\" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled\n    arp-timeout=auto mac-address=76:A6:AF:11:81:25 protocol-mode=none\n    fast-forward=yes igmp-sn"
+  },
+  "SPOT_S11_ip_firewall_lifecycle": {
+   "ok": true,
+   "detail": "Columns: CHAIN, ACTION, BYTES, PACKETS\n# CHAIN    ACTION  BYTES  PACKETS\n;;; b55-s11\n0 forward  accept      0        0"
+  },
+  "SPOT_S11_ipv6_firewall_lifecycle": {
+   "ok": true,
+   "detail": "Columns: CHAIN, ACTION, BYTES, PACKETS\n# CHAIN    ACTION  BYTES  PACKETS\n;;; b55-s11\n0 forward  accept      0        0"
+  },
+  "SPOT_S11_resource_write_sect_0_0": {
+   "ok": true,
+   "detail": "since=0 total=0"
+  },
+  "SPOT_S11_ethernet_monitor": {
+   "ok": true,
+   "detail": "       name: lan2   \n     status: link-ok\n  supported:        "
+  }
+ },
+ "utc": "2026-12-07T08:00:49Z",
+ "ok": true
+}

@@ -1,0 +1,6 @@
+INS_PH=0
+INS_PHY=0
+INS_SW=0
+switch 65536 1 en7581_fp, Live 0xffffffda718cf000 (O)
+phy_helper 86016 2 en7581_fp,switch, Live 0xffffffda718ac000 (O)
+packet_hook 106496 14 xt_misc,en7581_fp,switch, Live 0xffffffda71881000 (O)

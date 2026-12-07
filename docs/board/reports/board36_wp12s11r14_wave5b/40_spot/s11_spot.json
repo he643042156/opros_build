@@ -1,0 +1,13 @@
+{
+ "br_add": "",
+ "br_print": "Flags: R - RUNNING\n0 R ;;; b55-s11\n    name=\"b55s11\" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled\n    arp-timeout=auto mac-address=76:A6:AF:11:81:25 protocol-mode=none\n    fast-forward=yes igmp-snooping=no auto-mac=yes ageing-time=5m\n    vlan-filtering=no dhcp-snooping=no dhcpv6-snooping=no ra-guard=no\n    port-cost-mode=long forward-reserved-addresses=no max-learned-entries=auto\n    mlag-peer-port=none mlag-priority=128 mlag-heartbeat=5s mlag-init-delay=1m\n    mlag-lacp-fallback=yes",
+ "br_remove": "",
+ "ip_add": "",
+ "ip_print": "Columns: CHAIN, ACTION, BYTES, PACKETS\n# CHAIN    ACTION  BYTES  PACKETS\n;;; b55-s11\n0 forward  accept      0        0",
+ "ip_remove": "",
+ "ip6_add": "",
+ "ip6_print": "Columns: CHAIN, ACTION, BYTES, PACKETS\n# CHAIN    ACTION  BYTES  PACKETS\n;;; b55-s11\n0 forward  accept      0        0",
+ "ip6_remove": "",
+ "resource": "                   uptime: 41m8s              \n                  version: 7.26beta7          \n               build-time: 2026-11-19 12:13:35\n              free-memory: 225.1MiB           \n             total-memory: 512.0MiB           \n                      cpu: ARM64              \n                cpu-count: 4                  \n                 cpu-load: 2%                 \n           free-hdd-space: 30.5MiB            \n          total-hdd-space: 157.4MiB           \n  write-sect-since-reboot: 0                  \n         write-sect-total: 0                  \n        architecture-name: arm64              \n               board-name: xg-040g-md         \n                 platform: MikroTik           ",
+ "monitor": "       name: lan2   \n     status: link-ok\n  supported:        "
+}

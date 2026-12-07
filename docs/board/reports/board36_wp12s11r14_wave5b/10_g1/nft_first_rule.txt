@@ -1,0 +1,7 @@
+
+STATS:
+Columns: CHAIN, ACTION, BYTES, PACKETS
+# CHAIN    ACTION  BYTES  PACKETS
+;;; b55-g1-nft
+0 forward  accept      0        0
+ERR=None

@@ -1,0 +1,7 @@
+       routerboard: yes       
+             model: xg-040g-md
+     serial-number:           
+     firmware-type: ipq4000   
+  minimum-firmware:           
+  current-firmware:           
+  upgrade-firmware:           

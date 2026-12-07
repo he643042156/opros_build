@@ -1,0 +1,6 @@
+Flags: D - DYNAMIC; L - LOCAL
+0 DL mac-address=2A:C2:9B:DB:F6:D6 interface=br-b53r bridge=br-b53r
+     on-interface=br-b53r
+ 
+1 DL mac-address=2A:C2:9B:DB:F6:D6 vid=1 interface=br-b53r bridge=br-b53r
+     on-interface=br-b53r

@@ -1,0 +1,272 @@
+Mon Dec  7 03:13:42 2026 us=534134 Current Parameter Settings:
+Mon Dec  7 03:13:42 2026 us=534165   config = '/root/ovpnpeer/conf/udp-gcm.conf'
+Mon Dec  7 03:13:42 2026 us=534172   mode = 1
+Mon Dec  7 03:13:42 2026 us=534176   persist_config = DISABLED
+Mon Dec  7 03:13:42 2026 us=534180   persist_mode = 1
+Mon Dec  7 03:13:42 2026 us=534184   show_ciphers = DISABLED
+Mon Dec  7 03:13:42 2026 us=534187   show_digests = DISABLED
+Mon Dec  7 03:13:42 2026 us=534191   show_engines = DISABLED
+Mon Dec  7 03:13:42 2026 us=534195   genkey = DISABLED
+Mon Dec  7 03:13:42 2026 us=534198   key_pass_file = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534202   show_tls_ciphers = DISABLED
+Mon Dec  7 03:13:42 2026 us=534206   connect_retry_max = 0
+Mon Dec  7 03:13:42 2026 us=534210 Connection profiles [0]:
+Mon Dec  7 03:13:42 2026 us=534214   proto = udp
+Mon Dec  7 03:13:42 2026 us=534218   local = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534222   local_port = '1194'
+Mon Dec  7 03:13:42 2026 us=534225   remote = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534229   remote_port = '1194'
+Mon Dec  7 03:13:42 2026 us=534233   remote_float = DISABLED
+Mon Dec  7 03:13:42 2026 us=534236   bind_defined = DISABLED
+Mon Dec  7 03:13:42 2026 us=534240   bind_local = ENABLED
+Mon Dec  7 03:13:42 2026 us=534244   bind_ipv6_only = DISABLED
+Mon Dec  7 03:13:42 2026 us=534247   connect_retry_seconds = 5
+Mon Dec  7 03:13:42 2026 us=534252   connect_timeout = 120
+Mon Dec  7 03:13:42 2026 us=534256   socks_proxy_server = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534259   socks_proxy_port = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534263   tun_mtu = 1500
+Mon Dec  7 03:13:42 2026 us=534267   tun_mtu_defined = ENABLED
+Mon Dec  7 03:13:42 2026 us=534271   link_mtu = 1500
+Mon Dec  7 03:13:42 2026 us=534274   link_mtu_defined = DISABLED
+Mon Dec  7 03:13:42 2026 us=534278   tun_mtu_extra = 0
+Mon Dec  7 03:13:42 2026 us=534282   tun_mtu_extra_defined = DISABLED
+Mon Dec  7 03:13:42 2026 us=534286   mtu_discover_type = -1
+Mon Dec  7 03:13:42 2026 us=534289   fragment = 0
+Mon Dec  7 03:13:42 2026 us=534293   mssfix = 1450
+Mon Dec  7 03:13:42 2026 us=534302   explicit_exit_notification = 0
+Mon Dec  7 03:13:42 2026 us=534306 Connection profiles END
+Mon Dec  7 03:13:42 2026 us=534310   remote_random = DISABLED
+Mon Dec  7 03:13:42 2026 us=534313   ipchange = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534317   dev = 'tun'
+Mon Dec  7 03:13:42 2026 us=534321   dev_type = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534325   dev_node = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534328   lladdr = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534332   topology = 3
+Mon Dec  7 03:13:42 2026 us=534336   ifconfig_local = '192.168.98.1'
+Mon Dec  7 03:13:42 2026 us=534340   ifconfig_remote_netmask = '255.255.255.0'
+Mon Dec  7 03:13:42 2026 us=534343   ifconfig_noexec = DISABLED
+Mon Dec  7 03:13:42 2026 us=534347   ifconfig_nowarn = DISABLED
+Mon Dec  7 03:13:42 2026 us=534351   ifconfig_ipv6_local = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534354   ifconfig_ipv6_netbits = 0
+Mon Dec  7 03:13:42 2026 us=534358   ifconfig_ipv6_remote = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534362   shaper = 0
+Mon Dec  7 03:13:42 2026 us=534365   mtu_test = 0
+Mon Dec  7 03:13:42 2026 us=534369   mlock = DISABLED
+Mon Dec  7 03:13:42 2026 us=534373   keepalive_ping = 10
+Mon Dec  7 03:13:42 2026 us=534377   keepalive_timeout = 60
+Mon Dec  7 03:13:42 2026 us=534380   inactivity_timeout = 0
+Mon Dec  7 03:13:42 2026 us=534384   ping_send_timeout = 10
+Mon Dec  7 03:13:42 2026 us=534388   ping_rec_timeout = 120
+Mon Dec  7 03:13:42 2026 us=534392   ping_rec_timeout_action = 2
+Mon Dec  7 03:13:42 2026 us=534395   ping_timer_remote = DISABLED
+Mon Dec  7 03:13:42 2026 us=534399   remap_sigusr1 = 0
+Mon Dec  7 03:13:42 2026 us=534403   persist_tun = ENABLED
+Mon Dec  7 03:13:42 2026 us=534407   persist_local_ip = DISABLED
+Mon Dec  7 03:13:42 2026 us=534410   persist_remote_ip = DISABLED
+Mon Dec  7 03:13:42 2026 us=534414   persist_key = ENABLED
+Mon Dec  7 03:13:42 2026 us=534418   passtos = DISABLED
+Mon Dec  7 03:13:42 2026 us=534421   resolve_retry_seconds = 1000000000
+Mon Dec  7 03:13:42 2026 us=534425   resolve_in_advance = DISABLED
+Mon Dec  7 03:13:42 2026 us=534432   username = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534437   groupname = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534441   chroot_dir = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534444   cd_dir = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534448   writepid = '/root/ovpnpeer/run/ovpn-c53ug.pid'
+Mon Dec  7 03:13:42 2026 us=534452   up_script = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534455   down_script = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534459   down_pre = DISABLED
+Mon Dec  7 03:13:42 2026 us=534463   up_restart = DISABLED
+Mon Dec  7 03:13:42 2026 us=534466   up_delay = DISABLED
+Mon Dec  7 03:13:42 2026 us=534470   daemon = DISABLED
+Mon Dec  7 03:13:42 2026 us=534473   inetd = 0
+Mon Dec  7 03:13:42 2026 us=534477   log = ENABLED
+Mon Dec  7 03:13:42 2026 us=534481   suppress_timestamps = DISABLED
+Mon Dec  7 03:13:42 2026 us=534484   machine_readable_output = DISABLED
+Mon Dec  7 03:13:42 2026 us=534488   nice = 0
+Mon Dec  7 03:13:42 2026 us=534492   verbosity = 4
+Mon Dec  7 03:13:42 2026 us=534496   mute = 0
+Mon Dec  7 03:13:42 2026 us=534499   gremlin = 0
+Mon Dec  7 03:13:42 2026 us=534503   status_file = '/root/ovpnpeer/log/status-udp-gcm.log'
+Mon Dec  7 03:13:42 2026 us=534507   status_file_version = 1
+Mon Dec  7 03:13:42 2026 us=534510   status_file_update_freq = 1
+Mon Dec  7 03:13:42 2026 us=534514   occ = ENABLED
+Mon Dec  7 03:13:42 2026 us=534518   rcvbuf = 0
+Mon Dec  7 03:13:42 2026 us=534521   sndbuf = 0
+Mon Dec  7 03:13:42 2026 us=534525   mark = 0
+Mon Dec  7 03:13:42 2026 us=534529   sockflags = 0
+Mon Dec  7 03:13:42 2026 us=534532   fast_io = DISABLED
+Mon Dec  7 03:13:42 2026 us=534536   route_script = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534540   route_default_gateway = '192.168.98.2'
+Mon Dec  7 03:13:42 2026 us=534543   route_default_metric = 0
+Mon Dec  7 03:13:42 2026 us=534547   route_noexec = DISABLED
+Mon Dec  7 03:13:42 2026 us=534551   route_delay = 0
+Mon Dec  7 03:13:42 2026 us=534554   route_delay_window = 30
+Mon Dec  7 03:13:42 2026 us=534558   route_delay_defined = DISABLED
+Mon Dec  7 03:13:42 2026 us=534561   route_nopull = DISABLED
+Mon Dec  7 03:13:42 2026 us=534565   route_gateway_via_dhcp = DISABLED
+Mon Dec  7 03:13:42 2026 us=534569   allow_pull_fqdn = DISABLED
+Mon Dec  7 03:13:42 2026 us=534573   management_addr = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534576   management_port = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534580   management_user_pass = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534584   management_log_history_cache = 250
+Mon Dec  7 03:13:42 2026 us=534588   management_echo_buffer_size = 100
+Mon Dec  7 03:13:42 2026 us=534591   management_write_peer_info_file = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534595   management_client_user = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534599   management_client_group = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534603   management_flags = 0
+Mon Dec  7 03:13:42 2026 us=534607   shared_secret_file = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534611   key_direction = not set
+Mon Dec  7 03:13:42 2026 us=534615   ciphername = 'AES-256-GCM'
+Mon Dec  7 03:13:42 2026 us=534618   ncp_enabled = DISABLED
+Mon Dec  7 03:13:42 2026 us=534622   ncp_ciphers = 'AES-256-GCM:AES-128-GCM'
+Mon Dec  7 03:13:42 2026 us=534626   authname = 'SHA256'
+Mon Dec  7 03:13:42 2026 us=534630   prng_hash = 'SHA1'
+Mon Dec  7 03:13:42 2026 us=534634   prng_nonce_secret_len = 16
+Mon Dec  7 03:13:42 2026 us=534637   keysize = 0
+Mon Dec  7 03:13:42 2026 us=534641   engine = DISABLED
+Mon Dec  7 03:13:42 2026 us=534645   replay = ENABLED
+Mon Dec  7 03:13:42 2026 us=534649   mute_replay_warnings = DISABLED
+Mon Dec  7 03:13:42 2026 us=534652   replay_window = 64
+Mon Dec  7 03:13:42 2026 us=534656   replay_time = 15
+Mon Dec  7 03:13:42 2026 us=534660   packet_id_file = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534664   use_iv = ENABLED
+Mon Dec  7 03:13:42 2026 us=534667   test_crypto = DISABLED
+Mon Dec  7 03:13:42 2026 us=534671   tls_server = ENABLED
+Mon Dec  7 03:13:42 2026 us=534675   tls_client = DISABLED
+Mon Dec  7 03:13:42 2026 us=534679   key_method = 2
+Mon Dec  7 03:13:42 2026 us=534685   ca_file = '/root/ovpnpeer/pki/ca.crt'
+Mon Dec  7 03:13:42 2026 us=534689   ca_path = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534693   dh_file = '/root/ovpnpeer/pki/dh.pem'
+Mon Dec  7 03:13:42 2026 us=534697   cert_file = '/root/ovpnpeer/pki/server.crt'
+Mon Dec  7 03:13:42 2026 us=534700   extra_certs_file = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534704   priv_key_file = '/root/ovpnpeer/pki/server.key'
+Mon Dec  7 03:13:42 2026 us=534708   pkcs12_file = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534712   cipher_list = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534716   cipher_list_tls13 = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534719   tls_cert_profile = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534723   tls_verify = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534727   tls_export_cert = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534731   verify_x509_type = 0
+Mon Dec  7 03:13:42 2026 us=534734   verify_x509_name = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534738   crl_file = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534742   ns_cert_type = 0
+Mon Dec  7 03:13:42 2026 us=534746   remote_cert_ku[i] = 0
+Mon Dec  7 03:13:42 2026 us=534749   remote_cert_ku[i] = 0
+Mon Dec  7 03:13:42 2026 us=534753   remote_cert_ku[i] = 0
+Mon Dec  7 03:13:42 2026 us=534757   remote_cert_ku[i] = 0
+Mon Dec  7 03:13:42 2026 us=534760   remote_cert_ku[i] = 0
+Mon Dec  7 03:13:42 2026 us=534764   remote_cert_ku[i] = 0
+Mon Dec  7 03:13:42 2026 us=534768   remote_cert_ku[i] = 0
+Mon Dec  7 03:13:42 2026 us=534771   remote_cert_ku[i] = 0
+Mon Dec  7 03:13:42 2026 us=534775   remote_cert_ku[i] = 0
+Mon Dec  7 03:13:42 2026 us=534800   remote_cert_ku[i] = 0
+Mon Dec  7 03:13:42 2026 us=534807   remote_cert_ku[i] = 0
+Mon Dec  7 03:13:42 2026 us=534811   remote_cert_ku[i] = 0
+Mon Dec  7 03:13:42 2026 us=534815   remote_cert_ku[i] = 0
+Mon Dec  7 03:13:42 2026 us=534826   remote_cert_ku[i] = 0
+Mon Dec  7 03:13:42 2026 us=534831   remote_cert_ku[i] = 0
+Mon Dec  7 03:13:42 2026 us=534835   remote_cert_ku[i] = 0
+Mon Dec  7 03:13:42 2026 us=534839   remote_cert_eku = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534843   ssl_flags = 0
+Mon Dec  7 03:13:42 2026 us=534846   tls_timeout = 2
+Mon Dec  7 03:13:42 2026 us=534850   renegotiate_bytes = -1
+Mon Dec  7 03:13:42 2026 us=534854   renegotiate_packets = 0
+Mon Dec  7 03:13:42 2026 us=534858   renegotiate_seconds = 3600
+Mon Dec  7 03:13:42 2026 us=534862   handshake_window = 60
+Mon Dec  7 03:13:42 2026 us=534865   transition_window = 3600
+Mon Dec  7 03:13:42 2026 us=534869   single_session = DISABLED
+Mon Dec  7 03:13:42 2026 us=534873   push_peer_info = DISABLED
+Mon Dec  7 03:13:42 2026 us=534877   tls_exit = DISABLED
+Mon Dec  7 03:13:42 2026 us=534881   tls_auth_file = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534884   tls_crypt_file = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534889   server_network = 192.168.98.0
+Mon Dec  7 03:13:42 2026 us=534893   server_netmask = 255.255.255.0
+Mon Dec  7 03:13:42 2026 us=534897   server_network_ipv6 = ::
+Mon Dec  7 03:13:42 2026 us=534901   server_netbits_ipv6 = 0
+Mon Dec  7 03:13:42 2026 us=534905   server_bridge_ip = 0.0.0.0
+Mon Dec  7 03:13:42 2026 us=534910   server_bridge_netmask = 0.0.0.0
+Mon Dec  7 03:13:42 2026 us=534914   server_bridge_pool_start = 0.0.0.0
+Mon Dec  7 03:13:42 2026 us=534918   server_bridge_pool_end = 0.0.0.0
+Mon Dec  7 03:13:42 2026 us=534922   push_entry = 'route-gateway 192.168.98.1'
+Mon Dec  7 03:13:42 2026 us=534926   push_entry = 'topology subnet'
+Mon Dec  7 03:13:42 2026 us=534929   push_entry = 'ping 10'
+Mon Dec  7 03:13:42 2026 us=534933   push_entry = 'ping-restart 60'
+Mon Dec  7 03:13:42 2026 us=534942   ifconfig_pool_defined = ENABLED
+Mon Dec  7 03:13:42 2026 us=534947   ifconfig_pool_start = 192.168.98.2
+Mon Dec  7 03:13:42 2026 us=534951   ifconfig_pool_end = 192.168.98.253
+Mon Dec  7 03:13:42 2026 us=534955   ifconfig_pool_netmask = 255.255.255.0
+Mon Dec  7 03:13:42 2026 us=534959   ifconfig_pool_persist_filename = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=534964   ifconfig_pool_persist_refresh_freq = 600
+Mon Dec  7 03:13:42 2026 us=534967   ifconfig_ipv6_pool_defined = DISABLED
+Mon Dec  7 03:13:42 2026 us=534975   ifconfig_ipv6_pool_base = ::
+Mon Dec  7 03:13:42 2026 us=534979   ifconfig_ipv6_pool_netbits = 0
+Mon Dec  7 03:13:42 2026 us=534983   n_bcast_buf = 256
+Mon Dec  7 03:13:42 2026 us=534987   tcp_queue_limit = 64
+Mon Dec  7 03:13:42 2026 us=534991   real_hash_size = 256
+Mon Dec  7 03:13:42 2026 us=534995   virtual_hash_size = 256
+Mon Dec  7 03:13:42 2026 us=534998   client_connect_script = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=535002   learn_address_script = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=535006   client_disconnect_script = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=535010   client_config_dir = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=535013   ccd_exclusive = DISABLED
+Mon Dec  7 03:13:42 2026 us=535017   tmp_dir = '/tmp'
+Mon Dec  7 03:13:42 2026 us=535021   push_ifconfig_defined = DISABLED
+Mon Dec  7 03:13:42 2026 us=535025   push_ifconfig_local = 0.0.0.0
+Mon Dec  7 03:13:42 2026 us=535029   push_ifconfig_remote_netmask = 0.0.0.0
+Mon Dec  7 03:13:42 2026 us=535033   push_ifconfig_ipv6_defined = DISABLED
+Mon Dec  7 03:13:42 2026 us=535037   push_ifconfig_ipv6_local = ::/0
+Mon Dec  7 03:13:42 2026 us=535041   push_ifconfig_ipv6_remote = ::
+Mon Dec  7 03:13:42 2026 us=535045   enable_c2c = DISABLED
+Mon Dec  7 03:13:42 2026 us=535049   duplicate_cn = DISABLED
+Mon Dec  7 03:13:42 2026 us=535053   cf_max = 0
+Mon Dec  7 03:13:42 2026 us=535057   cf_per = 0
+Mon Dec  7 03:13:42 2026 us=535061   max_clients = 1024
+Mon Dec  7 03:13:42 2026 us=535065   max_routes_per_client = 256
+Mon Dec  7 03:13:42 2026 us=535068   auth_user_pass_verify_script = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=535072   auth_user_pass_verify_script_via_file = DISABLED
+Mon Dec  7 03:13:42 2026 us=535076   auth_token_generate = DISABLED
+Mon Dec  7 03:13:42 2026 us=535080   auth_token_lifetime = 0
+Mon Dec  7 03:13:42 2026 us=535084   port_share_host = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=535088   port_share_port = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=535092   client = DISABLED
+Mon Dec  7 03:13:42 2026 us=535095   pull = DISABLED
+Mon Dec  7 03:13:42 2026 us=535099   auth_user_pass_file = '[UNDEF]'
+Mon Dec  7 03:13:42 2026 us=535104 OpenVPN 2.4.7 x86_64-pc-linux-gnu [SSL (OpenSSL)] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec  7 2026
+Mon Dec  7 03:13:42 2026 us=535113 library versions: OpenSSL 3.0.13 30 Jan 2024
+Mon Dec  7 03:13:42 2026 us=536688 Diffie-Hellman initialized with 2048 bit key
+Mon Dec  7 03:13:42 2026 us=538224 TLS-Auth MTU parms [ L:1621 D:1212 EF:38 EB:0 ET:0 EL:3 ]
+Mon Dec  7 03:13:42 2026 us=538530 TUN/TAP device tun0 opened
+Mon Dec  7 03:13:42 2026 us=538561 TUN/TAP TX queue length set to 100
+Mon Dec  7 03:13:42 2026 us=538575 do_ifconfig, tt->did_ifconfig_ipv6_setup=0
+Mon Dec  7 03:13:42 2026 us=538584 /usr/sbin/ifconfig tun0 192.168.98.1 netmask 255.255.255.0 mtu 1500 broadcast 192.168.98.255
+Mon Dec  7 03:13:42 2026 us=539695 Data Channel MTU parms [ L:1621 D:1450 EF:121 EB:4 ET:0 EL:3 ]
+Mon Dec  7 03:13:42 2026 us=539720 Could not determine IPv4/IPv6 protocol. Using AF_INET
+Mon Dec  7 03:13:42 2026 us=539734 Socket Buffers: R=[212992->212992] S=[212992->212992]
+Mon Dec  7 03:13:42 2026 us=539745 UDPv4 link local (bound): [AF_INET][undef]:1194
+Mon Dec  7 03:13:42 2026 us=539752 UDPv4 link remote: [AF_UNSPEC]
+Mon Dec  7 03:13:42 2026 us=539762 MULTI: multi_init called, r=256 v=256
+Mon Dec  7 03:13:42 2026 us=539809 IFCONFIG POOL: base=192.168.98.2 size=252, ipv6=0
+Mon Dec  7 03:13:42 2026 us=539851 Initialization Sequence Completed
+Mon Dec  7 03:13:54 2026 us=293689 MULTI: multi_create_instance called
+Mon Dec  7 03:13:54 2026 us=293721 192.168.50.136:59699 Re-using SSL/TLS context
+Mon Dec  7 03:13:54 2026 us=293833 192.168.50.136:59699 Control Channel MTU parms [ L:1621 D:1212 EF:38 EB:0 ET:0 EL:3 ]
+Mon Dec  7 03:13:54 2026 us=293845 192.168.50.136:59699 Data Channel MTU parms [ L:1621 D:1450 EF:121 EB:4 ET:0 EL:3 ]
+Mon Dec  7 03:13:54 2026 us=293864 192.168.50.136:59699 Local Options String (VER=V4): 'V4,dev-type tun,link-mtu 1549,tun-mtu 1500,proto UDPv4,cipher AES-256-GCM,auth [null-digest],keysize 256,key-method 2,tls-server'
+Mon Dec  7 03:13:54 2026 us=293878 192.168.50.136:59699 Expected Remote Options String (VER=V4): 'V4,dev-type tun,link-mtu 1549,tun-mtu 1500,proto UDPv4,cipher AES-256-GCM,auth [null-digest],keysize 256,key-method 2,tls-client'
+Mon Dec  7 03:13:54 2026 us=293894 192.168.50.136:59699 TLS: Initial packet from [AF_INET]192.168.50.136:59699, sid=3af75b45 60d63216
+Mon Dec  7 03:13:54 2026 us=364311 192.168.50.136:59699 VERIFY OK: depth=1, CN=OVPN-V1TCP-TEST-CA
+Mon Dec  7 03:13:54 2026 us=364417 192.168.50.136:59699 VERIFY OK: depth=0, CN=client1
+Mon Dec  7 03:13:54 2026 us=364761 192.168.50.136:59699 peer info: IV_PROTO=2
+Mon Dec  7 03:13:54 2026 us=364800 192.168.50.136:59699 WARNING: 'link-mtu' is used inconsistently, local='link-mtu 1549', remote='link-mtu 1561'
+Mon Dec  7 03:13:54 2026 us=364814 192.168.50.136:59699 WARNING: 'auth' is used inconsistently, local='auth [null-digest]', remote='auth SHA256'
+Mon Dec  7 03:13:54 2026 us=364910 192.168.50.136:59699 Outgoing Data Channel: Cipher 'AES-256-GCM' initialized with 256 bit key
+Mon Dec  7 03:13:54 2026 us=364920 192.168.50.136:59699 Incoming Data Channel: Cipher 'AES-256-GCM' initialized with 256 bit key
+Mon Dec  7 03:13:54 2026 us=365343 192.168.50.136:59699 Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, 2048 bit RSA
+Mon Dec  7 03:13:54 2026 us=365365 192.168.50.136:59699 [client1] Peer Connection Initiated with [AF_INET]192.168.50.136:59699
+Mon Dec  7 03:13:54 2026 us=365380 client1/192.168.50.136:59699 MULTI_sva: pool returned IPv4=192.168.98.2, IPv6=(Not enabled)
+Mon Dec  7 03:13:54 2026 us=365398 client1/192.168.50.136:59699 MULTI: Learn: 192.168.98.2 -> client1/192.168.50.136:59699
+Mon Dec  7 03:13:54 2026 us=365403 client1/192.168.50.136:59699 MULTI: primary virtual IP for client1/192.168.50.136:59699: 192.168.98.2
+Mon Dec  7 03:13:54 2026 us=367802 client1/192.168.50.136:59699 PUSH: Received control message: 'PUSH_REQUEST'
+Mon Dec  7 03:13:54 2026 us=367850 client1/192.168.50.136:59699 SENT CONTROL [client1]: 'PUSH_REPLY,route-gateway 192.168.98.1,topology subnet,ping 10,ping-restart 60,ifconfig 192.168.98.2 255.255.255.0,peer-id 0' (status=1)
+Mon Dec  7 03:13:54 2026 us=576256 client1/192.168.50.136:59699 MULTI: bad source address from client [::], packet dropped
+Mon Dec  7 03:14:37 2026 us=891024 client1/192.168.50.136:59699 SIGTERM[soft,remote-exit] received, client-instance exiting

@@ -1,0 +1,2 @@
+INS_QEMU=0
+[   15.226666] M89F1H ready master=switch7 port=eth1 port_id=2 switch_index=7

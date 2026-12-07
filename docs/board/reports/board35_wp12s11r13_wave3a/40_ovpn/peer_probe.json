@@ -1,0 +1,6 @@
+{
+  "port_probe_raw": "~ # PROBE 22\nRC22=1\n~ # PROBE 23\nRC23=1\n~ # PROBE 80\nRC80=1\n~ # PROBE 443\nRC443=1\n~ # PROBE 2222\nRC2222=1\n~ # PROBE 8080\nRC8080=1\n~ # PROBE 1194\nRC1194=1\n~ # PROBE 1195\nRC1195=1\n~ # PROBE_END",
+  "ssh_banner": "~ # SSH_RC=1\nSSH_END",
+  "telnet": "~ # TELNET_RC=1\nTEL_END",
+  "http": "~ # HTTP_RC=1\nHTTP_END"
+}

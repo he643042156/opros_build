@@ -1,0 +1,205 @@
+<<< [9999B[9999BZ  [6n
+<<< 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  MMM      MMM       KKK                          TTTTTTTTTTT      KKK
+  MMMM    MMMM       KKK                          TTTTTTTTTTT      KKK
+  MMM MMMM MMM  III  KKK  KKK  RRRRRR     OOOOOO      TTT     III  KKK  KKK
+  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK
+  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK
+  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK
+
+  MikroTik RouterOS 7.26beta7 (c) 1999-2026       https://www.mikrotik.com/
+
+
+Press F1 for help
+
+<<< 
+
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface bridge add name=br-b53g protocol-mode=none comment=c53g
+>>> :put "###MK000001###"
+<<< /interface bridge add name=br-b53g protocol-mode=none comment[admin@ax3-lab] > /interface bridge add name=br-b53g protocol-mode=none commen><name=br-b53g protocol-mode=none comment=                                      <name=br-b53g protocol-mode=none comment=c53g<name=br-b53g protocol-mode=none comment=c53g
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000001###"[admin@ax3-lab] > :put "###MK000001###"
+
+<<< ###MK000001###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface bridge port add bridge=br-b53g interface=lan2 comment=c53g
+>>> :put "###MK000002###"
+<<< /interface bridge port add bridge=br-b53g interface=lan2 comm[admin@ax3-lab] > /interface bridge port add bridge=br-b53g interface=lan2 com>< add bridge=br-b53g interface=lan2 comme                                      < add bridge=br-b53g interface=lan2 comment=c53g< add bridge=br-b53g interface=lan2 comment=c53g
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000002###"[admin@ax3-lab] > :put "###MK000002###"
+
+<<< ###MK000002###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface bridge port print detail without-paging where bridge=br-b53g
+>>> :put "###MK000003###"
+<<< /interface bridge port print detail without-paging where brid[admin@ax3-lab] > /interface bridge port print detail without-paging where bri>< print detail without-paging where bridg                                      < print detail without-paging where bridge=br-b53g< print detail without-paging where bridge=br-b53g
+Flags: H - HW-OFFLOAD
+0 H ;;; c53g
+    interface=lan2 bridge=br-b53g priority=0x80 edge=auto point-to-point=auto
+    learn=auto horizon=none hw=yes auto-isolate=no restricted-role=no
+    restricted-tcn=no pvid=1 frame-types=admit-all ingress-filtering=yes
+    unknown-unicast-flood=yes unknown-multicast-flood=yes broadcast-flood=yes
+    tag-stacking=no bpdu-guard=no trusted=no trusted-ra=no trusted-dhcpv6=no
+    trusted-arp=no trusted-ipsg=no mvrp-registrar-state=normal
+    mvrp-applicant-state=normal-participant multicast-router=temporary-query
+    fast-leave=no
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000003###"[admin@ax3-lab] > :put "###MK000003###"
+
+<<< ###MK000003###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface bridge host add mac-address=02:DD:57:38:C6:02 bridge=br-b53g interface=lan2 comment=c53g
+>>> :put "###MK000004###"
+<<< /interface bridge host add mac-address=02:DD:57:38:C6:02 brid[admin@ax3-lab] > /interface bridge host add mac-address=02:DD:57:38:C6:02 bri>< add mac-address=02:DD:57:38:C6:02 bridg                                      < add mac-address=02:DD:57:38:C6:02 bridge=br-b53g interface=lan2 comment=c53g< add mac-address=02:DD:57:38:C6:02 bridge=br-b53g interface=lan2 comment=c53g
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000004###"[admin@ax3-lab] > :put "###MK000004###"
+
+<<< ###MK000004###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface bridge host print detail without-paging where mac-address=02:DD:57:38:C6:02
+>>> :put "###MK000005###"
+<<< /interface bridge host print detail without-paging where mac-[admin@ax3-lab] > /interface bridge host print detail without-paging where mac>< print detail without-paging where mac-a                                      < print detail without-paging where mac-address=02:DD:57:38:C6:02< print detail without-paging where mac-address=02:DD:57:38:C6:02
+Flags: D - DYNAMIC
+0   ;;; c53g
+    mac-address=02:DD:57:38:C6:02 interface=lan2 bridge=br-b53g
+    on-interface=lan2
+ 
+1 D mac-address=02:DD:57:38:C6:02 vid=1 interface=lan2 bridge=br-b53g
+    on-interface=lan2
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000005###"[admin@ax3-lab] > :put "###MK000005###"
+
+<<< ###MK000005###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface bridge host remove [find where mac-address=02:DD:57:38:C6:02]
+>>> :put "###MK000006###"
+<<< /interface bridge host remove [find where mac-address=02:DD:5[admin@ax3-lab] > /interface bridge host remove [find where mac-address=02:DD:>< remove [find where mac-address=02:DD:57                                      < remove [find where mac-address=02:DD:57:38:C6:02]< remove [find where mac-address=02:DD:57:38:C6:02]
+no such item (4) (/interface/bridge/host/remove *0)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000006###"[admin@ax3-lab] > :put "###MK000006###"
+
+<<< ###MK000006###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface mesh add name=b53m
+>>> :put "###MK000007###"
+<<< /interface mesh add name=b53m[admin@ax3-lab] > /interface mesh add name=b53m
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000007###"[admin@ax3-lab] > :put "###MK000007###"
+
+<<< ###MK000007###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface mesh port add interface=lan2 mesh=b53m comment=c53g
+>>> :put "###MK000008###"
+<<< /interface mesh port add interface=lan2 mesh=b53m comment=c53[admin@ax3-lab] > /interface mesh port add interface=lan2 mesh=b53m comment=c5><dd interface=lan2 mesh=b53m comment=c53g                                      <dd interface=lan2 mesh=b53m comment=c53g<dd interface=lan2 mesh=b53m comment=c53g
+failure: lan2 is already slave
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000008###"[admin@ax3-lab] > :put "###MK000008###"
+
+<<< ###MK000008###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface mesh port print detail without-paging
+>>> :put "###MK000009###"
+<<< /interface mesh port print detail without-paging[admin@ax3-lab] > /interface mesh port print detail without-paging
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000009###"[admin@ax3-lab] > :put "###MK000009###"
+
+<<< ###MK000009###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface mesh port remove [find where comment=c53g]
+>>> :put "###MK000010###"
+<<< /interface mesh port remove [find where comment=c53g][admin@ax3-lab] > /interface mesh port remove [find where comment=c53g]
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000010###"[admin@ax3-lab] > :put "###MK000010###"
+
+<<< ###MK000010###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface mesh remove [find name=b53m]
+>>> :put "###MK000011###"
+<<< /interface mesh remove [find name=b53m][admin@ax3-lab] > /interface mesh remove [find name=b53m]
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000011###"[admin@ax3-lab] > :put "###MK000011###"
+
+<<< ###MK000011###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface bridge host remove [find where comment=c53g]
+>>> :put "###MK000012###"
+<<< /interface bridge host remove [find where comment=c53g][admin@ax3-lab] > /interface bridge host remove [find where comment=c53g]
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000012###"[admin@ax3-lab] > :put "###MK000012###"
+
+<<< ###MK000012###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface bridge port remove [find where comment=c53g]
+>>> :put "###MK000013###"
+<<< /interface bridge port remove [find where comment=c53g][admin@ax3-lab] > /interface bridge port remove [find where comment=c53g]
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000013###"[admin@ax3-lab] > :put "###MK000013###"
+
+<<< ###MK000013###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface bridge remove [find name=br-b53g]
+>>> :put "###MK000014###"
+<<< /interface bridge remove [find name=br-b53g][admin@ax3-lab] > /interface bridge remove [find name=br-b53g]
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "###MK000014###"[admin@ax3-lab] > :put "###MK000014###"
+
+<<< ###MK000014###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface bridge print without-paging
+>>> :put "###MK000015###"
+<<< /interface bridge print without-paging[admin@ax3-lab] > /interface bridge print without-paging
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000015###"[admin@ax3-lab] > :put "###MK000015###"
+
+<<< ###MK000015###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface mesh print without-paging
+>>> :put "###MK000016###"
+<<< /interface mesh print without-paging[admin@ax3-lab] > /interface mesh print without-paging
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000016###"[admin@ax3-lab] > :put "###MK000016###"
+
+<<< ###MK000016###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 

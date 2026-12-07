@@ -1,0 +1,10 @@
+{
+  "/certificate scep-server add name=c53ra server-url=\"http://192.168.50.114:18085/scep/c53\"": "bad parameter name (line 1 column 40)",
+  "/certificate scep-server print detail": "",
+  "/certificate scep-server ra print detail": "",
+  "/certificate scep-server ra renew numbers=0": "no such item",
+  "/certificate scep-server requests print detail": "",
+  "/certificate scep-server ra renew numbers=99": "no such item",
+  "/log print where topics~\"cert\"": "",
+  "/certificate scep-server remove [find name=c53ra]": "bad parameter name (line 1 column 49)"
+}

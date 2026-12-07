@@ -1,0 +1,16 @@
+{
+  "/certificate add name=c53ra-ca common-name=c53ra-ca days=1": "",
+  "/certificate add name=c53tpl common-name=c53tpl days=1": "",
+  "/certificate scep-server add ca-cert=c53ra-ca path=/scep/c53 days-valid=1 request-lifetime=1h": "input does not match any value of ca-cert",
+  "/certificate scep-server print detail": "",
+  "/certificate scep-server ra add name=c53ra server-url=http://192.168.50.114:18085/scep/c53 template=c53tpl": "<er ra add name=c53ra server-url=http://192.168.50.114:18085/scep/c53 template>\n<192.168.50.114:18085/scep/c53 template=c                                      \n<192.168.50.114:18085/scep/c53 template=c53tpl\n<192.168.50.114:18085/scep/c53 template=c53tpl",
+  "/certificate scep-server ra print detail": "0  name=\"c53ra\" server-url=\"http://192.168.50.114:18085/scep/c53\"\n   template=c53tpl ca-identity=\"DummyCAIdentity\" fingerprint-algorithm=sha256\n   req-fingerprint=\"\" ca-fingerprint=\"\"\n   status=\"requesting-ca-capabilities-failed\" ra-path=\"\"\n   ra-transaction-lifetime=1h on-smart-card=no",
+  "/certificate scep-server ra renew numbers=0": "no such item (4)",
+  "/certificate scep-server requests print detail": "",
+  "/certificate scep-server ra renew numbers=99": "no such item",
+  "/log print where topics~\"cert\"": " 2026-11-18 12:28:56 certificate,error scep client failure: requesting-ca-capabil\nities-failed",
+  "/certificate scep-server ra remove [find where name=c53ra]": "",
+  "/certificate scep-server remove [find]": "",
+  "/certificate remove [find where name=c53ra-ca]": "",
+  "/certificate remove [find where name=c53tpl]": ""
+}

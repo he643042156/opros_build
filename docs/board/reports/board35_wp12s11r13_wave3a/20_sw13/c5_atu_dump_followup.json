@@ -1,0 +1,32 @@
+[
+  {
+    "i": 0,
+    "dt": 0.045,
+    "err": null,
+    "out": "~ # count=0 table=2048 truncated=0 seq=1\nMAC               VID  port_mask aging static",
+    "count": "0",
+    "table": "2048",
+    "truncated": "0",
+    "seq": "1"
+  },
+  {
+    "i": 1,
+    "dt": 0.044,
+    "err": null,
+    "out": "~ # count=0 table=2048 truncated=0 seq=2\nMAC               VID  port_mask aging static",
+    "count": "0",
+    "table": "2048",
+    "truncated": "0",
+    "seq": "2"
+  },
+  {
+    "i": 2,
+    "dt": 0.043,
+    "err": null,
+    "out": "~ # count=0 table=2048 truncated=0 seq=3\nMAC               VID  port_mask aging static",
+    "count": "0",
+    "table": "2048",
+    "truncated": "0",
+    "seq": "3"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "bridge_add": "",
+  "port_add": "",
+  "port_print": "Flags: H - HW-OFFLOAD\n0 H ;;; c53\n    interface=lan2 bridge=br-b53 priority=0x80 edge=auto point-to-point=auto\n    learn=auto horizon=none hw=yes auto-isolate=no restricted-role=no\n    restricted-tcn=no pvid=1 frame-types=admit-all ingress-filtering=yes\n    unknown-unicast-flood=yes unknown-multicast-flood=yes broadcast-flood=yes\n    tag-stacking=no bpdu-guard=no trusted=no trusted-ra=no trusted-dhcpv6=no\n    trusted-arp=no trusted-ipsg=no mvrp-registrar-state=normal\n    mvrp-applicant-state=normal-participant multicast-router=temporary-query\n    fast-leave=no",
+  "atu_before": "~ # count=0 table=2048 truncated=0 seq=4\nMAC               VID  port_mask aging static",
+  "host_add": "",
+  "host_print": "Flags: D - DYNAMIC\n0   ;;; c53\n    mac-address=02:DD:57:38:C6:01 interface=lan2 bridge=br-b53\n    on-interface=lan2\n \n1 D mac-address=02:DD:57:38:C6:01 vid=1 interface=lan2 bridge=br-b53\n    on-interface=lan2",
+  "atu_add": "~ # count=1 table=2048 truncated=0 seq=5\nMAC               VID  port_mask aging static\n02:dd:57:38:c6:01    1 0x04 255 1",
+  "host_remove": "no such item (4) (/interface/bridge/host/remove *0)",
+  "host_print_after": "",
+  "atu_remove": "~ # count=0 table=2048 truncated=0 seq=6\nMAC               VID  port_mask aging static",
+  "cleanup_host": "",
+  "cleanup_port": "",
+  "cleanup_bridge": "",
+  "bridge_final": ""
+}

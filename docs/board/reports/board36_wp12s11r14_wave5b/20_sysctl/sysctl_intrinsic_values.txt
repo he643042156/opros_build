@@ -1,0 +1,8 @@
+{
+ "bridge-nf-call-arptables": 1,
+ "bridge-nf-call-ip6tables": 1,
+ "bridge-nf-filter-vlan-tagged": 0,
+ "bridge-nf-filter-pppoe-tagged": 0,
+ "bridge-nf-pass-vlan-input-dev": 0,
+ "bridge-nf-call-iptables": 1
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "ifname": "lan2",
+    "mode": "ptr",
+    "val": null,
+    "raw": "~ # M89F1TOOL mode=ptr ifname=lan2 rc=-1 errno=19 out0=0 out1=0 abi=32 ifreq_size=32\nTOOL_RC=0",
+    "err": null,
+    "line": "M89F1TOOL mode=ptr ifname=lan2 rc=-1 errno=19 out0=0 out1=0 abi=32 ifreq_size=32"
+  },
+  {
+    "ifname": "eth1",
+    "mode": "ptr",
+    "val": null,
+    "raw": "~ # M89F1TOOL mode=ptr ifname=eth1 rc=-1 errno=95 out0=0 out1=0 abi=32 ifreq_size=32\nTOOL_RC=0",
+    "err": null,
+    "line": "M89F1TOOL mode=ptr ifname=eth1 rc=-1 errno=95 out0=0 out1=0 abi=32 ifreq_size=32"
+  },
+  {
+    "ifname": "eth2",
+    "mode": "ptr",
+    "val": null,
+    "raw": "~ # M89F1TOOL mode=ptr ifname=eth2 rc=0 errno=0 out0=0 out1=0 abi=32 ifreq_size=32\nTOOL_RC=0",
+    "err": null,
+    "line": "M89F1TOOL mode=ptr ifname=eth2 rc=0 errno=0 out0=0 out1=0 abi=32 ifreq_size=32"
+  },
+  {
+    "ifname": "eth3",
+    "mode": "ptr",
+    "val": null,
+    "raw": "~ # M89F1TOOL mode=ptr ifname=eth3 rc=0 errno=0 out0=0 out1=0 abi=32 ifreq_size=32\nTOOL_RC=0",
+    "err": null,
+    "line": "M89F1TOOL mode=ptr ifname=eth3 rc=0 errno=0 out0=0 out1=0 abi=32 ifreq_size=32"
+  },
+  {
+    "ifname": "eth0",
+    "mode": "ptr",
+    "val": null,
+    "raw": "~ # M89F1TOOL mode=ptr ifname=eth0 rc=-1 errno=95 out0=0 out1=0 abi=32 ifreq_size=32\nTOOL_RC=0",
+    "err": null,
+    "line": "M89F1TOOL mode=ptr ifname=eth0 rc=-1 errno=95 out0=0 out1=0 abi=32 ifreq_size=32"
+  },
+  {
+    "ifname": "eth4",
+    "mode": "ptr",
+    "val": null,
+    "raw": "~ # M89F1TOOL mode=ptr ifname=eth4 rc=0 errno=0 out0=0 out1=0 abi=32 ifreq_size=32\nTOOL_RC=0",
+    "err": null,
+    "line": "M89F1TOOL mode=ptr ifname=eth4 rc=0 errno=0 out0=0 out1=0 abi=32 ifreq_size=32"
+  },
+  {
+    "ifname": "eth5",
+    "mode": "ptr",
+    "val": null,
+    "raw": "~ # M89F1TOOL mode=ptr ifname=eth5 rc=-1 errno=95 out0=0 out1=0 abi=32 ifreq_size=32\nTOOL_RC=0",
+    "err": null,
+    "line": "M89F1TOOL mode=ptr ifname=eth5 rc=-1 errno=95 out0=0 out1=0 abi=32 ifreq_size=32"
+  },
+  {
+    "ifname": "switch0",
+    "mode": "ptr",
+    "val": null,
+    "raw": "~ # M89F1TOOL mode=ptr ifname=switch0 rc=0 errno=0 out0=0 out1=0 abi=32 ifreq_size=32\nTOOL_RC=0",
+    "err": null,
+    "line": "M89F1TOOL mode=ptr ifname=switch0 rc=0 errno=0 out0=0 out1=0 abi=32 ifreq_size=32"
+  },
+  {
+    "ifname": "switch1",
+    "mode": "ptr",
+    "val": null,
+    "raw": "~ # M89F1TOOL mode=ptr ifname=switch1 rc=-1 errno=19 out0=0 out1=0 abi=32 ifreq_size=32\nTOOL_RC=0",
+    "err": null,
+    "line": "M89F1TOOL mode=ptr ifname=switch1 rc=-1 errno=19 out0=0 out1=0 abi=32 ifreq_size=32"
+  }
+]

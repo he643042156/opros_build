@@ -1,0 +1,153 @@
+<<< [9999B[9999BZ  [6n
+<<< 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  MMM      MMM       KKK                          TTTTTTTTTTT      KKK
+  MMMM    MMMM       KKK                          TTTTTTTTTTT      KKK
+  MMM MMMM MMM  III  KKK  KKK  RRRRRR     OOOOOO      TTT     III  KKK  KKK
+  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK
+  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK
+  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK
+
+  MikroTik RouterOS 7.26beta7 (c) 1999-2026       https://www.mikrotik.com/
+
+
+Press F1 for help
+
+<<< 
+
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet print detail without-paging where name=lan2
+>>> :put "###MK000001###"
+<<< /interface ethernet print detail without-paging where name=la[admin@ax3-lab] > /interface ethernet print detail without-paging where name=l><int detail without-paging where name=lan                                      <int detail without-paging where name=lan2<int detail without-paging where name=lan2
+Flags: R - RUNNING
+0  R name="lan2" default-name="lan2" mtu=1500 l2mtu=1500
+     mac-address=02:DD:57:D4:B6:A2 orig-mac-address=02:DD:57:D4:B6:A2
+     arp=enabled arp-timeout=auto arp-accept=no loop-protect=default
+     loop-protect-status=off loop-protect-send-interval=5s
+     loop-protect-disable-time=5m auto-negotiation=yes advertise=""
+     tx-flow-control=off rx-flow-control=off switch=switch1
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000001###"[admin@ax3-lab] > :put "###MK000001###"
+
+<<< ###MK000001###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch print without-paging
+>>> :put "###MK000002###"
+<<< /interface ethernet switch print without-paging[admin@ax3-lab] > /interface ethernet switch print without-paging
+Columns: NAME, TYPE
+# NAME     TYPE             
+0 switch1  MediaTek-MT7531AE
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000002###"[admin@ax3-lab] > :put "###MK000002###"
+
+<<< ###MK000002###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface ethernet switch print detail without-paging
+>>> :put "###MK000003###"
+<<< /interface ethernet switch print detail without-paging[admin@ax3-lab] > /interface ethernet switch print detail without-paging
+0  name="switch1" type=MediaTek-MT7531AE mirror-source=none mirror-target=none
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000003###"[admin@ax3-lab] > :put "###MK000003###"
+
+<<< ###MK000003###
+
+<<< [admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface mesh add name=m89f1a
+>>> :put "###MK000004###"
+<<< /interface mesh add name=m89f1a[admin@ax3-lab] > /interface mesh add name=m89f1a
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000004###"[admin@ax3-lab] > :put "###MK000004###"
+
+<<< ###MK000004###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface mesh port add interface=lan2 mesh=m89f1a
+>>> :put "###MK000005###"
+<<< /interface mesh port add interface=lan2 mesh=m89f1a[admin@ax3-lab] > /interface mesh port add interface=lan2 mesh=m89f1a
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000005###"[admin@ax3-lab] > :put "###MK000005###"
+
+<<< ###MK000005###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface mesh port print detail without-paging
+>>> :put "###MK000006###"
+<<< /interface mesh port print detail without-paging[admin@ax3-lab] > /interface mesh port print detail without-paging
+0  interface=lan2 mesh=m89f1a path-cost=10 hello-interval=10s port-type=auto
+   active-port-type=ethernet-bridge
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000006###"[admin@ax3-lab] > :put "###MK000006###"
+
+<<< ###MK000006###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface mesh print detail without-paging
+>>> :put "###MK000007###"
+<<< /interface mesh print detail without-paging[admin@ax3-lab] > /interface mesh print detail without-paging
+Flags: R - RUNNING
+0 R ;;; same mac-address as lan2
+    name="m89f1a" mtu=1500 arp=enabled arp-timeout=auto
+    mac-address=02:DD:57:D4:B6:A2 auto-mac=yes admin-mac=00:00:00:00:00:00
+    mesh-portal=no hwmp-default-hoplimit=32 hwmp-preq-waiting-time=4s
+    hwmp-preq-retries=2 hwmp-preq-destination-only=yes
+    hwmp-preq-reply-and-forward=yes hwmp-prep-lifetime=5m
+    hwmp-rann-interval=10s hwmp-rann-propagation-delay=0.5
+    hwmp-rann-lifetime=22s reoptimize-paths=no
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000007###"[admin@ax3-lab] > :put "###MK000007###"
+
+<<< ###MK000007###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface mesh port remove [find where interface=lan2]
+>>> :put "###MK000008###"
+<<< /interface mesh port remove [find where interface=lan2][admin@ax3-lab] > /interface mesh port remove [find where interface=lan2]
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000008###"[admin@ax3-lab] > :put "###MK000008###"
+
+<<< ###MK000008###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface mesh remove [find name=m89f1a]
+>>> :put "###MK000009###"
+<<< /interface mesh remove [find name=m89f1a][admin@ax3-lab] > /interface mesh remove [find name=m89f1a]
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000009###"[admin@ax3-lab] > :put "###MK000009###"
+
+<<< ###MK000009###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+>>> /interface mesh print without-paging
+>>> :put "###MK000010###"
+<<< /interface mesh print without-paging[admin@ax3-lab] > /interface mesh print without-paging
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+<<< :put "###MK000010###"[admin@ax3-lab] > :put "###MK000010###"
+
+<<< ###MK000010###
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 

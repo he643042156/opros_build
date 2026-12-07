@@ -1,0 +1,38 @@
+{
+  "/interface mesh add name=b53m": {
+    "rc": 0,
+    "out": "",
+    "err": "",
+    "timeout": false
+  },
+  "/interface mesh port add interface=lan2 mesh=b53m comment=c53g": {
+    "rc": 0,
+    "out": "",
+    "err": "",
+    "timeout": false
+  },
+  "/interface mesh port print detail": {
+    "rc": 0,
+    "out": "0  ;;; c53g\n   interface=lan2 mesh=b53m path-cost=10 hello-interval=10s port-type=auto\n   active-port-type=ethernet-bridge\n\n",
+    "err": "",
+    "timeout": false
+  },
+  "/interface mesh port remove [find where comment=c53g]": {
+    "rc": 0,
+    "out": "",
+    "err": "",
+    "timeout": false
+  },
+  "/interface mesh remove [find name=b53m]": {
+    "rc": 0,
+    "out": "",
+    "err": "",
+    "timeout": false
+  },
+  "/interface mesh print": {
+    "rc": 0,
+    "out": "\n",
+    "err": "",
+    "timeout": false
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "/interface bridge print": {
+    "rc": 0,
+    "out": "\n",
+    "err": "",
+    "timeout": false
+  },
+  "/interface mesh print": {
+    "rc": 0,
+    "out": "\n",
+    "err": "",
+    "timeout": false
+  },
+  "/interface ovpn-client print": {
+    "rc": 0,
+    "out": "\n",
+    "err": "",
+    "timeout": false
+  },
+  "/interface ethernet switch host print": {
+    "rc": 0,
+    "out": "Flags: D - DYNAMIC\nColumns: SWITCH, MAC-ADDRESS, PORTS, TIMEOUT, VLAN-ID\n#   SWITCH   MAC-ADDRESS        PORTS  TIMEOUT  VLAN-ID\n0 D switch1  02:DD:57:38:C6:02  lan2   4m15s          1\n\n",
+    "err": "",
+    "timeout": false
+  },
+  "/certificate print": {
+    "rc": 0,
+    "out": "Flags: K - PRIVATE-KEY; T - TRUSTED\nColumns: NAME, TRUST-STORE, COMMON-NAME\n#    NAME          TRUST-STORE  COMMON-NAME       \n0  T ca.crt_0      all          OVPN-V1TCP-TEST-CA\n1 KT client.crt_0  all          client1           \n\n",
+    "err": "",
+    "timeout": false
+  },
+  "/certificate scep-server print": {
+    "rc": 0,
+    "out": "\n",
+    "err": "",
+    "timeout": false
+  },
+  "/file print": {
+    "rc": 0,
+    "out": "Columns: NAME, TYPE, SIZE, LAST-MODIFIED\n# NAME         TYPE       SIZE  LAST-MODIFIED      \n0 m_c53ug.txt  .txt file    29  2026-11-18 12:20:19\n1 m_c53uc.txt  .txt file    29  2026-11-18 12:19:19\n2 m_c53e.txt   .txt file    29  2026-11-18 12:18:20\n3 m_c53d.txt   .txt file    29  2026-11-18 12:17:20\n4 m_c53c.txt   .txt file    29  2026-11-18 12:16:20\n\n",
+    "err": "",
+    "timeout": false
+  },
+  "/file remove [find where name~\"^m_c53|^ca.crt$|^client.crt$|^client.key$\"]": {
+    "rc": 1,
+    "out": "syntax error (line 1 column 47)\n",
+    "err": "",
+    "timeout": false
+  },
+  "/certificate remove [find where name~\"ca.crt_0|client.crt_0\"]": {
+    "rc": 0,
+    "out": "",
+    "err": "",
+    "timeout": false
+  },
+  "/system resource print": {
+    "rc": 0,
+    "out": "                   uptime: 16m26s             \n                  version: 7.26beta7          \n               build-time: 2026-11-19 12:13:35\n              free-memory: 226.4MiB           \n             total-memory: 512.0MiB           \n                      cpu: ARM64              \n                cpu-count: 4                  \n                 cpu-load: 1%                 \n           free-hdd-space: 9.0MiB             \n          total-hdd-space: 150.4MiB           \n  write-sect-since-reboot: 0                  \n         write-sect-total: 0                  \n        architecture-name: arm64              \n               board-name: xg-040g-md         \n                 platform: MikroTik           \n\n",
+    "err": "",
+    "timeout": false
+  },
+  "/export terse": {
+    "rc": 5,
+    "out": "",
+    "err": "Permission denied, please try again.\n",
+    "timeout": false
+  }
+}

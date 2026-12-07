@@ -1,0 +1,40 @@
+{
+ "checks": {
+  "export_post_vs_baseline_0_0": {
+   "ok": true,
+   "detail": "{'added': [], 'removed': [], 'n_added': 0, 'n_removed': 0}"
+  },
+  "export_post_no_b55_residue": {
+   "ok": true,
+   "detail": "# 2026-11-18 13:09:23 by RouterOS 7.26beta7\n# software id = IEMK-2YU4\n#\n# model = xg-040g-md\n# serial number = \n/ip settings set ipv4-high-fragment-thresh=32.0MiB\n/ipv6 settings set max-neighbor-entries=16384 min-neighbor-entries=4096 soft-max-\nneighbor-entries=8192\n/ip ssh set host-key-type=rsa known-hosts-validation=no\n/interface ethernet set [ find default-name=ether1 ] name=ether2\n/interface e"
+  },
+  "objects_empty_after_cleanup": {
+   "ok": true,
+   "detail": "{'ovpn_client': '', 'bridge': '', 'mesh': '', 'certificates': '', 'files': '', 'ip_firewall': '', 'ipv6_firewall': ''}"
+  },
+  "write_sect_final_0_0": {
+   "ok": true,
+   "detail": "since=0 total=0"
+  },
+  "tap0_removed_tun_unloaded": {
+   "ok": true,
+   "detail": "['ip6gre0', 'ip6tnl0', 'lo', 'mesh', 'sit0', 'switch0', 'tunl0', '']"
+  },
+  "dmesg_final_0_crash": {
+   "ok": true,
+   "detail": ""
+  },
+  "serial_final_0_crash": {
+   "ok": true,
+   "detail": ""
+  }
+ },
+ "utc": "2026-12-07T08:15:37Z",
+ "export_pre_to_post": {
+  "added": [],
+  "removed": [],
+  "n_added": 0,
+  "n_removed": 0
+ },
+ "ok": true
+}

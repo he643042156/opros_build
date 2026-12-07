@@ -1,0 +1,12 @@
+== relay off (D0 01) at 2026-12-07T08:16:20Z
+action=off wrote=2 len=13 hex=c1100000000100000000000000
+== dwell 33s
+== relay query after dwell
+action=query wrote=2 len=13 hex=c1100000000100000000000000
+== ping board after power-off
+PING 192.168.50.136 (192.168.50.136) 56(84) bytes of data.
+
+--- 192.168.50.136 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2080ms
+
+PING_RC=1

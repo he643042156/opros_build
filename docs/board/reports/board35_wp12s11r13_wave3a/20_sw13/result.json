@@ -1,0 +1,84 @@
+{
+  "utc": "2026-12-07T02:50:12Z",
+  "checks": {
+    "external_lock_held": {
+      "ok": true,
+      "detail": "external holder"
+    },
+    "tab_13_official_entries": {
+      "ok": false,
+      "detail": "['port', 'port-isolation', 'vlan', 'edit', 'find', 'print', 'reset', 'reset-counters', 'set', 'unset']"
+    },
+    "tab_zero_music": {
+      "ok": true,
+      "detail": "[]"
+    },
+    "probes_absent_40": {
+      "ok": true,
+      "detail": "{'empty': 0, 'table': 0, 'absent': 40}"
+    },
+    "probe_class_split_23_17": {
+      "ok": true,
+      "detail": "{'bad_command': 23, 'syntax_error': 17}"
+    },
+    "probe_negative_control_bad_command": {
+      "ok": true,
+      "detail": "bad_command"
+    },
+    "s1_six_prints_empty": {
+      "ok": false,
+      "detail": "[False, False, False, False, True, True]"
+    },
+    "s1_reset_counters_no_such_item": {
+      "ok": false,
+      "detail": ""
+    },
+    "c5_atu_dump_3x_ok": {
+      "ok": false,
+      "detail": "[(None, None, None, None), (None, None, None, None), (None, None, None, None)]"
+    },
+    "c5_seq_monotonic": {
+      "ok": false,
+      "detail": "[]"
+    },
+    "c6_static_fdb_add_atu": {
+      "ok": false,
+      "detail": "[]"
+    },
+    "c6_static_fdb_remove_atu_gone": {
+      "ok": true,
+      "detail": "[]"
+    },
+    "c6_cleanup": {
+      "ok": true,
+      "detail": ""
+    },
+    "zero_crash_after_sw13": {
+      "ok": true,
+      "detail": "~ # 0\nCRASH2_END"
+    }
+  },
+  "batch": "BOOT53-W3A",
+  "tab_present": [
+    "port",
+    "port-isolation",
+    "vlan",
+    "edit",
+    "find",
+    "print",
+    "reset",
+    "reset-counters",
+    "set",
+    "unset"
+  ],
+  "tab_music_hits": [],
+  "probe_counts": {
+    "empty": 0,
+    "table": 0,
+    "absent": 40
+  },
+  "probe_classes": {
+    "bad_command": 23,
+    "syntax_error": 17
+  }
+}

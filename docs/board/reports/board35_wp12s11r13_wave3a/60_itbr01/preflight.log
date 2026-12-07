@@ -1,0 +1,43 @@
+cli_identity                               PASS   name: ax3-lab
+lan2_link_ok                               PASS {'ether3': 'link-ok', 'lan2': 'link-ok', 'lan3': 'no-link', 'lan4': 'link-ok'}
+lan3_link_ok                               FAIL {'ether3': 'link-ok', 'lan2': 'link-ok', 'lan3': 'no-link', 'lan4': 'link-ok'}
+ether3_link_ok                             PASS {'ether3': 'link-ok', 'lan2': 'link-ok', 'lan3': 'no-link', 'lan4': 'link-ok'}
+no_leftover_bridge                         PASS 
+no_leftover_bond                           PASS 
+lan3_mac_discovered                        PASS 02:DD:57:D4:B6:A3
+lan2_running_flag                          PASS ect-status=off loop-protect-send-interval=5s
+     loop-protect-disable-time=5m a
+lan3_running_flag                          FAIL ct-disable-time=5m auto-negotiation=yes advertise=""
+     tx-flow-control=off rx
+lab_eth3_addr_present                      FAIL Flags: I - INVALID
+0  I ;;; lab
+     address=10.0.2.15/24 network=10.0.2.0 inter
+fp_allowed_14_is_1                         PASS 14: 1
+gsw_atu_present                            FAIL ~ # ls: /sys/kernel/debug/en7581_gsw: No such file or directory
+__DONE__
+gsw_matrix_present                         FAIL ~ # ls: /sys/kernel/debug/en7581_gsw: No such file or directory
+__DONE__
+gsw_cpu_mib_present                        FAIL optional instrumentation absent
+mib_rx_unicast_present                     PASS ~ #      rx packet: 18
+     driver rx packet: 0
+     rx unicast: 0
+__DONE__
+mib_rx_packet_present                      PASS ~ #      rx packet: 18
+     driver rx packet: 0
+     rx unicast: 0
+__DONE__
+module_packet_hook_live                    PASS ~ # ovpn 40960 0 - Live 0xffffffc07a9c2000 (O)
+imq 12288 1 - Live 0xffffffc07a9b
+module_switch_live                         PASS ~ # ovpn 40960 0 - Live 0xffffffc07a9c2000 (O)
+imq 12288 1 - Live 0xffffffc07a9b
+module_en7581_fp_live                      PASS ~ # ovpn 40960 0 - Live 0xffffffc07a9c2000 (O)
+imq 12288 1 - Live 0xffffffc07a9b
+module_xt_misc_live                        PASS ~ # ovpn 40960 0 - Live 0xffffffc07a9c2000 (O)
+imq 12288 1 - Live 0xffffffc07a9b
+no_kernel_crash                            PASS ~ # 0
+X
+__DONE__
+lan2_lan3_no_ip                            PASS Flags: I - INVALID
+0  I ;;; lab
+     address=10.0.2.15/24 network=10.0.2.0 inter
+PREFLIGHT_FAIL

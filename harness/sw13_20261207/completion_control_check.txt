@@ -1,0 +1,8 @@
+SW-13 completion check (control)
+transcript: completion_control_raw.txt
+expected: 31 entries (S1 + 18 Music)
+observed exact universe tokens: 30 -> acl dscp-qos-map dscp-to-dscp edit egress-vlan-tag egress-vlan-translation export find host ingress-port-policer ingress-vlan-translation mac-based-vlan multicast-fdb one2one-vlan-switching port port-isolation port-leakage print protocol-based-vlan qos-group reserved-fdb reset reset-counters rule set shaper trunk unicast-fdb unset vlan
+wrap-joined (present after whitespace strip): ['policer-qos-map']
+missing (substring): []
+unexpected exact tokens: []
+VERDICT: PASS

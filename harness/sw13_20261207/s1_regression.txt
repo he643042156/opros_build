@@ -1,0 +1,11 @@
+SW-13 S1 seven-menu regression (reverted vs control)
+/interface ethernet switch print                           IDENTICAL  rev='' ctl=''
+/interface ethernet switch host print                      IDENTICAL  rev='' ctl=''
+/interface ethernet switch port print                      IDENTICAL  rev='' ctl=''
+/interface ethernet switch port-isolation print            IDENTICAL  rev='' ctl=''
+/interface ethernet switch rule print                      IDENTICAL  rev='' ctl=''
+/interface ethernet switch vlan print                      IDENTICAL  rev='' ctl=''
+/interface ethernet switch reset-counters numbers=0        IDENTICAL  rev='no such item' ctl='no such item'
+
+mismatches=0 []
+VERDICT: PASS

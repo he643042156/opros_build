@@ -1,0 +1,12 @@
+{
+  "bridge_add": "",
+  "port_add": "",
+  "atu_before": "~ # cat: can't open '/sys/kernel/debug/en7581_gsw/atu': No such file or directory",
+  "host_add": "",
+  "atu_add": "~ # cat: can't open '/sys/kernel/debug/en7581_gsw/atu': No such file or directory",
+  "host_remove": "no such item (4) (/interface/bridge/host/remove *0)",
+  "atu_remove": "~ # cat: can't open '/sys/kernel/debug/en7581_gsw/atu': No such file or directory",
+  "cleanup_host": "",
+  "cleanup_port": "",
+  "cleanup_bridge": ""
+}

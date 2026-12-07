@@ -1,0 +1,5 @@
+id ok: kernel 17089243 B 1d9d8c86f71ce388c4511e8d8bf58f4e6eda9c73440a627c724d943cc1dc25a5
+id ok: dtb 7680 B 7c1859f68ea7ea73b70d207f0d8b630ec03554ceec5218d3190d0fdc2e049d14
+id ok: initrd 114372592 B 11a4fb4f4d01f6645d60e18232774da704573a99398b1f9c4edfb2004a60bcfd
+started m89f1 qemu pid=166994 log=/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/mesh_89f1/qemu/console.log
+  SSH :10462 dbgsh :15462 REST :10460 telnet :10463 winbox :10461

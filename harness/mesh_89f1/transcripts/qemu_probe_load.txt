@@ -1,0 +1,4 @@
+INS_PROBE=0
+[   14.572056] M89F1 probe tag=port sym=switch_port_siocdevprivate cmd_arg=3 addr=ffffffda718d4cc0
+[   14.572765] M89F1 probe tag=master sym=switch_ioctl cmd_arg=2 addr=ffffffda718d3910
+[   14.572808] M89F1 probe ready port=1 master=1

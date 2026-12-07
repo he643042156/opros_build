@@ -1,0 +1,56 @@
+{
+  "/interface ethernet switch host print detail": {
+    "rc": 0,
+    "out": "Flags: D - DYNAMIC\n0  D switch=switch1 mac-address=02:DD:57:38:C6:01 ports=lan2 timeout=4m15s\n     vlan-id=1 share-vlan-learned=no\n\n",
+    "err": "",
+    "timeout": false
+  },
+  "/interface bridge host print detail": {
+    "rc": 0,
+    "out": "\n",
+    "err": "",
+    "timeout": false
+  },
+  "/interface ethernet switch host remove [find where mac-address=02:DD:57:38:C6:01]": {
+    "rc": 0,
+    "out": "",
+    "err": "",
+    "timeout": false
+  },
+  "/interface bridge add name=br-b53c protocol-mode=none comment=c53c": {
+    "rc": 0,
+    "out": "",
+    "err": "",
+    "timeout": false
+  },
+  "/interface bridge port add bridge=br-b53c interface=lan2 comment=c53c": {
+    "rc": 0,
+    "out": "",
+    "err": "",
+    "timeout": false
+  },
+  "/interface bridge host remove [find where mac-address=02:DD:57:38:C6:01]": {
+    "rc": 0,
+    "out": "",
+    "err": "",
+    "timeout": false
+  },
+  "/interface bridge host print detail where mac-address=02:DD:57:38:C6:01": {
+    "rc": 0,
+    "out": "\n",
+    "err": "",
+    "timeout": false
+  },
+  "/interface bridge port remove [find where comment=c53c]": {
+    "rc": 0,
+    "out": "",
+    "err": "",
+    "timeout": false
+  },
+  "/interface bridge remove [find name=br-b53c]": {
+    "rc": 0,
+    "out": "",
+    "err": "",
+    "timeout": false
+  }
+}

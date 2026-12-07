@@ -1,0 +1,14 @@
+SPOT_bridge_port_lan2                                PASS
+SPOT_bridge_host_config                              PASS
+SPOT_bridge_atu_static_hit                           PASS
+SPOT_bridge_atu_gone                                 PASS
+SPOT_C5_atu_table_2048_truncated_0                   PASS
+SPOT_C5_atu_seq_advances                             PASS
+SPOT_C6_static_fdb_atu                               PASS
+SPOT_mesh_port_control_plane                         PASS
+SPOT_S11_bridge_lifecycle                            PASS
+SPOT_S11_ip_firewall_lifecycle                       PASS
+SPOT_S11_ipv6_firewall_lifecycle                     PASS
+SPOT_S11_resource_write_sect_0_0                     PASS
+SPOT_S11_ethernet_monitor                            PASS
+SPOT PASS (13/13)

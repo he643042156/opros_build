@@ -1,0 +1,169 @@
+{
+  "kit": "mesh_89f1_reaccept",
+  "wave": "2-B",
+  "time": "2026-12-07 10:20:05",
+  "port": "eth1",
+  "master": "switch7",
+  "switch_index": 7,
+  "verdict": "QEMU-PASS",
+  "checks": [
+    {
+      "name": "inline eth1 0 abi32 rc/errno",
+      "pass": true,
+      "expected": "rc=-1 errno=22 ifreq_size=32",
+      "actual": [
+        -1,
+        22,
+        32
+      ]
+    },
+    {
+      "name": "inline eth1 1 abi32 rc/errno",
+      "pass": true,
+      "expected": "rc=-1 errno=22 ifreq_size=32",
+      "actual": [
+        -1,
+        22,
+        32
+      ]
+    },
+    {
+      "name": "ptr eth1 abi32 rc/out",
+      "pass": true,
+      "expected": "rc=0 errno=0 out0=7 out1=0 ifreq_size=32",
+      "actual": [
+        0,
+        0,
+        7,
+        0,
+        32
+      ]
+    },
+    {
+      "name": "ptr switch7 abi32 rc/out",
+      "pass": true,
+      "expected": "rc=0 errno=0 out0=7 out1=0 ifreq_size=32",
+      "actual": [
+        0,
+        0,
+        7,
+        0,
+        32
+      ]
+    },
+    {
+      "name": "inline eth1 0 abi64 rc/errno",
+      "pass": true,
+      "expected": "rc=-1 errno=22 ifreq_size=40",
+      "actual": [
+        -1,
+        22,
+        40
+      ]
+    },
+    {
+      "name": "inline eth1 1 abi64 rc/errno",
+      "pass": true,
+      "expected": "rc=-1 errno=22 ifreq_size=40",
+      "actual": [
+        -1,
+        22,
+        40
+      ]
+    },
+    {
+      "name": "ptr eth1 abi64 rc/out",
+      "pass": true,
+      "expected": "rc=0 errno=0 out0=7 out1=0 ifreq_size=40",
+      "actual": [
+        0,
+        0,
+        7,
+        0,
+        40
+      ]
+    },
+    {
+      "name": "ptr switch7 abi64 rc/out",
+      "pass": true,
+      "expected": "rc=0 errno=0 out0=7 out1=0 ifreq_size=40",
+      "actual": [
+        0,
+        0,
+        7,
+        0,
+        40
+      ]
+    },
+    {
+      "name": "inline lo 0 (no siocdevprivate)",
+      "pass": true,
+      "expected": [
+        -1,
+        95,
+        32
+      ],
+      "actual": [
+        -1,
+        95,
+        32
+      ]
+    },
+    {
+      "name": "ptr lo (no siocdevprivate)",
+      "pass": true,
+      "expected": [
+        -1,
+        95,
+        0,
+        0,
+        32
+      ],
+      "actual": [
+        -1,
+        95,
+        0,
+        0,
+        32
+      ]
+    },
+    {
+      "name": "kprobe port cmd=0x89f1 enter",
+      "pass": true,
+      "expected": "present",
+      "actual": true
+    },
+    {
+      "name": "kprobe port ret -EINVAL",
+      "pass": true,
+      "expected": "rc=-22 present",
+      "actual": true
+    },
+    {
+      "name": "kprobe port ret success",
+      "pass": true,
+      "expected": "rc=0 present",
+      "actual": true
+    },
+    {
+      "name": "kprobe master cmd=0x89f1 enter",
+      "pass": true,
+      "expected": "present",
+      "actual": true
+    },
+    {
+      "name": "kprobe master ret success",
+      "pass": true,
+      "expected": "rc=0 present",
+      "actual": true
+    },
+    {
+      "name": "dmesg crash scan",
+      "pass": true,
+      "expected": "empty",
+      "actual": []
+    }
+  ],
+  "warnings": [],
+  "failed": []
+}
