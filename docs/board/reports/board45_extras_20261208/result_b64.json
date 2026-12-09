@@ -1,0 +1,399 @@
+{
+ "utc": "2026-12-08T05:43:42Z",
+ "rows": {
+  "a": {
+   "kernel_banner_149": {
+    "ok": true,
+    "detail": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST 2026",
+    "evidence": "10_health/proc_version.txt"
+   },
+   "serial_banner_149_tftp_121674275": {
+    "ok": true,
+    "detail": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST | tftp_bytes=121674275",
+    "evidence": "10_health/serial_destuffed.txt"
+   },
+   "cmdline_pon_tokens": {
+    "ok": true,
+    "detail": "ip6_gre.ko,/sch_htb.ko,/cls_linear.ko,/cls_fw.ko,/imq.ko sysrq_always_enabled=1 ros.netlater=10 panic=0 panic_on_warn=0 ubi.fm_autoconvert=1 ros.insmodpon=/airoha-pon-frontend-core.ko,/airoha-en7572.ko,/airoha-xpon.ko ros.insmodpondelay=45 ubi.fm_autoconvert=1",
+    "evidence": "10_health/proc_cmdline.txt"
+   },
+   "modules_26_live": {
+    "ok": true,
+    "detail": "count=26 names=['airoha_xpon', 'airoha_en7572', 'airoha_pon_frontend_core', 'imq', 'cls_fw', 'cls_linear', 'sch_htb', 'ip6_gre', 'ip6_tunnel', 'sit', 'ipip', 'portinfo_eth5', 'en7581_fp', 'air_en8811h', 'ebtable_nat', 'ebtable_filter', 'ebtables', 'xt_misc', 'xt_physdev', 'nf_tables', 'bridge2_netfilter', 'bridge2', 'switch', 'phy_helper', 'packet_hook', 'roscompat']",
+    "evidence": "10_health/proc_modules.txt"
+   },
+   "baseline_23_present": {
+    "ok": true,
+    "detail": "[]",
+    "evidence": "10_health/proc_modules_load_order.txt"
+   },
+   "pon_3_load_order": {
+    "ok": true,
+    "detail": "['airoha_pon_frontend_core', 'airoha_en7572', 'airoha_xpon']",
+    "evidence": "10_health/proc_modules_load_order.txt"
+   },
+   "dmesg_crash_zero": {
+    "ok": true,
+    "detail": "crash_lines=0",
+    "evidence": "10_health/dmesg_crash_count.txt"
+   },
+   "serial_crash_zero": {
+    "ok": true,
+    "detail": "serial crash patterns=0 (log bytes=76951)",
+    "evidence": "serial/b64-boot64.log (archived at finalize)"
+   },
+   "provider_line_exactly_once": {
+    "ok": true,
+    "detail": "count=1",
+    "evidence": "10_health/dmesg_provider_count.txt"
+   },
+   "resources_bound_exactly_once": {
+    "ok": true,
+    "detail": "count=1",
+    "evidence": "10_health/dmesg_resources_bound_count.txt"
+   },
+   "guest_mem_official_77810ccc": {
+    "ok": true,
+    "detail": "77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "guest_extra_pkg_1342177280_fb97c4fb": {
+    "ok": true,
+    "detail": "fb97c4fbe4b18bc0057dfe956b9a2901705f1d9fb3a140e924b1061fee4aa4b5",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "guest_init_d1_a1ec8a3a": {
+    "ok": true,
+    "detail": "a1ec8a3aa156938317234d7a5e31a13f1f81e89cd8c2c63f4ffd5e5d6e20ce09",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "guest_provider_3020d0ad": {
+    "ok": true,
+    "detail": "3020d0adbde3a9c997f47fadf834d4fcd9adda1f6021903238684c7fe01a991c",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "guest_omcimain_pon_e53e2624": {
+    "ok": true,
+    "detail": "e53e2624d3da05ff88fab71ae09d83099126b59634a629a0741f47b3dd6c6815",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "guest_launcher_bae20198": {
+    "ok": true,
+    "detail": "bae2019893d1f14ad99c5c07e7b1784b9f57b9d26f34c5ef8458f60a073e2e53",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "guest_trace_7a384562": {
+    "ok": true,
+    "detail": "7a384562ab8c073a5aa5d3df7aa98f6eae66ef01447c04ae110340b480de2a1a",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "guest_portinfo_eth5_ed8b6625": {
+    "ok": true,
+    "detail": "ed8b6625526a6894d33ea654ef0260ca6c918a76ddf4d2262a01e79390ed4e4f",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "guest_net_official_fc7ab1e5": {
+    "ok": true,
+    "detail": "fc7ab1e5a2ac23ad363a9239bd15ca71440932f12adda264653d894be9029c95",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "guest_parser_official_7d5843e0": {
+    "ok": true,
+    "detail": "7d5843e05fd384c5847a5d16e69bc2ba6a136a5f46f206bd193a0a4fd05df9bd",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "extra_pkg_present_expected_mount_path": {
+    "ok": true,
+    "detail": "-rw-r--r--    1 root     root        135027 Jan  1  1970 /ros/nova/lib/console/1342177280.mem | 135027",
+    "evidence": "10_health/guest_extra_pkg_stat.txt"
+   },
+   "official_elf_unchanged": {
+    "ok": true,
+    "detail": "loader=50089c18cb8b mproxy=e4cf19cdba48 libumsg=e8182610977e",
+    "evidence": "10_health/official_elf_hashes.txt"
+   },
+   "guest_webfig_official_assets_present": {
+    "ok": true,
+    "detail": "75dd8daed4355fe171c60e50691e37f7e258127e8e83fb7424a7b7daea3983e6  /ros/home/web/webfig/roteros.info | 95d80d1f1fd050e6a1908c42c87cc85da1b8544c25e253c4cd6c5bef787d828f  /ros/home/web/webfig/roteros-570de9d592d71b24.jg.gz | { crc: 2208956530, size: 947350, name: \"roteros.jg\", unique: \"roteros-570de9d592d71b24.jg\", version: \"7.26beta7\" }, | roteros-570de9d592d71b24.jg.gz | -rw-r--r--    1 root     root        947350 Jan  1  1970 roteros-570de9d592d71b24.jg.gz | -rwxr-xr-x    1 root     root        ",
+    "evidence": "10_health/guest_webfig_manifest.txt"
+   },
+   "guest_custom_jg_fd362f85_absent": {
+    "ok": true,
+    "detail": "custom JG name/content absent in guest webfig dir",
+    "evidence": "10_health/guest_webfig_manifest.txt"
+   },
+   "guest_webfig_symlink_points_official": {
+    "ok": true,
+    "detail": "roteros-570de9d592d71b24.jg.gz",
+    "evidence": "10_health/guest_webfig_manifest.txt"
+   },
+   "write_sect_0_0": {
+    "ok": null,
+    "detail": "PENDING-CREDENTIALS: official RouterOS CLI auth unavailable; RAM-only + no saveenv holds.",
+    "evidence": "00_preflight/ssh_banner_pre.txt"
+   },
+   "storm_guard_provider_bound_1_growth_small": {
+    "ok": true,
+    "detail": "provider=1 bound=1 serial_bytes=76951 five_min_window=None",
+    "evidence": "logs/serial_analysis_b64.json"
+   }
+  },
+  "b": {
+   "parser_loader_net_alive": {
+    "ok": true,
+    "detail": "  966 root      0:00 /nova/bin/loader |   971 root      0:01 /nova/bin/net |  1070 root      0:00 /nova/bin/parser",
+    "evidence": "40_cli_parity/ps_parser_loader_net.txt"
+   },
+   "parser_maps_9_mem_bases_incl_50000000": {
+    "ok": true,
+    "detail": "count=9 bases=['40000000', '40400000', '41000000', '43400000', '43800000', '45800000', '48400000', '4c000000', '50000000']",
+    "evidence": "40_cli_parity/parser_maps_mems.txt"
+   },
+   "extra_pkg_mapped_base_0x50000000": {
+    "ok": true,
+    "detail": "50000000-50021000 r--p 00000000 00:02 2747                               /ros/nova/lib/console/1342177280.mem",
+    "evidence": "40_cli_parity/parser_maps_mems.txt"
+   },
+   "official_main_db_mapped_base_0x40000000": {
+    "ok": true,
+    "detail": "['40000000-40210000 r--p 00000000 00:02 2465                               /ros/nova/lib/console/1073741824.mem']",
+    "evidence": "40_cli_parity/parser_maps_mems.txt"
+   },
+   "mount_no_crash": {
+    "ok": true,
+    "detail": "dmesg_crash=0 console_crashed=False",
+    "evidence": "10_health/dmesg_crash_count_post_maps.txt"
+   },
+   "official_pon_data_intact": {
+    "ok": true,
+    "detail": "main DB=77810cccfd0b net=fc7ab1e5a2ac parser=7d5843e05fd3 (official PON page data surfaces unchanged)",
+    "evidence": "10_health/guest_core_hashes.txt"
+   }
+  },
+  "c": {
+   "provider_acquire_after_objects": {
+    "ok": true,
+    "detail": "PON objects present after 45s (timer); state acquire",
+    "evidence": "20_provider/pon-provider.log.live"
+   },
+   "provider_state_populated": {
+    "ok": true,
+    "detail": "{'lifecycle': 'wait-optical-signal', 'optical_signal': 'no', 'rx_power_dbm': '-40.00', 'tx_power_dbm': '-40.00', 'temperature_celsius': '41.92', 'voltage_volts': '3.3325', 'phy_ready': '1', 'xgtc_sync': '', 'pcs_sync': '', 'onu_state': 'O1', 'onu_id': '1023', 'upstream_tx_armed': 'no', 'data_path_configured': 'no', 'service_ready': 'no', 'xgtc_rx': '1', 'ploamd_rx': '0', 'xgem_rx': '0', 'upstream_bursts_tx': '0', 'ploamu_tx': '0', 'xgem_tx': '0'}",
+    "evidence": "20_provider/provider_state.json"
+   },
+   "provider_process_alive": {
+    "ok": true,
+    "detail": "  979 root      0:00 /nova/bin/pon-provider",
+    "evidence": "20_provider/ps_pon_provider.txt"
+   },
+   "runtime_pon_conf_present_provider_reads_it": {
+    "ok": true,
+    "detail": "sha=a91755bba467ae7a pre=a91755bba467ae7a len=1146",
+    "evidence": "20_provider/pon_conf_runtime.txt"
+   },
+   "mode_sink_xgpon_applied": {
+    "ok": true,
+    "detail": "configured=xgpon active=xgpon serial=4c41420000000001",
+    "evidence": "20_provider/debugfs_line.txt; 20_provider/sysfs_xpon.txt"
+   },
+   "status_honest_no_olt_wait_optical_signal": {
+    "ok": true,
+    "detail": "lifecycle=wait-optical-signal optical=0 service_ready=0 datapath=0 onu_state=O1 onu_id=1023",
+    "evidence": "20_provider/debugfs_line.txt; 20_provider/debugfs_registration.txt"
+   },
+   "status_fields_match_provider_state": {
+    "ok": true,
+    "detail": "provider={lifecycle:wait-optical-signal onu_state:O1 onu_id:1023 phy_ready:1} debugfs={line:wait-optical-signal reg:O1 pcs:1}",
+    "evidence": "20_provider/provider_state.json; 20_provider/debugfs_*.txt"
+   },
+   "counters_stable_no_olt_honest": {
+    "ok": true,
+    "detail": "counter_pairs={'ploamd_accepted': (None, None), 'ploamd_rejected': (None, None), 'rx_start_count': ('1', '1'), 'tx_packets_submitted': ('0', '0'), 'tx_packets_completed': ('0', '0'), 'rx_packets_delivered': ('0', '0'), 'rx_crc_errors': ('0', '0')} provider_counters={'ploamd_rx': '0', 'xgem_rx': '0', 'xgem_tx': '0', 'upstream_bursts_tx': '0', 'service_ready': 'no', 'data_path_configured': 'no'}",
+    "evidence": "20_provider/counter_stability_10s.txt"
+   },
+   "status_data_sources_readable": {
+    "ok": true,
+    "detail": "total 0 | -r--------    1 root     root             0 Nov 18 12:14 crypto | -r--------    1 root     root             0 Nov 18 12:14 datapath | -r--------    1 root     root             0 Nov 18 12:14 frontend | -r--------    1 root     root             0 Nov 18 12:14 line | -r--------    1 root     root             0 Nov 18 12:14 mac | -r--------    1 root     root             0 Nov 18 12:14 pcs | --w-------    1 root     root             0 Nov 18 12:14 recover_tx | -r--------    1 root     root             0 Nov 18 12:14 registration | total 0 | -r--r--r--    1 root     root          4096 No",
+    "evidence": "20_provider/status_data_sources.txt"
+   },
+   "extras_config_set_uci_materialization": {
+    "ok": null,
+    "detail": "PENDING-CREDENTIALS: /interface ethernet pon config set requires official RouterOS CLI auth. dbgsh has no provider message-injection path: the provider (program 0x6c) accepts commands only over the loader/nv message bus (no file/FIFO/socket request input; /ram/pon-req.bin and /ram/pon-rep.bin are provider-written debug dumps and are absent here), so a scripted board-side set cannot be issued without CLI auth. QEMU W11-A evidence: cmd 0xfe0003 -> provider \"set fields=0x9\" + \"apply (direct driver)\"; /ram/pon.conf materialized with mode=xgspon/operator-id=CTCU/disable-enhanced-security=1/alloc-id-timeout=45/oam-operator=ieee/model=MODL/fw=FW1/chipset=0011223344556677/ge_ports=4 (pon.conf-final.txt a2e71785..., provider log 715ca08d...). On-board no CLI set was issued; provider log has no set fields= line; runtime /ram/pon.conf is the seeded board baseline.",
+    "evidence": "20_provider/pon_conf_runtime.txt; 20_provider/pon-provider.log.live"
+   }
+  },
+  "d": {
+   "official_cli_surfaces_hash_parity": {
+    "ok": true,
+    "detail": "net=fc7ab1e5a2ac parser=7d5843e05fd3 mem=77810cccfd0b launcher=bae2019893d1 omcimain=e53e2624d3da trace=7a384562ab8c (byte-identical to Boot #63 baseline)",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "official_pon_page_data_unchanged": {
+    "ok": true,
+    "detail": "official net/parser/main-DB unchanged; provider still publishes the official PON object and acquires state after 45s (page data source intact); pre net=fc7ab1e5a2ac parser=7d5843e05fd3",
+    "evidence": "10_health/guest_core_hashes.txt; 20_provider/pon-provider.log.live"
+   },
+   "official_pon_cli_literal_rows": {
+    "ok": null,
+    "detail": "PENDING-CREDENTIALS: /interface ethernet pon print/detail/value-list/terse/set/monitor need official RouterOS CLI auth (no ROS_*; SSH shows only SSH-2.0-ROSSSH; serial is not an interactive CLI). QEMU expected outputs: W11-A official_cli_final.txt (5d970637...) byte-parity with W10-C c5 baseline.",
+    "evidence": ""
+   }
+  },
+  "e": {
+   "qemu_extras_evidence_refs_hash_verified": {
+    "ok": true,
+    "detail": "{'extras_brief_final.txt': 'OK', 'extras_detail_final.txt': 'OK', 'extras_vlist_final.txt': 'OK', 'extras_validation_final.txt': 'OK', 'official_cli_final.txt': 'OK', 'pon.conf-final.txt': 'OK', 'pon-provider-final.log': 'OK'}",
+    "evidence": "40_cli_parity/qemu_refs_hashes.json"
+   },
+   "cli_config_print_detail_set_readback": {
+    "ok": null,
+    "detail": "PENDING-CREDENTIALS: /interface ethernet pon config print / print detail / value-list / set numbers=0 <9 fields> / readback / invalid-value rejection require official CLI auth. QEMU W11-A evidence: extras_brief dae3d7fa... (Columns: NAME, OMCC-VERSION; 0 pon1 v1.0), extras_detail 1ea1850a... (39 fields), extras_vlist f4da84f2..., extras_validation fd0eed8f... (set rc=0, readback xgspon/CTCU/45/4, provider rejection of bogus/TOOLONG/abc/99).",
+    "evidence": "40_cli_parity/qemu_refs/"
+   },
+   "cli_hash_parity_qemu_to_board": {
+    "ok": true,
+    "detail": "Production initrd c4c110e48727 differs from QEMU validated initrd 9504c46c7bbc only in portinfo.ko (board eth5 variant); all other members byte-identical, so the QEMU 39-field render/set transcripts apply by hash-parity (00_preflight/initrd_qemu_parity.json).",
+    "evidence": "00_preflight/initrd_qemu_parity.json"
+   }
+  },
+  "f": {
+   "qemu_sw13_tab_refs_hash_verified": {
+    "ok": true,
+    "detail": "{'sw13_console_raw.txt': 'OK', 'tab2.txt': 'OK', 'p1-console.log': 'OK'}",
+    "evidence": "50_sw13/qemu_sw13_refs_hashes.json"
+   },
+   "qemu_sw13_token_parity_claim": {
+    "ok": true,
+    "detail": "W11-A QEMU SW-13 48 probes: 24 bad command + 17 syntax + 1 no such item, token-identical to Boot #63 baseline; TAB-15 all present + config; Console has crashed=0. (Reference hashes verified; full comparison artifacts in W11-A report section 6.3.)",
+    "evidence": "50_sw13/sw13_console_raw.txt; 50_sw13/tab2.txt"
+   },
+   "board_console_crash_zero": {
+    "ok": true,
+    "detail": "serial/provider console-crash marker absent; dmesg crash=0",
+    "evidence": "serial/b64-boot64.log (archived at finalize)"
+   },
+   "board_tab_cli_s1_probes": {
+    "ok": null,
+    "detail": "PENDING-CREDENTIALS: on-board TAB-15/S1 seven-menu/CLI probes need CLI auth. QEMU W11-A battery is applicable by hash-parity (only portinfo.ko differs between production and QEMU initrd).",
+    "evidence": ""
+   }
+  }
+ },
+ "dbgsh_ready": {
+  "ok": true,
+  "seconds": 0.0
+ },
+ "provider_wait_s": 0.0,
+ "serial_bytes": 76951,
+ "five_min_window": null,
+ "hashes": {
+  "mem": "77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2",
+  "mem_extra": "fb97c4fbe4b18bc0057dfe956b9a2901705f1d9fb3a140e924b1061fee4aa4b5",
+  "init": "a1ec8a3aa156938317234d7a5e31a13f1f81e89cd8c2c63f4ffd5e5d6e20ce09",
+  "launcher": "bae2019893d1f14ad99c5c07e7b1784b9f57b9d26f34c5ef8458f60a073e2e53",
+  "provider": "3020d0adbde3a9c997f47fadf834d4fcd9adda1f6021903238684c7fe01a991c",
+  "omcimain": "e53e2624d3da05ff88fab71ae09d83099126b59634a629a0741f47b3dd6c6815",
+  "trace": "7a384562ab8c073a5aa5d3df7aa98f6eae66ef01447c04ae110340b480de2a1a",
+  "portinfo": "ed8b6625526a6894d33ea654ef0260ca6c918a76ddf4d2262a01e79390ed4e4f",
+  "net": "fc7ab1e5a2ac23ad363a9239bd15ca71440932f12adda264653d894be9029c95",
+  "parser": "7d5843e05fd384c5847a5d16e69bc2ba6a136a5f46f206bd193a0a4fd05df9bd",
+  "loader": "50089c18cb8b32bf9ba8dcf43bf0cdfa319197e2a886321ad2a2a56944b81660",
+  "mproxy": "e4cf19cdba48ac663a0de4e26bca4c06314e23d83e2790c14231cf9df8771751",
+  "libumsg": "e8182610977e056e1328df4811cf35da2a3ad6e4b841c82069103cd919de5394",
+  "pon_conf": "a91755bba467ae7a99bfd3640e5701491987a09f4d5245e62436d675316a10de"
+ },
+ "provider_state": {
+  "lifecycle": "wait-optical-signal",
+  "optical_signal": "no",
+  "rx_power_dbm": "-40.00",
+  "tx_power_dbm": "-40.00",
+  "temperature_celsius": "41.92",
+  "voltage_volts": "3.3325",
+  "phy_ready": "1",
+  "xgtc_sync": "",
+  "pcs_sync": "",
+  "onu_state": "O1",
+  "onu_id": "1023",
+  "upstream_tx_armed": "no",
+  "data_path_configured": "no",
+  "service_ready": "no",
+  "xgtc_rx": "1",
+  "ploamd_rx": "0",
+  "xgem_rx": "0",
+  "upstream_bursts_tx": "0",
+  "ploamu_tx": "0",
+  "xgem_tx": "0"
+ },
+ "debugfs": {
+  "line": {
+   "configured_mode": "xgpon",
+   "active_mode": "xgpon",
+   "lifecycle": "wait-optical-signal",
+   "last_start_error": "0",
+   "optical_signal": "0",
+   "rx_active": "0",
+   "upstream_tx_armed": "0",
+   "data_path_configured": "0",
+   "service_ready": "0",
+   "rx_start_count": "1",
+   "pcs_profile": "xgpon"
+  },
+  "frontend": {
+   "error": "0",
+   "calibration": "missing",
+   "tx_gate_enabled": "0",
+   "tx_path_ready": "0",
+   "temperature_8472": "0x2d23",
+   "voltage_8472": "0x8208",
+   "tx_bias_8472": "0x0000",
+   "tx_power_8472": "0x0001",
+   "rx_power_8472": "0x0001"
+  },
+  "pcs": {
+   "available": "1",
+   "profile": "xgpon",
+   "rx_active": "0",
+   "signal_detected": "1",
+   "rx_mode_raw": "0x00000100",
+   "freqdet_locked": "0",
+   "frequency_level": "0xa663",
+   "frequency_target": "0xa49a",
+   "rx_ready_gate": "1",
+   "rx_fifo_reset_released": "1",
+   "calibration_stage": "11",
+   "calibration_error": "0",
+   "calibration_runs": "1",
+   "eo_gain": "1",
+   "eo_peaking": "0",
+   "eo_fom": "449",
+   "sfp_status": "0x00000003",
+   "phy_ready": "1",
+   "xgtc_sync": "hunt",
+   "xg_continue_ctrl": "0x00000000"
+  },
+  "registration": {
+   "onu_state": "O1",
+   "onu_id": "1023",
+   "serial_configured": "1",
+   "registration_id_configured": "0",
+   "ploamd_accepted": "0",
+   "ploamd_rejected": "0"
+  },
+  "datapath": {
+   "tx_packets_submitted": "0",
+   "tx_packets_completed": "0",
+   "tx_packets_dropped": "0",
+   "tx_no_mapping": "0",
+   "rx_packets_delivered": "0",
+   "rx_descriptors_dropped": "0",
+   "rx_crc_errors": "0"
+  }
+ },
+ "sysfs": {
+  "serial_number": "4c41420000000001",
+  "registration_id": "default-zero",
+  "active_serial_number": "4c41420000000001",
+  "service_ready": "0",
+  "data_path": "configured=0 count=0 pending=0"
+ }
+}

@@ -1,0 +1,5 @@
+{
+ "TAB:/system/": "clock                     logging         check-installation    \nconsole                   note            export                \ndashboard                 ntp             reboot                \ndefault-configuration     package         reset-configuration   \ndevice-mode               regulatory      serial-terminal       \nhealth                    resource        shutdown              \nhistory                   routerboard     ssh                   \nidentity                  rtrace          ssh-exec              \nkeymat-provider           scheduler       sup-output            \nleds                      script          telnet                ",
+ "/system/shell cmd=\"echo OPTION_FEATURE_OK\"": "bad command name shell (line 1 column 9)",
+ "sh cmd=\"echo ALIAS_OPTION_OK\"": "bad command name sh (line 1 column 1)"
+}

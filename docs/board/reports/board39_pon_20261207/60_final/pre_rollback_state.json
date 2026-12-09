@@ -1,0 +1,14 @@
+{
+ "utc": "2026-12-07T15:10:44Z",
+ "ping_ok": true,
+ "ping_tail": [
+  "2 packets transmitted, 2 received, 0% packet loss, time 1063ms",
+  "rtt min/avg/max/mdev = 0.379/0.440/0.501/0.061 ms"
+ ],
+ "ssh_banner": "SSH-2.0-ROSSSH",
+ "uptime": "can't access tty; job control turned off\n~ # D_BEGIN\n~ #  12:37:10 up 23 min,  0 users,  load average: 1.09, 1.13, 0.96\n~ # D_END\n~ # ",
+ "module_count": 30,
+ "crash_count": "~ #",
+ "decision": "PHASE B VALIDATION FAIL (row b/c/d); runbook rollback to production boot54 FIT",
+ "export_diff": "PENDING-CREDENTIALS (no official CLI auth)"
+}

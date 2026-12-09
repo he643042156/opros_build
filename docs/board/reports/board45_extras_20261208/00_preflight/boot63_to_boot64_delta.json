@@ -1,0 +1,18 @@
+{
+ "files_boot63": 1091,
+ "files_boot64": 1092,
+ "only_boot63": [],
+ "only_boot64": [
+  "ros/nova/lib/console/1342177280.mem"
+ ],
+ "diff": [
+  "ros/nova/bin/pon-provider"
+ ],
+ "diff_detail": {
+  "ros/nova/bin/pon-provider": {
+   "boot63": "3e4d075fbd629c999fff69ceb9a0324c6e005aa77a8b6db567c5ad8d094e507e",
+   "boot64": "3020d0adbde3a9c997f47fadf834d4fcd9adda1f6021903238684c7fe01a991c"
+  }
+ },
+ "ok": true
+}

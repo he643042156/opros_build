@@ -1,0 +1,11 @@
+total 3688
+-rwxr-xr-x    1 root     root       2162712 Jan  1  1970 1073741824.mem
+-rwxr-xr-x    1 root     root        196632 Jan  1  1970 1077936128.mem
+-rwxr-xr-x    1 root     root        262168 Jan  1  1970 1090519040.mem
+-rwxr-xr-x    1 root     root        196632 Jan  1  1970 1128267776.mem
+-rwxr-xr-x    1 root     root        196632 Jan  1  1970 1132462080.mem
+-rwxr-xr-x    1 root     root        131096 Jan  1  1970 1166016512.mem
+-rwxr-xr-x    1 root     root        262168 Jan  1  1970 1212153856.mem
+-rwxr-xr-x    1 root     root        327704 Jan  1  1970 1275068416.mem
+-rwxr-xr-x    1 root     root           510 Jan  1  1970 logo.txt
+-rwxr-xr-x    1 root     root            18 Jan  1  1970 sublogo.txt

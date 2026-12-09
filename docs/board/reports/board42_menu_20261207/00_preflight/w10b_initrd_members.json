@@ -1,0 +1,47 @@
+{
+ "initrd": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/evidence_boot61/initrd-boot61.cpio",
+ "sha256": "884100a994b49b81c6a39e00e257ad210825d62669211eb2a24a729521f45d60",
+ "cpio_index_members": 1330,
+ "members": {
+  "./init": {
+   "got": "a1ec8a3aa156938317234d7a5e31a13f1f81e89cd8c2c63f4ffd5e5d6e20ce09",
+   "expected": "a1ec8a3aa156938317234d7a5e31a13f1f81e89cd8c2c63f4ffd5e5d6e20ce09",
+   "ok": true
+  },
+  "./ros/nova/lib/console/1073741824.mem": {
+   "got": "77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2",
+   "expected": "77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2",
+   "ok": true
+  },
+  "./ros/nova/lib/console/1342177280.mem": {
+   "got": "82453a9ac4d1bc1cb19c0f6e0bff72ce0b20bfd725bc44f18ec46369898911aa",
+   "expected": "82453a9ac4d1bc1cb19c0f6e0bff72ce0b20bfd725bc44f18ec46369898911aa",
+   "ok": true
+  },
+  "./ros/usr/sbin/pon-launch": {
+   "got": "bae2019893d1f14ad99c5c07e7b1784b9f57b9d26f34c5ef8458f60a073e2e53",
+   "expected": "bae2019893d1f14ad99c5c07e7b1784b9f57b9d26f34c5ef8458f60a073e2e53",
+   "ok": true
+  },
+  "./ros/nova/bin/pon-provider": {
+   "got": "f7f550abf2ccac7e5328f216a878867970d7424d4e5883e9b482cbdb3ff97ae9",
+   "expected": "f7f550abf2ccac7e5328f216a878867970d7424d4e5883e9b482cbdb3ff97ae9",
+   "ok": true
+  },
+  "./ros/trace.so": {
+   "got": "7a384562ab8c073a5aa5d3df7aa98f6eae66ef01447c04ae110340b480de2a1a",
+   "expected": "7a384562ab8c073a5aa5d3df7aa98f6eae66ef01447c04ae110340b480de2a1a",
+   "ok": true
+  },
+  "./ros/home/web/webfig/roteros.info": {
+   "got": "c21063230f1764ae98ddb0a29253a671537d05d160303dda3098d247ddc0db6f",
+   "expected": "c21063230f1764ae98ddb0a29253a671537d05d160303dda3098d247ddc0db6f",
+   "ok": true
+  },
+  "./ros/home/web/webfig/roteros-49b6827495d96165.jg.gz": {
+   "got": "fd362f85f84bf914113d5700ca1ecde00bb5e223be331be468ce1f392acaa614",
+   "expected": "fd362f85f84bf914113d5700ca1ecde00bb5e223be331be468ce1f392acaa614",
+   "ok": true
+  }
+ }
+}

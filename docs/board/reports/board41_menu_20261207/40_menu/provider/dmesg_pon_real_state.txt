@@ -1,0 +1,5 @@
+[   56.764190] airoha-en7572 0-0050: MD32 initialized, chip=0x1388 rev=0x007d fw=0x2a los=0x01, burst TX disabled, board TX_DISABLE asserted
+[   56.785727] airoha-en7572 0-0050: state[probe] fw=0x2a mcu_idle=0xff los=0x01 txdis=0x00001918 sys=0x00000000 alarm=0x0000 warn=0x0000 rssi=0x4be5 temp=0x2539 vcc=0x825e bias=0x0000 txp=0x0001 rxp=0x0001 prepared=0 gate=0
+[   56.886458] airoha-xpon 1fb64000.ethernet: PON resources bound to eth5; mode=xgpon, MAC irq=28, PHY irq=29
+[   57.682242] pon-launch: config: mode=xgpon serial=4C41420000000001 registration_id=default
+[   57.769309] airoha-en7572 0-0050: state[prepared] fw=0x2a mcu_idle=0xff los=0x01 txdis=0x00001918 sys=0x00000000 alarm=0x0000 warn=0x0000 rssi=0x4bc3 temp=0x285b vcc=0x8245 bias=0x0000 txp=0x0001 rxp=0x0001 prepared=1 gate=0

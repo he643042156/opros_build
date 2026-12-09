@@ -1,0 +1,54 @@
+### CMD: /interface ethernet pon print
+Warning: Permanently added '[127.0.0.1]:21984' (RSA) to the list of known hosts.
+Columns: NAME, VENDOR-ID, SERIAL-NUMBER, REGISTRATION-ID, SW-VERSION, 
+         HW-VERSION, OMCC-VERSION
+# NAME  VENDOR-ID  SERIAL-NUMBER  REGISTRA  SW-VERSION  HW-V  OMCC-VERSION
+0 sfp1  QCOM       0012347B       0012347B  v7.99       v1.1  v1.1-ext    
+
+### RC=0
+### CMD: /interface ethernet pon print detail
+Warning: Permanently added '[127.0.0.1]:21984' (RSA) to the list of known hosts.
+0  name="sfp1" loid="" vendor-id="QCOM" serial-number="0012347B"
+   equipment-id="" registration-id="0012347B" sw-version="v7.99"
+   hw-version="v1.1" omcc-version=v1.1-ext
+
+### RC=0
+### CMD: /interface ethernet pon print value-list
+Warning: Permanently added '[127.0.0.1]:21984' (RSA) to the list of known hosts.
+             name: sfp1    
+             loid:         
+        vendor-id: QCOM    
+    serial-number: 0012347B
+     equipment-id:         
+  registration-id: 0012347B
+       sw-version: v7.99   
+       hw-version: v1.1    
+     omcc-version: v1.1-ext
+
+### RC=0
+### CMD: /interface ethernet pon set 0 loid=labloid loid-password=labpass12 vendor-id=MKTK serial-number=12345678 registration-id=labreg01
+Warning: Permanently added '[127.0.0.1]:21984' (RSA) to the list of known hosts.
+### RC=0
+### CMD: /interface ethernet pon print detail
+Warning: Permanently added '[127.0.0.1]:21984' (RSA) to the list of known hosts.
+0  name="sfp1" loid="labloid" vendor-id="MKTK" serial-number="12345678"
+   equipment-id="" registration-id="labreg01" sw-version="v7.99"
+   hw-version="v1.1" omcc-version=v1.1-ext
+
+### RC=0
+### CMD: /interface ethernet pon set 0 vendor-id=TOOLONG
+Warning: Permanently added '[127.0.0.1]:21984' (RSA) to the list of known hosts.
+value of vendor-id should not be longer than 4 (/interface/ethernet/pon/set (vendor-id); line 1)
+### RC=1
+### CMD: /interface ethernet pon monitor 0 once
+Warning: Permanently added '[127.0.0.1]:21984' (RSA) to the list of known hosts.
+       name: sfp1          
+     status: restarting-onu
+  onu-state: UNKNOWN       
+
+### RC=0
+### CMD: /interface ethernet pon print terse
+Warning: Permanently added '[127.0.0.1]:21984' (RSA) to the list of known hosts.
+0 name=sfp1 loid=labloid vendor-id=MKTK serial-number=12345678 equipment-id= registration-id=labreg01 sw-version=v7.99 hw-version=v1.1 omcc-version=v1.1-ext
+
+### RC=0

@@ -1,0 +1,39 @@
+{
+ "utc": "2026-12-07T09:29:11Z",
+ "checks": {
+  "mgmt_ping_final": {
+   "ok": true,
+   "detail": "2 packets transmitted, 2 received, 0% packet loss, time 1030ms rtt min/avg/max/mdev = 0.358/0.359/0.361/0.001 ms"
+  },
+  "ssh_banner_final": {
+   "ok": true,
+   "detail": "SSH-2.0-ROSSSH"
+  },
+  "kernel_149_final": {
+   "ok": true,
+   "detail": "~ # Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST 2026"
+  },
+  "boot_modules_final": {
+   "ok": true,
+   "detail": "present=22 missing=[]"
+  },
+  "bridge2_final": {
+   "ok": true,
+   "detail": "bridge2=True bnf=True"
+  },
+  "dmesg_no_crash_final": {
+   "ok": true,
+   "detail": ""
+  },
+  "write_sect_0_0_final": {
+   "ok": true,
+   "detail": "since_reboot=0 total=0 uptime=15m54s"
+  },
+  "serial_no_crash_final": {
+   "ok": true,
+   "detail": ""
+  }
+ },
+ "serial_bytes": 66929,
+ "pass": true
+}

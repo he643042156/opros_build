@@ -1,0 +1,48 @@
+# Phase B initrd member operations (paths relative to the staging root $W/impl)
+dir     ros/usr 0755
+dir     ros/usr/sbin 0755
+dir     ros/usr/bin 0755
+dir     ros/lib/firmware/airoha 0755
+dir     ros/lib/firmware/airoha/en7572 0755
+dir     ros/pon 0755
+
+# Phase B compat init: boot57 option-layout fix + ros.insmodpon slot.
+replace init init-phaseb
+
+# PON modules, member-level replacement in the two library views.
+replace lib/modules/6.18.60/airoha-pon-frontend-core.ko ../build/frontend/airoha-pon-frontend-core.ko
+replace lib/modules/6.18.60/airoha-en7572.ko ../build/frontend/airoha-en7572.ko
+replace lib/modules/6.18.60/airoha-xpon.ko ../build/xpon/airoha-xpon.ko
+replace ros/lib/modules/6.18.60/airoha-pon-frontend-core.ko ../build/frontend/airoha-pon-frontend-core.ko
+replace ros/lib/modules/6.18.60/airoha-en7572.ko ../build/frontend/airoha-en7572.ko
+replace ros/lib/modules/6.18.60/airoha-xpon.ko ../build/xpon/airoha-xpon.ko
+
+# Phase B en7581_fp (provider owner).  Only the real payload is replaced;
+# the other four module views are symlinks to this path and stay as-is.
+replace ros/lib/modules/6.18.60/drivers/net/en7581_fp.ko /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/en7581_fp_work_lag/en7581_fp.ko
+
+# RouterOS module dependency view.
+replace ros/lib/modules/6.18.60/modules.dep.system modules.dep.system.phaseb
+
+# Flat short-name layers (load_module_list() prefixes /ros; the root copies
+# keep the design's four-view convention).
+add airoha-pon-frontend-core.ko ../build/frontend/airoha-pon-frontend-core.ko 0644
+add airoha-en7572.ko ../build/frontend/airoha-en7572.ko 0644
+add airoha-xpon.ko ../build/xpon/airoha-xpon.ko 0644
+add ros/airoha-pon-frontend-core.ko ../build/frontend/airoha-pon-frontend-core.ko 0644
+add ros/airoha-en7572.ko ../build/frontend/airoha-en7572.ko 0644
+add ros/airoha-xpon.ko ../build/xpon/airoha-xpon.ko 0644
+
+# PONWRT userspace mirrored into the chroot (design §2.3.4(c)).
+add ros/usr/sbin/ponctl initrd_stage/usr/sbin/ponctl 0755
+add ros/usr/sbin/airoha-pond initrd_stage/usr/sbin/airoha-pond 0755
+add ros/usr/bin/pondctl initrd_stage/usr/bin/pondctl 0755
+add ros/lib/libgcc_s.so.1 initrd_stage/lib/libgcc_s.so.1 0644
+
+# EN7572 firmware visible from inside the chroot (/lib/firmware resolution).
+add ros/lib/firmware/airoha/en7572/A60993.elf.pm initrd_stage/lib/firmware/airoha/en7572/A60993.elf.pm 0644
+add ros/lib/firmware/airoha/en7572/A60993.elf.dm initrd_stage/lib/firmware/airoha/en7572/A60993.elf.dm 0644
+
+# Overlay config template + Phase B launcher.
+add ros/pon/pon.conf pon.conf 0644
+add ros/usr/sbin/pon-launch pon-launch 0755

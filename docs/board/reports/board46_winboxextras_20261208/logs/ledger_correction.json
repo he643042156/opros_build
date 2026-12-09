@@ -1,0 +1,27 @@
+{
+ "correction": "preflight relay identity hex was missing from the first generation because serial_analysis captured the driver's second C0 01 query (empty). Restored the preflight value c1000000000100000000000000 (13 B, c1 prefix) in results.jsonl last row, BOARD_BOOT_LEDGER.md Boot #65 section, row_b65.json, ledger_section_b65.md and report.md; also de-duplicated the W12-A report sha phrase in the row note. No other content changed.",
+ "results_jsonl": {
+  "lines": 1503,
+  "before_first_append": "c0fece5faae2a453d3b9ca44ef7711f824580e69957ae72fc95e8a1839e11089",
+  "after_first_append": "bc881e331e0aeedd5a0b2c2b543079a7de7025496af7645304925e8503360103",
+  "after_correction": "8108d94b6a11b43f1fbffd8418b4705d49a21437eeaf2ae6b54a042a83ab08b8",
+  "after_correction2": "9d1c8136f1305b010ca955ba97c0d7c6cf0660b0527f3fc9e2d1b30e707aa7c2",
+  "final": "9d1c8136f1305b010ca955ba97c0d7c6cf0660b0527f3fc9e2d1b30e707aa7c2"
+ },
+ "board_ledger": {
+  "before_append": "da5ff17c7f7202dc4e5f74dde31ddf515fa230cd676a831e2de1092e0baf2a9f",
+  "after_first_append": "95fa8980419d519efb3062d6f5fc671e293c78c50953e602adeeaf0259c389fb",
+  "after_correction": "cd55e2a3fc90b2d3cf5ffad1562862cff82efa3679ae1993755f124303341fa3",
+  "after_correction3": "25b516e8ffac3f6c49279decbaa2b272e796f1445436967798a3ac076314328b"
+ },
+ "checks": {
+  "results_hex": true,
+  "ledger_hex": true,
+  "row_hex": true,
+  "ledger_section_hex": true,
+  "report_hex": true,
+  "results_lines": 1503
+ },
+ "correction2": "removed a doubled closing parenthesis left by the W12-A report sha de-duplication in the results.jsonl last row and row_b65.json note only.",
+ "correction3": "ledger Boot #65 section now cites the final results.jsonl hash after the two factual text corrections and points at logs/ledger_correction.json."
+}

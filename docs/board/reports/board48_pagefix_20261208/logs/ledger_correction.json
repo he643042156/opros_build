@@ -1,0 +1,19 @@
+{
+ "utc": "2026-12-08T14:52:13Z",
+ "reason": "factual correction: preflight relay C0 01 read2 was 13 B c1, not empty; JSON integer-key lookup bug printed empty/空",
+ "results_jsonl": {
+  "before": "a5ca1ff6522a0db833a02dd9d962012e1c020f40547f62f6d850baf2d5bbd784",
+  "after": "2bb591e2816979b360182e90e590763b6cd52d47457f65ecad1e87f953c20c20",
+  "lines": 1505,
+  "path": "/home/free/xg-040g-md/fwdfast_rea/work/cli_test_726/results.jsonl",
+  "old": "read2 如实登记empty",
+  "new": "read2 如实登记13 B c1000000000100000000000000"
+ },
+ "board_ledger": {
+  "before": "579be8b35348c3ee99c77803a9ac66f8d2d9156ee1e05d9fe80fce70e67d6208",
+  "after": "7d56ea95cf801bbbf6401581899e08a285febbd1c12a4cbc5ff51ba1a4a83164",
+  "path": "/home/free/xg-040g-md/fwdfast_rea/git/opros_build/docs/board/BOARD_BOOT_LEDGER.md",
+  "old": "read2 empty（如实登记）",
+  "new": "read2 13 B c1000000000100000000000000（如实登记）"
+ }
+}

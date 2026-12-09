@@ -1,0 +1,43 @@
+{
+ "utc": "2026-12-07T15:12:45Z",
+ "ping_ok": true,
+ "ping_tail": [
+  "3 packets transmitted, 3 received, 0% packet loss, time 2051ms",
+  "rtt min/avg/max/mdev = 0.375/0.378/0.385/0.004 ms"
+ ],
+ "ssh_banner": "SSH-2.0-ROSSSH",
+ "kernel_149": true,
+ "cmdline_22module": true,
+ "cmdline_no_pon": true,
+ "module_count": 23,
+ "module_names": [
+  "imq",
+  "cls_fw",
+  "cls_linear",
+  "sch_htb",
+  "ip6_gre",
+  "ip6_tunnel",
+  "sit",
+  "ipip",
+  "portinfo_eth5",
+  "en7581_fp",
+  "air_en8811h",
+  "ebtable_nat",
+  "ebtable_filter",
+  "ebtables",
+  "xt_misc",
+  "xt_physdev",
+  "nf_tables",
+  "bridge2_netfilter",
+  "bridge2",
+  "switch",
+  "phy_helper",
+  "packet_hook",
+  "roscompat"
+ ],
+ "pon_modules_absent": true,
+ "dmesg_crash_count": "0",
+ "eth5_state": "down\n02:dd:57:d4:b6:f7",
+ "pon_ctrl_grep": "GREP_RC=0",
+ "uptime": " 12:13:54 up 0 min,  0 users,  load average: 0.15, 0.04, 0.01"
+}

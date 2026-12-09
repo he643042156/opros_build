@@ -1,0 +1,6 @@
+base members 1332 new members 1333
+only base: []
+only new: ['ros/home/web/webfig/roteros-6d27f169443a12d0.jg.gz']
+changed ros/home/web/webfig/roteros.info mode 0o100755 0o100755 len 116 -> 116 sha a1946fa22c8898d5207a7f94c07859f73873fe51169854b62a5d6a978f99b17a -> 91dd088c14d7e0d8979c6aa5bdb5e211ce57a41342517ff7457cd2954538a409
+changed ros/home/web/webfig/roteros.jg.gz mode 0o120777 0o120777 len 30 -> 30 sha da179e6c60c76045d549872c4a605fbc1c1c06a0a399535e4453e5c5dd4dc74f -> 13edff50c2fc824dcd0b5895685a2d6ec9c2ef5d19607fc4a9dee1b93841e7e5
+changed ros/nova/bin/pon-provider mode 0o100755 0o100755 len 47632 -> 47724 sha 2c84ce8f255e690ddaaa39a3043928d2864774823f1c733e99fb5f7fe6800a20 -> 864b45f4e0bda854faced3044e7719ec294cb1bc0b6442599793d6c06f7fb33a

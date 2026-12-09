@@ -1,0 +1,23 @@
+{
+ "kernel": {
+  "sha": "5402b2baef0a377be21e0d56fc92d52a3ca6ef359882dc9f3978b6ee91f651ea",
+  "size": 17088104,
+  "expected_sha": "5402b2baef0a377be21e0d56fc92d52a3ca6ef359882dc9f3978b6ee91f651ea",
+  "expected_size": 17088104,
+  "ok": true
+ },
+ "fdt": {
+  "sha": "cd34284b5cb124adbef380bf435de08e5f9b21a445096fd618c9c59273cb1244",
+  "size": 24213,
+  "expected_sha": "cd34284b5cb124adbef380bf435de08e5f9b21a445096fd618c9c59273cb1244",
+  "expected_size": 24213,
+  "ok": true
+ },
+ "ramdisk": {
+  "sha": "884100a994b49b81c6a39e00e257ad210825d62669211eb2a24a729521f45d60",
+  "size": 104616940,
+  "expected_sha": "884100a994b49b81c6a39e00e257ad210825d62669211eb2a24a729521f45d60",
+  "expected_size": 104616940,
+  "ok": true
+ }
+}

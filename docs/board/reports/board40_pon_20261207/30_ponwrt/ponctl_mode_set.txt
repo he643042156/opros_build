@@ -1,0 +1,4 @@
+configured=xgpon
+active=xgpon
+controls=oam0,omci0
+RC=0

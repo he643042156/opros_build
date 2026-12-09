@@ -1,0 +1,2 @@
+starting (template /pon/pon.conf, runtime /ram/pon.conf)
+timeout after 120s: eth5 xpon/omci0 absent; no kernel PON backend, not starting airoha-pond

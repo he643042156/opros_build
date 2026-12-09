@@ -1,0 +1,1 @@
+lrwxrwxrwx    1 root     root             0 Nov 18 12:14 /sys/class/net/eth5/xpon -> ../../../1fb64000.ethernet

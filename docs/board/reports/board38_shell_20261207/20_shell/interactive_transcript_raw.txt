@@ -1,0 +1,8 @@
+/system/shell[admin@ax3-lab] > /system/shell
+787/flash/rw/pckg # echo INTERACTIVE_OK
+INTERACTIVE_OK
+/flash/rw/pckg # id
+uid=0 gid=0
+/flash/rw/pckg # pwd
+/flash/rw/pckg
+/flash/rw/pckg # exit

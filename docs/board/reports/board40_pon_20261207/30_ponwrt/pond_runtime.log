@@ -1,0 +1,2 @@
+PON agent selected OMCI: line=line0 interface=omci0 mode=xgpon
+OMCI agent started: interface=omci0 control_socket=/var/run/airoha-pond.line0.sock loid_configured=false omcc_version=0xb0 disable_enhanced_security=false

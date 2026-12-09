@@ -1,0 +1,23 @@
+{
+ "files_boot62": 1092,
+ "files_boot63": 1091,
+ "only_boot62": [
+  "ros/home/web/webfig/roteros-49b6827495d96165.jg.gz"
+ ],
+ "only_boot63": [],
+ "diff": [
+  "ros/home/web/webfig/roteros.info",
+  "ros/home/web/webfig/roteros.jg.gz"
+ ],
+ "diff_detail": {
+  "ros/home/web/webfig/roteros.info": {
+   "boot62": "c21063230f1764ae98ddb0a29253a671537d05d160303dda3098d247ddc0db6f",
+   "boot63": "75dd8daed4355fe171c60e50691e37f7e258127e8e83fb7424a7b7daea3983e6"
+  },
+  "ros/home/web/webfig/roteros.jg.gz": {
+   "boot62": "LINK:roteros-49b6827495d96165.jg.gz",
+   "boot63": "LINK:roteros-570de9d592d71b24.jg.gz"
+  }
+ },
+ "ok": true
+}

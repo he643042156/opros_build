@@ -1,0 +1,2 @@
+bndl_mount_line=True
+pckg_symlink_line=True

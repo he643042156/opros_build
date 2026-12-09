@@ -1,0 +1,7 @@
+  837 root      0:00 /nova/bin/sstore
+  967 root      0:00 /nova/bin/loader
+  968 root      0:01 /nova/bin/mproxy
+  970 root      0:00 /nova/bin/moduler
+  972 root      0:01 /nova/bin/net
+ 1071 root      0:00 /nova/bin/parser
+PS_DONE

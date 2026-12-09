@@ -1,0 +1,74 @@
+Warning: Permanently added '[127.0.0.1]:26984' (RSA) to the list of known hosts.
+Z  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  MMM      MMM       KKK                          TTTTTTTTTTT      KKK
+  MMMM    MMMM       KKK                          TTTTTTTTTTT      KKK
+  MMM MMMM MMM  III  KKK  KKK  RRRRRR     OOOOOO      TTT     III  KKK  KKK
+  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK
+  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK
+  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK
+
+  MikroTik RouterOS 7.26beta7 (c) 1999-2026       https://www.mikrotik.com/
+
+
+Press F1 for help
+
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > [admin@ax3-lab] > 
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > [admin@ax3-lab] > 
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > [admin@ax3-lab] > 
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B0__"[admin@ax3-lab] > :put "__B0__"
+__B0__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /system/backup                    license         watchdog     
+         
+clock                     logging         check-installation    
+console                   note            export                
+dashboard                 ntp             reboot                
+default-configuration     package         reset-configuration   
+device-mode               regulatory      serial-terminal       
+health                    resource        shutdown              
+history                   routerboard     ssh                   
+identity                  rtrace          ssh-exec              
+keymat-provider           scheduler       sup-output            
+leds                      script          telnet                
+[admin@ax3-lab] > /system/                                                     [admin@ax3-lab] > /system/[admin@ax3-lab] > /system/
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E0__"[admin@ax3-lab] > :put "__E0__"
+__E0__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B1__"[admin@ax3-lab] > :put "__B1__"
+__B1__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /system/shell cmd="echo OPTION_FEATURE_OK"[admin@ax3-lab] > /system/shell cmd="echo OPTION_FEATURE_OK"
+bad command name shell (line 1 column 9)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E1__"[admin@ax3-lab] > :put "__E1__"
+__E1__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B2__"[admin@ax3-lab] > :put "__B2__"
+__B2__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > sh cmd="echo ALIAS_OPTION_OK"[admin@ax3-lab] > sh cmd="echo ALIAS_OPTION_OK"
+bad command name sh (line 1 column 1)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E2__"[admin@ax3-lab] > :put "__E2__"
+__E2__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__ZZ__"[admin@ax3-lab] > :put "__ZZ__"
+__ZZ__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 

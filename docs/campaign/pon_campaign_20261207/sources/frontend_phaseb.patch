@@ -1,0 +1,14 @@
+diff -ruN /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/baseline/frontend_src/Makefile /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/pon_frontend_src/Makefile
+--- /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/baseline/frontend_src/Makefile	2026-12-07 17:31:34.423547030 +0800
++++ /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/pon_frontend_src/Makefile	2026-12-07 21:31:02.731599929 +0800
+@@ -1,10 +1,3 @@
+-# SPDX-License-Identifier: GPL-2.0-only
+-#
+-# GN28L95 and UX3363 share one I2C owner while exposing separate chip operations.
+ ccflags-y += -I$(src)
+ obj-m += airoha-pon-frontend-core.o
+ obj-m += airoha-en7572.o
+-obj-m += airoha-paged-bosa.o
+-airoha-paged-bosa-y := airoha-paged-bosa-main.o \
+-	airoha-paged-bosa-gn28l95.o \
+-	airoha-paged-bosa-ux3363.o

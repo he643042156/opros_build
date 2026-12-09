@@ -1,0 +1,3296 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x410fd034]
+[    0.000000] Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST 2026
+[    0.000000] KASLR enabled
+[    0.000000] random: crng init done
+[    0.000000] Machine model: linux,dummy-virt
+[    0.000000] printk: debug: ignoring loglevel setting.
+[    0.000000] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000040000000-0x00000000bfffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x00000000bfffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x00000000bfffffff]
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: Trusted OS migration not required
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] percpu: Embedded 58 pages/cpu s76952 r131072 d29544 u237568
+[    0.000000] pcpu-alloc: s76952 r131072 d29544 u237568 alloc=58*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: kernel page table isolation disabled by kernel configuration
+[    0.000000] CPU features: detected: ARM erratum 843419
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: console=ttyAMA0,115200 ignore_loglevel rdinit=/init mtdram.total_size=8192 mtdparts=mtdram0:64k(boot),64k(p1),-(p2) ros.elf=/nova/bin/loader ros.keepinit=1 ros.bg=/nova/bin/sstore,/nova/bin/mode,/nova/bin/crossfig,/usr/sbin/pon-launch ros.boardname=xg-040g-md ros.nicup=1 ros.novirtiotest=1 ros.ueventinject=1 ros.norename=1 ros.dbgsh=2222 panic=0 panic_on_warn=0 ros.insmod=/packet_hook.ko,/phy_helper.ko,/switch.ko,/bridge2.ko,/bridge2_netfilter.ko,/nf_tables.ko,/xt_physdev.ko,/xt_misc.ko,/ebtables.ko,/ebtable_filter.ko,/ebtable_nat.ko,/air_en8811h.ko,/en7581_fp.ko,/portinfo.ko,/ipip.ko ros.insmodlate=/sit.ko,/ip6_tunnel.ko,/ip6_gre.ko,/sch_htb.ko,/cls_linear.ko,/cls_fw.ko,/imq.ko ros.insmoddelay=1 ros.insmodpon=/airoha-pon-frontend-core.ko,/airoha-en7572.ko,/airoha-xpon.ko ros.insmodpondelay=45
+[    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.000000] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted to 2MB
+[    0.000000] software IO TLB: area num 2.
+[    0.000000] software IO TLB: mapped [mem 0x00000000bd600000-0x00000000bd800000] (2MB)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 524288
+[    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=4 to nr_cpu_ids=2.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.000000] RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv2m: range[mem 0x08020000-0x08020fff], SPI[80:143]
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.000000] arch_timer: cp15 timer running at 62.50MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+[    0.000097] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+[    0.004743] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=625000)
+[    0.004914] pid_max: default: 32768 minimum: 301
+[    0.012511] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.012584] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.060040] rcu: Hierarchical SRCU implementation.
+[    0.060093] rcu: 	Max phase no-delay instances is 1000.
+[    0.061807] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.067372] smp: Bringing up secondary CPUs ...
+[    0.072036] Detected VIPT I-cache on CPU1
+[    0.073179] CPU1: Booted secondary processor 0x0000000001 [0x410fd034]
+[    0.079883] smp: Brought up 1 node, 2 CPUs
+[    0.079922] SMP: Total of 2 processors activated.
+[    0.079960] CPU: All CPU(s) started at EL1
+[    0.080050] CPU features: detected: 32-bit EL0 Support
+[    0.080112] CPU features: detected: CRC32 instructions
+[    0.087193] alternatives: applying system-wide alternatives
+[    0.092276] CPU features: emulated: Privileged Access Never (PAN) using TTBR0_EL1 switching
+[    0.129799] Memory: 1907112K/2097152K available (10048K kernel code, 1346K rwdata, 2932K rodata, 26432K init, 322K bss, 186132K reserved, 0K cma-reserved)
+[    0.152765] devtmpfs: initialized
+[    0.177687] posixtimers hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.177999] futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+[    0.178588] 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+[    0.178632] 0 pages in range for non-PLT usage
+[    0.178725] 513968 pages in range for PLT usage
+[    0.180306] pinctrl core: initialized pinctrl subsystem
+[    0.194666] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.200120] DMA: preallocated 256 KiB GFP_KERNEL pool for atomic allocations
+[    0.200928] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.201122] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.204063] thermal_sys: Registered thermal governor 'step_wise'
+[    0.205433] ASID allocator initialised with 65536 entries
+[    0.205892] Serial: AMBA PL011 UART driver
+[    0.263398] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
+[    0.265808] printk: console [ttyAMA0] enabled
+[    0.328272] clocksource: Switched to clocksource arch_sys_counter
+[    0.413244] NET: Registered PF_INET protocol family
+[    0.414862] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.423675] tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.423776] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.423866] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.424190] TCP bind hash table entries: 16384 (order: 7, 524288 bytes, linear)
+[    0.425559] TCP: Hash tables configured (established 16384 bind 16384)
+[    0.428521] MPTCP token hash table entries: 2048 (order: 4, 49152 bytes, linear)
+[    0.428904] UDP hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    0.429279] UDP-Lite hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    0.431360] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.432060] PCI: CLS 0 bytes, default 64
+[    0.445675] workingset: timestamp_bits=46 max_order=19 bucket_order=0
+[    0.448573] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.448614] jffs2: version 2.2 (NAND) (SUMMARY) (LZMA) (RTIME) (CMODE_PRIORITY) (c) 2001-2006 Red Hat, Inc.
+[    0.532828] pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
+[    0.533765] pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+[    0.534438] pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+[    0.534504] pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
+[    0.535091] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+[    0.537937] pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+[    0.540123] pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
+[    0.540540] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.540654] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[    0.540712] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+[    0.540725] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
+[    0.542229] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[    0.549789] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+[    0.549846] pci_bus 0000:00: resource 5 [mem 0x10000000-0x3efeffff]
+[    0.549862] pci_bus 0000:00: resource 6 [mem 0x8000000000-0xffffffffff]
+[    0.560696] Serial: 8250/16550 driver, 5 ports, IRQ sharing enabled
+[    0.635472] i2c_dev: i2c /dev entries driver
+[    0.645181] xt_time: kernel timezone is -0000
+[    0.645545] gre: GRE over IPv4 demultiplexer driver
+[    0.645586] ip_gre: GRE over IPv4 tunneling driver
+[    0.656128] Initializing XFRM netlink socket
+[    0.656383] IPsec XFRM device driver
+[    0.657563] NET: Registered PF_INET6 protocol family
+[    0.667383] Segment Routing with IPv6
+[    0.667606] In-situ OAM (IOAM) with IPv6
+[    0.669296] NET: Registered PF_PACKET protocol family
+[    0.669435] NET: Registered PF_KEY protocol family
+[    0.671094] 8021q: 802.1Q VLAN Support v1.8
+[    0.698688] Unpacking initramfs...
+[    0.727072] clk: Disabling unused clocks
+[    0.727494] PM: genpd: Disabling unused power domains
+[    1.228896] Freeing initrd memory: 102224K
+[    1.301298] Freeing unused kernel memory: 26432K
+[    1.303078] Run /init as init process
+[    1.303109]   with arguments:
+[    1.303127]     /init
+[    1.303143]   with environment:
+[    1.303157]     HOME=/
+[    1.303175]     TERM=linux
+compat: start
+compat: core dumps -> /core.%e.%p
+compat: management NIC not found by mac, using eth0
+compat: keeping kernel netdev name
+[    1.393532] 8021q: adding VLAN 0 to HW filter on device eth0
+compat: netdev default route failed
+compat: netdev eth0 10.0.2.15 netmask 255.255.255.0 gw 10.0.2.2
+compat: extra nic up: gre0
+compat: dbgsh listening on port 2222
+compat: using /ros from the initramfs
+[    1.418284] /dev/vda: Can't lookup blockdev
+[    1.418800] /dev/vda: Can't lookup blockdev
+compat: bundle overlay: 8 packages, 96 files
+compat: D1 debugfs mounted ro at /ros/sys/kernel/debug
+[    1.719077] roscompat: flash license seed loaded
+compat: roscompat.ko loaded
+[    1.811932] roscompat: logring at 60:0..255
+[    1.812075] roscompat: NETLINK_NFLOG stub registered
+compat: open module /ros/fwdfast.ko failed: No such file or directory[    1.813410] roscompat: openflow/mpls fp counters + arpn/proc ready; shared fp_* owned by packet_hook/bridge
+[    1.813874] roscompat: soft watchdog at 10:130
+
+[    1.813919] roscompat: flash(10:248) jiffies(10:61) logring(60:0..255) rb/ticker/fastpath/watchdog/nflog ready
+compat: fwdfast.ko not loaded
+compat: insmod /packet_hook.ko
+[    1.861883] packet_hook: loading out-of-tree module taints kernel.
+[    1.866723] packet_hook: tunnel fast path loaded
+[    1.866996] packet_hook: IPv4 FastTrack engine initialised
+[    1.867356] packet_hook: IPv6 FastTrack engine initialised
+compat: insmod /phy_helper.ko
+[    1.873311] packet_hook: fast path framework loaded
+compat: insmod /switch.ko
+compat: insmod /bridge2.ko
+[    1.879376] sizeof(struct phy):784
+[    1.884260] switch: RouterOS NETLINK 31 control plane up
+compat: insmod /bridge2_netfilter.ko
+compat: insmod /nf_tables.ko
+[    1.901544] Bridge firewalling registered
+compat: insmod /xt_physdev.ko
+compat: insmod /xt_misc.ko
+compat: insmod /ebtables.ko
+compat: insmod /ebtable_filter.ko
+compat: insmod /ebtable_nat.ko
+compat: insmod /air_en8811h.ko
+compat: insmod /en7581_fp.ko
+compat: insmod /portinfo.ko
+compat: insmod /ipip.ko
+[    1.932151] en7581_fp: loaded (switch_type id 51)
+[    1.935513] portinfo: loading (flags=0x1 extra=0x0 ifname='' pon_scan=1)
+[    1.935876] portinfo: hooked eth0 flags=0x1 extra=0x0 magic=0xafaf4554
+[    1.935978] portinfo: 1 port(s) hooked
+compat: late insmod deferred
+compat: pon insmod deferred
+[    1.938828] ipip: IPv4 and MPLS over IPv4 tunneling driver
+compat: mirrored /dev/util into the chroot
+compat: mirrored /dev/flash into the chroot
+compat: mirrored /dev/jiffies into the chroot
+compat: mirrored /dev/rb into the chroot
+compat: mirrored /dev/ticker into the chroot
+compat: mirrored /dev/watchdog into the chroot
+compat: mirrored /dev/fast_path_rps into the chroot
+compat: mirrored /dev/fast_path_sniffer into the chroot
+compat: mirrored /dev/addrlist into the chroot
+compat: mirrored /dev/vrrp into the chroot
+compat: mirrored /dev/log0 into the chroot
+compat: mirrored /dev/log244 into the chroot
+compat: devpts mounted at /ros/dev/pts
+compat: initramfs visible at /openwrt
+compat: /ram/gum.list built for WinBox (8 pages)
+compat: /pckg bundle links: 8
+compat: /bndl/option mounted from /option
+compat: /pckg/option -> /bndl/option
+compat: /flash/rw seeded from the official flash
+compat: /dev/{flash,jiffies,rb,ticker,watchdog,fast_path_rps,log244} from roscompat
+compat: /proc/mtd:
+dev:    size   erasesize  name
+mtd0: 00800000 00020000 "mtdram test device"
+compat: MBR image written to /dev/mtd2
+compat: mtdblock2 size 8388608
+compat: cannot open ELF
+compat: console db not patched (open failed)
+compat: LD_PRELOAD=/trace.so
+compat: /nova/bin/loader: magic=7f454c46 class=1 machine=40 type=2
+compat: netfilter extensions preloaded
+compat: bg /nova/bin/sstore
+run
+compat: late insmod now
+compat: insmod /sit.ko
+compat: insmod /ip6_tunnel.ko
+[    2.948209] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+compat: insmod /ip6_gre.ko
+compat: insmod /sch_htb.ko
+[    2.961040] ip6_gre: GRE over IPv6 tunneling driver
+compat: insmod /cls_linear.ko
+compat: insmod /cls_fw.ko
+compat: insmod /imq.ko
+[    2.994974] imq: 24 devices imq0..imq23, hooks=on, self-retained
+compat: storereg ready
+compat: bg /nova/bin/mode
+[    7.207655] roscompat: watchdog pet #1
+[    7.207744] roscompat: watchdog armed (10 s)
+[    7.208584] roscompat: watchdog disarmed (magic close)
+rosmode:1 wr 157
+compat: bg /nova/bin/crossfig
+crossfig will upgrade version 6 configuration
+net/vrf:0 wr 0
+net/vrf:-2 wr 0
+r5/routing/ubgp/cfg:1 wr 0
+net/vrf:-2 wr 15
+v6 filter store empty
+objs::load: /nova/store/mpls/instance ordered 0
+  does not exist
+objs::load: /nova/store/mpls/iface ordered 0
+  does not exist
+objs::save: /nova/store/r5/mpls/ldp/iface ordered 0
+  no objs
+objs::load: /nova/store/mpls/libin ordered 0
+  does not exist
+objs::save: /nova/store/r5/mpls/ldp/local ordered 0
+  no objs
+objs::load: /nova/store/mpls/libout ordered 0
+  does not exist
+objs::save: /nova/store/r5/mpls/ldp/remote ordered 0
+  no objs
+objs::load: /nova/store/mpls/peers ordered 0
+  does not exist
+objs::save: /nova/store/r5/mpls/ldp/neigh ordered 0
+  no objs
+objs::load: /nova/store/mpls/filterin ordered 1
+  does not exist
+objs::save: /nova/store/r5/mpls/ldp/filterin ordered 1
+  no objs
+objs::load: /nova/store/mpls/filterout ordered 1
+  does not exist
+objs::save: /nova/store/r5/mpls/ldp/filterout ordered 1
+  no objs
+objs::load: /nova/store/mpls/bgpvpls ordered 0
+  does not exist
+objs::load: /nova/store/mpls/ciscobgpvpls ordered 0
+  does not exist
+objs::save: /nova/store/r5/mpls/bgpvpls ordered 0
+  no objs
+objs::load: /nova/store/mpls/rsvpiface ordered 0
+  does not exist
+objs::save: /nova/store/r5/mpls/rsvp/iface ordered 0
+  no objs
+objs::load: /nova/store/mpls/rsvppath ordered 0
+  does not exist
+objs::save: /nova/store/r5/mpls/rsvp/path ordered 0
+  no objs
+objs::load: /nova/store/mpls/rsvppath ordered 0
+  does not exist
+objs::save: /nova/store/r5/mpls/iface ordered 1
+  no objs
+objs::save: /nova/store/r5/mpls/rsvp/tun ordered 0
+  no objs
+objs::load: /nova/store/mpls/main ordered 0
+  does not exist
+r5/bfd/cfg:-2 wr 2
+r5/version:1 wr 7
+r5/version:3 wr 7
+bgp upgrade from 0 to 1
+r5/version:5 wr 7
+ospf upgrade from 0 to 1
+r5/version:7 wr 7
+PIMSM crossfig upgrade from 0 to 1
+r5/routing/pimsm/igmp-tmpl:-2 wr 2
+r5/version:8 wr 7
+compat: bg /usr/sbin/pon-launch
+[    9.154377] pon-launch: starting (template /pon/pon.conf, runtime /ram/pon.conf)
+[    9.155796] pon-launch: P-B-10: /var/run ready (airoha-pond socket dir)
+compat: injected add uevent for eth0
+compat: injected add uevent for lo
+compat: injected add uevent for eth0
+compat: injected add uevent for lo
+compat: exec /nova/bin/loader
+compat: keepinit, child started
+forked
+reading configuration
+loaded 1 entries from [bserv]
+loaded 1 entries from [cerm]
+loaded 3 entries from [dhcp/client_options]
+loaded 1 entries from [dot1x/mka-profile]
+loaded 3 entries from [group]
+loaded 1 entries from [ipsec/modecfg]
+loaded 1 entries from [ipsec/peer_proposal]
+loaded 1 entries from [ipsec/peer]
+loaded 1 entries from [ipsec/policy_group]
+loaded 2 entries from [ipsec/policy]
+loaded 1 entries from [ipsec/sainfo]
+loaded 1 entries from [lcdtouch]
+loaded 1 entries from [led_triggers]
+loaded 4 entries from [log-actions]
+loaded 4 entries from [log-rules]
+loaded 1 entries from [net/addrs]
+loaded 1 entries from [net/apn]
+loaded 2 entries from [net/devices]
+loaded 1 entries from [net/raw]
+loaded 10 entries from [net/queuetypes]
+loaded 1 entries from [net/vrf]
+loaded 1 entries from [ntp]
+loaded 1 entries from [port_lock]
+loaded 2 entries from [ppp/profile]
+loaded 1 entries from [r5/bfd/cfg]
+loaded 1 entries from [r5/routing/pimsm/igmp-tmpl]
+loaded 1 entries from [r5/routing/route]
+loaded 1 entries from [radvd/iface]
+loaded 1 entries from [rps]
+loaded 1 entries from [serial-login]
+loaded 1 entries from [sermgr]
+loaded 1 entries from [sim_settings]
+loaded 1 entries from [snmp-communities]
+loaded 1 entries from [ssh-forwarding]
+loaded 1 entries from [user]
+loaded 1 entries from [user/aaa]
+loaded 1 entries from [wproxy/config]
+creating loader
+sigusr1
+scheduling service startup...
+Features: system advanced-tools !container !calea !cloud-server !devtools dfstest dhcp !dude !gps hotspot !iot ipv6 !kvm !modemlog ! !netinstall !openflow option ppp !rb-netinstall !rose-storage security !terragraph !tr069-client !training !ups !user-manager !wireless wifi !ww2-testcmd !wipe-vm !zerotier !rbmeta rbswitch notvm smp !lcd !poe !poeattiny !poepwrchg !poesettings !musicswitch switch !multiswitch !chr nochr !sim-slot !modem-antenna-switch !modem-antenna-scan !rb-gps 60ghz oldswitch !crs_prestera !swos !pwrlink !wpssync ptp !gpio !nband !pcie_passthrough switch-mirror1 !switch-mv88e6xxx !switch-mirror-prestera !switch-rate !storage !switch-marvell !wireguard-relay cloud-vpn !ww2-mtktest !uefi !prestera-ac3 !prestera-bc2 !prestera-cpss health health-settings !fix-rb !iot-bt-extra !mode-tainted mode-tainting-enabled mode-scheduler mode-socks mode-fetch mode-pptp mode-l2tp mode-btest !mode-trafgen mode-sniff mode-ipsec mode-romon mode-proxy mode-hotspot mode-smb mode-email mode-zerotier !mode-container !mode-downgrade !mode-partitions !mode-bootloader !poe-4p-power !lora-test !dev-testing !partitions !rb-usb !button-mode !button-wps !ww2-sigmadut !sim-link rps !dev-sfp !ww2-mmtest !cmr app !ww2-be-testcmd !dev-nfc !iot-bt-test !poe-in !usb-hub synce
+Peeinit multiplepeer 89, cpu count 2 percpu 80 maxproc 30 resulting n 1
+rs: netwatch fping macscan pspeed ddns scanner wakeonlan !calea !backup-server !container !apps dhcp dhcpclient !dudes !fixrb !gps hotspot !bluetooth !modbus !mqtt !gpio !lora !wiliot ippool6 radvd !kvmmgr !netinstall !ofclient ppp ppp-worker !rbinstall ssinit multiplepeer 61, cpu count 2 percpu 50 maxproc 30 resulting n 1
+init multiplepeer 75, cpu count 2 percpu 50 maxproc 12 resulting n 1
+hd ipsec ipsec-worker !filesync log radius moduler user resolver mactel undo macping cerm cerm-worker net fileman ping sys2 traceroute upnp btest snmp email route sniffer ntp profiler traf_con portman modem tftpd keyman parser backup sermgr www discover seinit multiplepeer 12, cpu count 2 percpu 400 maxproc 1 resulting n 8
+rtcp ippool arpd mepty vrrp msgfw mproxy wproxy socks graphing trafflow bridge2 mesh mtget diskd igmpproxy agent vm led trafficgen quickset partd lcdstat ssld cloud romon modprobed watchdog dot1x detnet cloudpingd kidcontrol ptp letsencrypt figman rtrace !terragraph !wireguard_relay !fileshare_relay !tr069-client !training !ups !manager !wiper !wireless ww2 !qcatestcmdrn !myftmrn !mtktest !mmtest !sigmadut !zerotier !cpss natpmp bth login !sx1302-test !picogw-test pon-provider telser socksify synce !dev-sfp apptraffic !cmr rproxy !dev-nfc !dev-nfc-testing !bttest
+Start: mproxy log moduler discover net sys2 upnp dhcpclient route modprobed sermgr diskd pon-provider apptraffic led quickset watchdog cloudpingd ww2 bth mactel bridge2 macping btest radvd cloud
+entering run...
+static(mproxy)local(DEAD)peer(2,ffffffff,,BADID)  run!  started, pid 741
+static(mproxy pid=741)local(DEAD)peer(2,ffffffff,,BADID)  entering WAITING
+static(log)local(DEAD)peer(3,ffffffff,,BADID)  run!  started, pid 742
+static(log pid=742)local(DEAD)peer(3,ffffffff,,BADID)  entering WAITING
+static(moduler)local(DEAD)peer(6,ffffffff,,BADID)  run!  started, pid 743
+static(moduler pid=743)local(DEAD)peer(6,ffffffff,,BADID)  entering WAITING
+static(discover)local(DEAD)peer(10,ffffffff,,BADID)  run!  started, pid 744
+static(discover pid=744)local(DEAD)peer(10,ffffffff,,BADID)  entering WAITING
+static(net)local(DEAD)peer(20,ffffffff,,BADID)  run!  started, pid 745
+static(net pid=745)local(DEAD)peer(20,ffffffff,,BADID)  entering WAITING
+static(sys2)local(DEAD)peer(24,ffffffff,,BADID)  run!  started, pid 746
+static(sys2 pid=746)local(DEAD)peer(24,ffffffff,,BADID)  entering WAITING
+static(upnp)local(DEAD)peer(28,ffffffff,,BADID)  run!  started, pid 747
+static(upnp pid=747)local(DEAD)peer(28,ffffffff,,BADID)  entering WAITING
+static(dhcpclient)local(DEAD)peer(43,ffffffff,,BADID)  run!  started, pid 748
+static(dhcpclient pid=748)local(DEAD)peer(43,ffffffff,,BADID)  entering WAITING
+static(route)local(DEAD)peer(44,ffffffff,,BADID)  run!  started, pid 749
+static(route pid=749)local(DEAD)peer(44,ffffffff,,BADID)  entering WAITING
+static(modprobed)local(DEAD)peer(53,ffffffff,,BADID)  run!  started, pid 750
+static(modprobed pid=750)local(DEAD)peer(53,ffffffff,,BADID)  entering WAITING
+static(sermgr)local(DEAD)peer(68,ffffffff,,BADID)  run!  started, pid 751
+static(sermgr pid=751)local(DEAD)peer(68,ffffffff,,BADID)  entering WAITING
+static(diskd)local(DEAD)peer(79,ffffffff,,BADID)  run!  started, pid 752
+static(diskd pid=752)local(DEAD)peer(79,ffffffff,,BADID)  entering WAITING
+static(pon-provider)local(DEAD)peer(108,ffffffff,,BADID)  run!  started, pid 753
+static(pon-provider pid=753)local(DEAD)peer(108,ffffffff,,BADID)  entering WAITING
+static(apptraffic)local(DEAD)peer(117,ffffffff,,BADID)  run!  started, pid 754
+static(apptraffic pid=754)local(DEAD)peer(117,ffffffff,,BADID)  entering WAITING
+static(led)local(DEAD)peer(118,ffffffff,,BADID)  run!  started, pid 755
+static(led pid=755)local(DEAD)peer(118,ffffffff,,BADID)  entering WAITING
+static(quickset)local(DEAD)peer(120,ffffffff,,BADID)  run!  started, pid 756
+static(quickset pid=756)local(DEAD)peer(120,ffffffff,,BADID)  entering WAITING
+static(watchdog)local(DEAD)peer(129,ffffffff,,BADID)  run!  started, pid 757
+static(watchdog pid=757)local(DEAD)peer(129,ffffffff,,BADID)  entering WAITING
+static(cloudpingd)local(DEAD)peer(133,ffffffff,,BADID)  run!  started, pid 758
+static(cloudpingd pid=758)local(DEAD)peer(133,ffffffff,,BADID)  entering WAITING
+static(ww2)local(DEAD)peer(138,ffffffff,,BADID)  run!  started, pid 759
+static(ww2 pid=759)local(DEAD)peer(138,ffffffff,,BADID)  entering WAITING
+static(bth)local(DEAD)peer(156,ffffffff,,BADID)  run!  started, pid 760
+static(bth pid=760)local(DEAD)peer(156,ffffffff,,BADID)  entering WAITING
+static(mactel)local(DEAD)peer(15,ffffffff,,BADID)  run!  started, pid 761
+static(mactel pid=761)local(DEAD)peer(15,ffffffff,,BADID)  entering WAITING
+static(bridge2)local(DEAD)peer(16,ffffffff,,BADID)  run!  started, pid 762
+static(bridge2 pid=762)local(DEAD)peer(16,ffffffff,,BADID)  entering WAITING
+static(macping)local(DEAD)peer(18,ffffffff,,BADID)  run!  started, pid 763
+static(macping pid=763)local(DEAD)peer(18,ffffffff,,BADID)  entering WAITING
+static(btest)local(DEAD)peer(29,ffffffff,,BADID)  run!  started, pid 764
+static(btest pid=764)local(DEAD)peer(29,ffffffff,,BADID)  entering WAITING
+static(radvd)local(DEAD)peer(31,ffffffff,,BADID)  run!  started, pid 765
+static(radvd pid=765)local(DEAD)peer(31,ffffffff,,BADID)  entering WAITING
+static(cloud)local(DEAD)peer(123,ffffffff,,BADID)  run!  started, pid 766
+static(cloud pid=766)local(DEAD)peer(123,ffffffff,,BADID)  entering WAITING
+read failed (EOF)
+static(cloudpingd pid=758)local(WAITING)peer(133,ffffffff,,BADID)  entering WAITSIG
+static(cloudpingd pid=758)local(WAITING)peer(133,ffffffff,,BADID)  becoming ZOMBIE, draining queue
+request to reply with error to NON-REQUEST message [1]->[133]
+static(sermgr pid=751)local(WAITING)peer(68,ffffffff,,BADID)  entering READY
+static(sermgr pid=751)local(READY)peer(68,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sermgr pid=751)local(READY)peer(68,ffffffff,,BADID)  flushing queue
+static(dhcpclient pid=748)local(WAITING)peer(43,ffffffff,,BADID)  entering READY
+static(dhcpclient pid=748)local(READY)peer(43,ffffffff,,BADID)  sending READY_CONFIRM message
+static(dhcpclient pid=748)local(READY)peer(43,ffffffff,,BADID)  flushing queue
+static(upnp pid=747)local(WAITING)peer(28,ffffffff,,BADID)  entering READY
+static(upnp pid=747)local(READY)peer(28,ffffffff,,BADID)  sending READY_CONFIRM message
+static(upnp pid=747)local(READY)peer(28,ffffffff,,BADID)  flushing queue
+static(sys2 pid=746)local(WAITING)peer(24,ffffffff,,BADID)  entering READY
+static(sys2 pid=746)local(READY)peer(24,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sys2 pid=746)local(READY)peer(24,ffffffff,,BADID)  flushing queue
+static(net pid=745)local(WAITING)peer(20,ffffffff,,BADID)  entering READY
+static(net pid=745)local(READY)peer(20,ffffffff,,BADID)  sending READY_CONFIRM message
+static(net pid=745)local(READY)peer(20,ffffffff,,BADID)  flushing queue
+static(discover pid=744)local(WAITING)peer(10,ffffffff,,BADID)  entering READY
+static(discover pid=744)local(READY)peer(10,ffffffff,,BADID)  sending READY_CONFIRM message
+static(discover pid=744)local(READY)peer(10,ffffffff,,BADID)  flushing queue
+static(moduler pid=743)local(WAITING)peer(6,ffffffff,,BADID)  entering READY
+static(moduler pid=743)local(READY)peer(6,ffffffff,,BADID)  sending READY_CONFIRM message
+static(moduler pid=743)local(READY)peer(6,ffffffff,,BADID)  flushing queue
+static(log pid=742)local(WAITING)peer(3,ffffffff,,BADID)  entering READY
+static(log pid=742)local(READY)peer(3,ffffffff,,BADID)  sending READY_CONFIRM message
+static(log pid=742)local(READY)peer(3,ffffffff,,BADID)  flushing queue
+static(mproxy pid=741)local(WAITING)peer(2,ffffffff,,BADID)  entering READY
+static(mproxy pid=741)local(READY)peer(2,ffffffff,,BADID)  sending READY_CONFIRM message
+static(mproxy pid=741)local(READY)peer(2,ffffffff,,BADID)  flushing queue
+static(cloudpingd)local(ZOMBIE)peer(133,ffffffff,,BADID)  SIGCHLD, status 0x100
+static(cloudpingd)local(ZOMBIE)peer(85,ffffffff,,BADID)  entering FINISHING
+static(cloudpingd)local(ZOMBIE)peer(133,ffffffff,,BADID)  will stay in ZOMBIE
+static(watchdog pid=757)local(WAITING)peer(129,ffffffff,,BADID)  entering READY
+static(watchdog pid=757)local(READY)peer(129,ffffffff,,BADID)  sending READY_CONFIRM message
+static(watchdog pid=757)local(READY)peer(129,ffffffff,,BADID)  flushing queue
+static(led pid=755)local(WAITING)peer(118,ffffffff,,BADID)  entering READY
+static(led pid=755)local(READY)peer(118,ffffffff,,BADID)  sending READY_CONFIRM message
+static(led pid=755)local(READY)peer(118,ffffffff,,BADID)  flushing queue
+static(apptraffic pid=754)local(WAITING)peer(117,ffffffff,,BADID)  entering READY
+static(apptraffic pid=754)local(READY)peer(117,ffffffff,,BADID)  sending READY_CONFIRM message
+static(apptraffic pid=754)local(READY)peer(117,ffffffff,,BADID)  flushing queue
+static(pon-provider pid=753)local(WAITING)peer(108,ffffffff,,BADID)  entering READY
+static(pon-provider pid=753)local(READY)peer(108,ffffffff,,BADID)  sending READY_CONFIRM message
+static(pon-provider pid=753)local(READY)peer(108,ffffffff,,BADID)  flushing queue
+static(diskd pid=752)local(WAITING)peer(79,ffffffff,,BADID)  entering READY
+static(diskd pid=752)local(READY)peer(79,ffffffff,,BADID)  sending READY_CONFIRM message
+static(diskd pid=752)local(READY)peer(79,ffffffff,,BADID)  flushing queue
+static(modprobed pid=750)local(WAITING)peer(53,ffffffff,,BADID)  entering READY
+static(modprobed pid=750)local(READY)peer(53,ffffffff,,BADID)  sending READY_CONFIRM message
+static(modprobed pid=750)local(READY)peer(53,ffffffff,,BADID)  flushing queue
+static(radvd pid=765)local(WAITING)peer(31,ffffffff,,BADID)  entering READY
+static(radvd pid=765)local(READY)peer(31,ffffffff,,BADID)  sending READY_CONFIRM message
+static(radvd pid=765)local(READY)peer(31,ffffffff,,BADID)  flushing queue
+static(macping pid=763)local(WAITING)peer(18,ffffffff,,BADID)  entering READY
+static(macping pid=763)local(READY)peer(18,ffffffff,,BADID)  sending READY_CONFIRM message
+static(macping pid=763)local(READY)peer(18,ffffffff,,BADID)  flushing queue
+static(bridge2 pid=762)local(WAITING)peer(16,ffffffff,,BADID)  entering READY
+static(bridge2 pid=762)local(READY)peer(16,ffffffff,,BADID)  sending READY_CONFIRM message
+static(bridge2 pid=762)local(READY)peer(16,ffffffff,,BADID)  flushing queue
+static(mactel pid=761)local(WAITING)peer(15,ffffffff,,BADID)  entering READY
+static(mactel pid=761)local(READY)peer(15,ffffffff,,BADID)  sending READY_CONFIRM message
+static(mactel pid=761)local(READY)peer(15,ffffffff,,BADID)  flushing queue
+static(bth pid=760)local(WAITING)peer(156,ffffffff,,BADID)  entering READY
+static(bth pid=760)local(READY)peer(156,ffffffff,,BADID)  sending READY_CONFIRM message
+static(bth pid=760)local(READY)peer(156,ffffffff,,BADID)  flushing queue
+static(quickset pid=756)local(WAITING)peer(120,ffffffff,,BADID)  entering READY
+static(quickset pid=756)local(READY)peer(120,ffffffff,,BADID)  sending READY_CONFIRM message
+static(quickset pid=756)local(READY)peer(120,ffffffff,,BADID)  flushing queue
+static(btest pid=764)local(WAITING)peer(29,ffffffff,,BADID)  entering READY
+static(btest pid=764)local(READY)peer(29,ffffffff,,BADID)  sending READY_CONFIRM message
+static(btest pid=764)local(READY)peer(29,ffffffff,,BADID)  flushing queue
+static(ww2 pid=759)local(WAITING)peer(138,ffffffff,,BADID)  entering READY
+static(ww2 pid=759)local(READY)peer(138,ffffffff,,BADID)  sending READY_CONFIRM message
+static(ww2 pid=759)local(READY)peer(138,ffffffff,,BADID)  flushing queue
+static(cloud pid=766)local(WAITING)peer(123,ffffffff,,BADID)  entering READY
+static(cloud pid=766)local(READY)peer(123,ffffffff,,BADID)  sending READY_CONFIRM message
+static(cloud pid=766)local(READY)peer(123,ffffffff,,BADID)  flushing queue
+static(route pid=749)local(WAITING)peer(44,ffffffff,,BADID)  entering READY
+static(route pid=749)local(READY)peer(44,ffffffff,,BADID)  sending READY_CONFIRM message
+static(route pid=749)local(READY)peer(44,ffffffff,,BADID)  flushing queue
+static(discover pid=744)local(READY)peer(10,ffffffff,,BADID)  entering RUNNING
+static(macping pid=763)local(READY)peer(18,ffffffff,,BADID)  entering RUNNING
+static(pon-provider pid=753)local(READY)peer(108,ffffffff,,BADID)  entering RUNNING
+static(keyman)local(DEAD)peer(65,ffffffff,,BADID)  run!  started, pid 767
+static(keyman pid=767)local(DEAD)peer(65,ffffffff,,BADID)  entering WAITING
+static(btest pid=764)local(READY)peer(29,ffffffff,,BADID)  entering RUNNING
+static(mactel pid=761)local(READY)peer(15,ffffffff,,BADID)  entering RUNNING
+static(www)local(DEAD)peer(70,ffffffff,,BADID)  run!  started, pid 768
+static(www pid=768)local(DEAD)peer(70,ffffffff,,BADID)  entering WAITING
+static(apptraffic pid=754)local(READY)peer(117,ffffffff,,BADID)  entering RUNNING
+static(apptraffic pid=754)local(RUNNING)peer(117,ffffffff,,BADID)  SETUP timeout to:1000
+static(radvd pid=765)local(READY)peer(31,ffffffff,,BADID)  entering RUNNING
+static(resolver)local(DEAD)peer(14,ffffffff,,BADID)  run!  started, pid 769
+static(resolver pid=769)local(DEAD)peer(14,ffffffff,,BADID)  entering WAITING
+static(cloud pid=766)local(READY)peer(123,ffffffff,,BADID)  entering RUNNING
+static(modprobed pid=750)local(READY)peer(53,ffffffff,,BADID)  entering RUNNING
+static(ntp)local(DEAD)peer(47,ffffffff,,BADID)  run!  started, pid 770
+static(ntp pid=770)local(DEAD)peer(47,ffffffff,,BADID)  entering WAITING
+static(portman)local(DEAD)peer(52,ffffffff,,BADID)  run!  started, pid 774
+static(portman pid=774)local(DEAD)peer(52,ffffffff,,BADID)  entering WAITING
+static(keyman pid=767)local(WAITING)peer(65,ffffffff,,BADID)  entering READY
+static(keyman pid=767)local(READY)peer(65,ffffffff,,BADID)  sending READY_CONFIRM message
+static(keyman pid=767)local(READY)peer(65,ffffffff,,BADID)  flushing queue
+static(led pid=755)local(READY)peer(118,ffffffff,,BADID)  entering RUNNING
+static(led pid=755)local(RUNNING)peer(118,ffffffff,,BADID)  SETUP timeout to:1000
+could not find destination 58
+request to reply with error to NON-REQUEST message [118]->[58, 1]
+static(keyman pid=767)local(READY)peer(65,ffffffff,,BADID)  entering RUNNING
+static(portman pid=774)local(WAITING)peer(52,ffffffff,,BADID)  entering READY
+static(portman pid=774)local(READY)peer(52,ffffffff,,BADID)  sending READY_CONFIRM message
+static(portman pid=774)local(READY)peer(52,ffffffff,,BADID)  flushing queue
+static(ntp pid=770)local(WAITING)peer(47,ffffffff,,BADID)  entering READY
+static(ntp pid=770)local(READY)peer(47,ffffffff,,BADID)  sending READY_CONFIRM message
+static(ntp pid=770)local(READY)peer(47,ffffffff,,BADID)  flushing queue
+static(upnp pid=747)local(READY)peer(28,ffffffff,,BADID)  entering RUNNING
+static(upnp pid=747)local(RUNNING)peer(28,ffffffff,,BADID)  SETUP timeout to:1000
+static(www pid=768)local(WAITING)peer(70,ffffffff,,BADID)  entering READY
+static(www pid=768)local(READY)peer(70,ffffffff,,BADID)  sending READY_CONFIRM message
+static(www pid=768)local(READY)peer(70,ffffffff,,BADID)  flushing queue
+static(resolver pid=769)local(WAITING)peer(14,ffffffff,,BADID)  entering READY
+static(resolver pid=769)local(READY)peer(14,ffffffff,,BADID)  sending READY_CONFIRM message
+static(resolver pid=769)local(READY)peer(14,ffffffff,,BADID)  flushing queue
+dhcp/client_options6:-14 wr 72
+static(moduler pid=743)local(READY)peer(6,ffffffff,,BADID)  entering RUNNING
+static(portman pid=774)local(READY)peer(52,ffffffff,,BADID)  entering RUNNING
+static(dhcpclient pid=748)local(READY)peer(43,ffffffff,,BADID)  entering RUNNING
+static(dhcpclient pid=748)local(RUNNING)peer(43,ffffffff,,BADID)  SETUP timeout to:1100
+static(portman pid=774)local(RUNNING)peer(52,ffffffff,,BADID)  SETUP timeout to:2000
+static(ntp pid=770)local(READY)peer(47,ffffffff,,BADID)  entering RUNNING
+static(ntp pid=770)local(RUNNING)peer(47,ffffffff,,BADID)  SETUP timeout to:100
+static(resolver pid=769)local(READY)peer(14,ffffffff,,BADID)  entering RUNNING
+static(www pid=768)local(READY)peer(70,ffffffff,,BADID)  entering RUNNING
+static(diskd pid=752)local(READY)peer(79,ffffffff,,BADID)  entering RUNNING
+static(log pid=742)local(READY)peer(3,ffffffff,,BADID)  entering RUNNING
+[   13.439681] roscompat: watchdog armed (10 s)
+[   13.449779] roscompat: flash unknown ioctl 0x4631
+[   13.450133] roscompat: flash unknown ioctl 0x4639
+static(watchdog pid=757)local(READY)peer(129,ffffffff,,BADID)  entering RUNNING
+net/vrf:0 wr 59
+net/vrf:-2 wr 15
+r5/routing/ubgp/cfg:1 wr 56
+rps:2 wr 16
+static(sys2 pid=746)local(READY)peer(24,ffffffff,,BADID)  entering RUNNING
+
+
+MikroTik 7.26beta7
+ax3-lab Login: static(bth pid=760)local(READY)peer(156,ffffffff,,BADID)  entering RUNNING
+static(ww2 pid=759)local(READY)peer(138,ffffffff,,BADID)  entering RUNNING
+system-hw:2 wr 294
+net/devices:1 wr 111
+static(net pid=745)local(READY)peer(20,ffffffff,,BADID)  entering RUNNING
+static(ippool6)local(DEAD)peer(30,ffffffff,,BADID)  run!  started, pid 835
+static(ippool6 pid=835)local(DEAD)peer(30,ffffffff,,BADID)  entering WAITING
+[   14.060464] portinfo: get_drvinfo #1 dev=eth0 cmd=3 driver='virtio_net' -> flags=0x1
+[   14.060551] portinfo: scheduling PonTrex memory scan
+[   14.061364] portinfo: get_drvinfo #2 dev=eth0 cmd=3 driver='virtio_net' -> flags=0x1
+[   14.073860] portinfo: get_drvinfo #3 dev=eth0 cmd=3 driver='virtio_net' -> flags=0x1
+[   14.080646] trexstub: omciibc loaded (omciibc_devname=eth0)
+[   14.086624] trexstub: trex_os loaded
+static(ippool6 pid=835)local(WAITING)peer(30,ffffffff,,BADID)  entering READY
+static(ippool6 pid=835)local(READY)peer(30,ffffffff,,BADID)  sending READY_CONFIRM message
+static(ippool6 pid=835)local(READY)peer(30,ffffffff,,BADID)  flushing queue
+static(ippool6 pid=835)local(READY)peer(30,ffffffff,,BADID)  entering RUNNING
+static(ippool6 pid=835)local(RUNNING)peer(30,ffffffff,,BADID)  SETUP timeout to:1000
+[   15.091864] trex: loading omciibc_devname='' trex_cpuid='0,1,0'
+[   15.092374] trex: 28/28 entries created under /proc/trex (8 dirs)
+[   16.097611] trexstub: trex_syscall loaded
+[   16.100555] trexstub: trex_xge_ext loaded
+[   16.103315] trexstub: trex_mactab_ext loaded
+[   16.106064] trexstub: trex_vtagid_ext loaded
+[   16.109185] trexstub: trex_sniffer loaded
+[   16.112007] trexstub: trex_otag loaded
+[   16.114719] trexstub: trex_ifomci loaded
+[   16.120147] trexstub: trex_iftrap loaded
+net/devices:3 wr 393
+static(mproxy pid=741)local(READY)peer(2,ffffffff,,BADID)  entering RUNNING
+static(rproxy)local(DEAD)peer(168,ffffffff,,BADID)  run!  started, pid 863
+static(rproxy pid=863)local(DEAD)peer(168,ffffffff,,BADID)  entering WAITING
+static(bridge2 pid=762)local(READY)peer(16,ffffffff,,BADID)  entering RUNNING
+static(bridge2 pid=762)local(RUNNING)peer(16,ffffffff,,BADID)  SETUP timeout to:1000
+static(quickset pid=756)local(READY)peer(120,ffffffff,,BADID)  entering RUNNING
+[   16.406579] roscompat: flash unknown ioctl 0x4624
+static(rproxy pid=863)local(WAITING)peer(168,ffffffff,,BADID)  entering READY
+static(rproxy pid=863)local(READY)peer(168,ffffffff,,BADID)  sending READY_CONFIRM message
+static(rproxy pid=863)local(READY)peer(168,ffffffff,,BADID)  flushing queue
+static(rproxy pid=863)local(READY)peer(168,ffffffff,,BADID)  entering RUNNING
+static(sermgr pid=751)local(READY)peer(68,ffffffff,,BADID)  entering RUNNING
+could not find destination 146
+request to reply with error to NON-REQUEST message [68, 100]->[146, 1]
+could not find destination 146
+queuing error message
+[   17.148807] start pid=864 (official Proc contract; xpon bridge)
+[   17.150367] listening on 127.0.0.1:3097
+[   18.172866] client connected
+[   18.176727] cmd "env bt_linkready_down_debounce_time 9"
+[   18.177972] client connected
+[   18.180088] cmd "misc check_ready"
+[   19.639305] client connected
+[   19.640878] cmd "misc check_ready"
+static(ntp pid=770)local(RUNNING)peer(47,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(ntp pid=770)local(RUNNING)peer(47,ffffffff,,BADID)  entering TRYTERM
+static(ntp pid=770)local(TRYTERM)peer(47,ffffffff,,BADID)  sending TERM message
+static(ntp pid=770)local(TRYTERM)peer(47,ffffffff,,BADID)  TERMOK, terminating
+read failed (EOF)
+static(ntp pid=770)local(TRYTERM)peer(47,ffffffff,,BADID)  entering WAITSIG
+static(ntp)local(WAITSIG)peer(47,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(ntp)local(WAITSIG)peer(2f,ffffffff,,BADID)  entering DEAD
+[   21.103968] client connected
+[   21.105586] cmd "misc check_ready"
+[   22.558090] client connected
+[   22.559664] cmd "misc check_ready"
+[   24.011833] client connected
+[   24.013411] cmd "misc check_ready"
+[   25.466619] client connected
+[   25.468554] cmd "misc check_ready"
+[   26.117816] portinfo: scan net pid=745 va=0x1000000..0x2000000
+[   26.123657] portinfo: scan: PonTrex not found
+[   26.933533] client connected
+[   26.935070] cmd "misc check_ready"
+[   28.387590] client connected
+[   28.389111] cmd "misc check_ready"
+[   29.853631] client connected
+[   29.855321] cmd "misc check_ready"
+static(bridge2 pid=762)local(RUNNING)peer(16,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(bridge2 pid=762)local(RUNNING)peer(16,ffffffff,,BADID)  entering TRYTERM
+static(bridge2 pid=762)local(TRYTERM)peer(16,ffffffff,,BADID)  sending TERM message
+static(upnp pid=747)local(RUNNING)peer(28,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(upnp pid=747)local(RUNNING)peer(28,ffffffff,,BADID)  entering TRYTERM
+static(upnp pid=747)local(TRYTERM)peer(28,ffffffff,,BADID)  sending TERM message
+static(ippool6 pid=835)local(RUNNING)peer(30,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(ippool6 pid=835)local(RUNNING)peer(30,ffffffff,,BADID)  entering TRYTERM
+static(ippool6 pid=835)local(TRYTERM)peer(30,ffffffff,,BADID)  sending TERM message
+static(dhcpclient pid=748)local(RUNNING)peer(43,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(dhcpclient pid=748)local(RUNNING)peer(43,ffffffff,,BADID)  entering TRYTERM
+static(dhcpclient pid=748)local(TRYTERM)peer(43,ffffffff,,BADID)  sending TERM message
+static(apptraffic pid=754)local(RUNNING)peer(117,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(apptraffic pid=754)local(RUNNING)peer(117,ffffffff,,BADID)  entering TRYTERM
+static(apptraffic pid=754)local(TRYTERM)peer(117,ffffffff,,BADID)  sending TERM message
+static(led pid=755)local(RUNNING)peer(118,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(led pid=755)local(RUNNING)peer(118,ffffffff,,BADID)  entering TRYTERM
+static(led pid=755)local(TRYTERM)peer(118,ffffffff,,BADID)  sending TERM message
+static(ippool6 pid=835)local(TRYTERM)peer(30,ffffffff,,BADID)  TERMOK, terminating
+read failed (EOF)
+static(ippool6 pid=835)local(TRYTERM)peer(30,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(bridge2 pid=762)local(TRYTERM)peer(16,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(led pid=755)local(TRYTERM)peer(118,ffffffff,,BADID)  entering WAITSIG
+static(led)local(WAITSIG)peer(118,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(led)local(WAITSIG)peer(76,ffffffff,,BADID)  entering DEAD
+static(bridge2)local(WAITSIG)peer(16,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(bridge2)local(WAITSIG)peer(10,ffffffff,,BADID)  entering DEAD
+static(apptraffic)local(TRYTERM)peer(117,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(apptraffic)local(TRYTERM)peer(75,ffffffff,,BADID)  entering FINISHING
+read failed (EOF)
+static(apptraffic)local(FINISHING)peer(117,ffffffff,,BADID)  entering DEAD
+read failed (EOF)
+static(dhcpclient pid=748)local(TRYTERM)peer(43,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(upnp pid=747)local(TRYTERM)peer(28,ffffffff,,BADID)  entering WAITSIG
+static(ippool6)local(WAITSIG)peer(30,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(ippool6)local(WAITSIG)peer(1e,ffffffff,,BADID)  entering DEAD
+static(dhcpclient)local(WAITSIG)peer(43,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(dhcpclient)local(WAITSIG)peer(2b,ffffffff,,BADID)  entering DEAD
+static(upnp)local(WAITSIG)peer(28,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(upnp)local(WAITSIG)peer(1c,ffffffff,,BADID)  entering DEAD
+[   31.359121] client connected
+[   31.360767] cmd "misc check_ready"
+[   32.828127] client connected
+[   32.829684] cmd "misc check_ready"
+[   34.280870] client connected
+[   34.282454] cmd "misc check_ready"
+[   35.742388] client connected
+[   35.743960] cmd "misc check_ready"
+[   37.203351] client connected
+[   37.204968] cmd "misc check_ready"
+[   38.652878] client connected
+[   38.654419] cmd "misc check_ready"
+[   40.101580] client connected
+[   40.103234] cmd "misc check_ready"
+static(portman pid=774)local(RUNNING)peer(52,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(portman pid=774)local(RUNNING)peer(52,ffffffff,,BADID)  entering TRYTERM
+static(portman pid=774)local(TRYTERM)peer(52,ffffffff,,BADID)  sending TERM message
+static(portman pid=774)local(TRYTERM)peer(52,ffffffff,,BADID)  TERMOK, terminating
+read failed (EOF)
+static(portman pid=774)local(TRYTERM)peer(52,ffffffff,,BADID)  entering WAITSIG
+static(portman)local(WAITSIG)peer(52,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(portman)local(WAITSIG)peer(34,ffffffff,,BADID)  entering DEAD
+[   41.551428] client connected
+[   41.552963] cmd "misc check_ready"
+[   43.019198] client connected
+[   43.020808] cmd "misc check_ready"
+[   44.466123] client connected
+[   44.468091] cmd "misc check_ready"
+[   45.932723] client connected
+[   45.934277] cmd "misc check_ready"
+compat: pon insmod now
+compat: insmod /airoha-pon-frontend-core.ko
+compat: insmod /airoha-en7572.ko
+compat: insmod /airoha-xpon.ko
+[   47.385447] client connected
+[   47.388180] cmd "misc check_ready"
+[   48.853051] client connected
+[   48.854574] cmd "misc check_ready"
+[   50.302750] client connected
+[   50.304457] cmd "misc check_ready"
+[   51.768362] client connected
+[   51.769869] cmd "misc check_ready"
+[   53.224453] client connected
+[   53.225975] cmd "misc check_ready"
+static(user)local(DEAD)peer(13,ffffffff,,BADID)  run!  started, pid 896
+static(user pid=896)local(DEAD)peer(13,ffffffff,,BADID)  entering WAITING
+static(user pid=896)local(WAITING)peer(13,ffffffff,,BADID)  entering READY
+static(user pid=896)local(READY)peer(13,ffffffff,,BADID)  sending READY_CONFIRM message
+static(user pid=896)local(READY)peer(13,ffffffff,,BADID)  flushing queue
+static(user pid=896)local(READY)peer(13,ffffffff,,BADID)  entering RUNNING
+user:1 wr 194
+[   54.670873] client connected
+[   54.672496] cmd "misc check_ready"
+static(parser)local(DEAD)peer(48,ffffffff,,BADID)  run!  started, pid 899
+static(parser pid=899)local(DEAD)peer(48,ffffffff,,BADID)  entering WAITING
+static(parser pid=899)local(WAITING)peer(48,ffffffff,,BADID)  entering READY
+static(parser pid=899)local(READY)peer(48,ffffffff,,BADID)  sending READY_CONFIRM message
+static(parser pid=899)local(READY)peer(48,ffffffff,,BADID)  flushing queue
+static(parser pid=899)local(READY)peer(48,ffffffff,,BADID)  entering RUNNING
+static(parser pid=899)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+NEWID is!!
+[   56.121630] client connected
+[   56.123336] cmd "misc check_ready"
+[   57.572433] client connected
+[   57.573962] cmd "misc check_ready"
+[   59.016419] client connected
+[   59.018415] cmd "misc check_ready"
+[   60.478049] client connected
+[   60.479576] cmd "misc check_ready"
+[   61.943427] client connected
+[   61.945084] cmd "misc check_ready"
+[   63.399158] client connected
+[   63.400714] cmd "misc check_ready"
+[   64.856959] client connected
+[   64.858635] cmd "misc check_ready"
+[   66.318312] client connected
+[   66.319774] cmd "misc check_ready"
+[   67.786757] client connected
+[   67.788641] cmd "misc check_ready"
+request to reply with error to NON-REQUEST message [2, 262]->[133]
+login:1 wr 10
+static(user pid=896)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:1000
+[   69.235375] client connected
+[   69.236844] cmd "misc check_ready"
+[   70.703890] client connected
+[   70.705303] cmd "misc check_ready"
+[   72.155314] client connected
+[   72.156903] cmd "misc check_ready"
+[   73.620868] client connected
+[   73.622338] cmd "misc check_ready"
+[   75.074047] client connected
+[   75.075545] cmd "misc check_ready"
+[   76.526830] client connected
+[   76.528597] cmd "misc check_ready"
+[   77.985977] client connected
+[   77.987886] cmd "misc check_ready"
+[   79.451008] client connected
+[   79.452526] cmd "misc check_ready"
+static(user pid=896)local(RUNNING)peer(13,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(user pid=896)local(RUNNING)peer(13,ffffffff,,BADID)  entering TRYTERM
+static(user pid=896)local(TRYTERM)peer(13,ffffffff,,BADID)  sending TERM message
+static(parser pid=899)local(RUNNING)peer(48,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(parser pid=899)local(RUNNING)peer(48,ffffffff,,BADID)  entering TRYTERM
+static(parser pid=899)local(TRYTERM)peer(48,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(user pid=896)local(TRYTERM)peer(13,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(parser pid=899)local(TRYTERM)peer(48,ffffffff,,BADID)  entering WAITSIG
+static(user)local(WAITSIG)peer(13,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(user)local(WAITSIG)peer(d,ffffffff,,BADID)  entering DEAD
+static(parser)local(WAITSIG)peer(48,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(parser)local(WAITSIG)peer(30,ffffffff,,BADID)  entering DEAD
+[   80.913795] client connected
+[   80.915302] cmd "misc check_ready"
+[   82.372540] client connected
+[   82.374051] cmd "misc check_ready"
+[   83.838294] client connected
+[   83.839700] cmd "misc check_ready"
+[   85.302742] client connected
+[   85.304264] cmd "misc check_ready"
+[   86.763900] client connected
+[   86.765362] cmd "misc check_ready"
+[   88.223781] client connected
+[   88.225299] cmd "misc check_ready"
+[   89.688868] client connected
+[   89.690426] cmd "misc check_ready"
+[   91.153364] client connected
+[   91.154844] cmd "misc check_ready"
+[   92.613149] client connected
+[   92.614621] cmd "misc check_ready"
+[   94.072907] client connected
+[   94.074342] cmd "misc check_ready"
+[   95.536360] client connected
+[   95.538122] cmd "misc check_ready"
+[   96.993745] client connected
+[   96.995251] cmd "misc check_ready"
+[   98.445263] client connected
+[   98.446754] cmd "misc check_ready"
+[   99.909606] client connected
+[   99.911058] cmd "misc check_ready"
+[  101.374145] client connected
+[  101.375752] cmd "misc check_ready"
+[  102.833800] client connected
+[  102.835294] cmd "misc check_ready"
+[  104.298453] client connected
+[  104.299804] cmd "misc check_ready"
+[  105.762935] client connected
+[  105.764391] cmd "misc check_ready"
+[  107.222662] client connected
+[  107.224123] cmd "misc check_ready"
+[  108.683974] client connected
+[  108.685490] cmd "misc check_ready"
+[  110.149245] client connected
+[  110.150708] cmd "misc check_ready"
+[  111.605777] client connected
+[  111.607628] cmd "misc check_ready"
+[  113.073050] client connected
+[  113.074656] cmd "misc check_ready"
+[  114.539456] client connected
+[  114.541048] cmd "misc check_ready"
+[  115.990487] client connected
+[  115.992035] cmd "misc check_ready"
+[  117.452122] client connected
+[  117.453715] cmd "misc check_ready"
+[  118.906576] client connected
+[  118.908635] cmd "misc check_ready"
+[  120.355759] client connected
+[  120.357784] cmd "misc check_ready"
+[  121.811788] client connected
+[  121.813328] cmd "misc check_ready"
+static(sshd)local(DEAD)peer(8,ffffffff,,BADID)  run!  started, pid 966
+static(sshd pid=966)local(DEAD)peer(8,ffffffff,,BADID)  entering WAITING
+static(sshd pid=966)local(WAITING)peer(8,ffffffff,,BADID)  entering READY
+static(sshd pid=966)local(READY)peer(8,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sshd pid=966)local(READY)peer(8,ffffffff,,BADID)  flushing queue
+static(sshd pid=966)local(READY)peer(8,ffffffff,,BADID)  entering RUNNING
+static(sshd pid=966)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(user)local(DEAD)peer(13,ffffffff,,BADID)  run!  started, pid 967
+static(user pid=967)local(DEAD)peer(13,ffffffff,,BADID)  entering WAITING
+static(sshd pid=966)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(user pid=967)local(WAITING)peer(13,ffffffff,,BADID)  entering READY
+static(user pid=967)local(READY)peer(13,ffffffff,,BADID)  sending READY_CONFIRM message
+static(user pid=967)local(READY)peer(13,ffffffff,,BADID)  flushing queue
+static(user pid=967)local(READY)peer(13,ffffffff,,BADID)  entering RUNNING
+[  123.273715] client connected
+[  123.275340] cmd "misc check_ready"
+user:1 wr 165
+user:1 wr 194
+building dynamic peer
+dynamic(16)local(READY)peer(1035,ffffffff,,BADID)  sending READY_CONFIRM message
+dynamic(16)local(READY)peer(1035,ffffffff,,BADID)  flushing queue
+static(parser)local(DEAD)peer(48,ffffffff,,BADID)  run!  started, pid 971
+static(parser pid=971)local(DEAD)peer(48,ffffffff,,BADID)  entering WAITING
+static(parser pid=971)local(WAITING)peer(48,ffffffff,,BADID)  entering READY
+static(parser pid=971)local(READY)peer(48,ffffffff,,BADID)  sending READY_CONFIRM message
+static(parser pid=971)local(READY)peer(48,ffffffff,,BADID)  flushing queue
+static(parser pid=971)local(READY)peer(48,ffffffff,,BADID)  entering RUNNING
+static(parser pid=971)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+NEWID is!!
+[  124.723366] client connected
+[  124.724960] cmd "misc check_ready"
+[  126.180428] client connected
+[  126.181790] cmd "misc check_ready"
+[  127.634205] client connected
+[  127.635725] cmd "misc check_ready"
+[  129.085108] client connected
+[  129.086681] cmd "misc check_ready"
+[  129.335170] pon-launch: timeout after 120s: eth5 xpon/omci0 absent; no kernel PON backend, not starting airoha-pond
+[  130.558552] client connected
+[  130.560135] cmd "misc check_ready"
+[  132.016253] client connected
+[  132.017892] cmd "misc check_ready"
+[  133.476798] client connected
+[  133.478754] cmd "misc check_ready"
+static(parser pid=971)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=966)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+read failed (EOF)
+request to reply with error to NON-REQUEST message [1035]->[133]
+login:1 wr 10
+static(user pid=967)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:1000
+[  134.945688] client connected
+[  134.947310] cmd "misc check_ready"
+could not find destination 1035
+queuing error message
+static(parser pid=971)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+[  136.408535] client connected
+[  136.410026] cmd "misc check_ready"
+[  137.873467] client connected
+[  137.874856] cmd "misc check_ready"
+[  139.315349] client connected
+[  139.316808] cmd "misc check_ready"
+[  140.782963] client connected
+[  140.784457] cmd "misc check_ready"
+[  142.248622] client connected
+[  142.250081] cmd "misc check_ready"
+[  143.706243] client connected
+[  143.708433] cmd "misc check_ready"
+[  145.172938] client connected
+[  145.174417] cmd "misc check_ready"
+[  146.627621] client connected
+[  146.629122] cmd "misc check_ready"
+static(user pid=967)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:0
+[  148.079865] client connected
+[  148.081292] cmd "misc check_ready"
+[  149.538572] client connected
+[  149.540035] cmd "misc check_ready"
+static(sshd pid=966)local(RUNNING)peer(8,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(sshd pid=966)local(RUNNING)peer(8,ffffffff,,BADID)  entering TRYTERM
+static(sshd pid=966)local(TRYTERM)peer(8,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(sshd pid=966)local(TRYTERM)peer(8,ffffffff,,BADID)  entering WAITSIG
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  entering DEAD
+[  151.005746] client connected
+[  151.007491] cmd "misc check_ready"
+[  152.470173] client connected
+[  152.471686] cmd "misc check_ready"
+[  153.918576] client connected
+[  153.920011] cmd "misc check_ready"
+[  155.378763] client connected
+[  155.380293] cmd "misc check_ready"
+[  156.827546] client connected
+[  156.829103] cmd "misc check_ready"
+[  158.288161] client connected
+[  158.289641] cmd "misc check_ready"
+[  159.754358] client connected
+[  159.755840] cmd "misc check_ready"
+static(parser pid=971)local(RUNNING)peer(48,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(parser pid=971)local(RUNNING)peer(48,ffffffff,,BADID)  entering TRYTERM
+static(parser pid=971)local(TRYTERM)peer(48,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(parser pid=971)local(TRYTERM)peer(48,ffffffff,,BADID)  entering WAITSIG
+static(parser)local(WAITSIG)peer(48,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(parser)local(WAITSIG)peer(30,ffffffff,,BADID)  entering DEAD
+request to reply with error to NON-REQUEST message [2, 518]->[133]
+login:1 wr 10
+static(user pid=967)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:1000
+[  161.210832] client connected
+[  161.212512] cmd "misc check_ready"
+static(sshd)local(DEAD)peer(8,ffffffff,,BADID)  run!  started, pid 998
+static(sshd pid=998)local(DEAD)peer(8,ffffffff,,BADID)  entering WAITING
+static(sshd pid=998)local(WAITING)peer(8,ffffffff,,BADID)  entering READY
+static(sshd pid=998)local(READY)peer(8,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sshd pid=998)local(READY)peer(8,ffffffff,,BADID)  flushing queue
+static(sshd pid=998)local(READY)peer(8,ffffffff,,BADID)  entering RUNNING
+static(sshd pid=998)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+[  162.655765] client connected
+[  162.657616] cmd "misc check_ready"
+[  164.120948] client connected
+[  164.122371] cmd "misc check_ready"
+[  165.578525] client connected
+[  165.580012] cmd "misc check_ready"
+[  167.039699] client connected
+[  167.041086] cmd "misc check_ready"
+[  168.495617] client connected
+[  168.497579] cmd "misc check_ready"
+[  169.962243] client connected
+[  169.963831] cmd "misc check_ready"
+[  171.420463] client connected
+[  171.421886] cmd "misc check_ready"
+[  172.884276] client connected
+[  172.885773] cmd "misc check_ready"
+[  174.343867] client connected
+[  174.345321] cmd "misc check_ready"
+[  175.807716] client connected
+[  175.809214] cmd "misc check_ready"
+[  177.256633] client connected
+[  177.258599] cmd "misc check_ready"
+[  178.712259] client connected
+[  178.713756] cmd "misc check_ready"
+[  180.173754] client connected
+[  180.175271] cmd "misc check_ready"
+static(sshd pid=998)local(RUNNING)peer(8,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(sshd pid=998)local(RUNNING)peer(8,ffffffff,,BADID)  entering TRYTERM
+static(sshd pid=998)local(TRYTERM)peer(8,ffffffff,,BADID)  sending TERM message
+static(user pid=967)local(RUNNING)peer(13,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(user pid=967)local(RUNNING)peer(13,ffffffff,,BADID)  entering TRYTERM
+static(user pid=967)local(TRYTERM)peer(13,ffffffff,,BADID)  sending TERM message
+static(user pid=967)local(TRYTERM)peer(13,ffffffff,,BADID)  TERMOK, terminating
+read failed (EOF)
+static(user pid=967)local(TRYTERM)peer(13,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(sshd pid=998)local(TRYTERM)peer(8,ffffffff,,BADID)  entering WAITSIG
+static(user)local(WAITSIG)peer(13,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(user)local(WAITSIG)peer(d,ffffffff,,BADID)  entering DEAD
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  entering DEAD
+[  181.638488] client connected
+[  181.639946] cmd "misc check_ready"
+[  183.095618] client connected
+[  183.097377] cmd "misc check_ready"
+[  184.554804] client connected
+[  184.556339] cmd "misc check_ready"
+[  186.028287] client connected
+[  186.029763] cmd "misc check_ready"
+static(sshd)local(DEAD)peer(8,ffffffff,,BADID)  run!  started, pid 1016
+static(sshd pid=1016)local(DEAD)peer(8,ffffffff,,BADID)  entering WAITING
+static(sshd pid=1016)local(WAITING)peer(8,ffffffff,,BADID)  entering READY
+static(sshd pid=1016)local(READY)peer(8,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sshd pid=1016)local(READY)peer(8,ffffffff,,BADID)  flushing queue
+static(sshd pid=1016)local(READY)peer(8,ffffffff,,BADID)  entering RUNNING
+static(user)local(DEAD)peer(13,ffffffff,,BADID)  run!  started, pid 1017
+static(user pid=1017)local(DEAD)peer(13,ffffffff,,BADID)  entering WAITING
+static(sshd pid=1016)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=1016)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(user pid=1017)local(WAITING)peer(13,ffffffff,,BADID)  entering READY
+static(user pid=1017)local(READY)peer(13,ffffffff,,BADID)  sending READY_CONFIRM message
+static(user pid=1017)local(READY)peer(13,ffffffff,,BADID)  flushing queue
+static(user pid=1017)local(READY)peer(13,ffffffff,,BADID)  entering RUNNING
+[  187.490117] client connected
+[  187.491712] cmd "misc check_ready"
+user:1 wr 165
+GC! junk=7092, sz=20853
+GC STEP 1 chunks=2
+user:1 wr 194
+building dynamic peer
+dynamic(16)local(READY)peer(1036,ffffffff,,BADID)  sending READY_CONFIRM message
+dynamic(16)local(READY)peer(1036,ffffffff,,BADID)  flushing queue
+static(parser)local(DEAD)peer(48,ffffffff,,BADID)  run!  started, pid 1021
+static(parser pid=1021)local(DEAD)peer(48,ffffffff,,BADID)  entering WAITING
+static(parser pid=1021)local(WAITING)peer(48,ffffffff,,BADID)  entering READY
+static(parser pid=1021)local(READY)peer(48,ffffffff,,BADID)  sending READY_CONFIRM message
+static(parser pid=1021)local(READY)peer(48,ffffffff,,BADID)  flushing queue
+static(parser pid=1021)local(READY)peer(48,ffffffff,,BADID)  entering RUNNING
+static(parser pid=1021)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+NEWID is!!
+[  188.950679] client connected
+[  188.952261] cmd "misc check_ready"
+[  190.413954] client connected
+[  190.415597] cmd "misc check_ready"
+[  191.871072] client connected
+[  191.872615] cmd "misc check_ready"
+[  193.329407] client connected
+[  193.330947] cmd "misc check_ready"
+[  194.794072] client connected
+[  194.795714] cmd "misc check_ready"
+[  196.259027] client connected
+[  196.260603] cmd "misc check_ready"
+[  197.712144] client connected
+[  197.714771] cmd "misc check_ready"
+static(parser pid=1021)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=1016)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+read failed (EOF)
+request to reply with error to NON-REQUEST message [1036]->[133]
+login:1 wr 10
+static(user pid=1017)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:1000
+could not find destination 1036
+queuing error message
+static(parser pid=1021)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+[  199.156001] client connected
+[  199.158101] cmd "misc check_ready"
+[  200.623914] client connected
+[  200.625567] cmd "misc check_ready"
+[  202.089272] client connected
+[  202.090898] cmd "misc check_ready"
+[  203.546692] client connected
+[  203.548530] cmd "misc check_ready"
+[  205.012888] client connected
+[  205.014477] cmd "misc check_ready"
+[  206.477919] client connected
+[  206.479448] cmd "misc check_ready"
+[  207.940566] client connected
+[  207.942228] cmd "misc check_ready"
+[  209.402545] client connected
+[  209.404109] cmd "misc check_ready"
+static(sshd pid=1016)local(RUNNING)peer(8,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(sshd pid=1016)local(RUNNING)peer(8,ffffffff,,BADID)  entering TRYTERM
+static(sshd pid=1016)local(TRYTERM)peer(8,ffffffff,,BADID)  sending TERM message
+static(user pid=1017)local(RUNNING)peer(13,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(user pid=1017)local(RUNNING)peer(13,ffffffff,,BADID)  entering TRYTERM
+static(user pid=1017)local(TRYTERM)peer(13,ffffffff,,BADID)  sending TERM message
+static(parser pid=1021)local(RUNNING)peer(48,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(parser pid=1021)local(RUNNING)peer(48,ffffffff,,BADID)  entering TRYTERM
+static(parser pid=1021)local(TRYTERM)peer(48,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(parser pid=1021)local(TRYTERM)peer(48,ffffffff,,BADID)  entering WAITSIG
+static(user pid=1017)local(TRYTERM)peer(13,ffffffff,,BADID)  TERMOK, terminating
+read failed (EOF)
+static(user pid=1017)local(TRYTERM)peer(13,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(sshd pid=1016)local(TRYTERM)peer(8,ffffffff,,BADID)  entering WAITSIG
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  entering DEAD
+static(user)local(WAITSIG)peer(13,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(user)local(WAITSIG)peer(d,ffffffff,,BADID)  entering DEAD
+static(parser)local(WAITSIG)peer(48,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(parser)local(WAITSIG)peer(30,ffffffff,,BADID)  entering DEAD
+[  210.860925] client connected
+[  210.862358] cmd "misc check_ready"
+[  212.323183] client connected
+[  212.324669] cmd "misc check_ready"
+[  213.787470] client connected
+[  213.788897] cmd "misc check_ready"
+static(user)local(DEAD)peer(13,ffffffff,,BADID)  run!  started, pid 1060
+static(user pid=1060)local(DEAD)peer(13,ffffffff,,BADID)  entering WAITING
+static(user pid=1060)local(WAITING)peer(13,ffffffff,,BADID)  entering READY
+static(user pid=1060)local(READY)peer(13,ffffffff,,BADID)  sending READY_CONFIRM message
+static(user pid=1060)local(READY)peer(13,ffffffff,,BADID)  flushing queue
+static(user pid=1060)local(READY)peer(13,ffffffff,,BADID)  entering RUNNING
+static(parser)local(DEAD)peer(48,ffffffff,,BADID)  run!  started, pid 1061
+static(parser pid=1061)local(DEAD)peer(48,ffffffff,,BADID)  entering WAITING
+static(sshd)local(DEAD)peer(8,ffffffff,,BADID)  run!  started, pid 1062
+static(sshd pid=1062)local(DEAD)peer(8,ffffffff,,BADID)  entering WAITING
+static(parser pid=1061)local(WAITING)peer(48,ffffffff,,BADID)  entering READY
+static(parser pid=1061)local(READY)peer(48,ffffffff,,BADID)  sending READY_CONFIRM message
+static(parser pid=1061)local(READY)peer(48,ffffffff,,BADID)  flushing queue
+static(parser pid=1061)local(READY)peer(48,ffffffff,,BADID)  entering RUNNING
+static(parser pid=1061)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+NEWID is!!
+static(sshd pid=1062)local(WAITING)peer(8,ffffffff,,BADID)  entering READY
+static(sshd pid=1062)local(READY)peer(8,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sshd pid=1062)local(READY)peer(8,ffffffff,,BADID)  flushing queue
+static(sshd pid=1062)local(READY)peer(8,ffffffff,,BADID)  entering RUNNING
+static(sshd pid=1062)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+[  215.247720] client connected
+[  215.249239] cmd "misc check_ready"
+[  216.708675] client connected
+[  216.710284] cmd "misc check_ready"
+[  218.156242] client connected
+[  218.158079] cmd "misc check_ready"
+[  219.620936] client connected
+[  219.622539] cmd "misc check_ready"
+[  221.085261] client connected
+[  221.086757] cmd "misc check_ready"
+[  222.547406] client connected
+[  222.548895] cmd "misc check_ready"
+[  224.014471] client connected
+[  224.018792] cmd "misc check_ready"
+[  225.483554] client connected
+[  225.485108] cmd "misc check_ready"
+[  226.950453] client connected
+[  226.951970] cmd "misc check_ready"
+[  228.408777] client connected
+[  228.410360] cmd "misc check_ready"
+request to reply with error to NON-REQUEST message [2, 774]->[133]
+login:1 wr 10
+static(user pid=1060)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:1000
+[  229.860499] client connected
+[  229.861986] cmd "misc check_ready"
+[  231.316674] client connected
+[  231.318646] cmd "misc check_ready"
+[  232.776550] client connected
+[  232.778413] cmd "misc check_ready"
+[  234.241368] client connected
+[  234.242806] cmd "misc check_ready"
+[  235.699041] client connected
+[  235.700876] cmd "misc check_ready"
+[  237.153681] client connected
+[  237.155202] cmd "misc check_ready"
+[  238.597810] client connected
+[  238.599278] cmd "misc check_ready"
+[  240.060409] client connected
+[  240.061794] cmd "misc check_ready"
+static(sshd pid=1062)local(RUNNING)peer(8,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(sshd pid=1062)local(RUNNING)peer(8,ffffffff,,BADID)  entering TRYTERM
+static(sshd pid=1062)local(TRYTERM)peer(8,ffffffff,,BADID)  sending TERM message
+static(user pid=1060)local(RUNNING)peer(13,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(user pid=1060)local(RUNNING)peer(13,ffffffff,,BADID)  entering TRYTERM
+static(user pid=1060)local(TRYTERM)peer(13,ffffffff,,BADID)  sending TERM message
+static(parser pid=1061)local(RUNNING)peer(48,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(parser pid=1061)local(RUNNING)peer(48,ffffffff,,BADID)  entering TRYTERM
+static(parser pid=1061)local(TRYTERM)peer(48,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(sshd pid=1062)local(TRYTERM)peer(8,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(parser pid=1061)local(TRYTERM)peer(48,ffffffff,,BADID)  entering WAITSIG
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  entering DEAD
+static(user pid=1060)local(TRYTERM)peer(13,ffffffff,,BADID)  TERMOK, terminating
+read failed (EOF)
+static(user pid=1060)local(TRYTERM)peer(13,ffffffff,,BADID)  entering WAITSIG
+static(user)local(WAITSIG)peer(13,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(user)local(WAITSIG)peer(d,ffffffff,,BADID)  entering DEAD
+static(parser)local(WAITSIG)peer(48,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(parser)local(WAITSIG)peer(30,ffffffff,,BADID)  entering DEAD
+[  241.523517] client connected
+[  241.525337] cmd "misc check_ready"
+[  242.982477] client connected
+[  242.983937] cmd "misc check_ready"
+[  244.447784] client connected
+[  244.449201] cmd "misc check_ready"
+[  245.914078] client connected
+[  245.915539] cmd "misc check_ready"
+[  247.373254] client connected
+[  247.374728] cmd "misc check_ready"
+[  248.825254] client connected
+[  248.826727] cmd "misc check_ready"
+[  250.299127] client connected
+[  250.300669] cmd "misc check_ready"
+[  251.755196] client connected
+[  251.756768] cmd "misc check_ready"
+[  253.223293] client connected
+[  253.224806] cmd "misc check_ready"
+[  254.673674] client connected
+[  254.675234] cmd "misc check_ready"
+[  256.137457] client connected
+[  256.138944] cmd "misc check_ready"
+static(user)local(DEAD)peer(13,ffffffff,,BADID)  run!  started, pid 1092
+static(user pid=1092)local(DEAD)peer(13,ffffffff,,BADID)  entering WAITING
+static(user pid=1092)local(WAITING)peer(13,ffffffff,,BADID)  entering READY
+static(user pid=1092)local(READY)peer(13,ffffffff,,BADID)  sending READY_CONFIRM message
+static(user pid=1092)local(READY)peer(13,ffffffff,,BADID)  flushing queue
+static(user pid=1092)local(READY)peer(13,ffffffff,,BADID)  entering RUNNING
+[  257.595419] client connected
+[  257.596933] cmd "misc check_ready"
+static(parser)local(DEAD)peer(48,ffffffff,,BADID)  run!  started, pid 1094
+static(parser pid=1094)local(DEAD)peer(48,ffffffff,,BADID)  entering WAITING
+static(sshd)local(DEAD)peer(8,ffffffff,,BADID)  run!  started, pid 1095
+static(sshd pid=1095)local(DEAD)peer(8,ffffffff,,BADID)  entering WAITING
+static(parser pid=1094)local(WAITING)peer(48,ffffffff,,BADID)  entering READY
+static(parser pid=1094)local(READY)peer(48,ffffffff,,BADID)  sending READY_CONFIRM message
+static(parser pid=1094)local(READY)peer(48,ffffffff,,BADID)  flushing queue
+static(sshd pid=1095)local(WAITING)peer(8,ffffffff,,BADID)  entering READY
+static(sshd pid=1095)local(READY)peer(8,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sshd pid=1095)local(READY)peer(8,ffffffff,,BADID)  flushing queue
+static(sshd pid=1095)local(READY)peer(8,ffffffff,,BADID)  entering RUNNING
+static(sshd pid=1095)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(parser pid=1094)local(READY)peer(48,ffffffff,,BADID)  entering RUNNING
+static(parser pid=1094)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+NEWID is!!
+[  259.054788] client connected
+[  259.056321] cmd "misc check_ready"
+[  260.512384] client connected
+[  260.514034] cmd "misc check_ready"
+[  261.977834] client connected
+[  261.979476] cmd "misc check_ready"
+[  263.439684] client connected
+[  263.441349] cmd "misc check_ready"
+[  264.894920] client connected
+[  264.896409] cmd "misc check_ready"
+[  266.361130] client connected
+[  266.362655] cmd "misc check_ready"
+[  267.823809] client connected
+[  267.825303] cmd "misc check_ready"
+[  269.279454] client connected
+[  269.280943] cmd "misc check_ready"
+static(sshd pid=1095)local(RUNNING)peer(8,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(sshd pid=1095)local(RUNNING)peer(8,ffffffff,,BADID)  entering TRYTERM
+static(sshd pid=1095)local(TRYTERM)peer(8,ffffffff,,BADID)  sending TERM message
+static(parser pid=1094)local(RUNNING)peer(48,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(parser pid=1094)local(RUNNING)peer(48,ffffffff,,BADID)  entering TRYTERM
+static(parser pid=1094)local(TRYTERM)peer(48,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(sshd pid=1095)local(TRYTERM)peer(8,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(parser pid=1094)local(TRYTERM)peer(48,ffffffff,,BADID)  entering WAITSIG
+static(parser)local(WAITSIG)peer(48,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(parser)local(WAITSIG)peer(30,ffffffff,,BADID)  entering DEAD
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  entering DEAD
+[  270.734777] client connected
+[  270.736305] cmd "misc check_ready"
+[  272.188752] client connected
+[  272.190364] cmd "misc check_ready"
+[  273.644171] client connected
+[  273.645691] cmd "misc check_ready"
+[  275.104251] client connected
+[  275.105724] cmd "misc check_ready"
+[  276.562665] client connected
+[  276.564094] cmd "misc check_ready"
+[  278.023337] client connected
+[  278.024838] cmd "misc check_ready"
+request to reply with error to NON-REQUEST message [2, 1030]->[133]
+login:1 wr 10
+static(user pid=1092)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd)local(DEAD)peer(8,ffffffff,,BADID)  run!  started, pid 1110
+static(sshd pid=1110)local(DEAD)peer(8,ffffffff,,BADID)  entering WAITING
+static(sshd pid=1110)local(WAITING)peer(8,ffffffff,,BADID)  entering READY
+static(sshd pid=1110)local(READY)peer(8,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sshd pid=1110)local(READY)peer(8,ffffffff,,BADID)  flushing queue
+static(sshd pid=1110)local(READY)peer(8,ffffffff,,BADID)  entering RUNNING
+static(sshd pid=1110)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=1110)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+user:1 wr 165
+user:1 wr 194
+static(user pid=1092)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:0
+building dynamic peer
+dynamic(16)local(READY)peer(1037,ffffffff,,BADID)  sending READY_CONFIRM message
+dynamic(16)local(READY)peer(1037,ffffffff,,BADID)  flushing queue
+static(parser)local(DEAD)peer(48,ffffffff,,BADID)  run!  started, pid 1113
+static(parser pid=1113)local(DEAD)peer(48,ffffffff,,BADID)  entering WAITING
+static(parser pid=1113)local(WAITING)peer(48,ffffffff,,BADID)  entering READY
+static(parser pid=1113)local(READY)peer(48,ffffffff,,BADID)  sending READY_CONFIRM message
+static(parser pid=1113)local(READY)peer(48,ffffffff,,BADID)  flushing queue
+static(parser pid=1113)local(READY)peer(48,ffffffff,,BADID)  entering RUNNING
+NEWID is!!
+static(parser pid=1113)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+[  279.469418] client connected
+[  279.470980] cmd "misc check_ready"
+[  280.933907] client connected
+[  280.935398] cmd "misc check_ready"
+[  282.392506] client connected
+[  282.393956] cmd "misc check_ready"
+[  283.837465] client connected
+[  283.838848] cmd "misc check_ready"
+[  285.295719] client connected
+[  285.297511] cmd "misc check_ready"
+[  286.769306] client connected
+[  286.770724] cmd "misc check_ready"
+[  288.226686] client connected
+[  288.228701] cmd "misc check_ready"
+static(parser pid=1113)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:0
+[  289.675575] client connected
+[  289.677093] cmd "misc check_ready"
+static(sshd pid=1110)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+read failed (EOF)
+request to reply with error to NON-REQUEST message [1037]->[133]
+login:1 wr 10
+static(user pid=1092)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:1000
+could not find destination 1037
+queuing error message
+static(parser pid=1113)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+[  291.148702] client connected
+[  291.150291] cmd "misc check_ready"
+[  292.605934] client connected
+[  292.607757] cmd "misc check_ready"
+[  294.072604] client connected
+[  294.074107] cmd "misc check_ready"
+[  295.521501] client connected
+[  295.523073] cmd "misc check_ready"
+[  296.971293] client connected
+[  296.972739] cmd "misc check_ready"
+[  298.429334] client connected
+[  298.430788] cmd "misc check_ready"
+[  299.886471] client connected
+[  299.888244] cmd "misc check_ready"
+static(sshd pid=1110)local(RUNNING)peer(8,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(sshd pid=1110)local(RUNNING)peer(8,ffffffff,,BADID)  entering TRYTERM
+static(sshd pid=1110)local(TRYTERM)peer(8,ffffffff,,BADID)  sending TERM message
+static(user pid=1092)local(RUNNING)peer(13,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(user pid=1092)local(RUNNING)peer(13,ffffffff,,BADID)  entering TRYTERM
+static(user pid=1092)local(TRYTERM)peer(13,ffffffff,,BADID)  sending TERM message
+static(parser pid=1113)local(RUNNING)peer(48,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(parser pid=1113)local(RUNNING)peer(48,ffffffff,,BADID)  entering TRYTERM
+static(parser pid=1113)local(TRYTERM)peer(48,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(parser pid=1113)local(TRYTERM)peer(48,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(sshd pid=1110)local(TRYTERM)peer(8,ffffffff,,BADID)  entering WAITSIG
+static(parser)local(WAITSIG)peer(48,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(parser)local(WAITSIG)peer(30,ffffffff,,BADID)  entering DEAD
+static(user pid=1092)local(TRYTERM)peer(13,ffffffff,,BADID)  TERMOK, terminating
+read failed (EOF)
+static(user pid=1092)local(TRYTERM)peer(13,ffffffff,,BADID)  entering WAITSIG
+static(user)local(WAITSIG)peer(13,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(user)local(WAITSIG)peer(d,ffffffff,,BADID)  entering DEAD
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  entering DEAD
+[  301.343759] client connected
+[  301.345179] cmd "misc check_ready"
+[  302.805605] client connected
+[  302.808008] cmd "misc check_ready"
+[  304.261292] client connected
+[  304.262800] cmd "misc check_ready"
+[  305.711904] client connected
+[  305.713396] cmd "misc check_ready"
+[  307.177426] client connected
+[  307.178822] cmd "misc check_ready"
+[  308.635971] client connected
+[  308.637781] cmd "misc check_ready"
+[  310.096192] client connected
+[  310.097871] cmd "misc check_ready"
+[  311.567817] client connected
+[  311.569260] cmd "misc check_ready"
+[  313.024936] client connected
+[  313.026386] cmd "misc check_ready"
+[  314.476164] client connected
+[  314.478114] cmd "misc check_ready"
+[  315.939459] client connected
+[  315.941129] cmd "misc check_ready"
+[  317.399765] client connected
+[  317.402429] cmd "misc check_ready"
+static(user)local(DEAD)peer(13,ffffffff,,BADID)  run!  started, pid 1142
+static(user pid=1142)local(DEAD)peer(13,ffffffff,,BADID)  entering WAITING
+static(user pid=1142)local(WAITING)peer(13,ffffffff,,BADID)  entering READY
+static(user pid=1142)local(READY)peer(13,ffffffff,,BADID)  sending READY_CONFIRM message
+static(user pid=1142)local(READY)peer(13,ffffffff,,BADID)  flushing queue
+static(user pid=1142)local(READY)peer(13,ffffffff,,BADID)  entering RUNNING
+static(parser)local(DEAD)peer(48,ffffffff,,BADID)  run!  started, pid 1143
+static(parser pid=1143)local(DEAD)peer(48,ffffffff,,BADID)  entering WAITING
+static(sshd)local(DEAD)peer(8,ffffffff,,BADID)  run!  started, pid 1144
+static(sshd pid=1144)local(DEAD)peer(8,ffffffff,,BADID)  entering WAITING
+static(parser pid=1143)local(WAITING)peer(48,ffffffff,,BADID)  entering READY
+static(parser pid=1143)local(READY)peer(48,ffffffff,,BADID)  sending READY_CONFIRM message
+static(parser pid=1143)local(READY)peer(48,ffffffff,,BADID)  flushing queue
+[  318.858698] client connected
+[  318.865332] cmd "misc check_ready"
+static(parser pid=1143)local(READY)peer(48,ffffffff,,BADID)  entering RUNNING
+static(parser pid=1143)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+NEWID is!!
+static(sshd pid=1144)local(WAITING)peer(8,ffffffff,,BADID)  entering READY
+static(sshd pid=1144)local(READY)peer(8,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sshd pid=1144)local(READY)peer(8,ffffffff,,BADID)  flushing queue
+static(sshd pid=1144)local(READY)peer(8,ffffffff,,BADID)  entering RUNNING
+static(sshd pid=1144)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+[  320.314267] client connected
+[  320.315745] cmd "misc check_ready"
+[  321.776237] client connected
+[  321.777896] cmd "misc check_ready"
+[  323.225945] client connected
+[  323.227739] cmd "misc check_ready"
+[  324.688592] client connected
+[  324.691634] cmd "misc check_ready"
+[  326.159358] client connected
+[  326.161022] cmd "misc check_ready"
+[  327.620668] client connected
+[  327.622171] cmd "misc check_ready"
+[  329.075975] client connected
+[  329.077930] cmd "misc check_ready"
+[  330.537479] client connected
+[  330.539545] cmd "misc check_ready"
+static(sshd pid=1144)local(RUNNING)peer(8,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(sshd pid=1144)local(RUNNING)peer(8,ffffffff,,BADID)  entering TRYTERM
+static(sshd pid=1144)local(TRYTERM)peer(8,ffffffff,,BADID)  sending TERM message
+static(parser pid=1143)local(RUNNING)peer(48,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(parser pid=1143)local(RUNNING)peer(48,ffffffff,,BADID)  entering TRYTERM
+static(parser pid=1143)local(TRYTERM)peer(48,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(sshd pid=1144)local(TRYTERM)peer(8,ffffffff,,BADID)  entering WAITSIG
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  entering DEAD
+read failed (EOF)
+static(parser pid=1143)local(TRYTERM)peer(48,ffffffff,,BADID)  entering WAITSIG
+static(parser)local(WAITSIG)peer(48,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(parser)local(WAITSIG)peer(30,ffffffff,,BADID)  entering DEAD
+[  332.005179] client connected
+[  332.006990] cmd "misc check_ready"
+[  333.471744] client connected
+[  333.473191] cmd "misc check_ready"
+static(undo)local(DEAD)peer(17,ffffffff,,BADID)  run!  started, pid 1156
+static(undo pid=1156)local(DEAD)peer(17,ffffffff,,BADID)  entering WAITING
+static(undo pid=1156)local(WAITING)peer(17,ffffffff,,BADID)  entering READY
+static(undo pid=1156)local(READY)peer(17,ffffffff,,BADID)  sending READY_CONFIRM message
+static(undo pid=1156)local(READY)peer(17,ffffffff,,BADID)  flushing queue
+static(undo pid=1156)local(READY)peer(17,ffffffff,,BADID)  entering RUNNING
+static(parser)local(DEAD)peer(48,ffffffff,,BADID)  run!  started, pid 1157
+static(parser pid=1157)local(DEAD)peer(48,ffffffff,,BADID)  entering WAITING
+static(parser pid=1157)local(WAITING)peer(48,ffffffff,,BADID)  entering READY
+static(parser pid=1157)local(READY)peer(48,ffffffff,,BADID)  sending READY_CONFIRM message
+static(parser pid=1157)local(READY)peer(48,ffffffff,,BADID)  flushing queue
+static(parser pid=1157)local(READY)peer(48,ffffffff,,BADID)  entering RUNNING
+NEWID is!!
+static(parser pid=1157)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+static(parser pid=1157)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:0
+static(parser pid=1157)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+[  334.929083] client connected
+[  334.930876] cmd "misc check_ready"
+[  336.378541] client connected
+[  336.380213] cmd "misc check_ready"
+[  337.850707] client connected
+[  337.852106] cmd "misc check_ready"
+request to reply with error to NON-REQUEST message [2, 1286]->[133]
+login:1 wr 10
+static(user pid=1142)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd)local(DEAD)peer(8,ffffffff,,BADID)  run!  started, pid 1161
+static(sshd pid=1161)local(DEAD)peer(8,ffffffff,,BADID)  entering WAITING
+static(sshd pid=1161)local(WAITING)peer(8,ffffffff,,BADID)  entering READY
+static(sshd pid=1161)local(READY)peer(8,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sshd pid=1161)local(READY)peer(8,ffffffff,,BADID)  flushing queue
+static(sshd pid=1161)local(READY)peer(8,ffffffff,,BADID)  entering RUNNING
+static(sshd pid=1161)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=1161)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+[  339.312992] client connected
+[  339.314560] cmd "misc check_ready"
+user:1 wr 165
+user:1 wr 194
+static(user pid=1142)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:0
+building dynamic peer
+dynamic(23)local(READY)peer(1038,ffffffff,,BADID)  sending READY_CONFIRM message
+dynamic(23)local(READY)peer(1038,ffffffff,,BADID)  flushing queue
+[  340.759408] client connected
+[  340.760958] cmd "misc check_ready"
+[  342.220134] client connected
+[  342.221624] cmd "misc check_ready"
+[  343.679692] client connected
+[  343.681257] cmd "misc check_ready"
+[  345.144672] client connected
+[  345.146117] cmd "misc check_ready"
+[  346.596124] client connected
+[  346.598057] cmd "misc check_ready"
+[  348.068694] client connected
+[  348.070329] cmd "misc check_ready"
+[  349.524865] client connected
+[  349.526346] cmd "misc check_ready"
+static(parser pid=1157)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=1161)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+read failed (EOF)
+request to reply with error to NON-REQUEST message [1038]->[133]
+login:1 wr 10
+static(user pid=1142)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:1000
+could not find destination 1038
+queuing error message
+static(parser pid=1157)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+[  350.984286] client connected
+[  350.985751] cmd "misc check_ready"
+[  352.448402] client connected
+[  352.449992] cmd "misc check_ready"
+[  353.906948] client connected
+[  353.908738] cmd "misc check_ready"
+[  355.373014] client connected
+[  355.374576] cmd "misc check_ready"
+[  356.838264] client connected
+[  356.839718] cmd "misc check_ready"
+[  358.295534] client connected
+[  358.297267] cmd "misc check_ready"
+[  359.745082] client connected
+[  359.747006] cmd "misc check_ready"
+[  361.195210] client connected
+[  361.196791] cmd "misc check_ready"
+[  362.663602] client connected
+[  362.665311] cmd "misc check_ready"
+[  364.121758] client connected
+[  364.123426] cmd "misc check_ready"
+[  365.577633] client connected
+[  365.579311] cmd "misc check_ready"
+[  367.042523] client connected
+[  367.044194] cmd "misc check_ready"
+static(user pid=1142)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:0
+[  368.485708] client connected
+[  368.487729] cmd "misc check_ready"
+[  369.945191] client connected
+[  369.946698] cmd "misc check_ready"
+static(sshd pid=1161)local(RUNNING)peer(8,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(sshd pid=1161)local(RUNNING)peer(8,ffffffff,,BADID)  entering TRYTERM
+static(sshd pid=1161)local(TRYTERM)peer(8,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(sshd pid=1161)local(TRYTERM)peer(8,ffffffff,,BADID)  entering WAITSIG
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  entering DEAD
+[  371.416345] client connected
+[  371.418157] cmd "misc check_ready"
+[  372.882364] client connected
+[  372.883860] cmd "misc check_ready"
+[  374.338942] client connected
+[  374.341933] cmd "misc check_ready"
+[  375.793899] client connected
+[  375.795445] cmd "misc check_ready"
+[  377.255777] client connected
+[  377.257864] cmd "misc check_ready"
+[  378.716632] client connected
+[  378.718588] cmd "misc check_ready"
+[  380.177461] client connected
+[  380.178928] cmd "misc check_ready"
+static(parser pid=1157)local(RUNNING)peer(48,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(parser pid=1157)local(RUNNING)peer(48,ffffffff,,BADID)  entering TRYTERM
+static(parser pid=1157)local(TRYTERM)peer(48,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(parser pid=1157)local(TRYTERM)peer(48,ffffffff,,BADID)  entering WAITSIG
+static(parser)local(WAITSIG)peer(48,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(parser)local(WAITSIG)peer(30,ffffffff,,BADID)  entering DEAD
+[  381.627515] client connected
+[  381.629715] cmd "misc check_ready"
+[  383.095640] client connected
+[  383.097447] cmd "misc check_ready"
+[  384.553288] client connected
+[  384.554782] cmd "misc check_ready"
+[  386.007550] client connected
+[  386.009074] cmd "misc check_ready"
+[  387.480454] client connected
+[  387.481868] cmd "misc check_ready"
+[  388.939536] client connected
+[  388.941023] cmd "misc check_ready"
+request to reply with error to NON-REQUEST message [2, 1542]->[133]
+login:1 wr 10
+static(user pid=1142)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd)local(DEAD)peer(8,ffffffff,,BADID)  run!  started, pid 1199
+static(sshd pid=1199)local(DEAD)peer(8,ffffffff,,BADID)  entering WAITING
+static(sshd pid=1199)local(WAITING)peer(8,ffffffff,,BADID)  entering READY
+static(sshd pid=1199)local(READY)peer(8,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sshd pid=1199)local(READY)peer(8,ffffffff,,BADID)  flushing queue
+static(sshd pid=1199)local(READY)peer(8,ffffffff,,BADID)  entering RUNNING
+static(sshd pid=1199)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=1199)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+user:1 wr 165
+user:1 wr 194
+static(user pid=1142)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:0
+building dynamic peer
+dynamic(22)local(READY)peer(1039,ffffffff,,BADID)  sending READY_CONFIRM message
+dynamic(22)local(READY)peer(1039,ffffffff,,BADID)  flushing queue
+static(parser)local(DEAD)peer(48,ffffffff,,BADID)  run!  started, pid 1202
+static(parser pid=1202)local(DEAD)peer(48,ffffffff,,BADID)  entering WAITING
+[  390.413367] client connected
+[  390.414969] cmd "misc check_ready"
+static(parser pid=1202)local(WAITING)peer(48,ffffffff,,BADID)  entering READY
+static(parser pid=1202)local(READY)peer(48,ffffffff,,BADID)  sending READY_CONFIRM message
+static(parser pid=1202)local(READY)peer(48,ffffffff,,BADID)  flushing queue
+static(parser pid=1202)local(READY)peer(48,ffffffff,,BADID)  entering RUNNING
+NEWID is!!
+static(parser pid=1202)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+[  391.869987] client connected
+[  391.871483] cmd "misc check_ready"
+[  393.315154] client connected
+[  393.316679] cmd "misc check_ready"
+[  394.776139] client connected
+[  394.778603] cmd "misc check_ready"
+[  396.235180] client connected
+[  396.236716] cmd "misc check_ready"
+[  397.700089] client connected
+[  397.701632] cmd "misc check_ready"
+[  399.148937] client connected
+[  399.150611] cmd "misc check_ready"
+static(parser pid=1202)local(RUNNING)peer(48,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(parser pid=1202)local(RUNNING)peer(48,ffffffff,,BADID)  entering TRYTERM
+static(parser pid=1202)local(TRYTERM)peer(48,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(parser pid=1202)local(TRYTERM)peer(48,ffffffff,,BADID)  entering WAITSIG
+static(parser)local(WAITSIG)peer(48,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(parser)local(WAITSIG)peer(30,ffffffff,,BADID)  entering DEAD
+[  400.606126] client connected
+[  400.607911] cmd "misc check_ready"
+static(parser)local(DEAD)peer(48,ffffffff,,BADID)  run!  started, pid 1211
+static(parser pid=1211)local(DEAD)peer(48,ffffffff,,BADID)  entering WAITING
+static(parser pid=1211)local(WAITING)peer(48,ffffffff,,BADID)  entering READY
+static(parser pid=1211)local(READY)peer(48,ffffffff,,BADID)  sending READY_CONFIRM message
+static(parser pid=1211)local(READY)peer(48,ffffffff,,BADID)  flushing queue
+static(parser pid=1211)local(READY)peer(48,ffffffff,,BADID)  entering RUNNING
+NEWID is!!
+static(parser pid=1211)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+static(parser pid=1211)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=1199)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+read failed (EOF)
+request to reply with error to NON-REQUEST message [1039]->[133]
+login:1 wr 10
+static(user pid=1142)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:1000
+could not find destination 1039
+queuing error message
+static(parser pid=1211)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+[  402.072630] client connected
+[  402.074108] cmd "misc check_ready"
+[  403.538497] client connected
+[  403.540052] cmd "misc check_ready"
+[  404.998320] client connected
+[  404.999734] cmd "misc check_ready"
+[  406.455653] client connected
+[  406.457710] cmd "misc check_ready"
+[  407.938674] client connected
+[  407.940230] cmd "misc check_ready"
+[  409.395590] client connected
+[  409.397306] cmd "misc check_ready"
+[  410.854916] client connected
+[  410.856397] cmd "misc check_ready"
+[  412.315211] client connected
+[  412.316717] cmd "misc check_ready"
+[  413.787389] client connected
+[  413.788803] cmd "misc check_ready"
+[  415.245600] client connected
+[  415.247084] cmd "misc check_ready"
+[  416.713248] client connected
+[  416.714740] cmd "misc check_ready"
+[  418.177616] client connected
+[  418.179125] cmd "misc check_ready"
+[  419.633250] client connected
+[  419.634840] cmd "misc check_ready"
+static(sshd pid=1199)local(RUNNING)peer(8,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(sshd pid=1199)local(RUNNING)peer(8,ffffffff,,BADID)  entering TRYTERM
+static(sshd pid=1199)local(TRYTERM)peer(8,ffffffff,,BADID)  sending TERM message
+static(user pid=1142)local(RUNNING)peer(13,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(user pid=1142)local(RUNNING)peer(13,ffffffff,,BADID)  entering TRYTERM
+static(user pid=1142)local(TRYTERM)peer(13,ffffffff,,BADID)  sending TERM message
+static(parser pid=1211)local(RUNNING)peer(48,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(parser pid=1211)local(RUNNING)peer(48,ffffffff,,BADID)  entering TRYTERM
+static(parser pid=1211)local(TRYTERM)peer(48,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(parser pid=1211)local(TRYTERM)peer(48,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(sshd pid=1199)local(TRYTERM)peer(8,ffffffff,,BADID)  entering WAITSIG
+static(user pid=1142)local(TRYTERM)peer(13,ffffffff,,BADID)  TERMOK, terminating
+read failed (EOF)
+static(user pid=1142)local(TRYTERM)peer(13,ffffffff,,BADID)  entering WAITSIG
+static(user)local(WAITSIG)peer(13,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(user)local(WAITSIG)peer(d,ffffffff,,BADID)  entering DEAD
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  entering DEAD
+static(parser)local(WAITSIG)peer(48,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(parser)local(WAITSIG)peer(30,ffffffff,,BADID)  entering DEAD
+[  421.093776] client connected
+[  421.095237] cmd "misc check_ready"
+[  422.554780] client connected
+[  422.556282] cmd "misc check_ready"
+[  424.018974] client connected
+[  424.020647] cmd "misc check_ready"
+[  425.476036] client connected
+[  425.477728] cmd "misc check_ready"
+[  426.943515] client connected
+[  426.945002] cmd "misc check_ready"
+[  428.408460] client connected
+[  428.410188] cmd "misc check_ready"
+[  429.856518] client connected
+[  429.858659] cmd "misc check_ready"
+[  431.324122] client connected
+[  431.325618] cmd "misc check_ready"
+[  432.784642] client connected
+[  432.786121] cmd "misc check_ready"
+[  434.239245] client connected
+[  434.240926] cmd "misc check_ready"
+[  435.698803] client connected
+[  435.700255] cmd "misc check_ready"
+[  437.155151] client connected
+[  437.156707] cmd "misc check_ready"
+static(user)local(DEAD)peer(13,ffffffff,,BADID)  run!  started, pid 1257
+static(user pid=1257)local(DEAD)peer(13,ffffffff,,BADID)  entering WAITING
+static(user pid=1257)local(WAITING)peer(13,ffffffff,,BADID)  entering READY
+static(user pid=1257)local(READY)peer(13,ffffffff,,BADID)  sending READY_CONFIRM message
+static(user pid=1257)local(READY)peer(13,ffffffff,,BADID)  flushing queue
+static(user pid=1257)local(READY)peer(13,ffffffff,,BADID)  entering RUNNING
+static(parser)local(DEAD)peer(48,ffffffff,,BADID)  run!  started, pid 1258
+static(parser pid=1258)local(DEAD)peer(48,ffffffff,,BADID)  entering WAITING
+static(sshd)local(DEAD)peer(8,ffffffff,,BADID)  run!  started, pid 1259
+static(sshd pid=1259)local(DEAD)peer(8,ffffffff,,BADID)  entering WAITING
+static(parser pid=1258)local(WAITING)peer(48,ffffffff,,BADID)  entering READY
+static(parser pid=1258)local(READY)peer(48,ffffffff,,BADID)  sending READY_CONFIRM message
+static(parser pid=1258)local(READY)peer(48,ffffffff,,BADID)  flushing queue
+static(sshd pid=1259)local(WAITING)peer(8,ffffffff,,BADID)  entering READY
+static(sshd pid=1259)local(READY)peer(8,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sshd pid=1259)local(READY)peer(8,ffffffff,,BADID)  flushing queue
+static(parser pid=1258)local(READY)peer(48,ffffffff,,BADID)  entering RUNNING
+static(parser pid=1258)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+NEWID is!!
+static(sshd pid=1259)local(READY)peer(8,ffffffff,,BADID)  entering RUNNING
+static(sshd pid=1259)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+[  438.621076] client connected
+[  438.622580] cmd "misc check_ready"
+[  440.082370] client connected
+[  440.083801] cmd "misc check_ready"
+[  441.545667] client connected
+[  441.547332] cmd "misc check_ready"
+[  443.011063] client connected
+[  443.012540] cmd "misc check_ready"
+[  444.469971] client connected
+[  444.471452] cmd "misc check_ready"
+[  445.923329] client connected
+[  445.924815] cmd "misc check_ready"
+[  447.380947] client connected
+[  447.382384] cmd "misc check_ready"
+[  448.845636] client connected
+[  448.847390] cmd "misc check_ready"
+[  450.311776] client connected
+[  450.313269] cmd "misc check_ready"
+static(sshd pid=1259)local(RUNNING)peer(8,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(sshd pid=1259)local(RUNNING)peer(8,ffffffff,,BADID)  entering TRYTERM
+static(sshd pid=1259)local(TRYTERM)peer(8,ffffffff,,BADID)  sending TERM message
+static(parser pid=1258)local(RUNNING)peer(48,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(parser pid=1258)local(RUNNING)peer(48,ffffffff,,BADID)  entering TRYTERM
+static(parser pid=1258)local(TRYTERM)peer(48,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(sshd pid=1259)local(TRYTERM)peer(8,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(parser pid=1258)local(TRYTERM)peer(48,ffffffff,,BADID)  entering WAITSIG
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  entering DEAD
+static(parser)local(WAITSIG)peer(48,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(parser)local(WAITSIG)peer(30,ffffffff,,BADID)  entering DEAD
+[  451.778640] client connected
+[  451.780202] cmd "misc check_ready"
+request to reply with error to NON-REQUEST message [2, 1798]->[133]
+login:1 wr 10
+static(user pid=1257)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd)local(DEAD)peer(8,ffffffff,,BADID)  run!  started, pid 1270
+static(sshd pid=1270)local(DEAD)peer(8,ffffffff,,BADID)  entering WAITING
+static(sshd pid=1270)local(WAITING)peer(8,ffffffff,,BADID)  entering READY
+static(sshd pid=1270)local(READY)peer(8,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sshd pid=1270)local(READY)peer(8,ffffffff,,BADID)  flushing queue
+static(sshd pid=1270)local(READY)peer(8,ffffffff,,BADID)  entering RUNNING
+static(sshd pid=1270)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+[  453.243701] client connected
+[  453.245604] cmd "misc check_ready"
+[  454.694763] client connected
+[  454.696264] cmd "misc check_ready"
+[  456.152884] client connected
+[  456.154351] cmd "misc check_ready"
+[  457.606638] client connected
+[  457.608737] cmd "misc check_ready"
+[  459.065607] client connected
+[  459.067385] cmd "misc check_ready"
+[  460.530424] client connected
+[  460.531919] cmd "misc check_ready"
+[  461.986558] client connected
+[  461.988668] cmd "misc check_ready"
+[  463.447455] client connected
+[  463.448887] cmd "misc check_ready"
+[  464.918946] client connected
+[  464.920419] cmd "misc check_ready"
+[  466.375517] client connected
+[  466.377003] cmd "misc check_ready"
+[  467.842802] client connected
+[  467.844369] cmd "misc check_ready"
+[  469.291617] client connected
+[  469.293104] cmd "misc check_ready"
+static(sshd pid=1270)local(RUNNING)peer(8,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(sshd pid=1270)local(RUNNING)peer(8,ffffffff,,BADID)  entering TRYTERM
+static(sshd pid=1270)local(TRYTERM)peer(8,ffffffff,,BADID)  sending TERM message
+static(user pid=1257)local(RUNNING)peer(13,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(user pid=1257)local(RUNNING)peer(13,ffffffff,,BADID)  entering TRYTERM
+static(user pid=1257)local(TRYTERM)peer(13,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(sshd pid=1270)local(TRYTERM)peer(8,ffffffff,,BADID)  entering WAITSIG
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  entering DEAD
+static(user pid=1257)local(TRYTERM)peer(13,ffffffff,,BADID)  TERMOK, terminating
+read failed (EOF)
+static(user pid=1257)local(TRYTERM)peer(13,ffffffff,,BADID)  entering WAITSIG
+static(user)local(WAITSIG)peer(13,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(user)local(WAITSIG)peer(d,ffffffff,,BADID)  entering DEAD
+[  470.757400] client connected
+[  470.758868] cmd "misc check_ready"
+[  472.204818] client connected
+[  472.206319] cmd "misc check_ready"
+[  473.666276] client connected
+[  473.668142] cmd "misc check_ready"
+[  475.139715] client connected
+[  475.141398] cmd "misc check_ready"
+[  476.585583] client connected
+[  476.587434] cmd "misc check_ready"
+[  478.042349] client connected
+[  478.043802] cmd "misc check_ready"
+[  479.507490] client connected
+[  479.508938] cmd "misc check_ready"
+[  480.953982] client connected
+[  480.955487] cmd "misc check_ready"
+[  482.414236] client connected
+[  482.415749] cmd "misc check_ready"
+[  483.873919] client connected
+[  483.875391] cmd "misc check_ready"
+static(user)local(DEAD)peer(13,ffffffff,,BADID)  run!  started, pid 1313
+static(user pid=1313)local(DEAD)peer(13,ffffffff,,BADID)  entering WAITING
+static(user pid=1313)local(WAITING)peer(13,ffffffff,,BADID)  entering READY
+static(user pid=1313)local(READY)peer(13,ffffffff,,BADID)  sending READY_CONFIRM message
+static(user pid=1313)local(READY)peer(13,ffffffff,,BADID)  flushing queue
+static(user pid=1313)local(READY)peer(13,ffffffff,,BADID)  entering RUNNING
+static(parser)local(DEAD)peer(48,ffffffff,,BADID)  run!  started, pid 1314
+static(parser pid=1314)local(DEAD)peer(48,ffffffff,,BADID)  entering WAITING
+static(sshd)local(DEAD)peer(8,ffffffff,,BADID)  run!  started, pid 1315
+static(sshd pid=1315)local(DEAD)peer(8,ffffffff,,BADID)  entering WAITING
+static(parser pid=1314)local(WAITING)peer(48,ffffffff,,BADID)  entering READY
+static(parser pid=1314)local(READY)peer(48,ffffffff,,BADID)  sending READY_CONFIRM message
+static(parser pid=1314)local(READY)peer(48,ffffffff,,BADID)  flushing queue
+static(sshd pid=1315)local(WAITING)peer(8,ffffffff,,BADID)  entering READY
+static(sshd pid=1315)local(READY)peer(8,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sshd pid=1315)local(READY)peer(8,ffffffff,,BADID)  flushing queue
+static(sshd pid=1315)local(READY)peer(8,ffffffff,,BADID)  entering RUNNING
+static(sshd pid=1315)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(parser pid=1314)local(READY)peer(48,ffffffff,,BADID)  entering RUNNING
+NEWID is!!
+static(parser pid=1314)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+[  485.321652] client connected
+[  485.323133] cmd "misc check_ready"
+[  486.776208] client connected
+[  486.778179] cmd "misc check_ready"
+[  488.239308] client connected
+[  488.240819] cmd "misc check_ready"
+[  489.703583] client connected
+[  489.704999] cmd "misc check_ready"
+[  491.160400] client connected
+[  491.162833] cmd "misc check_ready"
+[  492.618618] client connected
+[  492.620155] cmd "misc check_ready"
+[  494.081463] client connected
+[  494.082951] cmd "misc check_ready"
+[  495.543548] client connected
+[  495.545100] cmd "misc check_ready"
+[  496.994064] client connected
+[  496.995581] cmd "misc check_ready"
+[  498.459036] client connected
+[  498.460724] cmd "misc check_ready"
+request to reply with error to NON-REQUEST message [2, 2054]->[133]
+login:1 wr 10
+static(user pid=1313)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:1000
+[  499.913870] client connected
+[  499.915295] cmd "misc check_ready"
+[  501.374267] client connected
+[  501.375858] cmd "misc check_ready"
+[  502.826119] client connected
+[  502.828050] cmd "misc check_ready"
+[  504.292729] client connected
+[  504.294173] cmd "misc check_ready"
+[  505.746450] client connected
+[  505.748336] cmd "misc check_ready"
+[  507.207953] client connected
+[  507.209450] cmd "misc check_ready"
+[  508.674562] client connected
+[  508.676046] cmd "misc check_ready"
+static(user pid=1313)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:0
+[  510.132501] client connected
+[  510.133925] cmd "misc check_ready"
+static(sshd pid=1315)local(RUNNING)peer(8,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(sshd pid=1315)local(RUNNING)peer(8,ffffffff,,BADID)  entering TRYTERM
+static(sshd pid=1315)local(TRYTERM)peer(8,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(sshd pid=1315)local(TRYTERM)peer(8,ffffffff,,BADID)  entering WAITSIG
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  entering DEAD
+[  511.591824] client connected
+[  511.593306] cmd "misc check_ready"
+[  513.051924] client connected
+[  513.053378] cmd "misc check_ready"
+[  514.509310] client connected
+[  514.510925] cmd "misc check_ready"
+[  515.972208] client connected
+[  515.973690] cmd "misc check_ready"
+[  517.414251] client connected
+[  517.417649] cmd "misc check_ready"
+[  518.877754] client connected
+[  518.879208] cmd "misc check_ready"
+[  520.329616] client connected
+[  520.331340] cmd "misc check_ready"
+static(parser pid=1314)local(RUNNING)peer(48,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(parser pid=1314)local(RUNNING)peer(48,ffffffff,,BADID)  entering TRYTERM
+static(parser pid=1314)local(TRYTERM)peer(48,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(parser pid=1314)local(TRYTERM)peer(48,ffffffff,,BADID)  entering WAITSIG
+static(parser)local(WAITSIG)peer(48,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(parser)local(WAITSIG)peer(30,ffffffff,,BADID)  entering DEAD
+[  521.790134] client connected
+[  521.791615] cmd "misc check_ready"
+[  523.254102] client connected
+[  523.255709] cmd "misc check_ready"
+[  524.710376] client connected
+[  524.711915] cmd "misc check_ready"
+[  526.174898] client connected
+[  526.176439] cmd "misc check_ready"
+[  527.649723] client connected
+[  527.651109] cmd "misc check_ready"
+[  529.107627] client connected
+[  529.109264] cmd "misc check_ready"
+request to reply with error to NON-REQUEST message [2, 2310]->[133]
+login:1 wr 10
+static(user pid=1313)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd)local(DEAD)peer(8,ffffffff,,BADID)  run!  started, pid 1347
+static(sshd pid=1347)local(DEAD)peer(8,ffffffff,,BADID)  entering WAITING
+[  530.573304] client connected
+[  530.574930] cmd "misc check_ready"
+static(sshd pid=1347)local(WAITING)peer(8,ffffffff,,BADID)  entering READY
+static(sshd pid=1347)local(READY)peer(8,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sshd pid=1347)local(READY)peer(8,ffffffff,,BADID)  flushing queue
+static(sshd pid=1347)local(READY)peer(8,ffffffff,,BADID)  entering RUNNING
+static(sshd pid=1347)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=1347)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+user:1 wr 165
+user:1 wr 194
+static(user pid=1313)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:0
+building dynamic peer
+dynamic(22)local(READY)peer(1040,ffffffff,,BADID)  sending READY_CONFIRM message
+dynamic(22)local(READY)peer(1040,ffffffff,,BADID)  flushing queue
+static(parser)local(DEAD)peer(48,ffffffff,,BADID)  run!  started, pid 1351
+static(parser pid=1351)local(DEAD)peer(48,ffffffff,,BADID)  entering WAITING
+static(parser pid=1351)local(WAITING)peer(48,ffffffff,,BADID)  entering READY
+static(parser pid=1351)local(READY)peer(48,ffffffff,,BADID)  sending READY_CONFIRM message
+static(parser pid=1351)local(READY)peer(48,ffffffff,,BADID)  flushing queue
+static(parser pid=1351)local(READY)peer(48,ffffffff,,BADID)  entering RUNNING
+NEWID is!!
+static(parser pid=1351)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+[  532.026731] client connected
+[  532.028182] cmd "misc check_ready"
+[  533.491946] client connected
+[  533.493566] cmd "misc check_ready"
+[  534.952775] client connected
+[  534.954403] cmd "misc check_ready"
+[  536.404918] client connected
+[  536.406447] cmd "misc check_ready"
+[  537.857661] client connected
+[  537.859425] cmd "misc check_ready"
+[  539.305488] client connected
+[  539.306974] cmd "misc check_ready"
+[  540.779351] client connected
+[  540.780827] cmd "misc check_ready"
+static(parser pid=1351)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=1347)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+read failed (EOF)
+request to reply with error to NON-REQUEST message [1040]->[133]
+[  542.234605] client connected
+[  542.236060] cmd "misc check_ready"
+login:1 wr 10
+static(user pid=1313)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:1000
+could not find destination 1040
+queuing error message
+static(parser pid=1351)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+[  543.693730] client connected
+[  543.695201] cmd "misc check_ready"
+[  545.145023] client connected
+[  545.146476] cmd "misc check_ready"
+[  546.618021] client connected
+[  546.619494] cmd "misc check_ready"
+[  548.075202] client connected
+[  548.076701] cmd "misc check_ready"
+[  549.543175] client connected
+[  549.545268] cmd "misc check_ready"
+[  551.002891] client connected
+[  551.004447] cmd "misc check_ready"
+[  552.462540] client connected
+[  552.463995] cmd "misc check_ready"
+[  553.927697] client connected
+[  553.929156] cmd "misc check_ready"
+[  555.388732] client connected
+[  555.390250] cmd "misc check_ready"
+[  556.854245] client connected
+[  556.855751] cmd "misc check_ready"
+[  558.314101] client connected
+[  558.315590] cmd "misc check_ready"
+[  559.776551] client connected
+[  559.778462] cmd "misc check_ready"
+static(sshd pid=1347)local(RUNNING)peer(8,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(sshd pid=1347)local(RUNNING)peer(8,ffffffff,,BADID)  entering TRYTERM
+static(sshd pid=1347)local(TRYTERM)peer(8,ffffffff,,BADID)  sending TERM message
+static(user pid=1313)local(RUNNING)peer(13,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(user pid=1313)local(RUNNING)peer(13,ffffffff,,BADID)  entering TRYTERM
+static(user pid=1313)local(TRYTERM)peer(13,ffffffff,,BADID)  sending TERM message
+static(parser pid=1351)local(RUNNING)peer(48,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(parser pid=1351)local(RUNNING)peer(48,ffffffff,,BADID)  entering TRYTERM
+static(parser pid=1351)local(TRYTERM)peer(48,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(parser pid=1351)local(TRYTERM)peer(48,ffffffff,,BADID)  entering WAITSIG
+static(parser)local(WAITSIG)peer(48,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(parser)local(WAITSIG)peer(30,ffffffff,,BADID)  entering DEAD
+static(user pid=1313)local(TRYTERM)peer(13,ffffffff,,BADID)  TERMOK, terminating
+read failed (EOF)
+static(user pid=1313)local(TRYTERM)peer(13,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(sshd pid=1347)local(TRYTERM)peer(8,ffffffff,,BADID)  entering WAITSIG
+static(user)local(WAITSIG)peer(13,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(user)local(WAITSIG)peer(d,ffffffff,,BADID)  entering DEAD
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  entering DEAD
+[  561.236622] client connected
+[  561.238549] cmd "misc check_ready"
+[  562.692325] client connected
+[  562.693825] cmd "misc check_ready"
+[  564.158396] client connected
+[  564.159859] cmd "misc check_ready"
+static(user)local(DEAD)peer(13,ffffffff,,BADID)  run!  started, pid 1375
+static(user pid=1375)local(DEAD)peer(13,ffffffff,,BADID)  entering WAITING
+static(user pid=1375)local(WAITING)peer(13,ffffffff,,BADID)  entering READY
+static(user pid=1375)local(READY)peer(13,ffffffff,,BADID)  sending READY_CONFIRM message
+static(user pid=1375)local(READY)peer(13,ffffffff,,BADID)  flushing queue
+static(user pid=1375)local(READY)peer(13,ffffffff,,BADID)  entering RUNNING
+[  565.631790] client connected
+[  565.633344] cmd "misc check_ready"
+static(parser)local(DEAD)peer(48,ffffffff,,BADID)  run!  started, pid 1377
+static(parser pid=1377)local(DEAD)peer(48,ffffffff,,BADID)  entering WAITING
+static(sshd)local(DEAD)peer(8,ffffffff,,BADID)  run!  started, pid 1378
+static(sshd pid=1378)local(DEAD)peer(8,ffffffff,,BADID)  entering WAITING
+static(parser pid=1377)local(WAITING)peer(48,ffffffff,,BADID)  entering READY
+static(parser pid=1377)local(READY)peer(48,ffffffff,,BADID)  sending READY_CONFIRM message
+static(parser pid=1377)local(READY)peer(48,ffffffff,,BADID)  flushing queue
+static(sshd pid=1378)local(WAITING)peer(8,ffffffff,,BADID)  entering READY
+static(sshd pid=1378)local(READY)peer(8,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sshd pid=1378)local(READY)peer(8,ffffffff,,BADID)  flushing queue
+static(sshd pid=1378)local(READY)peer(8,ffffffff,,BADID)  entering RUNNING
+static(sshd pid=1378)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(parser pid=1377)local(READY)peer(48,ffffffff,,BADID)  entering RUNNING
+NEWID is!!
+static(parser pid=1377)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+[  567.092410] client connected
+[  567.093993] cmd "misc check_ready"
+[  568.544076] client connected
+[  568.545629] cmd "misc check_ready"
+[  569.998687] client connected
+[  570.000317] cmd "misc check_ready"
+[  571.466241] client connected
+[  571.468290] cmd "misc check_ready"
+[  572.929555] client connected
+[  572.931182] cmd "misc check_ready"
+[  574.388787] client connected
+[  574.390462] cmd "misc check_ready"
+[  575.853497] client connected
+[  575.855952] cmd "misc check_ready"
+[  577.309446] client connected
+[  577.311070] cmd "misc check_ready"
+[  578.778141] client connected
+[  578.779731] cmd "misc check_ready"
+[  580.233808] client connected
+[  580.235367] cmd "misc check_ready"
+static(sshd pid=1378)local(RUNNING)peer(8,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(sshd pid=1378)local(RUNNING)peer(8,ffffffff,,BADID)  entering TRYTERM
+static(sshd pid=1378)local(TRYTERM)peer(8,ffffffff,,BADID)  sending TERM message
+static(parser pid=1377)local(RUNNING)peer(48,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(parser pid=1377)local(RUNNING)peer(48,ffffffff,,BADID)  entering TRYTERM
+static(parser pid=1377)local(TRYTERM)peer(48,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(sshd pid=1378)local(TRYTERM)peer(8,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(parser pid=1377)local(TRYTERM)peer(48,ffffffff,,BADID)  entering WAITSIG
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  entering DEAD
+static(parser)local(WAITSIG)peer(48,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(parser)local(WAITSIG)peer(30,ffffffff,,BADID)  entering DEAD
+static(parser)local(DEAD)peer(48,ffffffff,,BADID)  run!  started, pid 1389
+static(parser pid=1389)local(DEAD)peer(48,ffffffff,,BADID)  entering WAITING
+static(parser pid=1389)local(WAITING)peer(48,ffffffff,,BADID)  entering READY
+static(parser pid=1389)local(READY)peer(48,ffffffff,,BADID)  sending READY_CONFIRM message
+static(parser pid=1389)local(READY)peer(48,ffffffff,,BADID)  flushing queue
+static(parser pid=1389)local(READY)peer(48,ffffffff,,BADID)  entering RUNNING
+NEWID is!!
+static(parser pid=1389)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+static(parser pid=1389)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:0
+[  581.684947] client connected
+[  581.686505] cmd "misc check_ready"
+static(parser pid=1389)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+[  583.150324] client connected
+[  583.151850] cmd "misc check_ready"
+[  584.613265] client connected
+[  584.614807] cmd "misc check_ready"
+request to reply with error to NON-REQUEST message [2, 2566]->[133]
+login:1 wr 10
+static(user pid=1375)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd)local(DEAD)peer(8,ffffffff,,BADID)  run!  started, pid 1393
+static(sshd pid=1393)local(DEAD)peer(8,ffffffff,,BADID)  entering WAITING
+[  586.072765] client connected
+[  586.074459] cmd "misc check_ready"
+static(sshd pid=1393)local(WAITING)peer(8,ffffffff,,BADID)  entering READY
+static(sshd pid=1393)local(READY)peer(8,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sshd pid=1393)local(READY)peer(8,ffffffff,,BADID)  flushing queue
+static(sshd pid=1393)local(READY)peer(8,ffffffff,,BADID)  entering RUNNING
+static(sshd pid=1393)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=1393)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+user:1 wr 165
+user:1 wr 194
+static(user pid=1375)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:0
+building dynamic peer
+dynamic(23)local(READY)peer(1041,ffffffff,,BADID)  sending READY_CONFIRM message
+dynamic(23)local(READY)peer(1041,ffffffff,,BADID)  flushing queue
+[  587.515023] client connected
+[  587.516486] cmd "misc check_ready"
+[  588.976518] client connected
+[  588.978479] cmd "misc check_ready"
+[  590.435354] client connected
+[  590.436834] cmd "misc check_ready"
+[  591.899266] client connected
+[  591.900895] cmd "misc check_ready"
+[  593.356121] client connected
+[  593.358053] cmd "misc check_ready"
+[  594.813425] client connected
+[  594.815015] cmd "misc check_ready"
+[  596.258263] client connected
+[  596.260037] cmd "misc check_ready"
+static(parser pid=1389)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=1393)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+read failed (EOF)
+request to reply with error to NON-REQUEST message [1041]->[133]
+login:1 wr 10
+static(user pid=1375)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:1000
+could not find destination 1041
+queuing error message
+static(parser pid=1389)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+[  597.712400] client connected
+[  597.713918] cmd "misc check_ready"
+[  599.174032] client connected
+[  599.175576] cmd "misc check_ready"
+[  600.632355] client connected
+[  600.633938] cmd "misc check_ready"
+[  602.098672] client connected
+[  602.100263] cmd "misc check_ready"
+[  603.554808] client connected
+[  603.556336] cmd "misc check_ready"
+[  605.023039] client connected
+[  605.024578] cmd "misc check_ready"
+[  606.477676] client connected
+[  606.479146] cmd "misc check_ready"
+[  607.942082] client connected
+[  607.943602] cmd "misc check_ready"
+[  609.409270] client connected
+[  609.410891] cmd "misc check_ready"
+static(sshd pid=1393)local(RUNNING)peer(8,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(sshd pid=1393)local(RUNNING)peer(8,ffffffff,,BADID)  entering TRYTERM
+static(sshd pid=1393)local(TRYTERM)peer(8,ffffffff,,BADID)  sending TERM message
+static(user pid=1375)local(RUNNING)peer(13,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(user pid=1375)local(RUNNING)peer(13,ffffffff,,BADID)  entering TRYTERM
+static(user pid=1375)local(TRYTERM)peer(13,ffffffff,,BADID)  sending TERM message
+static(parser pid=1389)local(RUNNING)peer(48,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(parser pid=1389)local(RUNNING)peer(48,ffffffff,,BADID)  entering TRYTERM
+static(parser pid=1389)local(TRYTERM)peer(48,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(sshd pid=1393)local(TRYTERM)peer(8,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(parser pid=1389)local(TRYTERM)peer(48,ffffffff,,BADID)  entering WAITSIG
+static(user pid=1375)local(TRYTERM)peer(13,ffffffff,,BADID)  TERMOK, terminating
+read failed (EOF)
+static(user pid=1375)local(TRYTERM)peer(13,ffffffff,,BADID)  entering WAITSIG
+static(user)local(WAITSIG)peer(13,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(user)local(WAITSIG)peer(d,ffffffff,,BADID)  entering DEAD
+static(parser)local(WAITSIG)peer(48,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(parser)local(WAITSIG)peer(30,ffffffff,,BADID)  entering DEAD
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  entering DEAD
+[  610.865395] client connected
+[  610.867094] cmd "misc check_ready"
+[  612.333007] client connected
+[  612.334547] cmd "misc check_ready"
+[  613.797985] client connected
+[  613.799481] cmd "misc check_ready"
+[  615.257466] client connected
+[  615.259015] cmd "misc check_ready"
+[  616.717421] client connected
+[  616.719059] cmd "misc check_ready"
+[  618.188335] client connected
+[  618.189995] cmd "misc check_ready"
+[  619.645110] client connected
+[  619.646632] cmd "misc check_ready"
+[  621.104822] client connected
+[  621.106366] cmd "misc check_ready"
+[  622.577540] client connected
+[  622.579014] cmd "misc check_ready"
+[  624.034272] client connected
+[  624.035824] cmd "misc check_ready"
+[  625.483491] client connected
+[  625.485010] cmd "misc check_ready"
+[  626.935536] client connected
+[  626.937079] cmd "misc check_ready"
+[  628.408305] client connected
+[  628.409829] cmd "misc check_ready"
+[  629.865121] client connected
+[  629.866686] cmd "misc check_ready"
+[  631.332921] client connected
+[  631.334452] cmd "misc check_ready"
+[  632.792475] client connected
+[  632.793971] cmd "misc check_ready"
+[  634.257437] client connected
+[  634.258948] cmd "misc check_ready"
+[  635.716583] client connected
+[  635.718449] cmd "misc check_ready"
+[  637.175269] client connected
+[  637.176956] cmd "misc check_ready"
+[  638.632439] client connected
+[  638.634018] cmd "misc check_ready"
+static(user)local(DEAD)peer(13,ffffffff,,BADID)  run!  started, pid 1456
+static(user pid=1456)local(DEAD)peer(13,ffffffff,,BADID)  entering WAITING
+static(user pid=1456)local(WAITING)peer(13,ffffffff,,BADID)  entering READY
+static(user pid=1456)local(READY)peer(13,ffffffff,,BADID)  sending READY_CONFIRM message
+static(user pid=1456)local(READY)peer(13,ffffffff,,BADID)  flushing queue
+static(user pid=1456)local(READY)peer(13,ffffffff,,BADID)  entering RUNNING
+static(parser)local(DEAD)peer(48,ffffffff,,BADID)  run!  started, pid 1457
+static(parser pid=1457)local(DEAD)peer(48,ffffffff,,BADID)  entering WAITING
+static(sshd)local(DEAD)peer(8,ffffffff,,BADID)  run!  started, pid 1458
+static(sshd pid=1458)local(DEAD)peer(8,ffffffff,,BADID)  entering WAITING
+static(parser pid=1457)local(WAITING)peer(48,ffffffff,,BADID)  entering READY
+static(parser pid=1457)local(READY)peer(48,ffffffff,,BADID)  sending READY_CONFIRM message
+static(parser pid=1457)local(READY)peer(48,ffffffff,,BADID)  flushing queue
+static(sshd pid=1458)local(WAITING)peer(8,ffffffff,,BADID)  entering READY
+static(sshd pid=1458)local(READY)peer(8,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sshd pid=1458)local(READY)peer(8,ffffffff,,BADID)  flushing queue
+static(parser pid=1457)local(READY)peer(48,ffffffff,,BADID)  entering RUNNING
+static(parser pid=1457)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+NEWID is!!
+static(sshd pid=1458)local(READY)peer(8,ffffffff,,BADID)  entering RUNNING
+static(sshd pid=1458)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+[  640.095872] client connected
+[  640.097859] cmd "misc check_ready"
+[  641.561384] client connected
+[  641.562913] cmd "misc check_ready"
+[  643.021883] client connected
+[  643.023446] cmd "misc check_ready"
+[  644.479380] client connected
+[  644.481017] cmd "misc check_ready"
+[  645.942767] client connected
+[  645.944249] cmd "misc check_ready"
+[  647.405079] client connected
+[  647.406570] cmd "misc check_ready"
+[  648.865096] client connected
+[  648.866563] cmd "misc check_ready"
+[  650.328183] client connected
+[  650.329620] cmd "misc check_ready"
+static(sshd pid=1458)local(RUNNING)peer(8,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(sshd pid=1458)local(RUNNING)peer(8,ffffffff,,BADID)  entering TRYTERM
+static(sshd pid=1458)local(TRYTERM)peer(8,ffffffff,,BADID)  sending TERM message
+static(parser pid=1457)local(RUNNING)peer(48,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(parser pid=1457)local(RUNNING)peer(48,ffffffff,,BADID)  entering TRYTERM
+static(parser pid=1457)local(TRYTERM)peer(48,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(sshd pid=1458)local(TRYTERM)peer(8,ffffffff,,BADID)  entering WAITSIG
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  entering DEAD
+read failed (EOF)
+static(parser pid=1457)local(TRYTERM)peer(48,ffffffff,,BADID)  entering WAITSIG
+static(parser)local(WAITSIG)peer(48,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(parser)local(WAITSIG)peer(30,ffffffff,,BADID)  entering DEAD
+[  651.785565] client connected
+[  651.787041] cmd "misc check_ready"
+[  653.249832] client connected
+[  653.251414] cmd "misc check_ready"
+[  654.696631] client connected
+[  654.698598] cmd "misc check_ready"
+request to reply with error to NON-REQUEST message [2, 2822]->[133]
+login:1 wr 10
+static(user pid=1456)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:1000
+[  656.163478] client connected
+[  656.165117] cmd "misc check_ready"
+static(sshd)local(DEAD)peer(8,ffffffff,,BADID)  run!  started, pid 1471
+static(sshd pid=1471)local(DEAD)peer(8,ffffffff,,BADID)  entering WAITING
+static(sshd pid=1471)local(WAITING)peer(8,ffffffff,,BADID)  entering READY
+static(sshd pid=1471)local(READY)peer(8,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sshd pid=1471)local(READY)peer(8,ffffffff,,BADID)  flushing queue
+static(sshd pid=1471)local(READY)peer(8,ffffffff,,BADID)  entering RUNNING
+static(sshd pid=1471)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+[  657.608234] client connected
+[  657.609996] cmd "misc check_ready"
+[  659.063386] client connected
+[  659.065038] cmd "misc check_ready"
+[  660.514685] client connected
+[  660.516311] cmd "misc check_ready"
+[  661.973854] client connected
+[  661.975483] cmd "misc check_ready"
+[  663.438646] client connected
+[  663.440195] cmd "misc check_ready"
+[  664.906214] client connected
+[  664.907899] cmd "misc check_ready"
+[  666.383713] client connected
+[  666.385306] cmd "misc check_ready"
+[  667.835430] client connected
+[  667.836934] cmd "misc check_ready"
+[  669.309203] client connected
+[  669.310589] cmd "misc check_ready"
+static(sshd pid=1471)local(RUNNING)peer(8,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(sshd pid=1471)local(RUNNING)peer(8,ffffffff,,BADID)  entering TRYTERM
+static(sshd pid=1471)local(TRYTERM)peer(8,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(sshd pid=1471)local(TRYTERM)peer(8,ffffffff,,BADID)  entering WAITSIG
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  entering DEAD
+static(user pid=1456)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:0
+static(parser)local(DEAD)peer(48,ffffffff,,BADID)  run!  started, pid 1481
+static(parser pid=1481)local(DEAD)peer(48,ffffffff,,BADID)  entering WAITING
+[  670.769417] client connected
+[  670.770807] cmd "misc check_ready"
+static(parser pid=1481)local(WAITING)peer(48,ffffffff,,BADID)  entering READY
+static(parser pid=1481)local(READY)peer(48,ffffffff,,BADID)  sending READY_CONFIRM message
+static(parser pid=1481)local(READY)peer(48,ffffffff,,BADID)  flushing queue
+static(parser pid=1481)local(READY)peer(48,ffffffff,,BADID)  entering RUNNING
+NEWID is!!
+static(parser pid=1481)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+[  672.230682] client connected
+[  672.232120] cmd "misc check_ready"
+[  673.697903] client connected
+[  673.699407] cmd "misc check_ready"
+[  675.159642] client connected
+[  675.161284] cmd "misc check_ready"
+[  676.619156] client connected
+[  676.620712] cmd "misc check_ready"
+[  678.079360] client connected
+[  678.080919] cmd "misc check_ready"
+[  679.548633] client connected
+[  679.550280] cmd "misc check_ready"
+[  681.010498] client connected
+[  681.012007] cmd "misc check_ready"
+[  682.465943] client connected
+[  682.467815] cmd "misc check_ready"
+[  683.938722] client connected
+[  683.940290] cmd "misc check_ready"
+[  685.399078] client connected
+[  685.400631] cmd "misc check_ready"
+[  686.854869] client connected
+[  686.856434] cmd "misc check_ready"
+request to reply with error to NON-REQUEST message [2, 3078]->[133]
+login:1 wr 10
+static(user pid=1456)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd)local(DEAD)peer(8,ffffffff,,BADID)  run!  started, pid 1494
+static(sshd pid=1494)local(DEAD)peer(8,ffffffff,,BADID)  entering WAITING
+static(sshd pid=1494)local(WAITING)peer(8,ffffffff,,BADID)  entering READY
+static(sshd pid=1494)local(READY)peer(8,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sshd pid=1494)local(READY)peer(8,ffffffff,,BADID)  flushing queue
+static(sshd pid=1494)local(READY)peer(8,ffffffff,,BADID)  entering RUNNING
+static(sshd pid=1494)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+[  688.308984] client connected
+[  688.310550] cmd "misc check_ready"
+[  689.774144] client connected
+[  689.775657] cmd "misc check_ready"
+[  691.229390] client connected
+[  691.230974] cmd "misc check_ready"
+[  692.684275] client connected
+[  692.685878] cmd "misc check_ready"
+[  694.143065] client connected
+[  694.144657] cmd "misc check_ready"
+[  695.607820] client connected
+[  695.609393] cmd "misc check_ready"
+[  697.074060] client connected
+[  697.075636] cmd "misc check_ready"
+[  698.515813] client connected
+[  698.517695] cmd "misc check_ready"
+[  699.979713] client connected
+[  699.981285] cmd "misc check_ready"
+static(sshd pid=1494)local(RUNNING)peer(8,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(sshd pid=1494)local(RUNNING)peer(8,ffffffff,,BADID)  entering TRYTERM
+static(sshd pid=1494)local(TRYTERM)peer(8,ffffffff,,BADID)  sending TERM message
+static(user pid=1456)local(RUNNING)peer(13,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(user pid=1456)local(RUNNING)peer(13,ffffffff,,BADID)  entering TRYTERM
+static(user pid=1456)local(TRYTERM)peer(13,ffffffff,,BADID)  sending TERM message
+static(parser pid=1481)local(RUNNING)peer(48,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(parser pid=1481)local(RUNNING)peer(48,ffffffff,,BADID)  entering TRYTERM
+static(parser pid=1481)local(TRYTERM)peer(48,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(sshd pid=1494)local(TRYTERM)peer(8,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(parser pid=1481)local(TRYTERM)peer(48,ffffffff,,BADID)  entering WAITSIG
+static(user pid=1456)local(TRYTERM)peer(13,ffffffff,,BADID)  TERMOK, terminating
+read failed (EOF)
+static(user pid=1456)local(TRYTERM)peer(13,ffffffff,,BADID)  entering WAITSIG
+static(user)local(WAITSIG)peer(13,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(user)local(WAITSIG)peer(d,ffffffff,,BADID)  entering DEAD
+static(parser)local(WAITSIG)peer(48,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(parser)local(WAITSIG)peer(30,ffffffff,,BADID)  entering DEAD
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  entering DEAD
+[  701.435659] client connected
+[  701.437534] cmd "misc check_ready"
+[  702.904414] client connected
+[  702.906006] cmd "misc check_ready"
+[  704.367935] client connected
+[  704.369515] cmd "misc check_ready"
+[  705.825105] client connected
+[  705.826714] cmd "misc check_ready"
+[  707.293591] client connected
+[  707.295203] cmd "misc check_ready"
+[  708.734772] client connected
+[  708.736356] cmd "misc check_ready"
+[  710.194666] client connected
+[  710.196206] cmd "misc check_ready"
+[  711.659494] client connected
+[  711.661145] cmd "misc check_ready"
+[  713.113855] client connected
+[  713.115451] cmd "misc check_ready"
+[  714.572871] client connected
+[  714.574398] cmd "misc check_ready"
+[  716.037986] client connected
+[  716.039638] cmd "misc check_ready"
+[  717.493230] client connected
+[  717.494930] cmd "misc check_ready"
+[  718.935085] client connected
+[  718.936782] cmd "misc check_ready"
+[  720.403658] client connected
+[  720.405305] cmd "misc check_ready"
+[  721.853050] client connected
+[  721.854574] cmd "misc check_ready"
+[  723.312896] client connected
+[  723.314458] cmd "misc check_ready"
+static(user)local(DEAD)peer(13,ffffffff,,BADID)  run!  started, pid 1520
+static(user pid=1520)local(DEAD)peer(13,ffffffff,,BADID)  entering WAITING
+static(user pid=1520)local(WAITING)peer(13,ffffffff,,BADID)  entering READY
+static(user pid=1520)local(READY)peer(13,ffffffff,,BADID)  sending READY_CONFIRM message
+static(user pid=1520)local(READY)peer(13,ffffffff,,BADID)  flushing queue
+static(user pid=1520)local(READY)peer(13,ffffffff,,BADID)  entering RUNNING
+static(parser)local(DEAD)peer(48,ffffffff,,BADID)  run!  started, pid 1521
+static(parser pid=1521)local(DEAD)peer(48,ffffffff,,BADID)  entering WAITING
+static(sshd)local(DEAD)peer(8,ffffffff,,BADID)  run!  started, pid 1522
+static(sshd pid=1522)local(DEAD)peer(8,ffffffff,,BADID)  entering WAITING
+static(parser pid=1521)local(WAITING)peer(48,ffffffff,,BADID)  entering READY
+static(parser pid=1521)local(READY)peer(48,ffffffff,,BADID)  sending READY_CONFIRM message
+static(parser pid=1521)local(READY)peer(48,ffffffff,,BADID)  flushing queue
+static(sshd pid=1522)local(WAITING)peer(8,ffffffff,,BADID)  entering READY
+static(sshd pid=1522)local(READY)peer(8,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sshd pid=1522)local(READY)peer(8,ffffffff,,BADID)  flushing queue
+static(sshd pid=1522)local(READY)peer(8,ffffffff,,BADID)  entering RUNNING
+static(parser pid=1521)local(READY)peer(48,ffffffff,,BADID)  entering RUNNING
+static(parser pid=1521)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+NEWID is!!
+static(sshd pid=1522)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+[  724.764124] client connected
+[  724.765731] cmd "misc check_ready"
+[  726.229588] client connected
+[  726.231197] cmd "misc check_ready"
+[  727.689858] client connected
+[  727.691413] cmd "misc check_ready"
+[  729.140765] client connected
+[  729.142317] cmd "misc check_ready"
+[  730.601604] client connected
+[  730.603188] cmd "misc check_ready"
+[  732.052545] client connected
+[  732.054123] cmd "misc check_ready"
+[  733.506655] client connected
+[  733.509264] cmd "misc check_ready"
+[  734.955564] client connected
+[  734.957551] cmd "misc check_ready"
+[  736.414915] client connected
+[  736.416595] cmd "misc check_ready"
+[  737.890428] client connected
+[  737.892060] cmd "misc check_ready"
+[  739.344117] client connected
+[  739.345712] cmd "misc check_ready"
+static(sshd pid=1522)local(RUNNING)peer(8,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(sshd pid=1522)local(RUNNING)peer(8,ffffffff,,BADID)  entering TRYTERM
+static(sshd pid=1522)local(TRYTERM)peer(8,ffffffff,,BADID)  sending TERM message
+static(parser pid=1521)local(RUNNING)peer(48,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(parser pid=1521)local(RUNNING)peer(48,ffffffff,,BADID)  entering TRYTERM
+static(parser pid=1521)local(TRYTERM)peer(48,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(sshd pid=1522)local(TRYTERM)peer(8,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(parser pid=1521)local(TRYTERM)peer(48,ffffffff,,BADID)  entering WAITSIG
+static(parser)local(WAITSIG)peer(48,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(parser)local(WAITSIG)peer(30,ffffffff,,BADID)  entering DEAD
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  entering DEAD
+[  740.804074] client connected
+[  740.805633] cmd "misc check_ready"
+[  742.263062] client connected
+[  742.264635] cmd "misc check_ready"
+request to reply with error to NON-REQUEST message [2, 3334]->[133]
+login:1 wr 10
+static(user pid=1520)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd)local(DEAD)peer(8,ffffffff,,BADID)  run!  started, pid 1536
+static(sshd pid=1536)local(DEAD)peer(8,ffffffff,,BADID)  entering WAITING
+static(sshd pid=1536)local(WAITING)peer(8,ffffffff,,BADID)  entering READY
+static(sshd pid=1536)local(READY)peer(8,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sshd pid=1536)local(READY)peer(8,ffffffff,,BADID)  flushing queue
+static(sshd pid=1536)local(READY)peer(8,ffffffff,,BADID)  entering RUNNING
+static(sshd pid=1536)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=1536)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+[  743.720013] client connected
+[  743.721625] cmd "misc check_ready"
+user:1 wr 165
+user:1 wr 194
+static(user pid=1520)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:0
+building dynamic peer
+dynamic(22)local(READY)peer(1042,ffffffff,,BADID)  sending READY_CONFIRM message
+dynamic(22)local(READY)peer(1042,ffffffff,,BADID)  flushing queue
+static(parser)local(DEAD)peer(48,ffffffff,,BADID)  run!  started, pid 1540
+static(parser pid=1540)local(DEAD)peer(48,ffffffff,,BADID)  entering WAITING
+static(parser pid=1540)local(WAITING)peer(48,ffffffff,,BADID)  entering READY
+static(parser pid=1540)local(READY)peer(48,ffffffff,,BADID)  sending READY_CONFIRM message
+static(parser pid=1540)local(READY)peer(48,ffffffff,,BADID)  flushing queue
+static(parser pid=1540)local(READY)peer(48,ffffffff,,BADID)  entering RUNNING
+static(parser pid=1540)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+NEWID is!!
+[  745.171800] client connected
+[  745.173347] cmd "misc check_ready"
+[  746.637984] client connected
+[  746.639485] cmd "misc check_ready"
+[  748.103732] client connected
+[  748.105292] cmd "misc check_ready"
+[  749.544594] client connected
+[  749.546190] cmd "misc check_ready"
+[  750.994162] client connected
+[  750.995694] cmd "misc check_ready"
+[  752.450337] client connected
+[  752.451872] cmd "misc check_ready"
+[  753.914112] client connected
+[  753.915686] cmd "misc check_ready"
+static(parser pid=1540)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=1536)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+read failed (EOF)
+request to reply with error to NON-REQUEST message [1042]->[133]
+login:1 wr 10
+static(user pid=1520)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:1000
+could not find destination 1042
+queuing error message
+static(parser pid=1540)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+[  755.373782] client connected
+[  755.375290] cmd "misc check_ready"
+[  756.838226] client connected
+[  756.839846] cmd "misc check_ready"
+[  758.296278] client connected
+[  758.298177] cmd "misc check_ready"
+[  759.755339] client connected
+[  759.756964] cmd "misc check_ready"
+[  761.214509] client connected
+[  761.216066] cmd "misc check_ready"
+[  762.671017] client connected
+[  762.672556] cmd "misc check_ready"
+[  764.127776] client connected
+[  764.129319] cmd "misc check_ready"
+[  765.584658] client connected
+[  765.586195] cmd "misc check_ready"
+[  767.048501] client connected
+[  767.050184] cmd "misc check_ready"
+[  768.507275] client connected
+[  768.508816] cmd "misc check_ready"
+[  769.967506] client connected
+[  769.969187] cmd "misc check_ready"
+static(sshd pid=1536)local(RUNNING)peer(8,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(sshd pid=1536)local(RUNNING)peer(8,ffffffff,,BADID)  entering TRYTERM
+static(sshd pid=1536)local(TRYTERM)peer(8,ffffffff,,BADID)  sending TERM message
+static(user pid=1520)local(RUNNING)peer(13,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(user pid=1520)local(RUNNING)peer(13,ffffffff,,BADID)  entering TRYTERM
+static(user pid=1520)local(TRYTERM)peer(13,ffffffff,,BADID)  sending TERM message
+static(parser pid=1540)local(RUNNING)peer(48,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(parser pid=1540)local(RUNNING)peer(48,ffffffff,,BADID)  entering TRYTERM
+static(parser pid=1540)local(TRYTERM)peer(48,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(parser pid=1540)local(TRYTERM)peer(48,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(sshd pid=1536)local(TRYTERM)peer(8,ffffffff,,BADID)  entering WAITSIG
+static(user pid=1520)local(TRYTERM)peer(13,ffffffff,,BADID)  TERMOK, terminating
+read failed (EOF)
+static(user pid=1520)local(TRYTERM)peer(13,ffffffff,,BADID)  entering WAITSIG
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  entering DEAD
+static(user)local(WAITSIG)peer(13,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(user)local(WAITSIG)peer(d,ffffffff,,BADID)  entering DEAD
+static(parser)local(WAITSIG)peer(48,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(parser)local(WAITSIG)peer(30,ffffffff,,BADID)  entering DEAD
+[  771.430133] client connected
+[  771.431709] cmd "misc check_ready"
+[  772.877790] client connected
+[  772.879304] cmd "misc check_ready"
+[  774.336257] client connected
+[  774.338189] cmd "misc check_ready"
+[  775.808546] client connected
+[  775.810095] cmd "misc check_ready"
+[  777.267698] client connected
+[  777.269200] cmd "misc check_ready"
+[  778.725360] client connected
+[  778.726903] cmd "misc check_ready"
+[  780.187826] client connected
+[  780.189435] cmd "misc check_ready"
+[  781.643327] client connected
+[  781.644964] cmd "misc check_ready"
+[  783.083728] client connected
+[  783.085261] cmd "misc check_ready"
+[  784.531346] client connected
+[  784.532904] cmd "misc check_ready"
+[  785.994057] client connected
+[  785.995640] cmd "misc check_ready"
+[  787.456697] client connected
+[  787.458643] cmd "misc check_ready"
+[  788.915971] client connected
+[  788.917998] cmd "misc check_ready"
+[  790.379289] client connected
+[  790.380843] cmd "misc check_ready"
+[  791.858065] client connected
+[  791.859542] cmd "misc check_ready"
+[  793.317826] client connected
+[  793.319335] cmd "misc check_ready"
+[  794.774916] client connected
+[  794.776449] cmd "misc check_ready"
+[  796.244019] client connected
+[  796.247832] cmd "misc check_ready"
+[  797.718062] client connected
+[  797.719681] cmd "misc check_ready"
+[  799.176394] client connected
+[  799.178473] cmd "misc check_ready"
+[  800.629371] client connected
+[  800.630943] cmd "misc check_ready"
+[  802.098886] client connected
+[  802.100506] cmd "misc check_ready"
+[  803.558689] client connected
+[  803.560297] cmd "misc check_ready"
+[  805.022992] client connected
+[  805.024568] cmd "misc check_ready"
+[  806.479439] client connected
+[  806.480977] cmd "misc check_ready"
+[  807.926384] client connected
+[  807.928493] cmd "misc check_ready"
+[  809.394123] client connected
+[  809.395656] cmd "misc check_ready"
+[  810.847951] client connected
+[  810.849483] cmd "misc check_ready"
+[  812.312336] client connected
+[  812.314048] cmd "misc check_ready"
+[  813.763931] client connected
+[  813.765406] cmd "misc check_ready"
+[  815.228183] client connected
+[  815.229848] cmd "misc check_ready"
+[  816.685893] client connected
+[  816.687836] cmd "misc check_ready"
+[  818.153032] client connected
+[  818.154794] cmd "misc check_ready"
+[  819.617876] client connected
+[  819.619443] cmd "misc check_ready"
+[  821.066313] client connected
+[  821.068185] cmd "misc check_ready"
+static(sshd)local(DEAD)peer(8,ffffffff,,BADID)  run!  started, pid 1600
+static(sshd pid=1600)local(DEAD)peer(8,ffffffff,,BADID)  entering WAITING
+static(sshd pid=1600)local(WAITING)peer(8,ffffffff,,BADID)  entering READY
+static(sshd pid=1600)local(READY)peer(8,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sshd pid=1600)local(READY)peer(8,ffffffff,,BADID)  flushing queue
+static(sshd pid=1600)local(READY)peer(8,ffffffff,,BADID)  entering RUNNING
+static(sshd pid=1600)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(user)local(DEAD)peer(13,ffffffff,,BADID)  run!  started, pid 1601
+static(user pid=1601)local(DEAD)peer(13,ffffffff,,BADID)  entering WAITING
+static(sshd pid=1600)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(user pid=1601)local(WAITING)peer(13,ffffffff,,BADID)  entering READY
+static(user pid=1601)local(READY)peer(13,ffffffff,,BADID)  sending READY_CONFIRM message
+static(user pid=1601)local(READY)peer(13,ffffffff,,BADID)  flushing queue
+static(user pid=1601)local(READY)peer(13,ffffffff,,BADID)  entering RUNNING
+user:1 wr 165
+user:1 wr 194
+building dynamic peer
+dynamic(22)local(READY)peer(1043,ffffffff,,BADID)  sending READY_CONFIRM message
+dynamic(22)local(READY)peer(1043,ffffffff,,BADID)  flushing queue
+static(parser)local(DEAD)peer(48,ffffffff,,BADID)  run!  started, pid 1604
+static(parser pid=1604)local(DEAD)peer(48,ffffffff,,BADID)  entering WAITING
+static(parser pid=1604)local(WAITING)peer(48,ffffffff,,BADID)  entering READY
+static(parser pid=1604)local(READY)peer(48,ffffffff,,BADID)  sending READY_CONFIRM message
+static(parser pid=1604)local(READY)peer(48,ffffffff,,BADID)  flushing queue
+[  822.532500] client connected
+[  822.534093] cmd "misc check_ready"
+static(parser pid=1604)local(READY)peer(48,ffffffff,,BADID)  entering RUNNING
+NEWID is!!
+static(parser pid=1604)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+[  823.974034] client connected
+[  823.975568] cmd "misc check_ready"
+[  825.433345] client connected
+[  825.434882] cmd "misc check_ready"
+[  826.898500] client connected
+[  826.900067] cmd "misc check_ready"
+[  828.353901] client connected
+[  828.355478] cmd "misc check_ready"
+[  829.812542] client connected
+[  829.814070] cmd "misc check_ready"
+[  831.266257] client connected
+[  831.268276] cmd "misc check_ready"
+static(parser pid=1604)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:0
+[  832.732458] client connected
+[  832.733999] cmd "misc check_ready"
+[  834.183584] client connected
+[  834.185102] cmd "misc check_ready"
+[  835.647934] client connected
+[  835.649547] cmd "misc check_ready"
+[  837.097006] client connected
+[  837.098815] cmd "misc check_ready"
+[  838.544972] client connected
+[  838.547803] cmd "misc check_ready"
+[  840.019146] client connected
+[  840.020801] cmd "misc check_ready"
+[  841.480389] client connected
+[  841.481824] cmd "misc check_ready"
+static(sshd pid=1600)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+read failed (EOF)
+request to reply with error to NON-REQUEST message [1043]->[133]
+login:1 wr 10
+static(user pid=1601)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:1000
+could not find destination 1043
+queuing error message
+static(parser pid=1604)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+[  842.943988] client connected
+[  842.945475] cmd "misc check_ready"
+[  844.395045] client connected
+[  844.396552] cmd "misc check_ready"
+[  845.869132] client connected
+[  845.870705] cmd "misc check_ready"
+[  847.322524] client connected
+[  847.324097] cmd "misc check_ready"
+[  848.782905] client connected
+[  848.784461] cmd "misc check_ready"
+[  850.239567] client connected
+[  850.241116] cmd "misc check_ready"
+[  851.695864] client connected
+[  851.697959] cmd "misc check_ready"
+[  853.152077] client connected
+[  853.153625] cmd "misc check_ready"
+[  854.603897] client connected
+[  854.605500] cmd "misc check_ready"
+[  856.063033] client connected
+[  856.064542] cmd "misc check_ready"
+[  857.529012] client connected
+[  857.530529] cmd "misc check_ready"
+[  858.984136] client connected
+[  858.985701] cmd "misc check_ready"
+[  860.434779] client connected
+[  860.436332] cmd "misc check_ready"
+static(sshd pid=1600)local(RUNNING)peer(8,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(sshd pid=1600)local(RUNNING)peer(8,ffffffff,,BADID)  entering TRYTERM
+static(sshd pid=1600)local(TRYTERM)peer(8,ffffffff,,BADID)  sending TERM message
+static(user pid=1601)local(RUNNING)peer(13,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(user pid=1601)local(RUNNING)peer(13,ffffffff,,BADID)  entering TRYTERM
+static(user pid=1601)local(TRYTERM)peer(13,ffffffff,,BADID)  sending TERM message
+static(parser pid=1604)local(RUNNING)peer(48,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(parser pid=1604)local(RUNNING)peer(48,ffffffff,,BADID)  entering TRYTERM
+static(parser pid=1604)local(TRYTERM)peer(48,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(parser pid=1604)local(TRYTERM)peer(48,ffffffff,,BADID)  entering WAITSIG
+static(user pid=1601)local(TRYTERM)peer(13,ffffffff,,BADID)  TERMOK, terminating
+read failed (EOF)
+static(user pid=1601)local(TRYTERM)peer(13,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(sshd pid=1600)local(TRYTERM)peer(8,ffffffff,,BADID)  entering WAITSIG
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  entering DEAD
+static(user)local(WAITSIG)peer(13,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(user)local(WAITSIG)peer(d,ffffffff,,BADID)  entering DEAD
+static(parser)local(WAITSIG)peer(48,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(parser)local(WAITSIG)peer(30,ffffffff,,BADID)  entering DEAD
+[  861.884384] client connected
+[  861.885899] cmd "misc check_ready"
+[  863.347937] client connected
+[  863.349431] cmd "misc check_ready"
+[  864.805579] client connected
+[  864.807326] cmd "misc check_ready"
+[  866.273741] client connected
+[  866.275288] cmd "misc check_ready"
+[  867.738589] client connected
+[  867.740104] cmd "misc check_ready"
+[  869.203700] client connected
+[  869.205240] cmd "misc check_ready"
+[  870.654559] client connected
+[  870.656098] cmd "misc check_ready"
+[  872.114061] client connected
+[  872.115629] cmd "misc check_ready"
+[  873.577640] client connected
+[  873.579160] cmd "misc check_ready"
+[  875.035768] client connected
+[  875.037783] cmd "misc check_ready"
+[  876.503183] client connected
+[  876.504737] cmd "misc check_ready"
+[  877.968995] client connected
+[  877.970561] cmd "misc check_ready"
+[  879.433738] client connected
+[  879.435306] cmd "misc check_ready"
+[  880.892303] client connected
+[  880.893883] cmd "misc check_ready"
+[  882.355486] client connected
+[  882.358384] cmd "misc check_ready"
+[  883.812027] client connected
+[  883.813519] cmd "misc check_ready"
+[  885.275628] client connected
+[  885.277425] cmd "misc check_ready"
+[  886.733264] client connected
+[  886.734845] cmd "misc check_ready"
+[  888.193098] client connected
+[  888.194681] cmd "misc check_ready"
+[  889.658021] client connected
+[  889.659695] cmd "misc check_ready"
+[  891.118757] client connected
+[  891.120343] cmd "misc check_ready"
+[  892.576926] client connected
+[  892.578857] cmd "misc check_ready"
+[  894.048185] client connected
+[  894.049661] cmd "misc check_ready"
+static(sshd)local(DEAD)peer(8,ffffffff,,BADID)  run!  started, pid 1655
+static(sshd pid=1655)local(DEAD)peer(8,ffffffff,,BADID)  entering WAITING
+static(sshd pid=1655)local(WAITING)peer(8,ffffffff,,BADID)  entering READY
+static(sshd pid=1655)local(READY)peer(8,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sshd pid=1655)local(READY)peer(8,ffffffff,,BADID)  flushing queue
+static(sshd pid=1655)local(READY)peer(8,ffffffff,,BADID)  entering RUNNING
+static(sshd pid=1655)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(user)local(DEAD)peer(13,ffffffff,,BADID)  run!  started, pid 1656
+static(user pid=1656)local(DEAD)peer(13,ffffffff,,BADID)  entering WAITING
+static(sshd pid=1655)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(user pid=1656)local(WAITING)peer(13,ffffffff,,BADID)  entering READY
+static(user pid=1656)local(READY)peer(13,ffffffff,,BADID)  sending READY_CONFIRM message
+static(user pid=1656)local(READY)peer(13,ffffffff,,BADID)  flushing queue
+static(user pid=1656)local(READY)peer(13,ffffffff,,BADID)  entering RUNNING
+user:1 wr 165
+[  895.503762] client connected
+[  895.505345] cmd "misc check_ready"
+user:1 wr 194
+building dynamic peer
+dynamic(22)local(READY)peer(1044,ffffffff,,BADID)  sending READY_CONFIRM message
+dynamic(22)local(READY)peer(1044,ffffffff,,BADID)  flushing queue
+static(parser)local(DEAD)peer(48,ffffffff,,BADID)  run!  started, pid 1660
+static(parser pid=1660)local(DEAD)peer(48,ffffffff,,BADID)  entering WAITING
+static(parser pid=1660)local(WAITING)peer(48,ffffffff,,BADID)  entering READY
+static(parser pid=1660)local(READY)peer(48,ffffffff,,BADID)  sending READY_CONFIRM message
+static(parser pid=1660)local(READY)peer(48,ffffffff,,BADID)  flushing queue
+static(parser pid=1660)local(READY)peer(48,ffffffff,,BADID)  entering RUNNING
+static(parser pid=1660)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+NEWID is!!
+[  896.962060] client connected
+[  896.963788] cmd "misc check_ready"
+[  898.427310] client connected
+[  898.428764] cmd "misc check_ready"
+[  899.893959] client connected
+[  899.895477] cmd "misc check_ready"
+[  901.345082] client connected
+[  901.346558] cmd "misc check_ready"
+[  902.805300] client connected
+[  902.806797] cmd "misc check_ready"
+[  904.278432] client connected
+[  904.279840] cmd "misc check_ready"
+[  905.735619] client connected
+[  905.737498] cmd "misc check_ready"
+static(parser pid=1660)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:0
+net/devices:3 wr 410
+[  906.498768] trex: WRITE gpon/mac len=13 <replug 10100
+[  906.498768] >
+static(led)local(DEAD)peer(118,ffffffff,,BADID)  run!  started, pid 1668
+static(led pid=1668)local(DEAD)peer(118,ffffffff,,BADID)  entering WAITING
+static(bridge2)local(DEAD)peer(16,ffffffff,,BADID)  run!  started, pid 1669
+static(bridge2 pid=1669)local(DEAD)peer(16,ffffffff,,BADID)  entering WAITING
+static(led pid=1668)local(WAITING)peer(118,ffffffff,,BADID)  entering READY
+static(led pid=1668)local(READY)peer(118,ffffffff,,BADID)  sending READY_CONFIRM message
+static(led pid=1668)local(READY)peer(118,ffffffff,,BADID)  flushing queue
+static(bridge2 pid=1669)local(WAITING)peer(16,ffffffff,,BADID)  entering READY
+static(bridge2 pid=1669)local(READY)peer(16,ffffffff,,BADID)  sending READY_CONFIRM message
+static(bridge2 pid=1669)local(READY)peer(16,ffffffff,,BADID)  flushing queue
+static(bridge2 pid=1669)local(READY)peer(16,ffffffff,,BADID)  entering RUNNING
+static(bridge2 pid=1669)local(RUNNING)peer(16,ffffffff,,BADID)  SETUP timeout to:1000
+static(led pid=1668)local(READY)peer(118,ffffffff,,BADID)  entering RUNNING
+static(led pid=1668)local(RUNNING)peer(118,ffffffff,,BADID)  SETUP timeout to:1000
+could not find destination 58
+request to reply with error to NON-REQUEST message [118]->[58, 1]
+static(sshd pid=1655)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+read failed (EOF)
+request to reply with error to NON-REQUEST message [1044]->[133]
+login:1 wr 10
+static(user pid=1656)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:1000
+could not find destination 1044
+queuing error message
+static(parser pid=1660)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+[  916.496812] client connected
+[  916.498586] cmd "misc check_ready"
+[  919.947930] client connected
+[  919.949562] cmd "misc check_ready"
+static(sshd pid=1655)local(RUNNING)peer(8,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(sshd pid=1655)local(RUNNING)peer(8,ffffffff,,BADID)  entering TRYTERM
+static(sshd pid=1655)local(TRYTERM)peer(8,ffffffff,,BADID)  sending TERM message
+static(user pid=1656)local(RUNNING)peer(13,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(user pid=1656)local(RUNNING)peer(13,ffffffff,,BADID)  entering TRYTERM
+static(user pid=1656)local(TRYTERM)peer(13,ffffffff,,BADID)  sending TERM message
+static(bridge2 pid=1669)local(RUNNING)peer(16,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(bridge2 pid=1669)local(RUNNING)peer(16,ffffffff,,BADID)  entering TRYTERM
+static(bridge2 pid=1669)local(TRYTERM)peer(16,ffffffff,,BADID)  sending TERM message
+static(led pid=1668)local(RUNNING)peer(118,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(led pid=1668)local(RUNNING)peer(118,ffffffff,,BADID)  entering TRYTERM
+static(led pid=1668)local(TRYTERM)peer(118,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(led pid=1668)local(TRYTERM)peer(118,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(bridge2 pid=1669)local(TRYTERM)peer(16,ffffffff,,BADID)  entering WAITSIG
+static(led)local(WAITSIG)peer(118,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(led)local(WAITSIG)peer(76,ffffffff,,BADID)  entering DEAD
+static(bridge2)local(WAITSIG)peer(16,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(bridge2)local(WAITSIG)peer(10,ffffffff,,BADID)  entering DEAD
+static(user pid=1656)local(TRYTERM)peer(13,ffffffff,,BADID)  TERMOK, terminating
+read failed (EOF)
+static(user pid=1656)local(TRYTERM)peer(13,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(sshd pid=1655)local(TRYTERM)peer(8,ffffffff,,BADID)  entering WAITSIG
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  entering DEAD
+static(user)local(WAITSIG)peer(13,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(user)local(WAITSIG)peer(d,ffffffff,,BADID)  entering DEAD
+[  923.410535] client connected
+[  923.412067] cmd "misc check_ready"
+[  926.870348] client connected
+[  926.871891] cmd "misc check_ready"
+[  930.325049] client connected
+[  930.326621] cmd "misc check_ready"
+static(parser pid=1660)local(RUNNING)peer(48,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(parser pid=1660)local(RUNNING)peer(48,ffffffff,,BADID)  entering TRYTERM
+static(parser pid=1660)local(TRYTERM)peer(48,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(parser pid=1660)local(TRYTERM)peer(48,ffffffff,,BADID)  entering WAITSIG
+static(parser)local(WAITSIG)peer(48,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(parser)local(WAITSIG)peer(30,ffffffff,,BADID)  entering DEAD
+[  933.782086] client connected
+[  933.783643] cmd "misc check_ready"
+[  937.241375] client connected
+[  937.242942] cmd "misc check_ready"
+[  940.701160] client connected
+[  940.702786] cmd "misc check_ready"
+[  944.156709] client connected
+[  944.158745] cmd "misc check_ready"
+[  947.622800] client connected
+[  947.624392] cmd "misc check_ready"
+[  951.070689] client connected
+[  951.072263] cmd "misc check_ready"
+[  954.540414] client connected
+[  954.542178] cmd "misc check_ready"
+[  957.985134] client connected
+[  957.986700] cmd "misc check_ready"
+[  961.445831] client connected
+[  961.447982] cmd "misc check_ready"
+[  964.914024] client connected
+[  964.915609] cmd "misc check_ready"
+[  968.374598] client connected
+[  968.376200] cmd "misc check_ready"
+[  971.820575] client connected
+[  971.822141] cmd "misc check_ready"
+[  975.275546] client connected
+[  975.277278] cmd "misc check_ready"
+[  978.740717] client connected
+[  978.742258] cmd "misc check_ready"
+[  982.201029] client connected
+[  982.202582] cmd "misc check_ready"
+[  985.662106] client connected
+[  985.663740] cmd "misc check_ready"
+[  989.110603] client connected
+[  989.112130] cmd "misc check_ready"
+[  992.571123] client connected
+[  992.572680] cmd "misc check_ready"
+[  996.020711] client connected
+[  996.022271] cmd "misc check_ready"
+[  999.470183] client connected
+[  999.471742] cmd "misc check_ready"
+[ 1002.931283] client connected
+[ 1002.933048] cmd "misc check_ready"
+[ 1006.383629] client connected
+[ 1006.385140] cmd "misc check_ready"
+[ 1009.840888] client connected
+[ 1009.842429] cmd "misc check_ready"
+[ 1013.291622] client connected
+[ 1013.293170] cmd "misc check_ready"
+[ 1016.741416] client connected
+[ 1016.742953] cmd "misc check_ready"
+[ 1020.202450] client connected
+[ 1020.204120] cmd "misc check_ready"
+[ 1023.647942] client connected
+[ 1023.649440] cmd "misc check_ready"
+[ 1027.114080] client connected
+[ 1027.115618] cmd "misc check_ready"
+[ 1030.570949] client connected
+[ 1030.572525] cmd "misc check_ready"
+[ 1034.025616] client connected
+[ 1034.027573] cmd "misc check_ready"
+[ 1037.486810] client connected
+[ 1037.488871] cmd "misc check_ready"
+[ 1040.952459] client connected
+[ 1040.954000] cmd "misc check_ready"
+[ 1044.409432] client connected
+[ 1044.411011] cmd "misc check_ready"
+[ 1047.874293] client connected
+[ 1047.875856] cmd "misc check_ready"
+[ 1051.322923] client connected
+[ 1051.324443] cmd "misc check_ready"
+[ 1054.780130] client connected
+[ 1054.781659] cmd "misc check_ready"
+[ 1058.242985] client connected
+[ 1058.244535] cmd "misc check_ready"
+[ 1061.703456] client connected
+[ 1061.705012] cmd "misc check_ready"
+[ 1065.160772] client connected
+[ 1065.162284] cmd "misc check_ready"
+[ 1068.624026] client connected
+[ 1068.625566] cmd "misc check_ready"
+[ 1072.088617] client connected
+[ 1072.090174] cmd "misc check_ready"
+[ 1075.534596] client connected
+[ 1075.536172] cmd "misc check_ready"
+[ 1078.984638] client connected
+[ 1078.986259] cmd "misc check_ready"
+[ 1082.430458] client connected
+[ 1082.432097] cmd "misc check_ready"
+[ 1085.880958] client connected
+[ 1085.882580] cmd "misc check_ready"
+[ 1089.336324] client connected
+[ 1089.338004] cmd "misc check_ready"
+[ 1092.799522] client connected
+[ 1092.801062] cmd "misc check_ready"
+static(user)local(DEAD)peer(13,ffffffff,,BADID)  run!  started, pid 1723
+static(user pid=1723)local(DEAD)peer(13,ffffffff,,BADID)  entering WAITING
+static(user pid=1723)local(WAITING)peer(13,ffffffff,,BADID)  entering READY
+static(user pid=1723)local(READY)peer(13,ffffffff,,BADID)  sending READY_CONFIRM message
+static(user pid=1723)local(READY)peer(13,ffffffff,,BADID)  flushing queue
+static(user pid=1723)local(READY)peer(13,ffffffff,,BADID)  entering RUNNING
+static(parser)local(DEAD)peer(48,ffffffff,,BADID)  run!  started, pid 1724
+static(parser pid=1724)local(DEAD)peer(48,ffffffff,,BADID)  entering WAITING
+static(sshd)local(DEAD)peer(8,ffffffff,,BADID)  run!  started, pid 1725
+static(sshd pid=1725)local(DEAD)peer(8,ffffffff,,BADID)  entering WAITING
+static(parser pid=1724)local(WAITING)peer(48,ffffffff,,BADID)  entering READY
+static(parser pid=1724)local(READY)peer(48,ffffffff,,BADID)  sending READY_CONFIRM message
+static(parser pid=1724)local(READY)peer(48,ffffffff,,BADID)  flushing queue
+static(parser pid=1724)local(READY)peer(48,ffffffff,,BADID)  entering RUNNING
+static(parser pid=1724)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+NEWID is!!
+static(sshd pid=1725)local(WAITING)peer(8,ffffffff,,BADID)  entering READY
+static(sshd pid=1725)local(READY)peer(8,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sshd pid=1725)local(READY)peer(8,ffffffff,,BADID)  flushing queue
+static(sshd pid=1725)local(READY)peer(8,ffffffff,,BADID)  entering RUNNING
+static(sshd pid=1725)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+[ 1096.257933] client connected
+[ 1096.259542] cmd "misc check_ready"
+[ 1099.715692] client connected
+[ 1099.717598] cmd "misc check_ready"
+[ 1103.183517] client connected
+[ 1103.185080] cmd "misc check_ready"
+[ 1106.626126] client connected
+[ 1106.627968] cmd "misc check_ready"
+request to reply with error to NON-REQUEST message [2, 3590]->[133]
+login:1 wr 10
+static(user pid=1723)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:1000
+[ 1110.092530] client connected
+[ 1110.094101] cmd "misc check_ready"
+[ 1113.546890] client connected
+[ 1113.548636] cmd "misc check_ready"
+[ 1117.011359] client connected
+[ 1117.012910] cmd "misc check_ready"
+[ 1120.456206] client connected
+[ 1120.458204] cmd "misc check_ready"
+static(sshd pid=1725)local(RUNNING)peer(8,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(sshd pid=1725)local(RUNNING)peer(8,ffffffff,,BADID)  entering TRYTERM
+static(sshd pid=1725)local(TRYTERM)peer(8,ffffffff,,BADID)  sending TERM message
+static(user pid=1723)local(RUNNING)peer(13,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(user pid=1723)local(RUNNING)peer(13,ffffffff,,BADID)  entering TRYTERM
+static(user pid=1723)local(TRYTERM)peer(13,ffffffff,,BADID)  sending TERM message
+static(parser pid=1724)local(RUNNING)peer(48,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(parser pid=1724)local(RUNNING)peer(48,ffffffff,,BADID)  entering TRYTERM
+static(parser pid=1724)local(TRYTERM)peer(48,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(sshd pid=1725)local(TRYTERM)peer(8,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(parser pid=1724)local(TRYTERM)peer(48,ffffffff,,BADID)  entering WAITSIG
+static(user pid=1723)local(TRYTERM)peer(13,ffffffff,,BADID)  TERMOK, terminating
+read failed (EOF)
+static(user pid=1723)local(TRYTERM)peer(13,ffffffff,,BADID)  entering WAITSIG
+static(user)local(WAITSIG)peer(13,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(user)local(WAITSIG)peer(d,ffffffff,,BADID)  entering DEAD
+static(parser)local(WAITSIG)peer(48,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(parser)local(WAITSIG)peer(30,ffffffff,,BADID)  entering DEAD
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  entering DEAD
+[ 1123.910781] client connected
+[ 1123.912384] cmd "misc check_ready"
+[ 1127.362248] client connected
+[ 1127.363728] cmd "misc check_ready"
+[ 1130.816098] client connected
+[ 1130.817827] cmd "misc check_ready"
+static(user)local(DEAD)peer(13,ffffffff,,BADID)  run!  started, pid 1757
+static(user pid=1757)local(DEAD)peer(13,ffffffff,,BADID)  entering WAITING
+static(user pid=1757)local(WAITING)peer(13,ffffffff,,BADID)  entering READY
+static(user pid=1757)local(READY)peer(13,ffffffff,,BADID)  sending READY_CONFIRM message
+static(user pid=1757)local(READY)peer(13,ffffffff,,BADID)  flushing queue
+static(user pid=1757)local(READY)peer(13,ffffffff,,BADID)  entering RUNNING
+static(parser)local(DEAD)peer(48,ffffffff,,BADID)  run!  started, pid 1758
+static(parser pid=1758)local(DEAD)peer(48,ffffffff,,BADID)  entering WAITING
+static(sshd)local(DEAD)peer(8,ffffffff,,BADID)  run!  started, pid 1759
+static(sshd pid=1759)local(DEAD)peer(8,ffffffff,,BADID)  entering WAITING
+static(parser pid=1758)local(WAITING)peer(48,ffffffff,,BADID)  entering READY
+static(parser pid=1758)local(READY)peer(48,ffffffff,,BADID)  sending READY_CONFIRM message
+static(parser pid=1758)local(READY)peer(48,ffffffff,,BADID)  flushing queue
+static(parser pid=1758)local(READY)peer(48,ffffffff,,BADID)  entering RUNNING
+static(parser pid=1758)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+NEWID is!!
+static(sshd pid=1759)local(WAITING)peer(8,ffffffff,,BADID)  entering READY
+static(sshd pid=1759)local(READY)peer(8,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sshd pid=1759)local(READY)peer(8,ffffffff,,BADID)  flushing queue
+static(sshd pid=1759)local(READY)peer(8,ffffffff,,BADID)  entering RUNNING
+static(sshd pid=1759)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+[ 1134.273819] client connected
+[ 1134.275597] cmd "misc check_ready"
+[ 1137.715196] client connected
+[ 1137.716736] cmd "misc check_ready"
+[ 1141.178688] client connected
+[ 1141.180236] cmd "misc check_ready"
+[ 1144.636426] client connected
+[ 1144.638360] cmd "misc check_ready"
+request to reply with error to NON-REQUEST message [2, 3846]->[133]
+login:1 wr 10
+static(user pid=1757)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:1000
+[ 1148.108205] client connected
+[ 1148.109733] cmd "misc check_ready"
+[ 1151.573543] client connected
+[ 1151.575107] cmd "misc check_ready"
+[ 1155.032022] client connected
+[ 1155.033559] cmd "misc check_ready"
+[ 1158.490946] client connected
+[ 1158.492620] cmd "misc check_ready"
+static(sshd pid=1759)local(RUNNING)peer(8,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(sshd pid=1759)local(RUNNING)peer(8,ffffffff,,BADID)  entering TRYTERM
+static(sshd pid=1759)local(TRYTERM)peer(8,ffffffff,,BADID)  sending TERM message
+static(user pid=1757)local(RUNNING)peer(13,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(user pid=1757)local(RUNNING)peer(13,ffffffff,,BADID)  entering TRYTERM
+static(user pid=1757)local(TRYTERM)peer(13,ffffffff,,BADID)  sending TERM message
+static(parser pid=1758)local(RUNNING)peer(48,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(parser pid=1758)local(RUNNING)peer(48,ffffffff,,BADID)  entering TRYTERM
+static(parser pid=1758)local(TRYTERM)peer(48,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(sshd pid=1759)local(TRYTERM)peer(8,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(parser pid=1758)local(TRYTERM)peer(48,ffffffff,,BADID)  entering WAITSIG
+static(user pid=1757)local(TRYTERM)peer(13,ffffffff,,BADID)  TERMOK, terminating
+static(parser)local(WAITSIG)peer(48,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(parser)local(WAITSIG)peer(30,ffffffff,,BADID)  entering DEAD
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  entering DEAD
+static(user)local(TRYTERM)peer(13,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(user)local(TRYTERM)peer(d,ffffffff,,BADID)  entering FINISHING
+read failed (EOF)
+static(user)local(FINISHING)peer(13,ffffffff,,BADID)  entering DEAD
+[ 1161.934648] client connected
+[ 1161.936283] cmd "misc check_ready"
+[ 1165.381127] client connected
+[ 1165.382707] cmd "misc check_ready"
+[ 1168.841121] client connected
+[ 1168.842683] cmd "misc check_ready"
+[ 1172.303158] client connected
+[ 1172.304733] cmd "misc check_ready"
+[ 1175.763036] client connected
+[ 1175.764586] cmd "misc check_ready"
+[ 1179.222455] client connected
+[ 1179.223926] cmd "misc check_ready"
+[ 1182.682730] client connected
+[ 1182.684247] cmd "misc check_ready"
+[ 1186.142916] client connected
+[ 1186.144525] cmd "misc check_ready"
+[ 1189.591284] client connected
+[ 1189.592862] cmd "misc check_ready"
+[ 1193.051087] client connected
+[ 1193.052664] cmd "misc check_ready"
+[ 1196.513834] client connected
+[ 1196.515820] cmd "misc check_ready"
+[ 1199.971761] client connected
+[ 1199.973549] cmd "misc check_ready"
+[ 1203.428717] client connected
+[ 1203.430240] cmd "misc check_ready"
+[ 1206.894031] client connected
+[ 1206.895535] cmd "misc check_ready"
+[ 1210.351829] client connected
+[ 1210.353375] cmd "misc check_ready"
+[ 1213.812675] client connected
+[ 1213.814293] cmd "misc check_ready"
+[ 1217.262626] client connected
+[ 1217.264200] cmd "misc check_ready"
+[ 1220.710534] client connected
+[ 1220.712061] cmd "misc check_ready"
+[ 1224.162922] client connected
+[ 1224.164531] cmd "misc check_ready"
+[ 1227.612244] client connected
+[ 1227.613854] cmd "misc check_ready"
+[ 1231.069435] client connected
+[ 1231.071050] cmd "misc check_ready"
+[ 1234.522817] client connected
+[ 1234.524387] cmd "misc check_ready"
+[ 1237.970610] client connected
+[ 1237.972154] cmd "misc check_ready"
+[ 1241.430774] client connected
+[ 1241.432445] cmd "misc check_ready"
+[ 1244.881457] client connected
+[ 1244.883063] cmd "misc check_ready"
+[ 1248.334042] client connected
+[ 1248.335611] cmd "misc check_ready"
+[ 1251.791429] client connected
+[ 1251.792979] cmd "misc check_ready"
+[ 1255.252891] client connected
+[ 1255.254519] cmd "misc check_ready"
+[ 1258.713182] client connected
+[ 1258.714874] cmd "misc check_ready"
+[ 1262.158642] client connected
+[ 1262.160368] cmd "misc check_ready"
+[ 1265.623423] client connected
+[ 1265.624979] cmd "misc check_ready"
+[ 1269.064812] client connected
+[ 1269.066342] cmd "misc check_ready"
+[ 1272.520898] client connected
+[ 1272.522442] cmd "misc check_ready"
+[ 1275.974387] client connected
+[ 1275.976006] cmd "misc check_ready"
+[ 1279.423867] client connected
+[ 1279.425556] cmd "misc check_ready"
+[ 1282.869071] client connected
+[ 1282.870632] cmd "misc check_ready"
+[ 1286.322906] client connected
+[ 1286.324458] cmd "misc check_ready"
+[ 1289.773374] client connected
+[ 1289.774948] cmd "misc check_ready"
+[ 1293.228933] client connected
+[ 1293.230560] cmd "misc check_ready"
+[ 1296.694144] client connected
+[ 1296.695673] cmd "misc check_ready"
+[ 1300.150041] client connected
+[ 1300.151648] cmd "misc check_ready"
+[ 1303.613817] client connected
+[ 1303.615461] cmd "misc check_ready"
+[ 1307.056336] client connected
+[ 1307.058192] cmd "misc check_ready"
+[ 1310.513962] client connected
+[ 1310.515528] cmd "misc check_ready"
+[ 1313.960063] client connected
+[ 1313.961599] cmd "misc check_ready"
+[ 1317.422728] client connected
+[ 1317.424344] cmd "misc check_ready"
+[ 1320.867315] client connected
+[ 1320.868914] cmd "misc check_ready"
+[ 1324.320299] client connected
+[ 1324.321895] cmd "misc check_ready"
+[ 1327.772059] client connected
+[ 1327.773629] cmd "misc check_ready"
+[ 1331.232495] client connected
+[ 1331.234075] cmd "misc check_ready"
+[ 1334.690599] client connected
+[ 1334.692135] cmd "misc check_ready"
+[ 1338.134470] client connected
+[ 1338.136043] cmd "misc check_ready"
+[ 1341.580302] client connected
+[ 1341.581849] cmd "misc check_ready"
+[ 1345.028699] client connected
+[ 1345.030285] cmd "misc check_ready"
+[ 1348.493330] client connected
+[ 1348.494874] cmd "misc check_ready"
+[ 1351.950704] client connected
+[ 1351.952272] cmd "misc check_ready"
+[ 1355.399561] client connected
+[ 1355.401340] cmd "misc check_ready"

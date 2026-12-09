@@ -1,0 +1,3 @@
+airoha-pon-frontend-core.ko
+airoha-en7572.ko
+airoha-xpon.ko

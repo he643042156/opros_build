@@ -1,0 +1,38 @@
+{
+ "utc": "2026-12-07T13:21:57Z",
+ "checks": {
+  "mgmt_ping_final": {
+   "ok": true,
+   "detail": "3 packets transmitted, 3 received, 0% packet loss, time 2066ms rtt min/avg/max/mdev = 0.339/0.367/0.384/0.020 ms"
+  },
+  "ssh_banner_final": {
+   "ok": true,
+   "detail": "SSH-2.0-ROSSSH"
+  },
+  "write_sect_0_0_final": {
+   "ok": true,
+   "detail": "since=0 total=0"
+  },
+  "modules_present_final": {
+   "ok": true,
+   "detail": "count=23 order=['imq', 'cls_fw', 'cls_linear', 'sch_htb', 'ip6_gre', 'ip6_tunnel', 'sit', 'ipip']"
+  },
+  "dmesg_no_crash_final": {
+   "ok": true,
+   "detail": ""
+  },
+  "serial_capture_archived": {
+   "ok": true,
+   "detail": "size=85367 sha256=d91912976209aa0439317b176ad5a5f64f67efd480caded27acf9743f2889b4a"
+  }
+ },
+ "serial": {
+  "size": 85367,
+  "sha256": "d91912976209aa0439317b176ad5a5f64f67efd480caded27acf9743f2889b4a",
+  "marker_sha256": "2fc5d37d98ec37666793ba2c276e7ab2701cb2d0a3d7b979272a940cf078df09"
+ },
+ "driver_events_sha256": "6721890c3a9f7f3180bf8b90e20c09cb5374aa02c78e07832d246e55f8f503b1",
+ "utc_end": "2026-12-07T13:22:10Z",
+ "pass": true,
+ "end_state": "RUNNING (not powered off)"
+}

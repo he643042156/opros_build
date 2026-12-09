@@ -1,0 +1,349 @@
+Warning: Permanently added '[127.0.0.1]:34984' (RSA) to the list of known hosts.
+Z  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  MMM      MMM       KKK                          TTTTTTTTTTT      KKK
+  MMMM    MMMM       KKK                          TTTTTTTTTTT      KKK
+  MMM MMMM MMM  III  KKK  KKK  RRRRRR     OOOOOO      TTT     III  KKK  KKK
+  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK
+  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK
+  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK
+
+  MikroTik RouterOS 7.26beta7 (c) 1999-2026       https://www.mikrotik.com/
+
+
+Press F1 for help
+
+
+(38 messages not shown)
+2026-10-08 11:16:45 system,error,critical router was rebooted without proper shut
+down
+2026-10-08 11:16:46 system,error,critical router was rebooted without proper shut
+down
+2026-10-08 11:16:44 system,error,critical router was rebooted without proper shut
+down
+2026-10-08 11:16:44 system,error,critical router was rebooted without proper shut
+down
+2026-10-08 11:16:46 system,error,critical router was rebooted without proper shut
+down
+2026-10-08 11:16:44 system,error,critical router was rebooted without proper shut
+down
+2026-11-18 12:13:36 system,error,critical router was rebooted without proper shut
+down
+2026-11-18 12:13:36 system,error,critical open /dev/panics failed
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > [admin@ax3-lab] > 
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > [admin@ax3-lab] > 
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > [admin@ax3-lab] > 
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B0__"[admin@ax3-lab] > :put "__B0__"
+__B0__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch definitelynotamenu print[admin@ax3-lab] > /interface ethernet switch definitelynotamenu print
+bad command name definitelynotamenu (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E0__"[admin@ax3-lab] > :put "__E0__"
+__E0__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B1__"[admin@ax3-lab] > :put "__B1__"
+__B1__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch acl print[admin@ax3-lab] > /interface ethernet switch acl print
+bad command name acl (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E1__"[admin@ax3-lab] > :put "__E1__"
+__E1__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B2__"[admin@ax3-lab] > :put "__B2__"
+__B2__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch acl/policer print[admin@ax3-lab] > /interface ethernet switch acl/policer print
+syntax error (line 1 column 31)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E2__"[admin@ax3-lab] > :put "__E2__"
+__E2__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B3__"[admin@ax3-lab] > :put "__B3__"
+__B3__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch dscp-qos-map print[admin@ax3-lab] > /interface ethernet switch dscp-qos-map print
+bad command name dscp-qos-map (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E3__"[admin@ax3-lab] > :put "__E3__"
+__E3__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B4__"[admin@ax3-lab] > :put "__B4__"
+__B4__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch dscp-to-dscp print[admin@ax3-lab] > /interface ethernet switch dscp-to-dscp print
+bad command name dscp-to-dscp (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E4__"[admin@ax3-lab] > :put "__E4__"
+__E4__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B5__"[admin@ax3-lab] > :put "__B5__"
+__B5__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch egress-vlan-tag print[admin@ax3-lab] > /interface ethernet switch egress-vlan-tag print
+bad command name egress-vlan-tag (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E5__"[admin@ax3-lab] > :put "__E5__"
+__E5__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B6__"[admin@ax3-lab] > :put "__B6__"
+__B6__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch egress-vlan-translation print[admin@ax3-lab] > /interface ethernet switch egress-vlan-translation print
+bad command name egress-vlan-translation (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E6__"[admin@ax3-lab] > :put "__E6__"
+__E6__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B7__"[admin@ax3-lab] > :put "__B7__"
+__B7__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch ingress-port-policer print[admin@ax3-lab] > /interface ethernet switch ingress-port-policer print
+bad command name ingress-port-policer (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E7__"[admin@ax3-lab] > :put "__E7__"
+__E7__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B8__"[admin@ax3-lab] > :put "__B8__"
+__B8__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch ingress-vlan-translation print[admin@ax3-lab] > /interface ethernet switch ingress-vlan-translation print
+bad command name ingress-vlan-translation (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E8__"[admin@ax3-lab] > :put "__E8__"
+__E8__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B9__"[admin@ax3-lab] > :put "__B9__"
+__B9__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch l3hw-settings print[admin@ax3-lab] > /interface ethernet switch l3hw-settings print
+bad command name l3hw-settings (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E9__"[admin@ax3-lab] > :put "__E9__"
+__E9__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B10__"[admin@ax3-lab] > :put "__B10__"
+__B10__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch l3hw-settings/advanced print[admin@ax3-lab] > /interface ethernet switch l3hw-settings/advanced print
+syntax error (line 1 column 41)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E10__"[admin@ax3-lab] > :put "__E10__"
+__E10__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B11__"[admin@ax3-lab] > :put "__B11__"
+__B11__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch l3hw-settings/advanced/monitor pri[admin@ax3-lab] > /interface ethernet switch l3hw-settings/advanced/monitor pr><itch l3hw-settings/advanced/monitor prin                                      <itch l3hw-settings/advanced/monitor print<itch l3hw-settings/advanced/monitor print
+syntax error (line 1 column 41)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E11__"[admin@ax3-lab] > :put "__E11__"
+__E11__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B12__"[admin@ax3-lab] > :put "__B12__"
+__B12__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch l3hw-settings/monitor print[admin@ax3-lab] > /interface ethernet switch l3hw-settings/monitor print
+syntax error (line 1 column 41)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E12__"[admin@ax3-lab] > :put "__E12__"
+__E12__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B13__"[admin@ax3-lab] > :put "__B13__"
+__B13__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch mac-based-vlan print[admin@ax3-lab] > /interface ethernet switch mac-based-vlan print
+bad command name mac-based-vlan (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E13__"[admin@ax3-lab] > :put "__E13__"
+__E13__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B14__"[admin@ax3-lab] > :put "__B14__"
+__B14__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch multicast-fdb print[admin@ax3-lab] > /interface ethernet switch multicast-fdb print
+bad command name multicast-fdb (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E14__"[admin@ax3-lab] > :put "__E14__"
+__E14__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B15__"[admin@ax3-lab] > :put "__B15__"
+__B15__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch one2one-vlan-switching print[admin@ax3-lab] > /interface ethernet switch one2one-vlan-switching print
+bad command name one2one-vlan-switching (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E15__"[admin@ax3-lab] > :put "__E15__"
+__E15__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B16__"[admin@ax3-lab] > :put "__B16__"
+__B16__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch policer-qos-map print[admin@ax3-lab] > /interface ethernet switch policer-qos-map print
+bad command name policer-qos-map (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E16__"[admin@ax3-lab] > :put "__E16__"
+__E16__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B17__"[admin@ax3-lab] > :put "__B17__"
+__B17__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch port-leakage print[admin@ax3-lab] > /interface ethernet switch port-leakage print
+bad command name port-leakage (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E17__"[admin@ax3-lab] > :put "__E17__"
+__E17__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B18__"[admin@ax3-lab] > :put "__B18__"
+__B18__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch protocol-based-vlan print[admin@ax3-lab] > /interface ethernet switch protocol-based-vlan print
+bad command name protocol-based-vlan (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E18__"[admin@ax3-lab] > :put "__E18__"
+__E18__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B19__"[admin@ax3-lab] > :put "__B19__"
+__B19__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch qos print[admin@ax3-lab] > /interface ethernet switch qos print
+bad command name qos (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E19__"[admin@ax3-lab] > :put "__E19__"
+__E19__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B20__"[admin@ax3-lab] > :put "__B20__"
+__B20__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch qos-group print[admin@ax3-lab] > /interface ethernet switch qos-group print
+bad command name qos-group (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E20__"[admin@ax3-lab] > :put "__E20__"
+__E20__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B21__"[admin@ax3-lab] > :put "__B21__"
+__B21__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch qos/map print[admin@ax3-lab] > /interface ethernet switch qos/map print
+syntax error (line 1 column 31)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E21__"[admin@ax3-lab] > :put "__E21__"
+__E21__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B22__"[admin@ax3-lab] > :put "__B22__"
+__B22__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch qos/map/ip print[admin@ax3-lab] > /interface ethernet switch qos/map/ip print
+syntax error (line 1 column 31)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E22__"[admin@ax3-lab] > :put "__E22__"
+__E22__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B23__"[admin@ax3-lab] > :put "__B23__"
+__B23__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch qos/map/vlan print[admin@ax3-lab] > /interface ethernet switch qos/map/vlan print
+syntax error (line 1 column 31)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E23__"[admin@ax3-lab] > :put "__E23__"
+__E23__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B24__"[admin@ax3-lab] > :put "__B24__"
+__B24__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch qos/monitor print[admin@ax3-lab] > /interface ethernet switch qos/monitor print
+syntax error (line 1 column 31)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E24__"[admin@ax3-lab] > :put "__E24__"
+__E24__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B25__"[admin@ax3-lab] > :put "__B25__"
+__B25__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch qos/port print[admin@ax3-lab] > /interface ethernet switch qos/port print
+syntax error (line 1 column 31)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E25__"[admin@ax3-lab] > :put "__E25__"
+__E25__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B26__"[admin@ax3-lab] > :put "__B26__"
+__B26__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch qos/port/reset-counters print[admin@ax3-lab] > /interface ethernet switch qos/port/reset-counters print
+syntax error (line 1 column 31)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E26__"[admin@ax3-lab] > :put "__E26__"
+__E26__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B27__"[admin@ax3-lab] > :put "__B27__"
+__B27__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch qos/priority-flow-control print[admin@ax3-lab] > /interface ethernet switch qos/priority-flow-control print
+syntax error (line 1 column 31)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E27__"[admin@ax3-lab] > :put "__E27__"
+__E27__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B28__"[admin@ax3-lab] > :put "__B28__"
+__B28__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch qos/profile print[admin@ax3-lab] > /interface ethernet switch qos/profile print
+syntax error (line 1 column 31)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E28__"[admin@ax3-lab] > :put "__E28__"
+__E28__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B29__"[admin@ax3-lab] > :put "__B29__"
+__B29__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch qos/reset-counters print[admin@ax3-lab] > /interface ethernet switch qos/reset-counters print
+syntax error (line 1 column 31)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E29__"[admin@ax3-lab] > :put "__E29__"
+__E29__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B30__"[admin@ax3-lab] > :put "__B30__"
+__B30__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch qos/settings print[admin@ax3-lab] > /interface ethernet switch qos/settings print
+syntax error (line 1 column 31)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E30__"[admin@ax3-lab] > :put "__E30__"
+__E30__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B31__"[admin@ax3-lab] > :put "__B31__"
+__B31__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch qos/tx-manager print[admin@ax3-lab] > /interface ethernet switch qos/tx-manager print
+syntax error (line 1 column 31)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E31__"[admin@ax3-lab] > :put "__E31__"
+__E31__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B32__"[admin@ax3-lab] > :put "__B32__"
+__B32__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch qos/tx-manager/queue print[admin@ax3-lab] > /interface ethernet switch qos/tx-manager/queue print
+syntax error (line 1 column 31)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E32__"[admin@ax3-lab] > :put "__E32__"
+__E32__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B33__"[admin@ax3-lab] > :put "__B33__"
+__B33__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch reserved-fdb print[admin@ax3-lab] > /interface ethernet switch reserved-fdb print
+bad command name reserved-fdb (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E33__"[admin@ax3-lab] > :put "__E33__"
+__E33__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B34__"[admin@ax3-lab] > :put "__B34__"
+__B34__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch rule/reset-counters print[admin@ax3-lab] > /interface ethernet switch rule/reset-counters print
+bad command name reset-counters (line 1 column 33)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E34__"[admin@ax3-lab] > :put "__E34__"
+__E34__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B35__"[admin@ax3-lab] > :put "__B35__"
+__B35__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch rule/reset-counters-all print[admin@ax3-lab] > /interface ethernet switch rule/reset-counters-all print
+bad command name reset-counters-all (line 1 column 33)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E35__"[admin@ax3-lab] > :put "__E35__"
+__E35__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B36__"[admin@ax3-lab] > :put "__B36__"
+__B36__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch shaper print[admin@ax3-lab] > /interface ethernet switch shaper print
+bad command name shaper (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E36__"[admin@ax3-lab] > :put "__E36__"
+__E36__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B37__"[admin@ax3-lab] > :put "__B37__"
+__B37__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch stats print[admin@ax3-lab] > /interface ethernet switch stats print
+bad command name stats (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E37__"[admin@ax3-lab] > :put "__E37__"
+__E37__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B38__"[admin@ax3-lab] > :put "__B38__"
+__B38__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch trunk print[admin@ax3-lab] > /interface ethernet switch trunk print
+bad command name trunk (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E38__"[admin@ax3-lab] > :put "__E38__"
+__E38__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B39__"[admin@ax3-lab] > :put "__B39__"
+__B39__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch unicast-fdb print[admin@ax3-lab] > /interface ethernet switch unicast-fdb print
+bad command name unicast-fdb (line 1 column 28)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E39__"[admin@ax3-lab] > :put "__E39__"
+__E39__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B40__"[admin@ax3-lab] > :put "__B40__"
+__B40__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch unicast-fdb/flush print[admin@ax3-lab] > /interface ethernet switch unicast-fdb/flush print
+syntax error (line 1 column 39)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E40__"[admin@ax3-lab] > :put "__E40__"
+__E40__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B41__"[admin@ax3-lab] > :put "__B41__"
+__B41__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch print[admin@ax3-lab] > /interface ethernet switch print
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E41__"[admin@ax3-lab] > :put "__E41__"
+__E41__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B42__"[admin@ax3-lab] > :put "__B42__"
+__B42__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch host print[admin@ax3-lab] > /interface ethernet switch host print
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E42__"[admin@ax3-lab] > :put "__E42__"
+__E42__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B43__"[admin@ax3-lab] > :put "__B43__"
+__B43__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch port print[admin@ax3-lab] > /interface ethernet switch port print
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E43__"[admin@ax3-lab] > :put "__E43__"
+__E43__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B44__"[admin@ax3-lab] > :put "__B44__"
+__B44__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch port-isolation print[admin@ax3-lab] > /interface ethernet switch port-isolation print
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E44__"[admin@ax3-lab] > :put "__E44__"
+__E44__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B45__"[admin@ax3-lab] > :put "__B45__"
+__B45__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch rule print[admin@ax3-lab] > /interface ethernet switch rule print
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E45__"[admin@ax3-lab] > :put "__E45__"
+__E45__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B46__"[admin@ax3-lab] > :put "__B46__"
+__B46__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch vlan print[admin@ax3-lab] > /interface ethernet switch vlan print
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E46__"[admin@ax3-lab] > :put "__E46__"
+__E46__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B47__"[admin@ax3-lab] > :put "__B47__"
+__B47__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch reset-counters numbers=0[admin@ax3-lab] > /interface ethernet switch reset-counters numbers=0
+no such item
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E47__"[admin@ax3-lab] > :put "__E47__"
+__E47__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__ZZ__"[admin@ax3-lab] > :put "__ZZ__"
+__ZZ__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 

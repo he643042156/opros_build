@@ -1,0 +1,9 @@
+{
+ "/interface ethernet switch print": "Columns: NAME, TYPE\n# NAME     TYPE             \n0 switch1  MediaTek-MT7531AE",
+ "/interface ethernet switch host print": "Flags: D - DYNAMIC\nColumns: SWITCH, MAC-ADDRESS, TIMEOUT, VLAN-ID\n#   SWITCH   MAC-ADDRESS        TIMEOUT  VLAN-ID\n0 D switch1  00:00:00:00:00:00  0s             0",
+ "/interface ethernet switch port print": "Flags: R - RUNNING\nColumns: NAME, SWITCH, DEFAULT-VLAN-ID\n#   NAME         SWITCH   DEFAULT-VLAN-ID\n0 R lan2         switch1                1\n1 R lan3         switch1                1\n2 R lan4         switch1                1\n3 R switch1-cpu  switch1                1",
+ "/interface ethernet switch port-isolation print": "0  name=\"lan2\" switch=switch1 current-forwarding-override=\"\"\n \n1  name=\"lan3\" switch=switch1 current-forwarding-override=\"\"\n \n2  name=\"lan4\" switch=switch1 current-forwarding-override=\"\"\n \n3  name=\"switch1-cpu\" switch=switch1 current-forwarding-override=\"\"",
+ "/interface ethernet switch rule print": "",
+ "/interface ethernet switch vlan print": "",
+ "/interface ethernet switch reset-counters numbers=0": ""
+}

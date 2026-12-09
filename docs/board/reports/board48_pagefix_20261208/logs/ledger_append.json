@@ -1,0 +1,14 @@
+{
+ "results_jsonl": {
+  "before": "2bb591e2816979b360182e90e590763b6cd52d47457f65ecad1e87f953c20c20",
+  "after": "2bb591e2816979b360182e90e590763b6cd52d47457f65ecad1e87f953c20c20",
+  "lines_before": 1505,
+  "lines_after": 1505,
+  "path": "/home/free/xg-040g-md/fwdfast_rea/work/cli_test_726/results.jsonl"
+ },
+ "board_ledger": {
+  "before": "7d56ea95cf801bbbf6401581899e08a285febbd1c12a4cbc5ff51ba1a4a83164",
+  "after": "7d56ea95cf801bbbf6401581899e08a285febbd1c12a4cbc5ff51ba1a4a83164",
+  "path": "/home/free/xg-040g-md/fwdfast_rea/git/opros_build/docs/board/BOARD_BOOT_LEDGER.md"
+ }
+}

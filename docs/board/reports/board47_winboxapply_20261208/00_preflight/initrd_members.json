@@ -1,0 +1,122 @@
+{
+ "initrd": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/winbox_apply_20261208_work/fit66/initrd-boot66-v13a.cpio",
+ "sha256": "5024403b51ac3130d536e35eaa33559f9ac0f21d25b28465b936d686b0c7f156",
+ "cpio_members": 1331,
+ "members": {
+  "./init": {
+   "got": "a1ec8a3aa156938317234d7a5e31a13f1f81e89cd8c2c63f4ffd5e5d6e20ce09",
+   "expected": "a1ec8a3aa156938317234d7a5e31a13f1f81e89cd8c2c63f4ffd5e5d6e20ce09",
+   "ok": true
+  },
+  "./ros/nova/lib/console/1073741824.mem": {
+   "got": "77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2",
+   "expected": "77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2",
+   "ok": true
+  },
+  "./ros/nova/lib/console/1342177280.mem": {
+   "got": "fb97c4fbe4b18bc0057dfe956b9a2901705f1d9fb3a140e924b1061fee4aa4b5",
+   "expected": "fb97c4fbe4b18bc0057dfe956b9a2901705f1d9fb3a140e924b1061fee4aa4b5",
+   "ok": true
+  },
+  "./ros/usr/sbin/pon-launch": {
+   "got": "bae2019893d1f14ad99c5c07e7b1784b9f57b9d26f34c5ef8458f60a073e2e53",
+   "expected": "bae2019893d1f14ad99c5c07e7b1784b9f57b9d26f34c5ef8458f60a073e2e53",
+   "ok": true
+  },
+  "./ros/nova/bin/pon-provider": {
+   "got": "2c84ce8f255e690ddaaa39a3043928d2864774823f1c733e99fb5f7fe6800a20",
+   "expected": "2c84ce8f255e690ddaaa39a3043928d2864774823f1c733e99fb5f7fe6800a20",
+   "ok": true
+  },
+  "./ros/bndl/pon/nova/bin/omcimain": {
+   "got": "e53e2624d3da05ff88fab71ae09d83099126b59634a629a0741f47b3dd6c6815",
+   "expected": "e53e2624d3da05ff88fab71ae09d83099126b59634a629a0741f47b3dd6c6815",
+   "ok": true
+  },
+  "./ros/trace.so": {
+   "got": "fbd6e72bfe8c48d28c023ac411ba854c9dd98ecc2620e6d5f6157c230cceea88",
+   "expected": "fbd6e72bfe8c48d28c023ac411ba854c9dd98ecc2620e6d5f6157c230cceea88",
+   "ok": true
+  },
+  "./ros/home/web/webfig/roteros.info": {
+   "got": "a1946fa22c8898d5207a7f94c07859f73873fe51169854b62a5d6a978f99b17a",
+   "expected": "a1946fa22c8898d5207a7f94c07859f73873fe51169854b62a5d6a978f99b17a",
+   "ok": true
+  },
+  "./ros/home/web/webfig/roteros-a9120fe72c49ccc5.jg.gz": {
+   "got": "ed8a5edc36afe7b86ebc24f70b5580973ad2303052aeb6ad3eaa1d5088032b6b",
+   "expected": "ed8a5edc36afe7b86ebc24f70b5580973ad2303052aeb6ad3eaa1d5088032b6b",
+   "ok": true
+  },
+  "./ros/home/web/webfig/roteros-a635423a1a8ed838.jg.gz": {
+   "got": "48475dabba9804034927f86267fd7ca7ce0b4af84cd9471376240a8021c7cf1e",
+   "expected": "48475dabba9804034927f86267fd7ca7ce0b4af84cd9471376240a8021c7cf1e",
+   "ok": true
+  },
+  "./ros/home/web/webfig/roteros-570de9d592d71b24.jg.gz": {
+   "got": "95d80d1f1fd050e6a1908c42c87cc85da1b8544c25e253c4cd6c5bef787d828f",
+   "expected": "95d80d1f1fd050e6a1908c42c87cc85da1b8544c25e253c4cd6c5bef787d828f",
+   "ok": true
+  },
+  "./ros/nova/bin/loader": {
+   "got": "50089c18cb8b32bf9ba8dcf43bf0cdfa319197e2a886321ad2a2a56944b81660",
+   "expected": "50089c18cb8b32bf9ba8dcf43bf0cdfa319197e2a886321ad2a2a56944b81660",
+   "ok": true
+  },
+  "./ros/nova/bin/mproxy": {
+   "got": "e4cf19cdba48ac663a0de4e26bca4c06314e23d83e2790c14231cf9df8771751",
+   "expected": "e4cf19cdba48ac663a0de4e26bca4c06314e23d83e2790c14231cf9df8771751",
+   "ok": true
+  },
+  "./ros/lib/libumsg.so": {
+   "got": "e8182610977e056e1328df4811cf35da2a3ad6e4b841c82069103cd919de5394",
+   "expected": "e8182610977e056e1328df4811cf35da2a3ad6e4b841c82069103cd919de5394",
+   "ok": true
+  },
+  "./ros/lib/modules/6.18.60/misc/portinfo.ko": {
+   "got": "3aa35baaf660501905b07b7a244ede7fe26ea86d219a834e8dba81421912e915",
+   "expected": "3aa35baaf660501905b07b7a244ede7fe26ea86d219a834e8dba81421912e915",
+   "ok": true
+  },
+  "./ros/lib/modules/6.18.60/portinfo.ko": {
+   "got": "3aa35baaf660501905b07b7a244ede7fe26ea86d219a834e8dba81421912e915",
+   "expected": "3aa35baaf660501905b07b7a244ede7fe26ea86d219a834e8dba81421912e915",
+   "ok": true
+  },
+  "./ros/nova/bin/net": {
+   "got": "fc7ab1e5a2ac23ad363a9239bd15ca71440932f12adda264653d894be9029c95",
+   "expected": "fc7ab1e5a2ac23ad363a9239bd15ca71440932f12adda264653d894be9029c95",
+   "ok": true
+  },
+  "./ros/nova/bin/parser": {
+   "got": "7d5843e05fd384c5847a5d16e69bc2ba6a136a5f46f206bd193a0a4fd05df9bd",
+   "expected": "7d5843e05fd384c5847a5d16e69bc2ba6a136a5f46f206bd193a0a4fd05df9bd",
+   "ok": true
+  }
+ },
+ "absent": {
+  "./ros/home/web/webfig/roteros-49b6827495d96165.jg.gz": true,
+  "./ros/home/web/webfig/roteros-fd362f85f84bf914.jg.gz": true
+ },
+ "links": {
+  "./ros/home/web/webfig/roteros.jg.gz": true
+ },
+ "webfig_listing": [
+  "crypto-651636b774cfae63.js",
+  "curve255-541e54a862be2fa4.js",
+  "index.html",
+  "list",
+  "master-a33b93d59dff048b.js",
+  "roteros-570de9d592d71b24.jg.gz",
+  "roteros-a635423a1a8ed838.jg.gz",
+  "roteros-a9120fe72c49ccc5.jg.gz",
+  "roteros.info",
+  "roteros.jg.gz"
+ ],
+ "roteros_info": "{ crc: 2208956530, size: 950472, name: \"roteros.jg\", unique: \"roteros-a9120fe72c49ccc5.jg\", version: \"7.26beta7\" },",
+ "jg_decompressed": {
+  "sha256": "a9120fe72c49ccc5e8ed5e6cefb998e94f7b5bd7833ee5443f7ad619bcbbe521",
+  "size": 950472,
+  "gz_size": 115241
+ }
+}

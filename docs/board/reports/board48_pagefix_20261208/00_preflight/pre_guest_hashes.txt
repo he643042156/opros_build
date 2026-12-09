@@ -1,0 +1,10 @@
+2c84ce8f255e690ddaaa39a3043928d2864774823f1c733e99fb5f7fe6800a20  /ros/nova/bin/pon-provider
+fbd6e72bfe8c48d28c023ac411ba854c9dd98ecc2620e6d5f6157c230cceea88  /ros/trace.so
+a1946fa22c8898d5207a7f94c07859f73873fe51169854b62a5d6a978f99b17a  /ros/home/web/webfig/roteros.info
+ed8a5edc36afe7b86ebc24f70b5580973ad2303052aeb6ad3eaa1d5088032b6b  /ros/home/web/webfig/roteros-a9120fe72c49ccc5.jg.gz
+77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2  /ros/nova/lib/console/1073741824.mem
+fb97c4fbe4b18bc0057dfe956b9a2901705f1d9fb3a140e924b1061fee4aa4b5  /ros/nova/lib/console/1342177280.mem
+a1ec8a3aa156938317234d7a5e31a13f1f81e89cd8c2c63f4ffd5e5d6e20ce09  /init
+3aa35baaf660501905b07b7a244ede7fe26ea86d219a834e8dba81421912e915  /ros/lib/modules/6.18.60/misc/portinfo.ko
+fc7ab1e5a2ac23ad363a9239bd15ca71440932f12adda264653d894be9029c95  /ros/nova/bin/net
+7d5843e05fd384c5847a5d16e69bc2ba6a136a5f46f206bd193a0a4fd05df9bd  /ros/nova/bin/parser

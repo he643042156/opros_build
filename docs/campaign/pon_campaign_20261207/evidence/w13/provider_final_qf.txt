@@ -1,0 +1,32 @@
+sh: can't access tty; job control turned off
+~ # 38:pon-provider: rejected field=0xfe0100
+39:pon-provider: rejected value=bad
+53:pon-provider: handle cmd=0xfe0003
+54:pon-provider: cmd=0xfe0003
+56:pon-provider: set fields=0x9
+60:pon-provider: apply (direct driver)
+381:pon-provider: handle cmd=0xfe0003
+382:pon-provider: cmd=0xfe0003
+383:pon-provider: set fields=0x21
+387:pon-provider: apply (direct driver)
+647:pon-provider: handle cmd=0xfe0003
+648:pon-provider: cmd=0xfe0003
+649:pon-provider: set fields=0x21
+653:pon-provider: apply (direct driver)
+913:pon-provider: handle cmd=0xfe0003
+914:pon-provider: cmd=0xfe0003
+915:pon-provider: set fields=0x21
+919:pon-provider: apply (direct driver)
+1136:pon-provider: handle cmd=0xfe0003
+1137:pon-provider: cmd=0xfe0003
+1138:pon-provider: set fields=0x21
+1142:pon-provider: apply (direct driver)
+1583:pon-provider: handle cmd=0xfe0003
+1584:pon-provider: cmd=0xfe0003
+1585:pon-provider: rejected field=0xfe0100
+1586:pon-provider: rejected value=bad
+1600:pon-provider: handle cmd=0xfe0003
+1601:pon-provider: cmd=0xfe0003
+1603:pon-provider: set fields=0x9
+1607:pon-provider: apply (direct driver)
+~ # 

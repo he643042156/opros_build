@@ -1,0 +1,2 @@
+ 1285 root      0:00 /ros/usr/sbin/airoha-pond --line line0
+srw-------    1 root     root             0 Nov 18 12:37 /var/run/airoha-pond.line0.sock

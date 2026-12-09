@@ -1,0 +1,4 @@
+PID 1065
+50000000-50021000 r--p 00000000 00:02 2748                               /ros/nova/lib/console/1342177280.mem
+/nova/bin/parser
+MAP_DONE

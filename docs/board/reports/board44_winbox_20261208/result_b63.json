@@ -1,0 +1,337 @@
+{
+ "utc": "2026-12-08T05:08:55Z",
+ "rows": {
+  "a": {
+   "kernel_banner_149": {
+    "ok": true,
+    "detail": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST 2026",
+    "evidence": "10_health/proc_version.txt"
+   },
+   "serial_banner_149_tftp_121539103": {
+    "ok": true,
+    "detail": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST | tftp_bytes=121539103",
+    "evidence": "10_health/serial_banner_excerpt.txt"
+   },
+   "cmdline_pon_tokens": {
+    "ok": true,
+    "detail": "ip6_gre.ko,/sch_htb.ko,/cls_linear.ko,/cls_fw.ko,/imq.ko sysrq_always_enabled=1 ros.netlater=10 panic=0 panic_on_warn=0 ubi.fm_autoconvert=1 ros.insmodpon=/airoha-pon-frontend-core.ko,/airoha-en7572.ko,/airoha-xpon.ko ros.insmodpondelay=45 ubi.fm_autoconvert=1",
+    "evidence": "10_health/proc_cmdline.txt"
+   },
+   "modules_26_live": {
+    "ok": true,
+    "detail": "count=26 names=['airoha_xpon', 'airoha_en7572', 'airoha_pon_frontend_core', 'imq', 'cls_fw', 'cls_linear', 'sch_htb', 'ip6_gre', 'ip6_tunnel', 'sit', 'ipip', 'portinfo_eth5', 'en7581_fp', 'air_en8811h', 'ebtable_nat', 'ebtable_filter', 'ebtables', 'xt_misc', 'xt_physdev', 'nf_tables', 'bridge2_netfilter', 'bridge2', 'switch', 'phy_helper', 'packet_hook', 'roscompat']",
+    "evidence": "10_health/proc_modules.txt"
+   },
+   "baseline_23_present": {
+    "ok": true,
+    "detail": "[]",
+    "evidence": "10_health/proc_modules_load_order.txt"
+   },
+   "pon_3_load_order": {
+    "ok": true,
+    "detail": "['airoha_pon_frontend_core', 'airoha_en7572', 'airoha_xpon']",
+    "evidence": "10_health/proc_modules_load_order.txt"
+   },
+   "dmesg_crash_zero": {
+    "ok": true,
+    "detail": "crash_lines=0",
+    "evidence": "10_health/dmesg_crash_count.txt"
+   },
+   "serial_crash_zero": {
+    "ok": true,
+    "detail": "serial crash patterns=0 (log bytes=76930)",
+    "evidence": "serial/b63-boot63.log (archived at finalize)"
+   },
+   "provider_line_exactly_once": {
+    "ok": true,
+    "detail": "count=1",
+    "evidence": "10_health/dmesg_provider_count.txt"
+   },
+   "resources_bound_exactly_once": {
+    "ok": true,
+    "detail": "count=1",
+    "evidence": "10_health/dmesg_resources_bound_count.txt"
+   },
+   "guest_mem_official_77810ccc": {
+    "ok": true,
+    "detail": "77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "guest_init_d1_a1ec8a3a": {
+    "ok": true,
+    "detail": "a1ec8a3aa156938317234d7a5e31a13f1f81e89cd8c2c63f4ffd5e5d6e20ce09",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "guest_provider_3e4d075f": {
+    "ok": true,
+    "detail": "3e4d075fbd629c999fff69ceb9a0324c6e005aa77a8b6db567c5ad8d094e507e",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "guest_omcimain_pon_e53e2624": {
+    "ok": true,
+    "detail": "e53e2624d3da05ff88fab71ae09d83099126b59634a629a0741f47b3dd6c6815",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "guest_launcher_bae20198": {
+    "ok": true,
+    "detail": "bae2019893d1f14ad99c5c07e7b1784b9f57b9d26f34c5ef8458f60a073e2e53",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "guest_trace_7a384562": {
+    "ok": true,
+    "detail": "7a384562ab8c073a5aa5d3df7aa98f6eae66ef01447c04ae110340b480de2a1a",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "guest_portinfo_eth5_ed8b6625": {
+    "ok": true,
+    "detail": "ed8b6625526a6894d33ea654ef0260ca6c918a76ddf4d2262a01e79390ed4e4f",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "guest_net_official_fc7ab1e5": {
+    "ok": true,
+    "detail": "fc7ab1e5a2ac23ad363a9239bd15ca71440932f12adda264653d894be9029c95",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "guest_parser_official_7d5843e0": {
+    "ok": true,
+    "detail": "7d5843e05fd384c5847a5d16e69bc2ba6a136a5f46f206bd193a0a4fd05df9bd",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "official_elf_unchanged": {
+    "ok": true,
+    "detail": "loader=50089c18cb8b mproxy=e4cf19cdba48 libumsg=e8182610977e",
+    "evidence": "10_health/official_elf_hashes.txt"
+   },
+   "console_no_inject_mem_1342177280": {
+    "ok": true,
+    "detail": "total 3688 | -rwxr-xr-x    1 root     root       2162712 Jan  1  1970 1073741824.mem | -rwxr-xr-x    1 root     root        196632 Jan  1  1970 1077936128.mem | -rwxr-xr-x    1 root     root        262168 Jan  1  1970 1090519040.mem | -rwxr-xr-x    1 root     root        196632 Jan  1  1970 1128267776.mem | -rwxr-xr-x    1 root     root        196632 Jan  1  1970 1132462080.mem | -rwxr-xr-x    1 r",
+    "evidence": "10_health/console_dir.txt"
+   },
+   "guest_webfig_official_assets_present": {
+    "ok": true,
+    "detail": "-rw-r--r--    1 root     root        947350 Jan  1  1970 roteros-570de9d592d71b24.jg.gz | -rwxr-xr-x    1 root     root           116 Jan  1  1970 roteros.info | lrwxrwxrwx    1 root     root            30 Jan  1  1970 roteros.jg.gz -> roteros-570de9d592d71b24.jg.gz | { crc: 2208956530, size: 947350, name: \"roteros.jg\", unique: \"roteros-570de9d592d71b24.jg\", version: \"7.26beta7\" }, | roteros-570de9d592d71b24.jg.gz",
+    "evidence": "10_health/guest_webfig_manifest.txt"
+   },
+   "guest_custom_jg_fd362f85_absent": {
+    "ok": true,
+    "detail": "custom JG name/content absent in guest webfig dir",
+    "evidence": "10_health/guest_webfig_manifest.txt"
+   },
+   "guest_webfig_symlink_points_official": {
+    "ok": true,
+    "detail": "roteros-570de9d592d71b24.jg.gz\n{ crc: 2208956530, size: 947350, name: \"roteros.jg\", unique: \"roteros-570de9d592d71b24.jg",
+    "evidence": "10_health/guest_webfig_manifest.txt"
+   },
+   "write_sect_0_0": {
+    "ok": null,
+    "detail": "PENDING-CREDENTIALS: official RouterOS CLI auth unavailable; RAM-only + no saveenv holds.",
+    "evidence": "00_preflight/ssh_banner_pre.txt"
+   },
+   "storm_guard_provider_bound_1_growth_small": {
+    "ok": true,
+    "detail": "provider=1 bound=1 serial_bytes=76930 five_min_window=None",
+    "evidence": "logs/serial_analysis_b63.json"
+   }
+  },
+  "b": {
+   "gum_list_official_line": {
+    "ok": true,
+    "detail": "{ crc: 2208956530, size: 947350, name: \"roteros.jg\", unique: \"roteros-570de9d592d71b24.jg\", version: \"7.26beta7\" },",
+    "evidence": "50_webfig/gum_list_tail.txt"
+   },
+   "webfig_http_official_byte_identical": {
+    "ok": true,
+    "detail": "{'roteros.info': {'rc': 0, 'bytes': 116, 'sha': '75dd8daed4355fe171c60e50691e37f7e258127e8e83fb7424a7b7daea3983e6', 'want': '75dd8daed4355fe171c60e50691e37f7e258127e8e83fb7424a7b7daea3983e6'}, 'roteros.jg.gz': {'rc': 0, 'bytes': 947350, 'sha': '95d80d1f1fd050e6a1908c42c87cc85da1b8544c25e253c4cd6c5bef787d828f', 'want': '95d80d1f1fd050e6a1908c42c87cc85da1b8544c25e253c4cd6c5bef787d828f'}, 'roteros-570de9d592d71b24.jg.gz': {'rc': 0, 'bytes': 947350, 'sha': '95d80d1f1fd050e6a1908c42c87cc85da1b8544c25e253c4cd6c5bef787d828f', 'want': '95d80d1f1fd050e6a1908c42c87cc85da1b8544c25e253c4cd6c5bef787d828f'}, 'custom_jg_status': {'http_code': '404'}}",
+    "evidence": "50_webfig/http_hashes.json"
+   },
+   "webfig_http_custom_jg_404": {
+    "ok": true,
+    "detail": "custom JG HTTP status=404 (asset no longer served)",
+    "evidence": "50_webfig/http_hashes.json"
+   },
+   "no_custom_pon_tab_insertion": {
+    "ok": true,
+    "detail": "The custom JG carries the W10-A Interfaces->PON page; it is absent from the guest webfig dir, symlink, roteros.info and /ram/gum.list, so the official client native page is the only PON surface (asset-level proof).",
+    "evidence": "10_health/guest_webfig_manifest.txt"
+   },
+   "winbox_native_pon_page_user_visible": {
+    "ok": null,
+    "detail": "USER-VISIBLE: WinBox 4.5 -> Interfaces -> pon1 -> PON tab. QEMU machine evidence (W10-D m02_pon_tab.png/b01_pon.png/c04_applied.png) shows the official native PON tab populated and bidirectionally writable; the board click needs the user (WinBox login), recorded PENDING-CREDENTIALS.",
+    "evidence": ""
+   }
+  },
+  "c": {
+   "provider_trace_omcimain_hashes_unchanged": {
+    "ok": true,
+    "detail": "provider=3e4d075fbd62 trace=7a384562ab8c omcimain=e53e2624d3da (identical to Boot #62 baseline)",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "provider_acquire_after_objects": {
+    "ok": true,
+    "detail": "PON objects present after 45s (timer); state acquire",
+    "evidence": "20_provider/pon-provider.log.live"
+   },
+   "provider_state_populated": {
+    "ok": true,
+    "detail": "{'lifecycle': 'wait-optical-signal', 'optical_signal': 'no', 'rx_power_dbm': '-40.00', 'tx_power_dbm': '-40.00', 'temperature_celsius': '41.87', 'voltage_volts': '3.3330', 'phy_ready': '1', 'xgtc_sync': '', 'pcs_sync': '', 'onu_state': 'O1', 'onu_id': '1023', 'upstream_tx_armed': 'no', 'data_path_configured': 'no', 'service_ready': 'no', 'xgtc_rx': '1', 'ploamd_rx': '0', 'xgem_rx': '0', 'upstream_bursts_tx': '0', 'ploamu_tx': '0', 'xgem_tx': '0'}",
+    "evidence": "20_provider/provider_state.json"
+   },
+   "provider_process_alive": {
+    "ok": true,
+    "detail": "  974 root      0:00 /nova/bin/pon-provider",
+    "evidence": "20_provider/ps_pon_provider.txt"
+   },
+   "omcimain_package_exposed": {
+    "ok": true,
+    "detail": "-rwxr-xr-x    1 0        0           485716 Jan  1  1970 /pckg/pon/nova/bin/omcimain | EXEC_RC=0",
+    "evidence": "20_provider/pckg_pon.txt"
+   },
+   "omcimain_natural_absent_no_olt": {
+    "ok": null,
+    "detail": "UNCHANGED no-OLT behavior (same as Boot #62): eth5/pon1 carrier=0, so official net keeps the PON@eth5 object and defers OmciClient; no omcimain process in natural boot. Raw='PS_DONE'",
+    "evidence": "20_provider/omcimain_natural_ps.txt"
+   },
+   "trace_preload_marker": {
+    "ok": true,
+    "detail": "compat: LD_PRELOAD=/trace.so occurrences=1 (trace.so still loaded for the official CLI path; WinBox official page does not need the provider)",
+    "evidence": "10_health/serial_destuffed.txt"
+   },
+   "pond_alive": {
+    "ok": true,
+    "detail": " 1120 root      0:00 airoha-pond --line line0 | 0000000098ba7c65: 00000002 00000000 00010000 0001 01  1395 /var/run/airoha-pond.line0.sock",
+    "evidence": "20_provider/pond_state.txt"
+   }
+  },
+  "d": {
+   "cli_surfaces_hash_parity": {
+    "ok": true,
+    "detail": "net=fc7ab1e5a2ac parser=7d5843e05fd3 mem=77810cccfd0b; pre-Boot62 net=fc7ab1e5a2ac parser=7d5843e05fd3 (byte-identical official CLI surfaces)",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "cli_print_detail_value_list_set_monitor": {
+    "ok": null,
+    "detail": "PENDING-CREDENTIALS: /interface ethernet pon print/detail/value-list/terse/set/monitor require official RouterOS CLI authentication (no ROS_*; SSH shows only SSH-2.0-ROSSSH banner; serial is not an interactive CLI). QEMU expected outputs: W10-D b63 report and c5_cli.json (sha 77581978...).",
+    "evidence": ""
+   },
+   "cli_official_mem_surface_unchanged": {
+    "ok": true,
+    "detail": "official main DB 1073741824.mem = 77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2 (never modified)",
+    "evidence": "10_health/guest_core_hashes.txt"
+   }
+  },
+  "e": {
+   "qemu_sw13_48_probes_zero_diff": {
+    "ok": true,
+    "detail": "QEMU b63_sw13_compare.json: {'counts': {'absent': 40, 'empty': 0, 'table': 0}, 'control_class': 'bad_command', 'probe_class_mismatches': [], 's1_mismatches': [], 'console_crashed': 0, 'verdict': 'PASS'} (sha e1f759b063380b22)",
+    "evidence": "50_sw13/qemu_b63_sw13_compare.json"
+   },
+   "qemu_tab15_15_of_15": {
+    "ok": true,
+    "detail": "QEMU b63_tab15_compare.json: {'verdict': 'PASS', 'bad': []} (sha 35f26531a6d2cc2c)",
+    "evidence": "50_sw13/qemu_b63_tab15_compare.json"
+   },
+   "dbgsh_parser_loader_net_alive": {
+    "ok": true,
+    "detail": "  961 root      0:01 /nova/bin/loader |   966 root      0:03 /nova/bin/net |  1065 root      0:00 /nova/bin/parser",
+    "evidence": "40_cli_parity/ps_parser_loader_net.txt"
+   },
+   "parser_maps_official_main_db_only": {
+    "ok": true,
+    "detail": "parser_pid=1065 | 40000000-40210000 r--p 00000000 00:02 2465                               /ros/nova/lib/console/1073741824.mem | MAPS_DONE",
+    "evidence": "40_cli_parity/parser_maps_mems.txt"
+   },
+   "console_crash_zero": {
+    "ok": true,
+    "detail": "serial/console crash marker absent; QEMU SW-13 no-crash applies by hash-parity.",
+    "evidence": "serial/b63-boot63.log"
+   },
+   "tabs_cli_s1_on_board": {
+    "ok": null,
+    "detail": "PENDING-CREDENTIALS: on-board TAB-15/S1 seven-menu probes need CLI auth. QEMU b63 battery (48 probes, absent=40/empty=0/table=0, 0 mismatches) is applicable by hash-parity: production initrd 7872fb02 differs from QEMU initrd cf161100 only in portinfo.ko (board eth5 shim).",
+    "evidence": ""
+   }
+  }
+ },
+ "dbgsh_ready": {
+  "ok": true,
+  "seconds": 0.0
+ },
+ "serial_bytes": 76930,
+ "five_min_window": null,
+ "serial_analysis": {
+  "utc": "2026-12-08T05:08:48Z",
+  "log": "/home/free/real/wp11/b63.log",
+  "size": 76930,
+  "sha256": "b515c1fa39f8f202ff6f2749e8cdf36d61e699306d1640efb76170d7759d3dd6",
+  "line_count": 1233,
+  "banner_149": true,
+  "banner_line": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST 2026",
+  "tftp_bytes_line": "121539103",
+  "d1": {
+   "marker": "compat: D1 debugfs mounted ro at /ros/sys/kernel/debug",
+   "offset": 28546,
+   "count": 1,
+   "loader_exec_offset": 37940
+  },
+  "stack_markers": {
+   "ld_preload_trace": 1,
+   "bundle_overlay_count": "8",
+   "pckg_bundle_links": "8",
+   "portinfo_loading_eth5": 1,
+   "portinfo_hook_magic": 1,
+   "portinfo_get_drvinfo_eth5": 3,
+   "md32_initialized": 1,
+   "md32_los_0x01": 3,
+   "provider_data_path": 1,
+   "resources_bound": 1,
+   "led_triggers": 1,
+   "omci_registered": 1,
+   "oam_registered": 1,
+   "launcher_objects_present": 1,
+   "pb10_var_run_ready": 2,
+   "pond_started": 1,
+   "selftest_done": 1,
+   "default_pon_serial_warn": 0,
+   "console_has_crashed": 0,
+   "parse_errors": 0
+  },
+  "timestamps": {
+   "xpon_bound_s": 56.876526,
+   "md32_s": 56.764315,
+   "provider_data_path_s": 56.809307,
+   "launcher_objects_s": 57.665822,
+   "launcher_delay_s": 43,
+   "bound_line": "[   56.876526] airoha-xpon 1fb64000.ethernet: PON resources bound to eth5",
+   "launcher_line": "[   57.665822] pon-launch: kernel PON objects present after 43s"
+  },
+  "crash_patterns": {
+   "oops": 0,
+   "warning": 0,
+   "bug": 0,
+   "panic": 0,
+   "call_trace": 0,
+   "segfault": 0
+  },
+  "ubi": {
+   "attaching_mtd3": 1,
+   "bitflip": 1,
+   "bad_image_seq": 1,
+   "attach_failed": 1
+  },
+  "five_min_window": null
+ },
+ "hashes": {
+  "mem": "77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2",
+  "init": "a1ec8a3aa156938317234d7a5e31a13f1f81e89cd8c2c63f4ffd5e5d6e20ce09",
+  "launcher": "bae2019893d1f14ad99c5c07e7b1784b9f57b9d26f34c5ef8458f60a073e2e53",
+  "provider": "3e4d075fbd629c999fff69ceb9a0324c6e005aa77a8b6db567c5ad8d094e507e",
+  "omcimain": "e53e2624d3da05ff88fab71ae09d83099126b59634a629a0741f47b3dd6c6815",
+  "trace": "7a384562ab8c073a5aa5d3df7aa98f6eae66ef01447c04ae110340b480de2a1a",
+  "portinfo": "ed8b6625526a6894d33ea654ef0260ca6c918a76ddf4d2262a01e79390ed4e4f",
+  "net": "fc7ab1e5a2ac23ad363a9239bd15ca71440932f12adda264653d894be9029c95",
+  "parser": "7d5843e05fd384c5847a5d16e69bc2ba6a136a5f46f206bd193a0a4fd05df9bd",
+  "loader": "50089c18cb8b32bf9ba8dcf43bf0cdfa319197e2a886321ad2a2a56944b81660",
+  "mproxy": "e4cf19cdba48ac663a0de4e26bca4c06314e23d83e2790c14231cf9df8771751",
+  "libumsg": "e8182610977e056e1328df4811cf35da2a3ad6e4b841c82069103cd919de5394"
+ }
+}

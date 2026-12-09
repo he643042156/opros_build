@@ -1,0 +1,39 @@
+w12a_report_sha                                            PASS | 0e10bbea42d0c17106fc3a8d5876876889ae31ef8dcf75ae014758cad8629661
+fit_src_sha_size                                           PASS | sha=68f6e198d6319e72087c259cae1fd781fb697e978a6a666da7a702e3b89f81ee size=121794563
+prior_fits_present_before                                  PASS | {'xg-md-boot64-w11a-w10d.itb': 'e57a8f0f84b8e26318284904fc478e6831483e3890b731399af10102c8dd51fb', 'xg-md-boot63-w10d.itb': 'e16ddea41a50d1728a5375fce2b2c332e195c83007963b09c218ef6eefe879cf', 'xg-md-boot62-w10c.itb': '791c2ed5134af0b1eae3c0
+fit_tftp_matches                                           PASS | sha=68f6e198d6319e72087c259cae1fd781fb697e978a6a666da7a702e3b89f81ee size=121794563
+prior_fits_kept_after                                      PASS | {'xg-md-boot64-w11a-w10d.itb': 'e57a8f0f84b8', 'xg-md-boot63-w10d.itb': 'e16ddea41a50', 'xg-md-boot62-w10c.itb': '791c2ed5134a', 'xg-md-boot61-w10b.itb': '2af4b821eddb', 'xg-md-boot60-w10a.itb': '09eba3868357', 'xg-md-phaseb-fix-k149-leds.i
+bootargs_file_sha_960B                                     PASS | sha=ae88032f24a6dfa190a6398c8aca7877bc49f74d9bdfbc313b5260c1a8d54392 size=960
+bootargs_line_959B                                         PASS | line_len=959 line_sha=d6a2c608b1ec289e1f5ceca4b33ae4f08fd93993daf97a4bf854df61da3065ff
+bootargs_staged_bootargs_b65.txt                           PASS | /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board65_winboxextras_20261208/bootargs_b65.txt
+bootargs_staged_b65_bootargs_pon.txt                       PASS | /home/free/real/wp11/b65_bootargs_pon.txt
+single_flight_lock_held                                    PASS | external holder test: LOCK_BUSY
+lock_holder_log                                            PASS | LOCKED_BY=820737 at 2026-12-08T08:18:44Z path=/home/free/xg-040g-md/fwdfast_rea/work/cli_test_726/.lock
+no_competing_boot_drivers                                  PASS | none
+fit_member_manifest_3of3                                   PASS | {'kernel': 'OK', 'fdt': 'OK', 'ramdisk': 'OK'}
+initrd_boot65_prod_sha                                     PASS | sha=abfc5edd41200c564595065d5a36c543dae7cf1d97dcf18757c86045c56903b8 size=104680448
+initrd_boot65_qemu_sha                                     PASS | sha=bf11750206886e7abbb3ce97dfc61abe8967d309fbb23258dfd23b099849961b size=104679424
+initrd_boot64_base_sha                                     PASS | sha=c4c110e4872701fee4c74255cb3e36c6d5bc38c82f59ff6df42df638b5737393 size=104560156
+cpio_counts_boot65_plus1_vs_boot64                         PASS | {'boot65_prod': 1330, 'boot65_qemu': 1330, 'boot64_base': 1329}
+initrd_key_members_17of17                                  PASS | {'init': 'OK', '1073741824.mem': 'OK', '1342177280.mem': 'OK', 'pon-launch': 'OK', 'pon-provider': 'OK', 'omcimain': 'OK', 'trace.so': 'OK', 'roteros.info': 'OK', 'roteros-a635423a1a8ed838.jg.gz': 'OK', 'roteros-570de9d592d71b24.jg.gz': 'OK
+initrd_custom_jg_absent                                    PASS | {'./ros/home/web/webfig/roteros-49b6827495d96165.jg.gz': True}
+initrd_jg_symlink_new_unique                               PASS | {'./ros/home/web/webfig/roteros.jg.gz': True}
+initrd_roteros_info_extras_content                         PASS | { crc: 2208956530, size: 949632, name: "roteros.jg", unique: "roteros-a635423a1a8ed838.jg", version: "7.26beta7" },
+initrd_new_jg_decompresses_a635423a                        PASS | sha=a635423a1a8ed838b13e2a2ad13623a1d1b20568738dc825ebaf9a7eef2b6836 size=949632
+boot64_to_boot65_delta_w12a_exact                          PASS | {'files': (1092, 1093), 'only_boot65': ['ros/home/web/webfig/roteros-a635423a1a8ed838.jg.gz'], 'diff': ['ros/home/web/webfig/roteros.info', 'ros/home/web/webfig/roteros.jg.gz', 'ros/lib/modules/6.18.60/misc/portinfo.ko', 'ros/nova/bin/pon-p
+initrd_hash_parity_two_portinfo_diffs                      PASS | {'files_prod': 1093, 'files_qemu': 1093, 'diff': ['ros/lib/modules/6.18.60/misc/portinfo.ko']}
+relay_ident_c1_13B                                         PASS | console_bytes=0 console_hex_head= | relay_C001 wrote=2 reply_len=13 hex=c1000000000100000000000000 | 
+console_capture_channel                                    PASS | console_bytes=0
+mgmt_ping_pre                                              PASS | ['2 packets transmitted, 2 received, 0% packet loss, time 1020ms', 'rtt min/avg/max/mdev = 0.383/0.437/0.491/0.054 ms']
+ssh_banner_rosssh_pre                                      PASS | SSH-2.0-ROSSSH
+pre_kernel_149                                             PASS | Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST 2026
+pre_cmdline_pon_phaseb                                     PASS | ko,/cls_linear.ko,/cls_fw.ko,/imq.ko sysrq_always_enabled=1 ros.netlater=10 panic=0 panic_on_warn=0 ubi.fm_autoconvert=1 ros.insmodpon=/airoha-pon-frontend-core.ko,/airoha-en7572.ko,/airoha-xpon.ko ros.insmodpondelay=45 ubi.fm_autoconvert=1
+pre_modules_26                                             PASS | count=26 names=['airoha_xpon', 'airoha_en7572', 'airoha_pon_frontend_core', 'imq', 'cls_fw', 'cls_linear', 'sch_htb', 'ip6_gre', 'ip6_tunnel', 'sit', 'ipip', 'portinfo_eth5', 'en7581_fp', 'air_en8811h', 'ebtable_nat', 'ebtable_filter', 'ebt
+pre_hash_surface_boot64_baseline                           PASS | net=fc7ab1e5a2ac parser=7d5843e05fd3 provider=3020d0adbde3 portinfo=ed8b6625526a
+pre_extra_pkg_present_boot64                               PASS | total 3820 | -rwxr-xr-x    1 root     root       2162712 Jan  1  1970 1073741824.mem | -rwxr-xr-x    1 root     root        196632 Jan  1  1970 1077936128.mem | -rwxr-xr-x    1 root     root        262168 Jan  1  1970 1090519040.mem | -rwxr
+pre_webfig_official_boot64                                 PASS | 75dd8daed4355fe171c60e50691e37f7e258127e8e83fb7424a7b7daea3983e6  /ros/home/web/webfig/roteros.info | 95d80d1f1fd050e6a1908c42c87cc85da1b8544c25e253c4cd6c5bef787d828f  /ros/home/web/webfig/roteros-570de9d592d71b24.jg.gz | roteros-570de9d592
+pre_pon_conf_baseline                                      PASS | pon_conf_sha=a91755bba467ae7a len=1146
+pre_debugfs_mode_xgpon                                     PASS | configured_mode: xgpon | active_mode: xgpon | lifecycle: wait-optical-signal | last_start_error: 0 | optical_signal: 0 | rx_active: 0 | upstream_tx_armed: 0 | data_path_configured: 0 | service_ready: 0 | rx_start_count: 1 | pcs_profile: xgp
+pre_dmesg_crash_zero                                       PASS | crash_lines=0
+RESULT /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board65_winboxextras_20261208/00_preflight/preflight_result.json
+PREFLIGHT_FAIL_COUNT 0 []

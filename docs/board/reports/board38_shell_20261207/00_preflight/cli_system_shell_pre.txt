@@ -1,0 +1,1 @@
+bad command name shell (line 1 column 9)

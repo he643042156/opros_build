@@ -1,0 +1,57 @@
+{
+ "utc": "2026-12-08T00:44:48Z",
+ "log": "/home/free/real/wp11/b61-boot61.log",
+ "size": 76929,
+ "sha256": "d3189ac942830bbbb5b8c8a0e16e7264e828abe30a136cbd5a00675cacb42057",
+ "line_count": 1232,
+ "banner_149": true,
+ "banner_line": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST 2026",
+ "tftp_bytes_line": "121731047",
+ "d1": {
+  "marker": "compat: D1 debugfs mounted ro at /ros/sys/kernel/debug",
+  "offset": 28559,
+  "count": 1,
+  "loader_exec_offset": 37953,
+  "creating_loader_offset": 39414,
+  "before_loader_exec": true,
+  "before_creating_loader": true
+ },
+ "counts": {
+  "provider": 1,
+  "resources_bound": 1,
+  "led_triggers": 1,
+  "omci_registered": 1,
+  "oam_registered": 1,
+  "calibration_unavailable": 1,
+  "bob_erased_fallback": 1,
+  "md32_started": 1,
+  "md32_initialized": 1,
+  "default_pon_serial_warn": 0,
+  "launcher_timeout": 0,
+  "pond_started": 1,
+  "selftest_done": 1,
+  "pb10_var_run_ready": 2,
+  "compat_pon_insmod_now": 1,
+  "compat_pon_insmod_deferred": 1,
+  "pon_provider_ldpreload": 1,
+  "console_has_crashed": 0
+ },
+ "crash_patterns": {
+  "oops": 0,
+  "warning": 0,
+  "bug": 0,
+  "panic": 0,
+  "call_trace": 0
+ },
+ "ubi": {
+  "attaching_mtd3": 1,
+  "bitflip": 1,
+  "bad_image_seq": 1,
+  "attach_failed": 1
+ },
+ "five_min_window": {
+  "start_offset": 15325,
+  "end_offset": 76929,
+  "bytes": 61604
+ }
+}

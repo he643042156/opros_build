@@ -1,0 +1,6 @@
+boot59 post-release board check
+ping: 2/2 0% loss
+pond_pid: 1285 alive
+eth5: down (no OLT)
+sshd: SSH-2.0-ROSSSH verified earlier
+state: RUNNING on phaseb-fix-k149-leds FIT

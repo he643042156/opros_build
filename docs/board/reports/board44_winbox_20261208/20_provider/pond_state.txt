@@ -1,0 +1,2 @@
+ 1120 root      0:00 airoha-pond --line line0
+0000000098ba7c65: 00000002 00000000 00010000 0001 01  1395 /var/run/airoha-pond.line0.sock

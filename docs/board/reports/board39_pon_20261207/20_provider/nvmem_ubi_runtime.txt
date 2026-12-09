@@ -1,0 +1,64 @@
+=== busybox cat /proc/mtd
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # dev:    size   erasesize  name
+mtd0: 00800000 00020000 "mtdram test device"
+mtd1: 10000000 00020000 "all_flash"
+mtd2: 00020000 00020000 "bl2"
+mtd3: 0ffe0000 00020000 "ubi"
+~ # D_END
+~ # 
+=== busybox ls /sys/class/ubi 2>&1
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # version
+~ # D_END
+~ # 
+=== busybox ls /sys/bus/nvmem/devices
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # mtd0
+mtd1
+mtd2
+mtd3
+~ # D_END
+~ # 
+=== busybox od -c /proc/device-tree/soc/i2c0@1fbf8000/optical-front-end@50/nvmem-cell-names 2>&1
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # 0000000   c   a   l   i   b   r   a   t   i   o   n  \0
+0000014
+~ # D_END
+~ # 
+=== busybox od -An -tx4 /proc/device-tree/soc/i2c0@1fbf8000/optical-front-end@50/nvmem-cells 2>&1
+can't access tty; job control turned off
+~ # D_BEGIN
+~ #  2c000000
+~ # D_END
+~ # 
+=== busybox ls /proc/device-tree/soc/ethernet@1fb50000/ethernet@2
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # airoha,pon-data-path
+compatible
+default-name
+local-mac-address
+mac-address
+name
+pcs-handle
+phandle
+reg
+ros-name
+status
+~ # D_END
+~ # 
+=== busybox cat /proc/mtd
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # dev:    size   erasesize  name
+mtd0: 00800000 00020000 "mtdram test device"
+mtd1: 10000000 00020000 "all_flash"
+mtd2: 00020000 00020000 "bl2"
+mtd3: 0ffe0000 00020000 "ubi"
+~ # D_END
+~ # 

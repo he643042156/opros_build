@@ -1,0 +1,23 @@
+{
+ "k": 3,
+ "raw_size": 7909,
+ "payload_size": 7901,
+ "hdr_ok": true,
+ "tag_fe0001": 2,
+ "id_40000108": 2,
+ "id_near_fe0001": 2,
+ "tag_fe0019": 1,
+ "fe0019_eq1": 1,
+ "fe0013": 10,
+ "fe0003_cursor": false,
+ "fe0002_array": true,
+ "wait_optical_signal": true,
+ "xgpon": true,
+ "pon1": true,
+ "pon_line": true,
+ "near": [
+  "0100fe08080100400a000028",
+  "0100fe08080100400a000028"
+ ],
+ "jiffies_delta": 4
+}

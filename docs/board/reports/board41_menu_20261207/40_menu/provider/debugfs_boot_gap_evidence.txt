@@ -1,0 +1,33 @@
+Boot #60 provider debugfs source - boot-time gap evidence
+(agent console transcript; 2026-12-08 UTC; RAM-only, no flash write)
+
+1) PRE-MOUNT state on the freshly booted Boot #60 board (dbgsh, before any mount):
+   busybox cat /proc/mounts | grep -iE "debugfs|tracefs"  -> (no output)
+   busybox ls /sys/kernel/debug/                          -> (empty)
+   busybox cat /sys/kernel/debug/airoha-xpon-eth5/line    -> cat: can't open ...: No such file or directory
+   /ram/pon-provider.log startup self-test JSON           -> all status fields empty
+   Conclusion: the shipped FIT never mounts debugfs; the provider's only status
+   source is absent at boot, so its startup snapshot (and a getall before mount)
+   is honestly empty.
+
+2) Runtime read-only mount performed by this validation (NOT part of the FIT):
+   busybox mount -t debugfs -o ro debugfs /sys/kernel/debug  -> MOUNT_RC=0
+   /proc/mounts -> debugfs /sys/kernel/debug debugfs ro,relatime 0 0
+   busybox ls /sys/kernel/debug/ -> airoha-xpon-eth5 (entry now visible)
+   The mount is RAM-only and is lost on reboot; no official file was modified.
+
+3) POST-MOUNT real values (same files the provider reads; see
+   40_menu/provider/debugfs_xpon_raw.txt and debugfs_xpon_parsed.json):
+   line: configured_mode=xgpon active_mode=xgpon lifecycle=wait-optical-signal
+         optical_signal=0 service_ready=0 rx_start_count=1
+   frontend: calibration=missing rx_power_8472=0x0001 tx_power_8472=0x0001
+             temperature_8472=0x2d6d voltage_8472=0x8204
+   pcs: phy_ready=1 signal_detected=1 xgtc_sync=hunt
+   registration: onu_state=O1 onu_id=1023
+   Official genl (ponctl status --json) agrees on mode/lifecycle/optical/rx/
+   onu_state/service_ready (see provider_vs_genl_consistency.json).
+
+4) Consequence: with the runtime RO mount the provider's per-request getall
+   reads REAL values; on a fresh boot without the mount the PON Status tab is
+   empty. Defect recorded for the next build (mount debugfs in initramfs/
+   launcher, or move provider status to genl/sysfs).

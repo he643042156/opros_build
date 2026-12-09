@@ -1,0 +1,44 @@
+{
+ "utc": "2026-12-07T16:47:16Z",
+ "log": "/home/free/real/wp11/b59-boot59.log",
+ "size": 76068,
+ "sha256": "e162c63c886e4e318a153b677b4f11d9cb58ccb33cf9df1d4c6c45bcfc1142ca",
+ "line_count": 1224,
+ "banner_149": true,
+ "banner_line": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST 2026",
+ "counts": {
+  "provider": 1,
+  "resources_bound": 1,
+  "led_triggers": 1,
+  "omci_registered": 1,
+  "oam_registered": 1,
+  "calibration_unavailable": 1,
+  "bob_erased_fallback": 1,
+  "md32_started": 1,
+  "md32_initialized": 1,
+  "default_pon_serial_warn": 0,
+  "launcher_timeout": 0,
+  "pond_started": 1,
+  "selftest_done": 1,
+  "compat_pon_insmod_now": 1,
+  "conntrack_pon_insmod_deferred": 1
+ },
+ "crash_patterns": {
+  "oops": 0,
+  "warning": 0,
+  "bug": 0,
+  "panic": 0,
+  "call_trace": 0
+ },
+ "ubi": {
+  "attaching_mtd3": 1,
+  "bitflip": 1,
+  "bad_image_seq": 1,
+  "attach_failed": 1
+ },
+ "five_min_window": {
+  "start_offset": 15322,
+  "end_offset": 76068,
+  "bytes": 60746
+ }
+}

@@ -1,0 +1,23 @@
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # ~ # CLEAR_RC=0
+   kworker/u17:0-35      [001] dN...  1380.940248: ident: (airoha_xpon_probe+0x244/0x8c0 [airoha_xpon] <- airoha_xpon_identity_init) ret=0xfffffffffffffdfb
+   kworker/u17:0-35      [001] dN...  1380.940256: xprobe: (platform_probe+0x58/0xa0 <- airoha_xpon_probe) ret=0xfffffdfb
+   kworker/u17:0-35      [001] dN...  1380.940343: enprobe: (en7572_probe+0x0/0x788 [airoha_en7572])
+   kworker/u17:0-35      [001] d....  1380.942203: enret: (i2c_device_probe+0x150/0x314 <- en7572_probe) ret=0xfffffdfb
+   kworker/u17:0-35      [001] dN...  1380.950465: ident: (airoha_xpon_probe+0x244/0x8c0 [airoha_xpon] <- airoha_xpon_identity_init) ret=0xfffffffffffffdfb
+   kworker/u17:0-35      [001] dN...  1380.950472: xprobe: (platform_probe+0x58/0xa0 <- airoha_xpon_probe) ret=0xfffffdfb
+   kworker/u17:0-35      [001] dN...  1380.950556: enprobe: (en7572_probe+0x0/0x788 [airoha_en7572])
+   kworker/u17:0-35      [001] d....  1380.952412: enret: (i2c_device_probe+0x150/0x314 <- en7572_probe) ret=0xfffffdfb
+   kworker/u17:0-35      [001] dN...  1380.960672: ident: (airoha_xpon_probe+0x244/0x8c0 [airoha_xpon] <- airoha_xpon_identity_init) ret=0xfffffffffffffdfb
+   kworker/u17:0-35      [001] dN...  1380.960679: xprobe: (platform_probe+0x58/0xa0 <- airoha_xpon_probe) ret=0xfffffdfb
+   kworker/u17:0-35      [001] dN...  1380.960778: enprobe: (en7572_probe+0x0/0x788 [airoha_en7572])
+   kworker/u17:0-35      [001] d....  1380.962667: enret: (i2c_device_probe+0x150/0x314 <- en7572_probe) ret=0xfffffdfb
+   kworker/u17:0-35      [001] dN...  1380.970967: ident: (airoha_xpon_probe+0x244/0x8c0 [airoha_xpon] <- airoha_xpon_identity_init) ret=0xfffffffffffffdfb
+   kworker/u17:0-35      [001] dN...  1380.970975: xprobe: (platform_probe+0x58/0xa0 <- airoha_xpon_probe) ret=0xfffffdfb
+   kworker/u17:0-35      [001] dN...  1380.971064: enprobe: (en7572_probe+0x0/0x788 [airoha_en7572])
+   kworker/u17:0-35      [001] d....  1380.973099: enret: (i2c_device_probe+0x150/0x314 <- en7572_probe) ret=0xfffffdfb
+   kworker/u17:0-35      [001] dN...  1380.981431: ident: (airoha_xpon_probe+0x244/0x8c0 [airoha_xpon] <- airoha_xpon_identity_init) ret=0xfffffffffffffdfb
+   kworker/u17:0-35      [001] dN...  1380.981440: xprobe: (platform_probe+0x58/0xa0 <- airoha_xpon_probe) ret=0xfffffdfb
+/sys/kernel/debug/tracing # D_END
+/sys/kernel/debug/tracing # 

@@ -1,0 +1,2 @@
+ls: /ros/nova/bin/pon-provider: No such file or directory
+ls: /ros/trace.so: No such file or directory

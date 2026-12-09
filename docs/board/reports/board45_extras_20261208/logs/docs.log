@@ -1,0 +1,5 @@
+validate fails: []
+REPORT /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board64_extras_20261208/report.md
+RESULTS_JSONL 1501 -> 1502 71688e00b017 -> c0fece5faae2
+LEDGER 849108bb4b28 -> da5ff17c7f72
+ROW {"id": "XG040G-PON-EXTRAS-001", "path": "/interface ethernet pon config (official sub-menu attachment form; 9 config + 30 status fields)", "action": "Boot #64 W11-A ponwrt 额外字段包真机验证（xg-md-boot64-w11a-

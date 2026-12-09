@@ -1,0 +1,6 @@
+### config set numbers=0 mode=bogus
+Warning: Permanently added '[127.0.0.1]:21984' (RSA) to the list of known hosts.
+rc=0
+### config set numbers=0 alloc-id-timeout=abc oam-ge-ports=99 operator-id=TOOLONG
+Warning: Permanently added '[127.0.0.1]:21984' (RSA) to the list of known hosts.
+rc=0

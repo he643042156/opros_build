@@ -1,0 +1,102 @@
+{
+ "utc": "2026-12-07T19:39:58Z",
+ "checks": {
+  "final_kernel_149": {
+   "ok": true,
+   "detail": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon",
+   "evidence": ""
+  },
+  "final_modules_26": {
+   "ok": true,
+   "detail": "count=26",
+   "evidence": ""
+  },
+  "final_eth5_xpon_bound": {
+   "ok": true,
+   "detail": "XPON_RC=0 | 4c41420000000001",
+   "evidence": ""
+  },
+  "final_pond_alive_unattended": {
+   "ok": true,
+   "detail": " 1128 root      0:00 airoha-pond --line line0",
+   "evidence": ""
+  },
+  "final_provider_alive": {
+   "ok": true,
+   "detail": "  980 root      0:00 /nova/bin/pon-provider",
+   "evidence": ""
+  },
+  "final_pond_socket": {
+   "ok": true,
+   "detail": "srw-------    1 root     root             0 Nov 18 12:14 /ros/flash/rw/run/airoha-pond.line0.sock",
+   "evidence": ""
+  },
+  "final_selftest_done": {
+   "ok": true,
+   "detail": "P-B-10: /var/run ready (airoha-pond socket dir) | airoha-pond started pid=1128 | pondctl-status status=0 | ----- pondctl-status ----- | {\"protocol_version\":1,\"interface\":\"omci0\",\"channel_available\":false,\"loid_configured\":false,\"authentication_status\":null,\"authentication_meaning\":\"not-reported\",\"ol",
+   "evidence": ""
+  },
+  "final_pondctl_status_rc0": {
+   "ok": true,
+   "detail": "{\"protocol_version\":1,\"interface\":\"omci0\",\"channel_available\":false,\"loid_configured\":false,\"authentication_status\":null,\"authentication_meaning\":\"not-reported\",\"olt_vendor_id\":\"\",\"olt_equipment_id\":\"\",\"olt_version\":\"\",\"rx_messages\":0,\"tx_messages\":0,\"parse_errors\":0,\"tcont_count\":0,\"gem_port_count\"",
+   "evidence": ""
+  },
+  "final_ping": {
+   "ok": true,
+   "detail": "['3 packets transmitted, 3 received, 0% packet loss, time 2043ms', 'rtt min/avg/max/mdev = 0.264/0.352/0.407/0.062 ms']",
+   "evidence": ""
+  },
+  "final_ssh_banner": {
+   "ok": true,
+   "detail": "SSH-2.0-ROSSSH",
+   "evidence": ""
+  },
+  "final_dmesg_crash_zero": {
+   "ok": true,
+   "detail": "0",
+   "evidence": ""
+  },
+  "final_debugfs_runtime_mount": {
+   "ok": true,
+   "detail": "RAM-only read-only debugfs mount left in place so the provider can read its real-state source; NOT part of the shipped FIT (see row c D1). debugfs /sys/kernel/debug debugfs ro,relatime 0 0",
+   "evidence": ""
+  },
+  "final_write_sect": {
+   "ok": null,
+   "detail": "PENDING-CREDENTIALS: official RouterOS CLI auth unavailable; RAM-only and no saveenv hold.",
+   "evidence": ""
+  }
+ },
+ "uptime": " 12:28:29 up 15 min,  0 users,  load average: 0.00, 0.00, 0.00",
+ "modules": [
+  "airoha_xpon",
+  "airoha_en7572",
+  "airoha_pon_frontend_core",
+  "imq",
+  "cls_fw",
+  "cls_linear",
+  "sch_htb",
+  "ip6_gre",
+  "ip6_tunnel",
+  "sit",
+  "ipip",
+  "portinfo_eth5",
+  "en7581_fp",
+  "air_en8811h",
+  "ebtable_nat",
+  "ebtable_filter",
+  "ebtables",
+  "xt_misc",
+  "xt_physdev",
+  "nf_tables",
+  "bridge2_netfilter",
+  "bridge2",
+  "switch",
+  "phy_helper",
+  "packet_hook",
+  "roscompat"
+ ],
+ "eth5_xpon": "XPON_RC=0\n4c41420000000001",
+ "selftest_tail": "P-B-10: /var/run ready (airoha-pond socket dir)\nairoha-pond started pid=1128\npondctl-status status=0\n----- pondctl-status -----\n{\"protocol_version\":1,\"interface\":\"omci0\",\"channel_available\":false,\"loid_configured\":false,\"authentication_status\":null,\"authentication_meaning\":\"not-reported\",\"olt_vendor_id\":\"\",\"olt_equipment_id\":\"\",\"olt_version\":\"\",\"rx_messages\":0,\"tx_messages\":0,\"parse_errors\":0,\"tcont_count\":0,\"gem_port_count\":0,\"gem_iwtp_count\":0,\"vlan_rule_count\":0,\"vlan_ids\":[],\"multicast_vlan_ids\":[],\"igmp_upstream_vlan_ids\":[],\"igmp_upstream_tag_controls\":[],\"enhanced_security\":true,\"broadcast_key_indexes\":[],\"data_path_candidate_count\":0,\"data_path_all_vlans\":false,\"backend_state\":\"inactive\",\"active_alloc_id\":null,\"active_gem_id\":null,\"backend_error\":null,\"event_sequence\":1,\"last_transaction\":null}\ndone",
+ "pondctl_status_tail": "{\"protocol_version\":1,\"interface\":\"omci0\",\"channel_available\":false,\"loid_configured\":false,\"authentication_status\":null,\"authentication_meaning\":\"not-reported\",\"olt_vendor_id\":\"\",\"olt_equipment_id\":\"\",\"olt_version\":\"\",\"rx_messages\":0,\"tx_messages\":0,\"parse_errors\":0,\"tcont_count\":0,\"gem_port_count\":0,\"gem_iwtp_count\":0,\"vlan_rule_count\":0,\"vlan_ids\":[],\"multicast_vlan_ids\":[],\"igmp_upstream_vlan_ids\":[],\"igmp_upstream_tag_controls\":[],\"enhanced_security\":true,\"broadcast_key_indexes\":[],\"data_path_candidate_count\":0,\"data_path_all_vlans\":false,\"backend_state\":\"inactive\",\"active_alloc_id\":null,\"active_gem_id\":null,\"backend_error\":null,\"event_sequence\":1,\"last_transaction\":null}\nRC=0"
+}

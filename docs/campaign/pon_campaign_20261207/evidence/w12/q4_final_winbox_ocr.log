@@ -1,0 +1,158 @@
+session: admin@127.0.0.1 (ax3-lab) xg-040g-md WinBox
+== dialog top ==
+  17    9 0
+  38   11 admin@127�� 0 �� 0 �� 1 (ax3-Iab) xg һ 040g һ md W1nBox
+ 162   41 Workspace:
+  20   43 OmlKrOTlK
+  22   79 / Quick Set
+  21  127 0 lnterfaces
+  22  150 0 WireGuard
+  46  178 Bridge
+ 241   44 <own>
+ 399   41 2
+ 675   82 0 lnterface > sfpl
+ 686  117 General PON PON Status
+ 874  117 Ethernet
+ 940  117 LOOP Protect
+1031  117 Overall Stats
+1121  117 Rx Stats
+1337   86 �� ��
+1185  117 Tx Stats Status Traffic
+1246  145 b Reset
+1259  177 Actions
+1836   10 �� ��
+1748   41 safe Mode $ @
+== x=740 ==
+ 398  310 lnterface List
+1246  145 b Reset
+1259  177 Actions
+1245  204 Torch
+1245  226 Reset Traffic Counters
+1245  248 Cable Test
+1245  270 Blink
+1245  292 Reset MAC Address
+1245  314 Reset Counters
+ 410  338 �� Remove
+ 490  311 Ethernet EOIP Tunnel
+ 484  337 P Comment
+ 550  364 Actual MTU
+ 584  386 65536
+ 592  407 1500
+ 843  153 Status
+ 798  178 OLT Max MTU
+ 777  222 PLOAM Password
+ 852  247 LOID
+ 792  272 LOID Password
+ 823  316 Vendor ID
+ 797  341 Serial Number
+ 803  366 Equipment ID
+ 795  391 Registration ID
+ 813  416 SW Version
+ 811  441 HW Version
+ 795  466 OMCC Version
+ 847  491 Mode
+ 813  516 Operator ID
+ 725  541 Disable Enhanced Security
+ 785  567 Alloc ID Timeout
+ 797  591 OAM Operator
+ 812  616 OAM Model
+ 747  641 OAM Firmwa re Version
+ 788  666 OAM Chipset ID
+ 798  691 OAM GE Ports
+ 682  754 RUNNING
+ 896  153 starting-onu
+ 896  316 QCOM
+ 896  341 0012347B
+ 896  391 0012347B
+ 896  416 v7 �� 99
+ 896  441 vl.l
+ 897  466 177 �� vl �� 1 �� ext)
+ 896  494 xgspon
+ 896  516 W12A
+1486  363 FP Tx Packet (p/s)
+1583  386 0
+1583  407 0
+1815  310 �� ��
+1617  337 Find Y Filter ��
+1762  347 Configuration
+1603  363 FP Rx Packet (p/s)
+1748  374 Detect lnternet
+1700  386 0
+1700  407 0
+ 412  363 Type
+ 412  387 LOOPback
+ 412  407 Ethernet
+ 641  310 IPT
+ 635  363 L2 MT
+ 649  407 65 ��
+ 664  755 1
+1442  386 0 bps
+1442  407 0 bPS
+1257  753 Apply
+1336  752 OK
+1008  725 link ok
+1183  752 Cancel
+== x=810 ==
+ 398  310 lnterface List
+1246  145 b Reset
+1259  177 Actions
+1245  204 Torch
+1245  226 Reset Traffic Counters
+1245  248 Cable Test
+1245  270 Blink
+1245  292 Reset MAC Address
+1245  314 Reset Counters
+ 410  338 �� Remove
+ 490  311 Ethernet EOIP Tunnel
+ 484  337 P Comment
+ 550  364 Actual MTU
+ 584  386 65536
+ 592  407 1500
+ 641  310 IPT
+ 635  363 L2 MT
+ 649  407 65 ��
+ 822  153 Line State
+ 800  178 Optical SignaI
+ 824  203 RX Power
+ 814  228 PHY Status
+ 813  253 XGTC State
+ 819  278 ONU State
+ 837  303 ONU ID
+ 762  328 Upstream TX Armed
+ 756  353 Data Path Configured
+ 796  378 Service Ready
+ 827  403 XGTC ��
+ 810  428 PLOAMd RX
+ 825  453 XGEM RX
+ 763  478 Upstream Bursts TX
+ 810  503 PLOAMu TX
+ 825  528 XGEM TX
+ 796  553 OMCI Channel
+ 821  578 LOID Auth
+ 765  603 OMCI RX Messages
+ 765  628 OMCI TX Messages
+ 773  653 OMCI Parse Errors
+ 791  678 T-CONT Count
+ 787  703 GEM PO �� Count
+ 780  728 GEM IWTP Count
+ 780  753 VLA N Rule Count
+1486  363 FP Tx Packet (p/s)
+1583  386 0
+1583  407 0
+1815  310 �� ��
+1617  337 Find Y Filter ��
+1762  347 Configuration
+1603  363 FP Rx Packet (p/s)
+1748  374 Detect lnternet
+1700  386 0
+1700  407 0
+ 896  428 0
+ 896  453 0
+ 896  478 0
+ 896  503 0
+ 896  528 0
+ 412  363 Type
+ 412  387 LOOPback
+ 412  407 Ethernet
+1442  386 0 bps
+1442  407 0 bPS

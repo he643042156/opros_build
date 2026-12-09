@@ -1,0 +1,11 @@
+a1946fa22c8898d5207a7f94c07859f73873fe51169854b62a5d6a978f99b17a  /ros/home/web/webfig/roteros.info
+ed8a5edc36afe7b86ebc24f70b5580973ad2303052aeb6ad3eaa1d5088032b6b  /ros/home/web/webfig/roteros-a9120fe72c49ccc5.jg.gz
+48475dabba9804034927f86267fd7ca7ce0b4af84cd9471376240a8021c7cf1e  /ros/home/web/webfig/roteros-a635423a1a8ed838.jg.gz
+95d80d1f1fd050e6a1908c42c87cc85da1b8544c25e253c4cd6c5bef787d828f  /ros/home/web/webfig/roteros-570de9d592d71b24.jg.gz
+{ crc: 2208956530, size: 950472, name: "roteros.jg", unique: "roteros-a9120fe72c49ccc5.jg", version: "7.26beta7" },
+roteros-a9120fe72c49ccc5.jg.gz
+-rw-r--r--    1 1000     1000        947350 Jan  1  1970 roteros-570de9d592d71b24.jg.gz
+-rw-rw-r--    1 1000     1000        115048 Jan  1  1970 roteros-a635423a1a8ed838.jg.gz
+-rw-r--r--    1 root     root        115241 Jan  1  1970 roteros-a9120fe72c49ccc5.jg.gz
+-rwxr-xr-x    1 1000     1000           116 Jan  1  1970 roteros.info
+lrwxrwxrwx    1 1000     1000            30 Jan  1  1970 roteros.jg.gz -> roteros-a9120fe72c49ccc5.jg.gz

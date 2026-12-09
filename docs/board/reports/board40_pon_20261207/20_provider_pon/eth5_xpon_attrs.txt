@@ -1,0 +1,16 @@
+active_serial_number
+data_path
+driver
+driver_override
+frontend
+modalias
+net
+of_node
+omci_msk
+power
+registration_id
+serial_number
+service_ready
+subsystem
+supplier:i2c:0-0050
+uevent

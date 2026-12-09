@@ -1,0 +1,6 @@
+__TAB_B__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch host               prbs     debug   
+   find      reset-counters   
+port               rule     edit       print     set              
+port-isolation     vlan     export     reset     unset            
+[admin@ax3-lab] > /interface ethernet switch                                   [admin@ax3-lab] > /interface ethernet switch 

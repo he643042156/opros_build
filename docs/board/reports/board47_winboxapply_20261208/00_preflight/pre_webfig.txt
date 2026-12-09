@@ -1,0 +1,6 @@
+-rw-r--r--    1 1000     1000        947350 Jan  1  1970 roteros-570de9d592d71b24.jg.gz
+-rw-rw-r--    1 1000     1000        115048 Jan  1  1970 roteros-a635423a1a8ed838.jg.gz
+-rwxr-xr-x    1 1000     1000           116 Jan  1  1970 roteros.info
+lrwxrwxrwx    1 1000     1000            30 Jan  1  1970 roteros.jg.gz -> roteros-a635423a1a8ed838.jg.gz
+roteros-a635423a1a8ed838.jg.gz
+{ crc: 2208956530, size: 949632, name: "roteros.jg", unique: "roteros-a635423a1a8ed838.jg", version: "7.26beta7" },

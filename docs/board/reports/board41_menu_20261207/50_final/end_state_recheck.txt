@@ -1,0 +1,17 @@
+can't access tty; job control turned off
+~ # D_BEGIN
+~ #  12:29:15 up 15 min,  0 users,  load average: 0.03, 0.01, 0.00
+Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST 2026
+26
+  980 root      0:00 /nova/bin/pon-provider
+ 1128 root      0:00 airoha-pond --line line0
+srw-------    1 root     root             0 Nov 18 12:14 /ros/flash/rw/run/airoha-pond.line0.sock
+debugfs /sys/kernel/debug debugfs ro,relatime 0 0
+configured_mode: xgpon
+active_mode: xgpon
+lifecycle: wait-optical-signal
+last_start_error: 0
+4c41420000000001
+0
+~ # D_END
+~ # 

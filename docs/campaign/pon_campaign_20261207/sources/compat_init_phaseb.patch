@@ -1,0 +1,92 @@
+--- /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/system_shell_20261207/impl/compat_init.c	2026-12-07 19:42:34.721773793 +0800
++++ /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/impl/compat_init.c	2026-12-07 21:43:37.841216993 +0800
+@@ -2353,18 +2353,28 @@
+  * ros.insmod      loaded before chroot (early firmware consumers)
+  * ros.insmodlate  loaded after a delay, once RouterOS' net has settled
+  * ros.insmoddelay seconds for the late list (default 45)
++ * ros.insmodpon   PON modules loaded after ros.insmodpondelay seconds
++ *                 (default 45)
++ * ros.insmodpondelay delay for the PON list (default 45)
+  *
+- * On the real XG-040G-MD the airoha-xpon probe creates a pon0/xpon sysfs
++ * On the real XG-040G-MD the airoha-xpon probe creates the eth5/xpon sysfs
+  * link.  If RouterOS' net reconfigures the GDM netdev after that, the link
+  * disappears; binding xpon after net is up keeps the instance link stable.
+- * The en7572 firmware must still be requested early, while the initramfs
+- * firmware tree is guaranteed to be available.
++ * The en7572 firmware must still be requested after compat has mounted the
++ * initramfs firmware tree (root and /ros views are both populated).
++ *
++ * The PON list is a separate slot so the QoS/tunnel modules of the late
++ * list keep their production delay.  It does NOT touch eth5 afterwards:
++ * Phase B gives the netdev lifecycle to /usr/sbin/pon-launch, which applies
++ * mode/identity while the interface is still down and only then brings it
++ * up, so airoha-xpon latches the configured epoch on its first ndo_open.
+  */
+ static void load_extra_modules(void)
+ {
+ 	/* cmdline_val() returns a pointer into one static buffer; copy each
+ 	 * value immediately, before the next lookup overwrites it. */
+-	char insb[256] = "", lateb[256] = "", delayb[32] = "";
++	char insb[256] = "", lateb[256] = "", ponb[256] = "";
++	char delayb[32] = "", pondelayb[32] = "";
+ 	const char *v;
+ 
+ 	v = cmdline_val("ros.insmod");
+@@ -2373,37 +2383,43 @@
+ 	v = cmdline_val("ros.insmodlate");
+ 	if (v)
+ 		snprintf(lateb, sizeof(lateb), "%s", v);
++	v = cmdline_val("ros.insmodpon");
++	if (v)
++		snprintf(ponb, sizeof(ponb), "%s", v);
+ 	v = cmdline_val("ros.insmoddelay");
+ 	if (v)
+ 		snprintf(delayb, sizeof(delayb), "%s", v);
++	v = cmdline_val("ros.insmodpondelay");
++	if (v)
++		snprintf(pondelayb, sizeof(pondelayb), "%s", v);
+ 
+ 	int secs = delayb[0] ? atoi(delayb) : 45;
++	int ponsecs = pondelayb[0] ? atoi(pondelayb) : 45;
+ 	load_module_list(insb);
+ 	if (lateb[0]) {
+ 		pid_t dp = fork();
+ 
+ 		if (dp == 0) {
+-			int i;
+-
+ 			if (secs > 0)
+ 				sleep((unsigned int)secs);
+ 			msg("compat: late insmod now\n");
+ 			load_module_list(lateb);
+-			/*
+-			 * airoha-xpon binds to the PON GDM2 netdev (eth5) and
+-			 * may dev_close() it while stopping RX.  RouterOS then
+-			 * flags addresses on the interface INVALID.  Keep it
+-			 * administratively up until the driver settles.
+-			 */
+-			for (i = 0; i < 30; i++) {
+-				if_set_up("eth5");
+-				sleep(1);
+-			}
+-			if_set_up("eth5");
+ 			_exit(0);
+ 		}
+ 		msg("compat: late insmod deferred\n");
+ 	}
++	if (ponb[0]) {
++		pid_t pp = fork();
++
++		if (pp == 0) {
++			if (ponsecs > 0)
++				sleep((unsigned int)ponsecs);
++			msg("compat: pon insmod now\n");
++			load_module_list(ponb);
++			_exit(0);
++		}
++		msg("compat: pon insmod deferred\n");
++	}
+ }
+ 
+ /*

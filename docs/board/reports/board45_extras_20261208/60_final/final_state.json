@@ -1,0 +1,168 @@
+{
+ "utc": "2026-12-08T05:41:59Z",
+ "checks": {
+  "driver_done": {
+   "ok": true,
+   "detail": "EV pre_relay_query state=powered_expected | EV relay_C001 wrote=2 reply_len=13 hex=c1000000000100000000000000 | EV power_off | EV power_off_hold=32s console_bytes_during_off=0 | EV power_on | EV prompt=1 | EV CMD mw.l 0x1fb5f01c 0x80a51840 | EV CMD md.l 0x1fb5f01c 1 | EV CMD md.l 0x1fb5b208 1 | EV p",
+   "evidence": ""
+  },
+  "final_kernel_149": {
+   "ok": true,
+   "detail": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon",
+   "evidence": ""
+  },
+  "final_modules_26": {
+   "ok": true,
+   "detail": "count=26",
+   "evidence": ""
+  },
+  "final_provider_alive_3020d0ad": {
+   "ok": true,
+   "detail": "  979 root      0:00 /nova/bin/pon-provider",
+   "evidence": ""
+  },
+  "final_net_alive": {
+   "ok": true,
+   "detail": "  971 root      0:02 /nova/bin/net",
+   "evidence": ""
+  },
+  "final_guest_hashes": {
+   "ok": true,
+   "detail": "3020d0adbde3a9c997f47fadf834d4fcd9adda1f6021903238684c7fe01a991c  /ros/nova/bin/pon-provider | e53e2624d3da05ff88fab71ae09d83099126b59634a629a0741f47b3dd6c6815  /ros/bndl/pon/nova/bin/omcimain | 77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2  /ros/nova/lib/console/1073741824.mem | fb97c4fbe4b18bc0057dfe956b9a2901705f1d9fb3a140e924b1061fee4aa4b5  /ros/nova/lib/console/1342177280.mem | a1ec8a3aa156938317234d7a5e31a13f1f81e89cd8c2c63f4ffd5e5d6e20ce09  /init | ed8b6625526a6894d33ea",
+   "evidence": ""
+  },
+  "final_pon_conf_runtime": {
+   "ok": true,
+   "detail": "config xpon 'line0' | \toption device 'eth5' | \toption mode 'xgpon' | \t# 16 raw hex digits, or VEND followed by 8 hex digits.  This is the | \t# user-approved lab-only identity (Q5 default), not a vendor clone. | \toption serial_number '4C41420000000001' | \t# text:VALUE or hex: followed by 72 hex digit",
+   "evidence": ""
+  },
+  "final_debugfs_mode_xgpon": {
+   "ok": true,
+   "detail": "configured_mode: xgpon | active_mode: xgpon | lifecycle: wait-optical-signal | last_start_error: 0 | optical_signal: 0 | rx_active: 0 | upstream_tx_armed: 0 | data_path_configured: 0 | service_ready: 0 | rx_start_count: 1 | pcs_profile: xgp",
+   "evidence": ""
+  },
+  "final_dmesg_crash_zero": {
+   "ok": true,
+   "detail": "0",
+   "evidence": ""
+  },
+  "final_ping": {
+   "ok": true,
+   "detail": "['3 packets transmitted, 3 received, 0% packet loss, time 2030ms', 'rtt min/avg/max/mdev = 0.280/0.373/0.434/0.066 ms']",
+   "evidence": ""
+  },
+  "final_ssh_banner": {
+   "ok": true,
+   "detail": "SSH-2.0-ROSSSH",
+   "evidence": ""
+  },
+  "final_write_sect": {
+   "ok": null,
+   "detail": "PENDING-CREDENTIALS: official RouterOS CLI auth unavailable; RAM-only and no saveenv hold.",
+   "evidence": ""
+  },
+  "lock_released_free": {
+   "ok": true,
+   "detail": "{'holder_pid': '786706', 'killed': True, 'free_after': True, 'probe': 'LOCK_FREE'}",
+   "evidence": ""
+  },
+  "final_webfig_official_original_command_result": {
+   "ok": false,
+   "detail": "75dd8daed4355fe171c60e50691e37f7e258127e8e83fb7424a7b7daea3983e6  /ros/home/web/webfig/roteros.info | 95d80d1f1fd050e6a1908c42c87cc85da1b8544c25e253c4cd6c5bef787d828f  /ros/home/web/webfig/roteros-570de9d592d71b24.jg.gz | roteros-570de9d592d71b24.jg.gz",
+   "evidence": ""
+  },
+  "final_webfig_official": {
+   "ok": true,
+   "detail": "-rw-r--r--    1 root     root        947350 Jan  1  1970 roteros-570de9d592d71b24.jg.gz | -rwxr-xr-x    1 root     root           116 Jan  1  1970 roteros.info | lrwxrwxrwx    1 root     root            30 Jan  1  1970 roteros.jg.gz -> roteros-570de9d592d71b24.jg.gz | 75dd8daed4355fe171c60e50691e37f7e258127e8e83fb7424a7b7daea3983e6  /ros/home/web/webfig/roteros.info | 95d80d1f1fd050e6a1908c42c87cc85da1b8544c25e253c4cd6c5bef787d828f  /ros/home/web/webfig/roteros-570de9d592d71b24.jg.gz | roteros-570de9d592d71b24.jg.gz",
+   "evidence": "60_final/final_webfig_recheck.txt"
+  }
+ },
+ "uptime": " 12:28:18 up 15 min,  0 users,  load average: 0.14, 0.03, 0.01\n900.28 3572.13",
+ "modules": [
+  "airoha_xpon",
+  "airoha_en7572",
+  "airoha_pon_frontend_core",
+  "imq",
+  "cls_fw",
+  "cls_linear",
+  "sch_htb",
+  "ip6_gre",
+  "ip6_tunnel",
+  "sit",
+  "ipip",
+  "portinfo_eth5",
+  "en7581_fp",
+  "air_en8811h",
+  "ebtable_nat",
+  "ebtable_filter",
+  "ebtables",
+  "xt_misc",
+  "xt_physdev",
+  "nf_tables",
+  "bridge2_netfilter",
+  "bridge2",
+  "switch",
+  "phy_helper",
+  "packet_hook",
+  "roscompat"
+ ],
+ "webfig": "75dd8daed4355fe171c60e50691e37f7e258127e8e83fb7424a7b7daea3983e6  /ros/home/web/webfig/roteros.info\n95d80d1f1fd050e6a1908c42c87cc85da1b8544c25e253c4cd6c5bef787d828f  /ros/home/web/webfig/roteros-570de9d592d71b24.jg.gz\nroteros-570de9d592d71b24.jg.gz",
+ "hashes": "3020d0adbde3a9c997f47fadf834d4fcd9adda1f6021903238684c7fe01a991c  /ros/nova/bin/pon-provider\ne53e2624d3da05ff88fab71ae09d83099126b59634a629a0741f47b3dd6c6815  /ros/bndl/pon/nova/bin/omcimain\n77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2  /ros/nova/lib/console/1073741824.mem\nfb97c4fbe4b18bc0057dfe956b9a2901705f1d9fb3a140e924b1061fee4aa4b5  /ros/nova/lib/console/1342177280.mem\na1ec8a3aa156938317234d7a5e31a13f1f81e89cd8c2c63f4ffd5e5d6e20ce09  /init\ned8b6625526a6894d33ea654ef0260ca6c918a76ddf4d2262a01e79390ed4e4f  /ros/lib/modules/6.18.60/misc/portinfo.ko\nfc7ab1e5a2ac23ad363a9239bd15ca71440932f12adda264653d894be9029c95  /ros/nova/bin/net\n7d5843e05fd384c5847a5d16e69bc2ba6a136a5f46f206bd193a0a4fd05df9bd  /ros/nova/bin/parser",
+ "pon_conf_head": "config xpon 'line0'\n\toption device 'eth5'\n\toption mode 'xgpon'\n\t# 16 raw hex digits, or VEND followed by 8 hex digits.  This is the\n\t# user-approved lab-only identity (Q5 default), not a vendor clone.\n\toption serial_number '4C41420000000001'\n\t# text:VALUE or hex: followed by 72 hex digits; empty keeps the\n\t# G.987.3 default 36 zero bytes.",
+ "debugfs_line": "configured_mode: xgpon\nactive_mode: xgpon\nlifecycle: wait-optical-signal\nlast_start_error: 0\noptical_signal: 0\nrx_active: 0\nupstream_tx_armed: 0\ndata_path_configured: 0\nservice_ready: 0\nrx_start_count: 1\npcs_profile: xgpon",
+ "archived": [
+  {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board64_extras_20261208/serial/b64-boot64.log",
+   "sha256": "8eccaff91ea9c9b7ce094675ddbc4ee0720ef81971a31ee1ca460681b5698987",
+   "size": 76953
+  },
+  {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board64_extras_20261208/serial/b64-boot64.log.marker",
+   "sha256": "1ae20a9e916d269bdef54fc31ee5be145d3ebcef0e80d7ab9af3acb6f78173a0",
+   "size": 967
+  },
+  {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board64_extras_20261208/logs/b64_boot_driver.log",
+   "sha256": "fe84cd93f48ca63597ed59e0c477a4a96f81e68b9dd2c0ab69f729f7a7180593",
+   "size": 824
+  },
+  {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board64_extras_20261208/logs/b64_boot_driver.pid",
+   "sha256": "ee6196d5250a8d3483e7ec8b9b0868dabe639a603d52c4c318c372e9c4e9fe81",
+   "size": 7
+  },
+  {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board64_extras_20261208/logs/b64_lock_holder.log",
+   "sha256": "8fb9b74e9b9232f4cf70128709b35ff27d638c29bbf93c883190b5fddb8615bb",
+   "size": 104
+  },
+  {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board64_extras_20261208/logs/b64_lock_path.txt",
+   "sha256": "3db78770774b9e2f4fb28f22e9305eebffebf4e11fe235af7895aec3debae1eb",
+   "size": 58
+  },
+  {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board64_extras_20261208/logs/b64_lock_holder.pid",
+   "sha256": "17227f8b181ee59a1ed66cc34f7674490b89ef7a61b07f75ed43f235c07321ef",
+   "size": 7
+  },
+  {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board64_extras_20261208/logs/b64_lock_hold.out",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  }
+ ],
+ "lock_release": {
+  "holder_pid": "786706",
+  "killed": true,
+  "free_after": true,
+  "probe": "LOCK_FREE"
+ },
+ "final_check_correction": {
+  "utc": "2026-12-08T05:57:25Z",
+  "reason": "first finalize webfig command omitted `ls -l`, so the \"roteros.jg.gz -> ...\" symlink text assertion could not match; corrected re-check adds ls -l + sha256sum + readlink.",
+  "original_ok": false,
+  "corrected_ok": true,
+  "device_changed": false
+ }
+}

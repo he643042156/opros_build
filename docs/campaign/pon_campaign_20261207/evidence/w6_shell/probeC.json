@@ -1,0 +1,5 @@
+{
+ "sh cmd=\"echo ALIAS_OK; id\"": "bad command name sh (line 1 column 1)",
+ "TAB:sh": "",
+ "TAB:/system/ssh": ""
+}

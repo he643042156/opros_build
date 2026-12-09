@@ -1,0 +1,6 @@
+  969 root      0:00 /nova/bin/loader
+  970 root      0:01 /nova/bin/mproxy
+  974 root      0:01 /nova/bin/net
+ 1003 root      0:00 /nova/bin/www
+ 1077 root      0:00 /nova/bin/user
+ 1079 root      0:00 /nova/bin/parser

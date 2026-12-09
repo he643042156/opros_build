@@ -1,0 +1,33 @@
+PID 961: 
+LD_PRELOAD=/trace.so
+PID root: 
+sh: can't open /proc/root/environ: no such file
+PID 0:00: 
+sh: can't open /proc/0:00/environ: no such file
+PID /nova/bin/loader: 
+sh: can't open /proc//nova/bin/loader/environ: no such file
+PID 962: 
+LD_PRELOAD=/trace.so
+PID root: 
+sh: can't open /proc/root/environ: no such file
+PID 0:01: 
+sh: can't open /proc/0:01/environ: no such file
+PID /nova/bin/mproxy: 
+sh: can't open /proc//nova/bin/mproxy/environ: no such file
+PID 974: 
+LD_PRELOAD=/trace.so
+PID root: 
+sh: can't open /proc/root/environ: no such file
+PID 0:00: 
+sh: can't open /proc/0:00/environ: no such file
+PID /nova/bin/pon-provider: 
+sh: can't open /proc//nova/bin/pon-provider/environ: no such file
+PID 1065: 
+LD_PRELOAD=/trace.so
+PID root: 
+sh: can't open /proc/root/environ: no such file
+PID 0:00: 
+sh: can't open /proc/0:00/environ: no such file
+PID /nova/bin/parser: 
+sh: can't open /proc//nova/bin/parser/environ: no such file
+P_DONE

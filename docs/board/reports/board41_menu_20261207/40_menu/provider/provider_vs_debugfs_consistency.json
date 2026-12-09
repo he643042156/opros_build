@@ -1,0 +1,49 @@
+{
+ "checks": {
+  "lifecycle": true,
+  "optical_signal": true,
+  "onu_state": true,
+  "service_ready": true,
+  "phy_ready": true,
+  "xgtc_sync": true,
+  "rx_power": false
+ },
+ "provider": {
+  "lifecycle": "",
+  "optical_signal": "",
+  "rx_power_dbm": "",
+  "tx_power_dbm": "",
+  "temperature_celsius": "",
+  "voltage_volts": "",
+  "phy_ready": "",
+  "xgtc_sync": "",
+  "pcs_sync": "",
+  "onu_state": "",
+  "onu_id": "",
+  "upstream_tx_armed": "",
+  "data_path_configured": "",
+  "service_ready": "",
+  "xgtc_rx": "",
+  "ploamd_rx": "0",
+  "xgem_rx": "0",
+  "upstream_bursts_tx": "0",
+  "ploamu_tx": "0",
+  "xgem_tx": "0"
+ },
+ "line": {
+  "cat": "can't open '/sys/kernel/debug/airoha-xpon-eth5/line': No such file or directory"
+ },
+ "frontend_raw": {
+  "cat": "can't open '/sys/kernel/debug/airoha-xpon-eth5/frontend': No such file or directory"
+ },
+ "registration": {
+  "cat": "can't open '/sys/kernel/debug/airoha-xpon-eth5/registration': No such file or directory"
+ },
+ "ponctl": {
+  "lifecycle": "wait-optical-signal",
+  "optical_signal": "false",
+  "rx_power_dbm": -40.0,
+  "service_ready": "false",
+  "onu_state": "O1"
+ }
+}

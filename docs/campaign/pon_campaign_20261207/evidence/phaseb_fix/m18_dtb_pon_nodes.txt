@@ -1,0 +1,26 @@
+=== m18 DTB (extracted from /srv/tftp/m18e.itb fdt, sha256 eb7661e48601b67e9077884e41ea70339275532446a384ff229507f3dfd0296f) ===
+		ethernet@1fb64000 {
+			compatible = "airoha,an7581-xpon-mac";
+			reg = <0x00 0x1fb64000 0x00 0x3e8 0x00 0x1fb65000 0x00 0xff8 0x00 0x1fb66000 0x00 0x1000 0x00 0x1faf0000 0x00 0x2000>;
+			reg-names = "gpon\0xgpon\0epon\0pon-phy";
+			interrupts = <0x00 0x2a 0x04 0x00 0x2b 0x04>;
+			interrupt-names = "mac\0phy";
+			pcs-handle = <0x1e>;
+			airoha,scu = <0x1d>;
+			status = "okay";
+			pinctrl-names = "default";
+			pinctrl-0 = <0x1f>;
+			optical-front-end = <0x20>;
+			data-path = <0x22>;
+			phandle = <0x4d>;
+		};
+
+			optical-front-end@50 {
+				compatible = "airoha,en7572";
+				reg = <0x50>;
+				tx-disable-gpios = <0x27 0x26 0x00>;
+				phandle = <0x20>;
+			};
+		};
+
+		i2c1@1fbf8100 {

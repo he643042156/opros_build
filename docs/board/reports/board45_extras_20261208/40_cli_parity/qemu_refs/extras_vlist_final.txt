@@ -1,0 +1,42 @@
+Warning: Permanently added '[127.0.0.1]:21984' (RSA) to the list of known hosts.
+                         ;;; PON line        
+                       mode: xgspon          
+                operator-id: CTCU            
+  disable-enhanced-security: 1               
+           alloc-id-timeout: 45              
+               oam-operator: ieee            
+                  oam-model: MODL            
+       oam-firmware-version: FW1             
+             oam-chipset-id: 0011223344556677
+               oam-ge-ports: 4               
+                 line-state:                 
+             optical-signal:                 
+                   rx-power:                 
+                 phy-status:                 
+                 xgtc-state:                 
+                  onu-state:                 
+                     onu-id:                 
+          upstream-tx-armed:                 
+       data-path-configured:                 
+              service-ready:                 
+                    xgtc-rx:                 
+                  ploamd-rx: 0               
+                    xgem-rx: 0               
+         upstream-bursts-tx: 0               
+                  ploamu-tx: 0               
+                    xgem-tx: 0               
+        omci-channel-online:                 
+                  loid-auth:                 
+           omci-rx-messages:                 
+           omci-tx-messages:                 
+          omci-parse-errors:                 
+                tcont-count:                 
+             gem-port-count:                 
+             gem-iwtp-count:                 
+            vlan-rule-count:                 
+                   vlan-ids:                 
+            data-path-state:                 
+            active-alloc-id:                 
+              active-gem-id:                 
+           data-path-errors:                 
+

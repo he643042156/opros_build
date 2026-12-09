@@ -1,0 +1,5 @@
+ls: /sys/module/bridge2/parameters/: No such file or directory
+P_DONE
+coresize
+holders
+initsize

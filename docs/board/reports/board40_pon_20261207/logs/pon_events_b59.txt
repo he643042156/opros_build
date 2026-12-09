@@ -1,0 +1,52 @@
+AN758X> setenv bootargs "console=ttyS0,115200 ignore_loglevel rdinit=/init mtdram.total_size=8192 mtdparts=mtdram0:64k(boot),64k(p1),-(p2) ros.elf=/nova/bin/loader ros.keepinit=1 ros.bg=/nova/bin/sstore,/nova/bin/mode,/nova/bin/crossfig,/usr/sbin/pon-launch ros.boardname=xg-040g-md ros.nicup=1 ros.novirtiotest=1 ros.ueventinject=1 ros.netif=eth4 ros.cpuhide=1 ros.norename=1 ros.dbgsh=2222 ros.ip=192.168.50.136 ros.netmask=255.255.255.0 ros.gw=192.168.50.1 ros.insmoddelay=1 ros.insmod=/packet_hook.ko,/phy_helper.ko,/switch.ko,/bridge2.ko,/bridge2_netfilter.ko,/nf_tables.ko,/xt_physdev.ko,/xt_misc.ko,/ebtables.ko,/ebtable_filter.ko,/ebtable_nat.ko,/air_en8811h.ko,/en7581_fp.ko,/portinfo.ko,/ipip.ko ros.insmodlate=/sit.ko,/ip6_tunnel.ko,/ip6_gre.ko,/sch_htb.ko,/cls_linear.ko,/cls_fw.ko,/imq.ko sysrq_always_enabled=1 ros.netlater=10 panic=0 panic_on_warn=0 ubi.fm_autoconvert=1 ros.insmodpon=/airoha-pon-frontend-core.ko,/airoha-en7572.ko,/airoha-xpon.ko ros.insmodpondelay=45"
+[    0.000000] Kernel command line: console=ttyS0,115200 ignore_loglevel rdinit=/init mtdram.total_size=8192 mtdparts=mtdram0:64k(boot),64k(p1),-(p2) ros.elf=/nova/bin/loader ros.keepinit=1 ros.bg=/nova/bin/sstore,/nova/bin/mode,/nova/bin/crossfig,/usr/sbin/pon-launch ros.boardname=xg-040g-md ros.nicup=1 ros.novirtiotest=1 ros.ueventinject=1 ros.netif=eth4 ros.cpuhide=1 ros.norename=1 ros.dbgsh=2222 ros.ip=192.168.50.136 ros.netmask=255.255.255.0 ros.gw=192.168.50.1 ros.insmoddelay=1 ros.insmod=/packet_hook.ko,/phy_helper.ko,/switch.ko,/bridge2.ko,/bridge2_netfilter.ko,/nf_tables.ko,/xt_physdev.ko,/xt_misc.ko,/ebtables.ko,/ebtable_filter.ko,/ebtable_nat.ko,/air_en8811h.ko,/en7581_fp.ko,/portinfo.ko,/ipip.ko ros.insmodlate=/sit.ko,/ip6_tunnel.ko,/ip6_gre.ko,/sch_htb.ko,/cls_linear.ko,/cls_fw.ko,/imq.ko sysrq_always_enabled=1 ros.netlater=10 panic=0 panic_on_warn=0 ubi.fm_autoconvert=1 ros.insmodpon=/airoha-pon-frontend-core.ko,/airoha-en7572.ko,/airoha-xpon.ko ros.insmodpondelay=45 ubi.fm_autoconvert=1
+[    2.811018] en7581_fp 1fb50000.ethernet: eth5 ready: GDM2 PON netdev MAC 02:dd:57:d4:b6:f7, QDMA1 provider ready
+[    7.483948] Airoha EN8811H en7581-gsw:0f: MD32 firmware version: 25062302
+[    7.581726] portinfo: loading (flags=0x1 extra=0x0 ifname='eth5' pon_scan=0)
+[    7.588821] portinfo: hooked eth5 flags=0x1 extra=0x0 magic=0xafaf4554
+compat: pon insmod deferred
+compat: injected add uevent for compat: injected add uevent for eth5eth4
+compat: injected add uevent for eth5
+compat:[   14.634892] pon-launch: starting (template /pon/pon.conf, runtime /ram/pon.conf)
+ bg /usr/sbin/pon-launch
+static(portman pid=994)local(RUNNING)peer(52,ffffffff,[   17.207063] portinfo: get_drvinfo #1 dev=eth5 cmd=3 driver='en7581_fp' -> flags=0x1
+,BADID)  SETUP timeout [   17.216706] portinfo: get_drvinfo #2 dev=eth5 cmd=3 driver='en7581_fp' -> flags=0x1
+to:2000[   17.225093] portinfo: get_drvinfo #3 dev=eth5 cmd=3 driver='en7581_fp' -> flags=0x1
+et[   17.395940] en7581_fp 1fb50000.ethernet eth5: Caught tx_queue_len zero misconfig
+compat: pon insmod now[   52.610762] airoha-en7572 0-0050: PON calibration NVMEM is unavailable (-2); using erased stock-compatible BOB
+c[   52.620943] airoha-en7572 0-0050: BOB A0 calibration area is empty; XE/XES will use erased/default register codes
+om[   52.631357] airoha-en7572 0-0050: BOB A2 calibration area is empty; XG/XGS will use erased/default register codes
+pa[   52.641780] airoha-en7572 0-0050: BOB A0 TX DDMI is erased; copied 4 bytes from A2 (A2 source is also erased)
+t:[   52.651877] airoha-en7572 0-0050: BOB using erased fallback: A0=empty A2=empty
+ insmod /airoha-pon-frontend-core.ko
+compat: insmod /airoha-en7572.ko
+[   56.609128] airoha-en7572 0-0050: installed stock alarm/warning thresholds in the volatile runtime table
+[   56.755297] airoha-en7572 0-0050: MD32 started 100 ms after the image load on probe
+[   56.764175] airoha-en7572 0-0050: MD32 initialized, chip=0x1388 rev=0x007d fw=0x2a los=0x01, burst TX disabled, board TX_DISABLE asserted
+[   56.785717] airoha-en7572 0-0050: state[probe] fw=0x2a mcu_idle=0xff los=0x01 txdis=0x00001918 sys=0x00000000 alarm=0x0000 warn=0x0000 rssi=0x4c39 temp=0x2217 vcc=0x8238 bias=0x0000 txp=0x0001 rxp=0x0001 prepared=0 gate=0
+compat: insmod /airoha-xpon.ko
+[   56.809967] airoha-xpon 1fb64000.ethernet: PON data path uses the en7581_fp provider
+[   56.853243] airoha-xpon 1fb64000.ethernet: PON LED triggers registered: eth5-registration, eth5-los, eth5-online
+[   56.863994] airoha-xpon 1fb64000.ethernet: OMCI raw-PDU interface omci0 registered; carrier remains off until O5
+[   56.874750] airoha-xpon 1fb64000.ethernet: OAM raw-PDU interface oam0 registered; carrier remains off until an LLID is active
+[   56.886457] airoha-xpon 1fb64000.ethernet: PON resources bound to eth5; mode=xgpon, MAC irq=28, PHY irq=29
+[   57.648049] pon-launch: kernel PON objects present after 43s
+[   57.654035] pon-launch: seeded /ram/pon.conf from /pon/pon.conf
+[   57.660051] pon-launch: materialised /etc/config/pon
+[   57.665187] pon-launch: config: mode=xgpon serial=4C41420000000001 registration_id=default
+[   57.680448] pon-launch: ponctl-mode status=0
+[   57.687741] pon-launch: ponctl-identity status=0
+[   57.703872] pon-launch: eth5 up: ok
+[   57.709073] airoha-en7572 0-0050: preparing xgpon-a2 with an empty BOB table using stock-compatible register codes
+[   57.709178] pon-launch: omci0 up: ok
+[   57.747765] airoha-en7572 0-0050: state[prepared] fw=0x2a mcu_idle=0xff los=0x01 txdis=0x00001918 sys=0x00000000 alarm=0x0000 warn=0x0000 rssi=0x4bdc temp=0x254e vcc=0x8245 bias=0x0000 txp=0x0001 rxp=0x0001 prepared=1 gate=0
+[   57.859890] airoha-pcs 1fa08000.pcs: PON PrCal: mode=1 attempt=1 idac=0x449 lock=1 fl=0xa4ba target=0xa49a
+static(bridge2 pid=1103)local(DEAD)peer(16,ffffffff,,BADID)  entering WAITIN[   57.937681] airoha-pcs 1fa08000.pcs: PON PMA sequence finished: mode=1 lock=0 fl=0xa59c prcal=0 eo(gain=1 peak=0 fom=449)
+G[   57.948784] airoha-pcs 1fa08000.pcs: PON line configured: mode=1, WAN_SEL=9, full SerDes analog init
+static(bridge2 pid=1103)loca[   57.960491] airoha-xpon 1fb64000.ethernet: XG-PON RX started, irq=28, ONU-ID=1023 (invalid), burst TX remains disabled
+l(WAITING[   57.971907] airoha-xpon 1fb64000.ethernet: PON RX stopping: optical signal absent, PHY events=0x00000000
+)p[   57.972329] pon-launch: ponctl-status status=0
+eer(16,f[   57.986678] pon-launch: airoha-pond started pid=1105
+PON agent selected OMCI: line=line0 interface=omci0 mode=xgpon
+[   59.994453] pon-launch: pondctl-status status=256
+[   59.999200] pon-launch: done

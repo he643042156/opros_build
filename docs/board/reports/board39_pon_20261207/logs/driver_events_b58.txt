@@ -1,0 +1,21 @@
+EV [1s] pre_relay_query state=powered_expected
+EV [1s] relay_C001 wrote=2 reply_len=13 hex=c1000000000100000000000000
+EV [1s] power_off
+EV [33s] power_off_hold=32s console_bytes_during_off=0
+EV [33s] power_on
+EV [37s] prompt=1
+EV [38s] CMD mw.l 0x1fb5f01c 0x80a51840
+EV [39s] CMD md.l 0x1fb5f01c 1
+EV [39s] CMD md.l 0x1fb5b208 1
+EV [40s] phy10_readback_bmcr_ok=1 pmsr_link_down_ok=1
+EV [40s] CMD setenv serverip 192.168.50.112
+EV [41s] CMD setenv ipaddr 192.168.50.135
+EV [42s] CMD setenv netmask 255.255.255.0
+EV [42s] CMD setenv gatewayip 192.168.50.1
+EV [43s] CMD setenv bootargs "console=ttyS0,115200 ignore_loglevel rdinit=/init mtdram.total_size=8192 mtdparts=mtdram0:64k(boot),64k(p1),-(p2) ros.elf=/nova/bin/loader ros.
+EV [43s] CMD tftpboot 0x87000000 xg-md/xg-md-phaseb-pon-k149-leds.itb
+EV [66s] tftp_fit_ok
+EV [66s] tftp_bytes=121430399
+EV [66s] CMD bootm 0x87000000
+EV [66s] bootm_sent_drain_900s
+EV [966s] drain_done

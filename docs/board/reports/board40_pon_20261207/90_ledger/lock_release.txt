@@ -1,0 +1,8 @@
+boot59 lock release evidence
+holder_log:
+LOCKED_BY_534437 at 2026-12-07T16:19:29Z
+flock_state: FREE (flock -n succeeded)
+proc_locks_entry: none
+lock_content:
+FREE
+released_utc:  2026-12-07T16:51:47Z

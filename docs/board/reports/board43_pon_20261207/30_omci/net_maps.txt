@@ -1,0 +1,41 @@
+00010000-001d1000 r-xp 00000000 00:02 2360                               /ros/nova/bin/net
+001d1000-001d2000 r--p 001c0000 00:02 2360                               /ros/nova/bin/net
+001d2000-001d4000 rw-p 001c1000 00:02 2360                               /ros/nova/bin/net
+001d4000-001d5000 rw-p 00000000 00:00 0 
+01bff000-01c56000 rw-p 00000000 00:00 0                                  [heap]
+f7a2e000-f7a2f000 r--p 9da63000 00:02 2859                               /ros/dev/jiffies
+f7a2f000-f7a3f000 r-xp 00000000 00:02 2185                               /ros/lib/libuc++.so
+f7a3f000-f7a40000 r--p 0000f000 00:02 2185                               /ros/lib/libuc++.so
+f7a40000-f7a41000 rw-p 00010000 00:02 2185                               /ros/lib/libuc++.so
+f7a41000-f7a45000 r-xp 00000000 00:02 2182                               /ros/lib/libjson.so
+f7a45000-f7a46000 r--p 00004000 00:02 2182                               /ros/lib/libjson.so
+f7a46000-f7a47000 rw-p 00005000 00:02 2182                               /ros/lib/libjson.so
+f7a47000-f7a71000 r-xp 00000000 00:02 2188                               /ros/lib/libuhttp.so
+f7a71000-f7a73000 r--p 00029000 00:02 2188                               /ros/lib/libuhttp.so
+f7a73000-f7a74000 rw-p 0002b000 00:02 2188                               /ros/lib/libuhttp.so
+f7a74000-f7a83000 r-xp 00000000 00:02 2194                               /ros/lib/libz.so
+f7a83000-f7a84000 r--p 0000e000 00:02 2194                               /ros/lib/libz.so
+f7a84000-f7a85000 rw-p 0000f000 00:02 2194                               /ros/lib/libz.so
+f7a85000-f7a9d000 r-xp 00000000 00:02 2184                               /ros/lib/libubox.so
+f7a9d000-f7a9e000 r--p 00018000 00:02 2184                               /ros/lib/libubox.so
+f7a9e000-f7a9f000 rw-p 00019000 00:02 2184                               /ros/lib/libubox.so
+f7a9f000-f7aa1000 r-xp 00000000 00:02 2191                               /ros/lib/libuxml++.so
+f7aa1000-f7aa2000 r--p 00001000 00:02 2191                               /ros/lib/libuxml++.so
+f7aa2000-f7aa3000 rw-p 00002000 00:02 2191                               /ros/lib/libuxml++.so
+f7aa3000-f7b27000 r-xp 00000000 00:02 2189                               /ros/lib/libumsg.so
+f7b27000-f7b2f000 r--p 00084000 00:02 2189                               /ros/lib/libumsg.so
+f7b2f000-f7b31000 rw-p 0008c000 00:02 2189                               /ros/lib/libumsg.so
+f7b31000-f7b4b000 rw-p 00000000 00:00 0 
+f7b4b000-f7b90000 r-xp 00000000 00:02 2186                               /ros/lib/libucrypto.so
+f7b90000-f7b92000 r--p 00044000 00:02 2186                               /ros/lib/libucrypto.so
+f7b92000-f7b93000 rw-p 00046000 00:02 2186                               /ros/lib/libucrypto.so
+f7b93000-f7b94000 r-xp 00000000 00:02 2746                               /ros/trace.so
+f7b94000-f7b95000 r--p 00000000 00:02 2746                               /ros/trace.so
+f7b95000-f7b96000 rw-p 00001000 00:02 2746                               /ros/trace.so
+f7b96000-f7b97000 r-xp 00000000 00:00 0                                  [sigpage]
+f7b97000-f7bd3000 r-xp 00000000 00:02 2180                               /ros/lib/libc.so
+f7bd3000-f7bd4000 r--p 0003b000 00:02 2180                               /ros/lib/libc.so
+f7bd4000-f7bd5000 rw-p 0003c000 00:02 2180                               /ros/lib/libc.so
+f7bd5000-f7bd6000 rw-p 00000000 00:00 0 
+ffdd6000-ffdf7000 rw-p 00000000 00:00 0                                  [stack]
+ffff0000-ffff1000 r-xp 00000000 00:00 0                                  [vectors]

@@ -1,0 +1,65 @@
+{
+ "line": {
+  "configured_mode": "xgpon",
+  "active_mode": "xgpon",
+  "lifecycle": "wait-optical-signal",
+  "last_start_error": "0",
+  "optical_signal": "0",
+  "rx_active": "0",
+  "upstream_tx_armed": "0",
+  "data_path_configured": "0",
+  "service_ready": "0",
+  "rx_start_count": "1",
+  "pcs_profile": "xgpon"
+ },
+ "frontend": {
+  "error": "0",
+  "calibration": "missing",
+  "tx_gate_enabled": "0",
+  "tx_path_ready": "0",
+  "temperature_8472": "0x2e20",
+  "voltage_8472": "0x81fc",
+  "tx_bias_8472": "0x0000",
+  "tx_power_8472": "0x0001",
+  "rx_power_8472": "0x0001"
+ },
+ "pcs": {
+  "available": "1",
+  "profile": "xgpon",
+  "rx_active": "0",
+  "signal_detected": "1",
+  "rx_mode_raw": "0x00000100",
+  "freqdet_locked": "0",
+  "frequency_level": "0xa6aa",
+  "frequency_target": "0xa49a",
+  "rx_ready_gate": "1",
+  "rx_fifo_reset_released": "1",
+  "calibration_stage": "11",
+  "calibration_error": "0",
+  "calibration_runs": "1",
+  "eo_gain": "1",
+  "eo_peaking": "0",
+  "eo_fom": "449",
+  "sfp_status": "0x00000003",
+  "phy_ready": "1",
+  "xgtc_sync": "hunt",
+  "xg_continue_ctrl": "0x00000000"
+ },
+ "registration": {
+  "onu_state": "O1",
+  "onu_id": "1023",
+  "serial_configured": "1",
+  "registration_id_configured": "0",
+  "ploamd_accepted": "0",
+  "ploamd_rejected": "0"
+ },
+ "datapath": {
+  "tx_packets_submitted": "0",
+  "tx_packets_completed": "0",
+  "tx_packets_dropped": "0",
+  "tx_no_mapping": "0",
+  "rx_packets_delivered": "0",
+  "rx_descriptors_dropped": "0",
+  "rx_crc_errors": "0"
+ }
+}

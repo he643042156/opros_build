@@ -1,0 +1,27 @@
+total 0
+-r--------    1 root     root             0 Nov 18 12:14 crypto
+-r--------    1 root     root             0 Nov 18 12:14 datapath
+-r--------    1 root     root             0 Nov 18 12:14 frontend
+-r--------    1 root     root             0 Nov 18 12:14 line
+-r--------    1 root     root             0 Nov 18 12:14 mac
+-r--------    1 root     root             0 Nov 18 12:14 pcs
+--w-------    1 root     root             0 Nov 18 12:14 recover_tx
+-r--------    1 root     root             0 Nov 18 12:14 registration
+total 0
+-r--r--r--    1 root     root          4096 Nov 18 12:14 active_serial_number
+-rw-r--r--    1 root     root          4096 Nov 18 12:14 data_path
+lrwxrwxrwx    1 root     root             0 Nov 18 12:14 driver -> ../../../../bus/platform/drivers/airoha-xpon
+-rw-r--r--    1 root     root          4096 Nov 18 12:14 driver_override
+lrwxrwxrwx    1 root     root             0 Nov 18 12:14 frontend -> ../1fbf8000.i2c0/i2c-0/0-0050
+-r--r--r--    1 root     root          4096 Nov 18 12:14 modalias
+drwxr-xr-x    4 root     root             0 Nov 18 12:14 net
+lrwxrwxrwx    1 root     root             0 Nov 18 12:14 of_node -> ../../../../firmware/devicetree/base/soc/ethernet@1fb64000
+--w-------    1 root     root          4096 Nov 18 12:14 omci_msk
+drwxr-xr-x    2 root     root             0 Nov 18 12:14 power
+-rw-------    1 root     root          4096 Nov 18 12:14 registration_id
+-rw-------    1 root     root          4096 Nov 18 12:14 serial_number
+-rw-r--r--    1 root     root          4096 Nov 18 12:14 service_ready
+lrwxrwxrwx    1 root     root             0 Nov 18 12:14 subsystem -> ../../../../bus/platform
+lrwxrwxrwx    1 root     root             0 Nov 18 12:14 supplier:i2c:0-0050 -> ../../../virtual/devlink/i2c:0-0050--platform:1fb64000.ethernet
+-rw-r--r--    1 root     root          4096 Nov 18 12:13 uevent
+ls: /var/run/airoha-pond.line0.sock: No such file or directory

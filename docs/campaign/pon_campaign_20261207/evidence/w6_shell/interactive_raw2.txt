@@ -1,0 +1,54 @@
+Warning: Permanently added '[127.0.0.1]:26984' (RSA) to the list of known hosts.
+Z  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  MMM      MMM       KKK                          TTTTTTTTTTT      KKK
+  MMMM    MMMM       KKK                          TTTTTTTTTTT      KKK
+  MMM MMMM MMM  III  KKK  KKK  RRRRRR     OOOOOO      TTT     III  KKK  KKK
+  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK
+  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK
+  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK
+
+  MikroTik RouterOS 7.26beta7 (c) 1999-2026       https://www.mikrotik.com/
+
+
+Press F1 for help
+
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > [admin@ax3-lab] > 
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /system/shell[admin@ax3-lab] > /system/shell
+787/flash/rw/pckg # echo INTERACTIVE_OK
+INTERACTIVE_OK
+/flash/rw/pckg # id
+uid=0 gid=0
+/flash/rw/pckg # pwd
+/flash/rw/pckg
+/flash/rw/pckg # echo BASHV=5.2.12(1)-release
+sh: syntax error: unexpected "("
+/flash/rw/pckg # exit
+done
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__SS_DONE__"[admin@ax3-lab] > :put "__SS_DONE__"
+__SS_DONE__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 

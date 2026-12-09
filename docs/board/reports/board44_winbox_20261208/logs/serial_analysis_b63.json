@@ -1,0 +1,62 @@
+{
+ "utc": "2026-12-08T05:08:48Z",
+ "log": "/home/free/real/wp11/b63.log",
+ "size": 76930,
+ "sha256": "b515c1fa39f8f202ff6f2749e8cdf36d61e699306d1640efb76170d7759d3dd6",
+ "line_count": 1233,
+ "banner_149": true,
+ "banner_line": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST 2026",
+ "tftp_bytes_line": "121539103",
+ "d1": {
+  "marker": "compat: D1 debugfs mounted ro at /ros/sys/kernel/debug",
+  "offset": 28546,
+  "count": 1,
+  "loader_exec_offset": 37940
+ },
+ "stack_markers": {
+  "ld_preload_trace": 1,
+  "bundle_overlay_count": "8",
+  "pckg_bundle_links": "8",
+  "portinfo_loading_eth5": 1,
+  "portinfo_hook_magic": 1,
+  "portinfo_get_drvinfo_eth5": 3,
+  "md32_initialized": 1,
+  "md32_los_0x01": 3,
+  "provider_data_path": 1,
+  "resources_bound": 1,
+  "led_triggers": 1,
+  "omci_registered": 1,
+  "oam_registered": 1,
+  "launcher_objects_present": 1,
+  "pb10_var_run_ready": 2,
+  "pond_started": 1,
+  "selftest_done": 1,
+  "default_pon_serial_warn": 0,
+  "console_has_crashed": 0,
+  "parse_errors": 0
+ },
+ "timestamps": {
+  "xpon_bound_s": 56.876526,
+  "md32_s": 56.764315,
+  "provider_data_path_s": 56.809307,
+  "launcher_objects_s": 57.665822,
+  "launcher_delay_s": 43,
+  "bound_line": "[   56.876526] airoha-xpon 1fb64000.ethernet: PON resources bound to eth5",
+  "launcher_line": "[   57.665822] pon-launch: kernel PON objects present after 43s"
+ },
+ "crash_patterns": {
+  "oops": 0,
+  "warning": 0,
+  "bug": 0,
+  "panic": 0,
+  "call_trace": 0,
+  "segfault": 0
+ },
+ "ubi": {
+  "attaching_mtd3": 1,
+  "bitflip": 1,
+  "bad_image_seq": 1,
+  "attach_failed": 1
+ },
+ "five_min_window": null
+}

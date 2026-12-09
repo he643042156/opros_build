@@ -1,0 +1,9 @@
+FIT /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/winbox_pagefix_20261208_work/fit67/xg-md-boot67-w14a.itb
+5e40a32cd3ec82ec3dfbbc325b76daf4043450f0eeb204d275074f13b00c946f  /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/winbox_pagefix_20261208_work/fit67/xg-md-boot67-w14a.itb
+f4d91a383781e9969a276869b69d0af67c4a59a82b3bf3e33041f512e6441e08  /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/winbox_pagefix_20261208_work/fit67/initrd-boot67-v14a.cpio
+5402b2baef0a377be21e0d56fc92d52a3ca6ef359882dc9f3978b6ee91f651ea  /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/winbox_pagefix_20261208_work/fit67/Image.gz-k149
+cd34284b5cb124adbef380bf435de08e5f9b21a445096fd618c9c59273cb1244  /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/winbox_pagefix_20261208_work/fit67/leds-fix-nvmem.dtb
+--- extracted FIT members
+5402b2baef0a377be21e0d56fc92d52a3ca6ef359882dc9f3978b6ee91f651ea  /tmp/w14a_rea/fit67/member0.bin
+cd34284b5cb124adbef380bf435de08e5f9b21a445096fd618c9c59273cb1244  /tmp/w14a_rea/fit67/member1.bin
+f4d91a383781e9969a276869b69d0af67c4a59a82b3bf3e33041f512e6441e08  /tmp/w14a_rea/fit67/member2.bin

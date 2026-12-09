@@ -1,0 +1,36 @@
+{
+ "files_boot66": 1094,
+ "files_boot67": 1095,
+ "only_boot66": [],
+ "only_boot67": [
+  "ros/home/web/webfig/roteros-6d27f169443a12d0.jg.gz"
+ ],
+ "diff": [
+  "ros/home/web/webfig/roteros.info",
+  "ros/home/web/webfig/roteros.jg.gz",
+  "ros/nova/bin/pon-provider"
+ ],
+ "diff_detail": {
+  "ros/home/web/webfig/roteros.info": {
+   "boot66": "a1946fa22c8898d5207a7f94c07859f73873fe51169854b62a5d6a978f99b17a",
+   "boot67": "91dd088c14d7e0d8979c6aa5bdb5e211ce57a41342517ff7457cd2954538a409"
+  },
+  "ros/home/web/webfig/roteros.jg.gz": {
+   "boot66": "LINK:roteros-a9120fe72c49ccc5.jg.gz",
+   "boot67": "LINK:roteros-6d27f169443a12d0.jg.gz"
+  },
+  "ros/nova/bin/pon-provider": {
+   "boot66": "2c84ce8f255e690ddaaa39a3043928d2864774823f1c733e99fb5f7fe6800a20",
+   "boot67": "864b45f4e0bda854faced3044e7719ec294cb1bc0b6442599793d6c06f7fb33a"
+  }
+ },
+ "ok": true,
+ "expected_only_boot67": [
+  "ros/home/web/webfig/roteros-6d27f169443a12d0.jg.gz"
+ ],
+ "expected_diff": [
+  "ros/home/web/webfig/roteros.info",
+  "ros/home/web/webfig/roteros.jg.gz",
+  "ros/nova/bin/pon-provider"
+ ]
+}

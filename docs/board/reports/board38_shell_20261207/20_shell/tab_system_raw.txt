@@ -1,0 +1,16 @@
+__TAB_B__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /system/backup                    note                 check-in
+stallation    
+clock                     ntp                  export                
+console                   package              reboot                
+dashboard                 ptp                  reset-configuration   
+default-configuration     regulatory           serial-terminal       
+device-mode               resource             shell                 
+health                    routerboard          shutdown              
+history                   rtrace               ssh                   
+identity                  scheduler            ssh-exec              
+keymat-provider           script               sup-output            
+leds                      serial-interface     telnet                
+license                   sync-e               
+logging                   watchdog             
+[admin@ax3-lab] > /system/                                                     [admin@ax3-lab] > /system/

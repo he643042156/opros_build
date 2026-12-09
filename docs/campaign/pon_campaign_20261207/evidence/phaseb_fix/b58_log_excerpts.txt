@@ -1,0 +1,20 @@
+=== Board #58 serial UBI + defer evidence ===
+[    1.673932] 0x000000020000-0x000010000000 : "ubi"
+[    1.679500] ubi0: default fastmap pool size: 100
+[    1.684135] ubi0: default fastmap WL pool size: 50
+[    1.688926] ubi0: attaching mtd3
+[    1.885725] ubi0: fixable bit-flip detected at PEB 257
+[    2.114784] ubi0 error: scan_peb: bad image sequence number 1755713388 in PEB 741, expected 1854686369
+[    2.124109] Erase counter header dump:
+[    2.127849] 	magic          0x55424923
+[    2.131591] 	version        1
+[    2.134558] 	ec             1
+[    2.137519] 	vid_hdr_offset 2048
+[    2.140740] 	data_offset    4096
+[    2.143969] 	image_seq      1755713388
+[    2.147711] 	hdr_crc        0x6a64864b
+[    2.151451] erase counter header hexdump:
+[    2.155462] 00000000: 55 42 49 23 01 00 00 00 00 00 00 00 00 00 00 01 00 00 08 00 00 00 10 00 68 a6 0f 6c 00 00 00 00  UBI#....................h..l....
+[    2.169027] 00000020: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 6a 64 86 4b  ............................jd.K
+[    2.182694] ubi0 error: ubi_attach_mtd_dev: failed to attach mtd3, error -22
+[    2.193347] i2c_dev: i2c /dev entries driver

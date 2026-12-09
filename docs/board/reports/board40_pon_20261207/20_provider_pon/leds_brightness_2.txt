@@ -1,0 +1,2 @@
+/sys/class/leds/en7581-gsw:0f:green:lan-1/brightness: 0
+BR_DONE

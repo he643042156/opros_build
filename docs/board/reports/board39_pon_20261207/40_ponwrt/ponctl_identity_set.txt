@@ -1,0 +1,2 @@
+ponctl: PON device 'eth5' was not found or has no xpon binding
+RC=1

@@ -1,0 +1,6 @@
+[    7.612006] portinfo: loading (flags=0x1 extra=0x0 ifname='eth5' pon_scan=0)
+[    7.619225] portinfo: hooked eth5 flags=0x1 extra=0x0 magic=0xafaf4554
+[    7.625893] portinfo: 1 port(s) hooked
+[   17.265801] portinfo: get_drvinfo #1 dev=eth5 cmd=3 driver='en7581_fp' -> flags=0x1 (sfp-rate masked)
+[   17.275195] portinfo: get_drvinfo #2 dev=eth5 cmd=3 driver='en7581_fp' -> flags=0x1 (sfp-rate masked)
+[   17.284980] portinfo: get_drvinfo #3 dev=eth5 cmd=3 driver='en7581_fp' -> flags=0x1 (sfp-rate masked)

@@ -1,0 +1,44 @@
+architecture: x86_64
+config:
+  image.architecture: amd64
+  image.description: Debian bookworm amd64 (20261124_0336)
+  image.os: Debian
+  image.release: bookworm
+  image.serial: "20261124_0336"
+  image.type: squashfs
+  image.variant: default
+  security.privileged: "true"
+  volatile.base_image: 303e8bc0c568465e9dfbe35aa9ee5170c1b736425ea657f22a39a45fc15903b4
+  volatile.cloud-init.instance-id: 20c96001-ee1e-40ba-bba1-23aa7b0fe4f8
+  volatile.eth0.host_name: vethbcf844d2
+  volatile.eth0.hwaddr: 00:16:3e:2d:35:eb
+  volatile.eth0.name: eth0
+  volatile.idmap.base: "0"
+  volatile.idmap.current: '[]'
+  volatile.idmap.next: '[]'
+  volatile.last_state.idmap: '[]'
+  volatile.last_state.power: RUNNING
+  volatile.last_state.ready: "false"
+  volatile.uuid: f1c3fa58-110a-42ce-b03c-234bf56f9d7e
+  volatile.uuid.generation: f1c3fa58-110a-42ce-b03c-234bf56f9d7e
+devices:
+  console:
+    path: /dev/ttyACM1
+    source: /dev/ttyUSB1
+    type: unix-char
+  eth0:
+    network: lxdbr0
+    type: nic
+  hostreal:
+    path: /home/free/real
+    source: /home/free/real
+    type: disk
+  relay:
+    path: /dev/ttyUSB0
+    source: /dev/ttyUSB0
+    type: unix-char
+ephemeral: false
+profiles:
+- default
+stateful: false
+description: ""

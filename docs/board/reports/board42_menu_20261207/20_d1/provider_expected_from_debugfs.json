@@ -1,0 +1,17 @@
+{
+ "lifecycle": "wait-optical-signal",
+ "optical_signal": "no",
+ "rx_power_dbm": "-40.00",
+ "tx_power_dbm": "-40.00",
+ "temperature_celsius": "46.16",
+ "voltage_volts": "3.3239",
+ "phy_ready": "1",
+ "xgtc_sync": "hunt",
+ "pcs_sync": "",
+ "onu_state": "O1",
+ "onu_id": "1023",
+ "upstream_tx_armed": "no",
+ "data_path_configured": "no",
+ "service_ready": "no",
+ "xgtc_rx": "1"
+}

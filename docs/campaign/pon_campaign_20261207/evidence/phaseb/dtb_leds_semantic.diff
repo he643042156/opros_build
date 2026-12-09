@@ -1,0 +1,27 @@
+--- /tmp/prod_norm.dts	2026-12-07 21:48:42.441534999 +0800
++++ /tmp/phaseb_leds.dts	2026-12-07 21:48:42.444535052 +0800
+@@ -419,21 +419,21 @@
+ 			color = <0x02>;
+ 			function = "wan";
+ 			gpios = <0x1d 0x12 0x01>;
+-			linux,default-trigger = "pon0-registration";
++			linux,default-trigger = "eth5-registration";
+ 		};
+ 
+ 		led-2 {
+ 			color = <0x01>;
+ 			function = "wan";
+ 			gpios = <0x1d 0x13 0x01>;
+-			linux,default-trigger = "pon0-los";
++			linux,default-trigger = "eth5-los";
+ 		};
+ 
+ 		led-3 {
+ 			color = <0x02>;
+ 			function = "wan-online";
+ 			gpios = <0x1d 0x14 0x01>;
+-			linux,default-trigger = "pon0-online";
++			linux,default-trigger = "eth5-online";
+ 		};
+ 
+ 		led-4 {

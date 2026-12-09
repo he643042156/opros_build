@@ -1,0 +1,78 @@
+{
+ "utc": "2026-12-07T15:14:05Z",
+ "log": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board58_pon_20261207/serial/b58-boot58.log",
+ "checks": {
+  "serial_banner_149": {
+   "ok": true,
+   "detail": "[    0.000000] Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec "
+  },
+  "serial_cmdline_phaseb": {
+   "ok": true,
+   "detail": "ls_fw.ko,/imq.ko sysrq_always_enabled=1 ros.netlater=10 panic=0 panic_on_warn=0 ubi.fm_autoconvert=1 ros.insmodpon=/airoha-pon-frontend-core.ko,/airoha-en7572.ko,/airoha-xpon.ko ros.insmodpondelay=45 ubi.fm_autoconvert=1"
+  },
+  "serial_uboot_transient_bootargs": {
+   "ok": true,
+   "detail": "AN758X> setenv bootargs \"console=ttyS0,115200 ignore_loglevel rdinit=/init mtdram.total_size=8192 mtdparts=mtdram0:64k(boot),64k(p1),-(p2) ros.elf=/nova/bin/loader ros.keepinit=1 r"
+  },
+  "serial_tftp_bytes_match": {
+   "ok": true,
+   "detail": "121430399"
+  },
+  "serial_early_15": {
+   "ok": true,
+   "detail": "['packet_hook.ko', 'phy_helper.ko', 'switch.ko', 'bridge2.ko', 'bridge2_netfilter.ko', 'nf_tables.ko', 'xt_physdev.ko', 'xt_misc.ko', 'ebtables.ko', 'ebtable_filter.ko', 'ebtable_nat.ko', 'air_en8811h.ko', 'en7581_fp.ko', 'portinfo.ko', 'ipip.ko']"
+  },
+  "serial_late_7": {
+   "ok": true,
+   "detail": "['sit.ko', 'ip6_tunnel.ko', 'ip6_gre.ko', 'sch_htb.ko', 'cls_linear.ko', 'cls_fw.ko', 'imq.ko']"
+  },
+  "serial_pon_3_order": {
+   "ok": true,
+   "detail": "['airoha-pon-frontend-core.ko', 'airoha-en7572.ko', 'airoha-xpon.ko']"
+  },
+  "serial_pon_insmod_now": {
+   "ok": true,
+   "detail": "deferred=True now=True"
+  },
+  "serial_roscompat_loaded": {
+   "ok": true,
+   "detail": "True"
+  },
+  "serial_option_layout_fix": {
+   "ok": true,
+   "detail": "both lines present"
+  },
+  "serial_provider_get_seen": {
+   "ok": true,
+   "detail": "count=83030 first=52.626655 last=899.745811"
+  },
+  "serial_pon_resources_bound_absent": {
+   "ok": true,
+   "detail": "occurrences=0"
+  },
+  "serial_qdma1_ready": {
+   "ok": true,
+   "detail": "ready line is dev_dbg (not emitted); started lines present: 4"
+  },
+  "serial_qdma1_started": {
+   "ok": true,
+   "detail": "['for compat: injected add u[   14.255835] en7581_fp 1fb50000.ethernet: QDMA1 started: 32 RX rings, 4 TX rings, RX slot capacity 1664 B', 'compat: inj[   14.271415] en7581_fp 1fb50000.ethernet: QDMA1 started: 32 RX rings, 4 TX rings, RX slot capacity 1664 B']"
+  },
+  "serial_eth5_provider_ready": {
+   "ok": true,
+   "detail": "['[    2.821056] en7581_fp 1fb50000.ethernet: eth5 ready: GDM2 PON netdev MAC 02:dd:57:d4:b6:f7, QDMA1 provider ready']"
+  },
+  "serial_no_crash": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "serial_pon_launch_timeout": {
+   "ok": true,
+   "detail": "['compat:[   14.647322] pon-launch: starting (template /pon/pon.conf, runtime /ram/pon.conf)', '[  134.723581] pon-launch: timeout after 120s: eth5 xpon/omci0 absent; no kernel PON backend, not starting airoha-pond']"
+  },
+  "serial_pond_not_started": {
+   "ok": true,
+   "detail": "airoha-pond started line absent"
+  }
+ }
+}

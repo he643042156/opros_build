@@ -1,0 +1,92 @@
+Warning: Permanently added '[127.0.0.1]:24984' (RSA) to the list of known hosts.
+[9999B[9999BZ  [6n
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  MMM      MMM       KKK                          TTTTTTTTTTT      KKK
+  MMMM    MMMM       KKK                          TTTTTTTTTTT      KKK
+  MMM MMMM MMM  III  KKK  KKK  RRRRRR     OOOOOO      TTT     III  KKK  KKK
+  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK
+  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK
+  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK
+
+  MikroTik RouterOS 7.26beta7 (c) 1999-2026       https://www.mikrotik.com/
+
+
+Press F1 for help
+
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B__/interface ethernet pon print__"/interface ethernet pon print:put "__B__/interface ethernet pon print__"[admin@ax3-lab] > :put "__B__/interface ethernet pon print__"
+__B__/interface ethernet pon print__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B__/interface ethernet pon print detail__"/interface ethernet pon print detail:put "__B__/interface ethernet pon print value-list__"/interface ethernet pon print[admin@ax3-lab] > /interface ethernet pon print
+Columns: NAME, VENDOR-ID, SERIAL-NUMBER, REGISTRATION-ID, SW-VERSION, 
+         HW-VERSION, OMCC-VERSION
+# NAME  VENDOR-ID  SERIAL-NUMBER  REGISTRA  SW-VERSION  HW-V  OMCC-VERSION
+0 sfp1  QCOM       0012347B       0012347B  v7.99       v1.1  v1.1-ext    
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B__/interface ethernet pon print detail__"[admin@ax3-lab] > :put "__B__/interface ethernet pon print detail__"
+/interface ethernet pon print value-list:put "__B__/interface ethernet pon print terse__"/interface ethernet pon print terse:put "__B__/interface ethernet pon set 0 loid=w12atest loid-password=w12apass vendor-id=MKTK serial-number=12345678 registration-id=w12areg__"__B__/interface ethernet pon print detail__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet pon print detail[admin@ax3-lab] > /interface ethernet pon print detail
+0  name="sfp1" loid="" vendor-id="QCOM" serial-number="0012347B"
+   equipment-id="" registration-id="0012347B" sw-version="v7.99"
+   hw-version="v1.1" omcc-version=v1.1-ext
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B__/interface ethernet pon print value-list__"[admin@ax3-lab] > :put "__B__/interface ethernet pon print value-list__"
+__B__/interface ethernet pon print value-list__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet pon print value-list[admin@ax3-lab] > /interface ethernet pon print value-list
+             name: sfp1    
+             loid:         
+        vendor-id: QCOM    
+    serial-number: 0012347B
+     equipment-id:         
+  registration-id: 0012347B
+       sw-version: v7.99   
+       hw-version: v1.1    
+     omcc-version: v1.1-ext
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B__/interface ethernet pon print terse__"[admin@ax3-lab] > :put "__B__/interface ethernet pon print terse__"
+__B__/interface ethernet pon print terse__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet pon print terse[admin@ax3-lab] > /interface ethernet pon print terse
+0 name=sfp1 loid= vendor-id=QCOM serial-number=0012347B equipment-id= registratio
+n-id=0012347B sw-version=v7.99 hw-version=v1.1 omcc-version=v1.1-ext
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet pon set 0 loid=w12atest loid-password=w12apass vendor-id=MKTK serial-number=12345678 registration-id=w12areg:put "__B__/interface ethernet pon print detail__"/interface ethernet pon print detail:put "__B__/interface ethernet pon set 0 vendor-id=TOOLONG__"/interface ethernet pon set 0 vendor-id=TOOLONG:put "__B__/interface ethernet pon monitor 0 once__"/interface ethernet pon monitor 0 once:put "__DONE__":put "__B__/interface ethernet pon set 0 loid=w12atest loid-p[admin@ax3-lab] > :put "__B__/interface ethernet pon set 0 loid=w12atest loid-><ethernet pon set 0 loid=w12atest loid-pa                                      <ethernet pon set 0 loid=w12atest loid-password=w12apass vendor-id=MKTK serial-<ethernet pon set 0 loid=w12atest loid-password=w12apass vendor-id=MKTK serial><assword=w12apass vendor-id=MKTK serial-n                                      <assword=w12apass vendor-id=MKTK serial-number=12345678 registration-id=w12areg<assword=w12apass vendor-id=MKTK serial-number=12345678 registration-id=w12are><number=12345678 registration-id=w12areg_                                      <number=12345678 registration-id=w12areg__"<number=12345678 registration-id=w12areg__"
+__B__/interface ethernet pon set 0 loid=w12atest loid-password=w12apass vendor-id
+=MKTK serial-number=12345678 registration-id=w12areg__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet pon set 0 loid=w12atest loid-password=w12[admin@ax3-lab] > /interface ethernet pon set 0 loid=w12atest loid-password=w1><n set 0 loid=w12atest loid-password=w12a                                      <n set 0 loid=w12atest loid-password=w12apass vendor-id=MKTK serial-number=1234<n set 0 loid=w12atest loid-password=w12apass vendor-id=MKTK serial-number=123><apass vendor-id=MKTK serial-number=12345                                      <apass vendor-id=MKTK serial-number=12345678 registration-id=w12areg<apass vendor-id=MKTK serial-number=12345678 registration-id=w12areg
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B__/interface ethernet pon print detail__"[admin@ax3-lab] > :put "__B__/interface ethernet pon print detail__"
+__B__/interface ethernet pon print detail__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet pon print detail[admin@ax3-lab] > /interface ethernet pon print detail
+0  name="sfp1" loid="w12atest" vendor-id="MKTK" serial-number="12345678"
+   equipment-id="" registration-id="w12areg" sw-version="v7.99"
+   hw-version="v1.1" omcc-version=v1.1-ext
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B__/interface ethernet pon set 0 vendor-id=TOOLONG__"[admin@ax3-lab] > :put "__B__/interface ethernet pon set 0 vendor-id=TOOLONG__"
+__B__/interface ethernet pon set 0 vendor-id=TOOLONG__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet pon set 0 vendor-id=TOOLONG[admin@ax3-lab] > /interface ethernet pon set 0 vendor-id=TOOLONG
+value of vendor-id should not be longer than 4
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B__/interface ethernet pon monitor 0 once__"[admin@ax3-lab] > :put "__B__/interface ethernet pon monitor 0 once__"
+__B__/interface ethernet pon monitor 0 once__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet pon monitor 0 once[admin@ax3-lab] > /interface ethernet pon monitor 0 once
+       name: sfp1          
+     status: restarting-onu
+  onu-state: UNKNOWN       
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__DONE__"[admin@ax3-lab] > :put "__DONE__"
+

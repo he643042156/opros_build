@@ -1,0 +1,135 @@
+===== ubi-volume-factory (line 890) =====
+										reg = <0x02 0x200>;
+										phandle = <0x2c>;
+									};
+								};
+							};
+
+							ubi-volume-factory {
+								volname = "ri";
+
+								nvmem-layout {
+									compatible = "fixed-layout";
+									#address-cells = <0x01>;
+									#size-cells = <0x01>;
+
+									pon-serial@1a {
+										reg = <0x1a 0x0c>;
+										phandle = <0x25>;
+									};
+
+									macaddr@3e {
+										compatible = "mac-base";
+										reg = <0x3e 0x06>;
+										#nvmem-cell-cells = <0x01>;
+									};
+								};
+							};
+
+							ubi-volume-fit {
+								volname = "fit";
+								phandle = <0x02>;
+							};
+
+							ubi-volume-fip {
+								volname = "fip";
+							};
+
+							ubi-volume-ubootenv {
+								volname = "ubootenv";
+
+								nvmem-layout {
+									compatible = "u-boot,env-redundant-bool-layout";
+								};
+							};
+
+===== optical-front-end@50 (line 812) =====
+			clocks = <0x2b>;
+			clock-frequency = <0x186a0>;
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			status = "okay";
+
+			optical-front-end@50 {
+				compatible = "airoha,en7572";
+				reg = <0x50>;
+				tx-disable-gpios = <0x1d 0x26 0x00>;
+				nvmem-cells = <0x2c>;
+				nvmem-cell-names = "calibration";
+				phandle = <0x24>;
+			};
+		};
+
+		i2c1@1fbf8100 {
+			compatible = "mediatek,mt7621-i2c";
+			reg = <0x00 0x1fbf8100 0x00 0x100>;
+			clocks = <0x2b>;
+			clock-frequency = <0x186a0>;
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			status = "disabled";
+		};
+
+		spi@1fa10000 {
+			compatible = "airoha,en7581-snand";
+			reg = <0x00 0x1fa10000 0x00 0x140 0x00 0x1fa11000 0x00 0x160>;
+			clocks = <0x21 0x04>;
+			clock-names = "spi";
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			status = "okay";
+
+			nand@0 {
+				compatible = "spi-nand";
+				reg = <0x00>;
+				spi-max-frequency = <0x2faf080>;
+				spi-tx-bus-width = <0x01>;
+				spi-rx-bus-width = <0x02>;
+				nand-ecc-mode = "none";
+				nand-ecc-step-size = <0x800>;
+				nand-ecc-strength = <0x00>;
+===== ethernet@1fb64000 { (line 565) =====
+			reg-shift = <0x02>;
+			interrupts = <0x00 0x12 0x04>;
+			clock-frequency = <0x708000>;
+			status = "disabled";
+		};
+
+		ethernet@1fb64000 {
+			compatible = "airoha,an7581-xpon-mac";
+			reg = <0x00 0x1fb64000 0x00 0x3e8 0x00 0x1fb65000 0x00 0xff8 0x00 0x1fb66000 0x00 0x1000 0x00 0x1faf0000 0x00 0x2000>;
+			reg-names = "gpon\0xgpon\0epon\0pon-phy";
+			interrupts = <0x00 0x2a 0x04 0x00 0x2b 0x04>;
+			interrupt-names = "mac\0phy";
+			pcs-handle = <0x22>;
+			airoha,scu = <0x21>;
+			pinctrl-names = "default";
+			pinctrl-0 = <0x23>;
+			optical-front-end = <0x24>;
+			nvmem-cells = <0x25>;
+			nvmem-cell-names = "pon-serial";
+			data-path = <0x26>;
+			status = "okay";
+		};
+
+		pcs@1fa08000 {
+			compatible = "airoha,an7581-pcs-pon";
+			reg = <0x00 0x1fa08000 0x00 0x1000 0x00 0x1fa80000 0x00 0x60 0x00 0x1fa80a00 0x00 0x164 0x00 0x1fa84000 0x00 0x450 0x00 0x1fa85900 0x00 0x338 0x00 0x1fa86000 0x00 0x300 0x00 0x1fa8a000 0x00 0x1000 0x00 0x1fa8b000 0x00 0x1000>;
+			reg-names = "pcs_mac\0hsgmii_an\0hsgmii_pcs\0multi_sgmii\0usxgmii\0hsgmii_rate_adp\0pcs_ana\0pcs_pma";
+			resets = <0x21 0x34 0x21 0x00>;
+			reset-names = "mac\0phy";
+			airoha,scu = <0x21>;
+			#pcs-cells = <0x00>;
+			status = "okay";
+			phandle = <0x22>;
+		};
+
+		pcs@1fa09000 {
+			compatible = "airoha,an7581-pcs-eth";
+			reg = <0x00 0x1fa09000 0x00 0x1000 0x00 0x1fa70000 0x00 0x60 0x00 0x1fa70a00 0x00 0x164 0x00 0x1fa74000 0x00 0x450 0x00 0x1fa75900 0x00 0x338 0x00 0x1fa76000 0x00 0x300 0x00 0x1fa7a000 0x00 0x1000 0x00 0x1fa7b000 0x00 0x1000>;
+			reg-names = "pcs_mac\0hsgmii_an\0hsgmii_pcs\0multi_sgmii\0usxgmii\0hsgmii_rate_adp\0pcs_ana\0pcs_pma";
+			resets = <0x21 0x06 0x21 0x07>;
+			reset-names = "mac\0phy";
+			airoha,scu = <0x21>;
+			#pcs-cells = <0x00>;
+			status = "okay";

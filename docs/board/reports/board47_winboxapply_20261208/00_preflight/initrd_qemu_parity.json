@@ -1,0 +1,16 @@
+{
+ "files_prod": 1094,
+ "files_qemu": 1094,
+ "only_prod": [],
+ "only_qemu": [],
+ "diff": [
+  "ros/lib/modules/6.18.60/misc/portinfo.ko"
+ ],
+ "diff_detail": {
+  "ros/lib/modules/6.18.60/misc/portinfo.ko": {
+   "prod": "3aa35baaf660501905b07b7a244ede7fe26ea86d219a834e8dba81421912e915",
+   "qemu": "6281e27c00762245e746c08a725818944c4682382ed539aacb0c884da10e22ad"
+  }
+ },
+ "ok": true
+}

@@ -1,0 +1,21 @@
+records:
+- id: PON-R7-SUPERSEDE-20261208
+  rule: PON R7 (AGENT_RULES R-05)
+  old_text: 不得恢复自定义 nova provider/console .mem/WebFig PON 菜单；/interface pon 必须返回 bad command name pon。
+  user_order: '用户 2026-12-08 裁定（W10-C 任务书逐字要点）：
+
+    1) the CLI path must match the OFFICIAL 7.26 PON CLI — whatever the official package defines, we mirror. WinBox PON tab already works (Boot #60/61).
+
+    2) analyze the official /bndl/pon package carried by the official image, reuse its console data AS-IS (official records are natively valid for the 7.26beta7 parser — this dissolves the injection-grammar problem), and implement OUR provider to the OFFICIAL provider contract (REA-derived), bridging to our kernel PON state (genl xpon + sysfs + pond).
+
+    本裁定取代 PON R7 菜单禁令，并取代 W10-A/W10-B 的克隆记录+自制 1342177280.mem 注入路线；官方 CLI 面以官方记录/官方 net 提供者为唯一权威。'
+  reason: W10-B 已证明自制 .mem 克隆记录在 7.26beta7 parser 下无法为接口页类建行（print count-only=1 但无行），且会破坏官方语法。W10-C 改为完全使用官方数据/官方提供者：官方主 DB 1073741824.mem（77810ccc…）内已含官方 PON 菜单（/interface ethernet pon，菜单记录 VA 0x400210d8，字段 0x1388/0x1389/0x138a/0x13ec-0x13f5，marker 0xffff0014 -> program 0x14 net）。官方 net 在 port-info（ETHTOOL_GDRVINFO 厂商 magic 0xafaf4554, caps=1）与 nv::hasPackage(pon) 成立时自行创建 PON 对象并渲染官方 CLI 行；我们的 portinfo shim 只复刻官方厂商 ABI，不伪造菜单/提供者。
+  implementation_surfaces:
+  - '官方主 DB 与官方 ELF/库零修改；Boot #62 initrd 不含自制 1342177280.mem。'
+  - 保留自有 /nova/bin/pon-provider（program 0x6c）仅供既有 WinBox 页；新增官方字段合同副本（0x1388/0x1389/0x138a/0x13ec-0x13f5）与官方字段 set 映射（REA net FUN_0003f3e8/FUN_0004052c/FUN_000e7470）。
+  - 新增官方 pon 包用户态合同实现 /pckg/pon/nova/bin/omcimain（Proc 127.0.0.1:3097 文本协议；REA net FUN_000e352c/FUN_000e9228/FUN_000e7a60/FUN_000e7b10/FUN_000e7c48/FUN_000e7d20），桥接 xpon sysfs/debugfs 与 airoha-pond 在线状态；诚实 no-OLT（is_omci_ready=0）。
+  - '/trace.so（PRinf/HDinf RAM 表补丁）与 WinBox JG 注入沿用 Boot #61 已证件。'
+  impact: 官方 PON CLI 路径/对象/字段与官方 7.26beta7 一致；无自制菜单记录；官方主 DB 77810ccc… 与官方 loader/mproxy/libumsg 逐字节不变；全部改动 RAM-only。超出官方的部分仅是：portinfo 厂商 ABI shim（板级既有）、自有 WinBox 页、自有 omcimain 桥（替代未获得官方 pon 包）。
+  validation: 'QEMU（kernel #149）：/interface ethernet pon print 渲染官方列与行（NAME/VENDOR-ID/SERIAL-NUMBER/REGISTRATION-ID/SW-VERSION/HW-VERSION/OMCC-VERSION）；print detail/value-list/terse 官方字段完整；set 后读回一致；非法值被官方校验拒绝（value of vendor-id should not be longer than 4）；monitor 显示 name/status/onu-state（restarting-onu / UNKNOWN，诚实 no-OLT）；SW-13/TAB 见报告。'
+  rollback: '移除 omcimain 桥与自有 pon-provider/trace.so/JG 即回 Boot #61 行为；官方 /interface ethernet pon 仍由官方 net 提供（无 pon 包时为空表）。'
+  status: APPROVED — 依据用户 2026-12-08 裁定；本记录取代 PON-R7-SUPERSEDE-20261207。

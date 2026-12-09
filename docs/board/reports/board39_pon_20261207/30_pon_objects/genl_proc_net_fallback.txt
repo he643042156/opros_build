@@ -1,0 +1,18 @@
+coresize
+drivers
+holders
+initsize
+initstate
+notes
+parameters
+refcnt
+sections
+taint
+uevent
+0
+---
+sk               Eth Pid        Groups   Rmem     Wmem     Dump  Locks    Drops    Inode
+0000000036d7b570 0   965        00000001 0        0        0     2        0        1329    
+00000000e6ce339f 0   995        00000000 0        0        0     2        261932   3123    
+00000000db91c650 0   2326587576 00000104 0        0        0     2        0        1139    
+000000001e3af4a2 0   0          00000000 0        0        0     2        0        14      

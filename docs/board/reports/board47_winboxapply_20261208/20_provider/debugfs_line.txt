@@ -1,0 +1,11 @@
+configured_mode: xgpon
+active_mode: xgpon
+lifecycle: wait-optical-signal
+last_start_error: 0
+optical_signal: 0
+rx_active: 0
+upstream_tx_armed: 0
+data_path_configured: 0
+service_ready: 0
+rx_start_count: 1
+pcs_profile: xgpon

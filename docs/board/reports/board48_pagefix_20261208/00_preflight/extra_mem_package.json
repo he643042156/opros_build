@@ -1,0 +1,19 @@
+{
+ "size": 135027,
+ "first_u32s": [
+  "0x6afecd21",
+  "0x50000ea4",
+  "0x50000eb0",
+  "0x50000ebc",
+  "0x50000ec8",
+  "0x50000ed4",
+  "0x0",
+  "0x50000ee0"
+ ],
+ "magic_ok": true,
+ "base_50000000_ptrs": true,
+ "Pconfig": 1,
+ "PONWRT_extra_field": 1,
+ "Poam_operator": 1,
+ "Pdisable_enhanced_security": 1
+}

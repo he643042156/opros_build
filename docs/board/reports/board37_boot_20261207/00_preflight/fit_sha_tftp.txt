@@ -1,0 +1,2 @@
+122e793caf3fee01f8c52a964defa2a6d8fbebf7a65781a3bf407eb1f972cfe4  /srv/tftp/xg-md/xg-md-fwdfast-p0-boot54-k149-promo.itb
+116846255 2026-12-07 14:55:52.970033704 +0800 /srv/tftp/xg-md/xg-md-fwdfast-p0-boot54-k149-promo.itb

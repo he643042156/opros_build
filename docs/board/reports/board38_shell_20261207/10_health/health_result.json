@@ -1,0 +1,115 @@
+{
+ "utc": "2026-12-07T13:07:56Z",
+ "checks": {
+  "serial_banner_149": {
+   "ok": true,
+   "detail": "[    0.000000] Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST 2026"
+  },
+  "serial_no_oops_warn_bug": {
+   "ok": true,
+   "detail": ""
+  },
+  "serial_22_insmod_order": {
+   "ok": true,
+   "detail": "['packet_hook.ko', 'phy_helper.ko', 'switch.ko', 'bridge2.ko', 'bridge2_netfilter.ko', 'nf_tables.ko', 'xt_physdev.ko', 'xt_misc.ko', 'ebtables.ko', 'ebtable_filter.ko', 'ebtable_nat.ko', 'air_en8811h.ko', 'en7581_fp.ko', 'portinfo.ko', 'ipip.ko', 'sit.ko', 'ip6_tunnel.ko', 'ip6_gre.ko', 'sch_htb.ko', 'cls_linear.ko', 'cls_fw.ko', 'imq.ko']"
+  },
+  "serial_option_layout_lines": {
+   "ok": true,
+   "detail": "mount=True symlink=True"
+  },
+  "serial_feature_option_on": {
+   "ok": true,
+   "detail": "Features: system advanced-tools !container !calea !cloud-server !devtools dfstest dhcp !dude !gps hotspot !iot ipv6 !kvm !modemlog ! !netinstall !openflow option ppp !rb-netinstall"
+  },
+  "mgmt_ip_ping": {
+   "ok": true,
+   "detail": "2 packets transmitted, 2 received, 0% packet loss, time 1049ms rtt min/avg/max/mdev = 0.343/0.356/0.370/0.013 ms"
+  },
+  "ssh_banner_rosssh": {
+   "ok": true,
+   "detail": "SSH-2.0-ROSSSH"
+  },
+  "kernel_version_149": {
+   "ok": true,
+   "detail": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST 2026"
+  },
+  "cmdline_22_module_bootargs": {
+   "ok": true,
+   "detail": ".ko,/en7581_fp.ko,/portinfo.ko,/ipip.ko ros.insmodlate=/sit.ko,/ip6_tunnel.ko,/ip6_gre.ko,/sch_htb.ko,/cls_linear.ko,/cls_fw.ko,/imq.ko sysrq_always_enabled=1 ros.netlater=10 panic=0 panic_on_warn=0 ubi.fm_autoconvert=1 ubi.fm_autoconvert=1"
+  },
+  "modules_22_present": {
+   "ok": true,
+   "detail": "present=22 missing=[]"
+  },
+  "modules_order_established": {
+   "ok": true,
+   "detail": "['packet_hook', 'phy_helper', 'switch', 'bridge2', 'bridge2_netfilter', 'nf_tables', 'xt_physdev', 'xt_misc', 'ebtables', 'ebtable_filter', 'ebtable_nat', 'air_en8811h', 'en7581_fp', 'portinfo_eth5', 'ipip', 'sit', 'ip6_tunnel', 'ip6_gre', 'sch_htb', 'cls_linear', 'cls_fw', 'imq']"
+  },
+  "switch_before_bridge2": {
+   "ok": true,
+   "detail": "['roscompat', 'packet_hook', 'phy_helper', 'switch', 'bridge2', 'bridge2_netfilter', 'nf_tables', 'xt_physdev']"
+  },
+  "bridge2_before_bridge2_netfilter": {
+   "ok": true,
+   "detail": "['roscompat', 'packet_hook', 'phy_helper', 'switch', 'bridge2', 'bridge2_netfilter', 'nf_tables', 'xt_physdev']"
+  },
+  "nf_tables_before_ebtables": {
+   "ok": true,
+   "detail": "['roscompat', 'packet_hook', 'phy_helper', 'switch', 'bridge2', 'bridge2_netfilter', 'nf_tables', 'xt_physdev']"
+  },
+  "dmesg_no_oops_warn_bug": {
+   "ok": true,
+   "detail": ""
+  },
+  "write_sect_0_0": {
+   "ok": true,
+   "detail": "since_reboot=0 total=0"
+  },
+  "cli_version_7.26beta7": {
+   "ok": true,
+   "detail": "7.26beta7"
+  },
+  "cli_board_name": {
+   "ok": true,
+   "detail": "xg-040g-md"
+  },
+  "cli_uptime_present": {
+   "ok": true,
+   "detail": "5m14s"
+  },
+  "cli_identity_via_ssh": {
+   "ok": true,
+   "detail": "name: ax3-lab"
+  },
+  "guest_mem_official_77810ccc": {
+   "ok": true,
+   "detail": "77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2"
+  },
+  "guest_init_fixed_f659b641": {
+   "ok": true,
+   "detail": "f659b64168960a098e3922d750ef17539ba33ea78435d6cb89e224e1892dc711"
+  },
+  "option_bndl_dir_exists": {
+   "ok": true,
+   "detail": "drwxr-xr-x    4 root     root            80 Jan  1  1970 /ros/bndl/option\n-rwxr-xr-x    1 root     root        703552 Jan  1  1970 /ros/bndl"
+  },
+  "option_pckg_symlink": {
+   "ok": true,
+   "detail": "drwxr-xr-x    4 root     root            80 Jan  1  1970 /ros/bndl/option\n-rwxr-xr-x    1 root     root        703552 Jan  1  1970 /ros/bndl/option/bin/bash\n/bndl/option\nIS_SYMLINK\nrootfs on /ros/bndl"
+  },
+  "option_bndl_is_mount": {
+   "ok": true,
+   "detail": "['drwxr-xr-x    4 root     root            80 Jan  1  1970 /ros/bndl/option', '-rwxr-xr-x    1 root     root        703552 Jan  1  1970 /ros/bndl/option/bin/bash']"
+  },
+  "option_bash_present": {
+   "ok": true,
+   "detail": "['-rwxr-xr-x    1 root     root        703552 Jan  1  1970 /ros/bndl/option/bin/bash']"
+  },
+  "no_runtime_syscap_created": {
+   "ok": true,
+   "detail": "['ls: /ros/ram/syscap: No such file or directory']"
+  }
+ },
+ "utc_end": "2026-12-07T13:08:08Z",
+ "pass": true
+}

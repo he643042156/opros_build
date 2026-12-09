@@ -1,0 +1,7 @@
+CORRECTED_OK True
+-rw-r--r--    1 root     root        947350 Jan  1  1970 roteros-570de9d592d71b24.jg.gz
+-rwxr-xr-x    1 root     root           116 Jan  1  1970 roteros.info
+lrwxrwxrwx    1 root     root            30 Jan  1  1970 roteros.jg.gz -> roteros-570de9d592d71b24.jg.gz
+75dd8daed4355fe171c60e50691e37f7e258127e8e83fb7424a7b7daea3983e6  /ros/home/web/webfig/roteros.info
+95d80d1f1fd050e6a1908c42c87cc85da1b8544c25e253c4cd6c5bef787d828f  /ros/home/web/webfig/roteros-570de9d592d71b24.jg.gz
+roteros-570de9d592d71b24.jg.gz

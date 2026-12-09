@@ -1,0 +1,37 @@
+ring DEAD
+static(portman pid=993)local(RUNNING)peer(52,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(portman pid=993)local(RUNNING)peer(52,ffffffff,,BADID)  entering TRYTERM
+static(portman pid=993)local(TRYTERM)peer(52,ffffffff,,BADID)  sending TERM message
+static(portman pid=993)local(TRYTERM)peer(52,ffffffff,,BADID)  TERMOK, terminating
+read failed (EOF)
+static(portman pid=993)local(TRYTERM)peer(52,ffffffff,,BADID)  entering WAITSIG
+static(portman)local(WAITSIG)peer(52,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(portman)local(WAITSIG)peer(34,ffffffff,,BADID)  entering DEAD
+compat: pon insmod now
+compat: insmod /airoha-pon-frontend-core.ko
+compat: insmod /air[   52.626655] airoha-xpon 1fb64000.ethernet: PON data path uses the en7581_fp provider
+oha-en7572.ko
+compat: insmod /airo[   52.637485] airoha-xpon 1fb64000.ethernet: PON data path uses the en7581_fp provider
+ha-xpon.ko
+[   52.647734] airoha-xpon 1fb64000.ethernet: PON data path uses the en7581_fp provider
+[   52.657854] airoha-xpon 1fb64000.ethernet: PON data path uses the en7581_fp provider
+[   52.668068] airoha-xpon 1fb64000.ethernet: PON data path uses the en7581_fp provider
+[   52.678314] airoha-xpon 1fb64000.ethernet: PON data path uses the en7581_fp provider
+[   52.688391] airoha-xpon 1fb64000.ethernet: PON data path uses the en7581_fp provider
+[   52.698518] airoha-xpon 1fb64000.ethernet: PON data path uses the en7581_fp provider
+[   52.708637] airoha-xpon 1fb64000.ethernet: PON data path uses the en7581_fp provider
+[   52.718792] airoha-xpon 1fb64000.ethernet: PON data path uses the en7581_fp provider
+[   52.729822] airoha-xpon 1fb64000.ethernet: PON data path uses the en7581_fp provider
+[   52.739944] airoha-xpon 1fb64000.ethernet: PON data path uses the en7581_fp provider
+[   52.750165] airoha-xpon 1fb64000.ethernet: PON data path uses the en7581_fp provider
+[   52.760331] airoha-xpon 1fb64000.ethernet: PON data path uses the en7581_fp provider
+[   52.770488] airoha-xpon 1fb64000.ethernet: PON data path uses the en7581_fp provider
+[   52.780663] airoha-xpon 1fb64000.ethernet: PON data path uses the en7581_fp provider
+[   52.790784] airoha-xpon 1fb64000.ethernet: PON data path uses the en7581_fp provider
+[   52.800900] airoha-xpon 1fb64000.ethernet: PON data path uses the en7581_fp provider
+[   52.810998] airoha-xpon 1fb64000.ethernet: PON data path uses the en7581_fp provider
+[   52.821179] airoha-xpon 1fb64000.ethernet: PON data path uses the en7581_fp provider
+[   52.831221] airoha-xpon 1fb64000.ethernet: PON data path uses the en7581_fp provider
+[   52.841389] airoha-xpon 1fb64000.ethernet: PON data path uses the en7581_fp provider
+[   52.851447] airoha-xpon 1fb64000.ethernet: PON data path uses the en7581_fp provider
+[   52.861616] airoha-xpon 1fb64000.ethernet:

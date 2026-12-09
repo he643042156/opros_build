@@ -1,0 +1,13 @@
+{
+ "base_sha": "a635423a1a8ed838b13e2a2ad13623a1d1b20568738dc825ebaf9a7eef2b6836",
+ "base_size": 949632,
+ "v14a_sha": "6d27f169443a12d00db18788ab500a8890d38dad156f827a825f88466be4734b",
+ "v14a_size": 949795,
+ "prefix": 223838,
+ "suffix": 725297,
+ "mid_v14a": 660,
+ "mid_base": 497,
+ "mid_v14a_head": "enm',id:'u1800',width:110,values:{type:'static',map:['','gpon','xgpon','xgspon','epon-1g','epon-10g-1g','epon-10g-10g']}",
+ "mid_base_head": "string',id:'s1f0',width:140},{name:'Operator ID',type:'string',id:'s1f9',width:140},{name:'Disable Enhanced Security',ty",
+ "ok": true
+}

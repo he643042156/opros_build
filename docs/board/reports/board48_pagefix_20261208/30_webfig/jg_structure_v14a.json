@@ -1,0 +1,118 @@
+{
+ "top_objects": 127,
+ "status_108_0": 1,
+ "status_children": 40,
+ "status_child_types": {
+  "enm": 3,
+  "string": 36,
+  "tab": 1
+ },
+ "config_fields_ok": true,
+ "config_fields": [
+  {
+   "name": "Mode",
+   "type": "enm",
+   "id": "u1800",
+   "width": 110,
+   "values": {
+    "type": "static",
+    "map": [
+     "",
+     "gpon",
+     "xgpon",
+     "xgspon",
+     "epon-1g",
+     "epon-10g-1g",
+     "epon-10g-10g"
+    ]
+   }
+  },
+  {
+   "name": "Operator ID",
+   "type": "string",
+   "id": "s1f9",
+   "width": 110,
+   "values": null
+  },
+  {
+   "name": "Disable Enhanced Security",
+   "type": "enm",
+   "id": "u1802",
+   "width": 80,
+   "values": {
+    "type": "static",
+    "map": [
+     "0",
+     "1"
+    ]
+   }
+  },
+  {
+   "name": "Alloc ID Timeout",
+   "type": "string",
+   "id": "s1fc",
+   "width": 80,
+   "values": null
+  },
+  {
+   "name": "OAM Operator",
+   "type": "enm",
+   "id": "u1801",
+   "width": 80,
+   "values": {
+    "type": "static",
+    "map": [
+     "ieee",
+     "ctc"
+    ]
+   }
+  },
+  {
+   "name": "OAM Model",
+   "type": "string",
+   "id": "s201",
+   "width": 80,
+   "values": null
+  },
+  {
+   "name": "OAM Firmware Version",
+   "type": "string",
+   "id": "s205",
+   "width": 110,
+   "values": null
+  },
+  {
+   "name": "OAM Chipset ID",
+   "type": "string",
+   "id": "s206",
+   "width": 110,
+   "values": null
+  },
+  {
+   "name": "OAM GE Ports",
+   "type": "string",
+   "id": "s207",
+   "width": 80,
+   "values": null
+  }
+ ],
+ "pon_status_tab": true,
+ "pon_status_rows": 30,
+ "status_rows_names_head": [
+  "Line State",
+  "Optical Signal",
+  "RX Power",
+  "PHY Status",
+  "XGTC State"
+ ],
+ "status_rows_names_tail": [
+  "Active Alloc ID",
+  "Active GEM ID",
+  "Data Path Errors"
+ ],
+ "sfp_tab_sfprate": 1,
+ "sfp_tab_sfp": 0,
+ "on_sfprate_global": 3,
+ "on_sfp_global": 45,
+ "ok": true
+}

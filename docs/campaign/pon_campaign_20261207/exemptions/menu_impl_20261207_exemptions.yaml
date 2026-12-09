@@ -1,0 +1,72 @@
+# W10-A 豁免/裁定记录（2026-12-07）
+# 依 S-1 格式（豁免理由/影响面/验证/可回退）。权威依据=用户 2026-12-07 任务书。
+# 取代 design_20261207.md §4.9 的两条 DRAFT。
+records:
+  - id: PON-R7-SUPERSEDE-20261207
+    rule: PON R7（AGENT_RULES R-05）
+    old_text: |
+      pon1 由内核 eth5 被 net 收养，DT ros-name/default-name=pon1 决定显示名；
+      不得恢复自定义 nova provider/console .mem/WebFig PON 菜单；
+      /interface pon 必须返回 bad command name pon。
+    user_order: |
+      用户 2026-12-07 任务书（逐字）：
+      "(1) NO new top-level menu (no /interface pon) — PON surfaces live on the
+      pon1 interface page; (2) property pages follow the ros-add-cli skill ...;
+      (3) the kernel+userspace layer is already board-proven (Boot #59: provider
+      bound, ponctl/pondctl working, honest LOS status) — you build the menu layer
+      on that proven state."
+      任务书同时声明本轮为用户授权的 beyond-official-parity 扩展；旧 PON R7 禁令被
+      用户明确指令取代，须以书面豁免登记。
+    reason: |
+      用户要求 PON 参数/状态以 RouterOS 菜单/属性面呈现，且明确禁止新增顶层
+      /interface pon 菜单。官方 RouterOS 7.26beta7 已有 /interface/ethernet/pon
+      官方属性面（主 DB 字段 0x13ec-0x13f5，program 0x14）与官方 WinBox Ethernet
+      表单 PON tab；本轮只做附加状态/诊断面，不新建顶层菜单。
+    implementation_surfaces:
+      - 官方 pon1 接口页保持官方平权（/interface ethernet pon print/detail 语法有效）。
+      - WinBox Interfaces 菜单内新增 "PON" 页（path:[108,0]），显示附加配置/状态
+        字段；经 roteros.info + 内容哈希文件名 + symlink 缓存键轮换生效。
+      - 自有 /nova/bin/pon-provider（program 0x6c，object 0）承载 getall 字段。
+      - /trace.so 在 loader/mproxy 构造期改写 libumsg PRinf/HDinf RAM 表。
+      - 不新增 /interface pon 顶层菜单；.mem 独立数据包因 7.26beta7 parser 语义
+        阻塞未并入 Boot #60（见报告 待证 项）。
+    impact: |
+      官方 ELF/库/console 主 DB（77810ccc...）磁盘内容零修改；官方 PON 菜单/对象不受影响；
+      全部注入为 RAM-only，重启消失。loader/mproxy/libumsg 与官方 rootfs 哈希逐字节一致。
+    validation: |
+      QEMU（W10-A，kernel #149）：boot 26 模块、0 Oops；主 DB 77810ccc...、/init 343dc269...
+      不变；SW-13 40 探针 absent 40/0/0、S1 七菜单与基线一致、TAB 15（13+prbs+debug）；
+      官方 /interface ethernet pon CLI 无语法回归；WinBox 静态文件 HTTP 200 且新 JG 唯一/尺寸/symlink
+      自洽。板上验证由 Boot #60 runbook 执行（待证项标注 PENDING）。
+    rollback: 移除 /trace.so、/nova/bin/pon-provider、PON JG 注入（恢复原 roteros.info/symlink）、
+      P-B-10 launcher 改动；重启即回官方行为（/interface ethernet pon 官方面仍在）。
+    status: APPROVED — 依据用户 2026-12-07 任务书；本记录取代 design_20261207.md §4.9 记录 1。
+
+  - id: RUNTIME-PATCH-SCOPE-20261207
+    conflict: |
+      2026-12-03 用户原话（wp12as_s8_s9_feasibility.md，第 13-16 行）：
+        "官方 RouterOS ELF 一律不得修改——磁盘不行，运行期内存补丁也不行。
+         任何 .mem 编辑与 S-9 provider 都不得以'改 net 的代码或其 .rodata'
+         为实现手段（含运行期翻转 capability 位图）。"
+      与 PON R4 允许"内存表补丁/独立 provider"存在字面冲突。
+    approved_scope: |
+      用户 2026-12-07 任务书明确授权："(c) PRinf/HDinf runtime patch as SOLE
+      /trace.so preload"，并限定 "runtime patches RAM-only"。解释与适用范围：
+      - 仅改写 libumsg 的 PRinf/HDinf 内存表（loader/mproxy/parser 进程内），
+        槽位 PRinf[126]/HDinf[70]，程序 id 0x6c；
+      - /trace.so 为唯一 LD_PRELOAD（/proc/<loader|mproxy>/environ 实核）；
+      - 不修改任何官方 ELF 的磁盘内容；不修改 net 的代码/.rodata/capability 位图；
+      - 不编辑官方主 console DB；不写 flash，不 saveenv；
+      - .mem 若引入只能是新增独立数据文件（0x50000000），本波未并入 Boot #60。
+    impact: |
+      loader/mproxy/parser 进程内的 libumsg 只读表在 RAM 中被改写；官方文件磁盘 SHA-256
+      不变（loader 50089c18...、mproxy e4cf19cd...、libumsg e8182610... 与官方 rootfs 一致）。
+      重启后恢复官方表内容。
+    validation: |
+      QEMU：/ram/pon-table.log 两组 loader/mproxy "PRinf/HDinf patched"；
+      /ram/pon-parser-table.log parser 同样 patched；provider 经 loader 启动（pid 可见）、
+      handler0 注册、启动自检 absent-state JSON 诚实；SW-13 全通过；0 Oops；provider 空闲
+      （utime+stime=8 jiffies，load 0.00）。板上验证列入 Boot #60 runbook（待证）。
+    rollback: 移除 /trace.so 并重启即恢复；无需改盘。
+    status: APPROVED — 依据用户 2026-12-07 任务书；本记录取代 design_20261207.md §4.9 记录 2 的
+      open_reading 分支（用户已裁定允许 PRinf/HDinf 表补丁，其他内存补丁仍禁止）。

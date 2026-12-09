@@ -1,0 +1,3 @@
+  961 root      0:01 /nova/bin/loader
+  966 root      0:03 /nova/bin/net
+ 1065 root      0:00 /nova/bin/parser

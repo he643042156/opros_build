@@ -1,0 +1,11 @@
+[admin@CHR] > /system/shell cmd="echo CHR_SHELL_PROBE"[admin@CHR] > /system/shell cmd="echo CHR_SHELL_PROBE"
+bad command name shell (line 1 column 9)
+[admin@CHR] > shsh
+bad command name sh (line 1 column 1)
+[admin@CHR] > /system/shell/system/shell
+bad command name shell (line 1 column 9)
+[admin@CHR] > /system/package print[admin@CHR] > /system/package print
+Columns: NAME, VERSION, BUILD-TIME, SIZE
+# NAME      VERSION    BUILD-TIME           SIZE   
+0 routeros  7.26beta7  2026-11-19 12:13:35  13.3MiB
+[admin@CHR] > 

@@ -1,0 +1,31 @@
+packet_hook: 
+phy_helper: 
+switch: phy_helper packet_hook
+bridge2: 
+bridge2_netfilter: bridge2
+nf_tables: 
+xt_physdev: 
+xt_misc: packet_hook
+ebtables: 
+ebtable_filter: ebtables
+ebtable_nat: ebtables
+air_en8811h: 
+en7581_fp: switch packet_hook phy_helper
+portinfo: 
+ipip: 
+sit: 
+ip6_tunnel: 
+ip6_gre: ip6_tunnel
+sch_htb: 
+cls_linear: 
+cls_fw: 
+imq: cls_linear cls_fw
+mesh: packet_hook
+ovpn: 
+macsec: 
+ppp_generic: slhc
+bonding: 
+slhc:
+airoha-pon-frontend-core:
+airoha-en7572: airoha-pon-frontend-core
+airoha-xpon: airoha-pon-frontend-core en7581_fp

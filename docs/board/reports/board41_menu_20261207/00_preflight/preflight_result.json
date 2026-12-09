@@ -1,0 +1,144 @@
+{
+ "utc": "2026-12-07T19:23:17Z",
+ "checks": {
+  "fit_src_sha_size": {
+   "ok": true,
+   "detail": "sha=09eba3868357fa10e04fc3615a2a9c2a996123a30af7a6cef4aa11784d0018de size=121598987"
+  },
+  "prior_fits_present_before": {
+   "ok": true,
+   "detail": "{'xg-md-phaseb-fix-k149-leds.itb': '1d3f103094b052c14c696fd682a2812b6f9f871562af1a77a2729df5a6edb9e4', 'xg-md-fwdfast-p0-boot54-k149-promo.itb': '122e793caf3fee01f8c52a964defa2a6d8fbebf7a65781a3bf407eb1f972cfe4', 'xg-md-fwdfast-p0-boot57-k149-shell-parity.itb': 'db743ad721937c96b4e3f85a2aa76faa2b8c4f0092e70eb59a73ca4cbb802a32', 'xg-md-phaseb-pon-k149-leds.itb': '7ded0e587a487f911c6b9a123c0ec2dabd09889ff7982807af7f10cd1ffcac37'}"
+  },
+  "fit_tftp_matches": {
+   "ok": true,
+   "detail": "sha=09eba3868357fa10e04fc3615a2a9c2a996123a30af7a6cef4aa11784d0018de size=121598987"
+  },
+  "prior_fits_kept_after": {
+   "ok": true,
+   "detail": "{'xg-md-phaseb-fix-k149-leds.itb': '1d3f103094b0', 'xg-md-fwdfast-p0-boot54-k149-promo.itb': '122e793caf3f', 'xg-md-fwdfast-p0-boot57-k149-shell-parity.itb': 'db743ad72193', 'xg-md-phaseb-pon-k149-leds.itb': '7ded0e587a48'}"
+  },
+  "bootargs_file_sha_960B": {
+   "ok": true,
+   "detail": "sha=ae88032f24a6dfa190a6398c8aca7877bc49f74d9bdfbc313b5260c1a8d54392 size=960"
+  },
+  "bootargs_line_959B": {
+   "ok": true,
+   "detail": "line_len=959 line_sha=d6a2c608b1ec289e1f5ceca4b33ae4f08fd93993daf97a4bf854df61da3065ff"
+  },
+  "bootargs_staged_bootargs_b60.txt": {
+   "ok": true,
+   "detail": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board60_menu_20261207/bootargs_b60.txt"
+  },
+  "bootargs_staged_b60_bootargs_pon.txt": {
+   "ok": true,
+   "detail": "/home/free/real/wp11/b60_bootargs_pon.txt"
+  },
+  "w10a_fit_layout_pass": {
+   "ok": true,
+   "detail": "fit/boot60_layout_check.json only; FIT sha checked above"
+  },
+  "w10a_initrd_sha": {
+   "ok": true,
+   "detail": "sha=4c02788a85a5a88c219fc04fca339c29902bbc5f9fd10c5bc6fbb935e4f731bc"
+  },
+  "relay_ident_c1_13B": {
+   "ok": true,
+   "detail": "console_bytes=32 console_hex_head=6666666666662c2c424144494429202072756e212020737461727465642c2070 | relay_C001 wrote=2 reply_len=13 hex=c1000000000100000000000000 | "
+  },
+  "console_capture_channel": {
+   "ok": true,
+   "detail": "console_bytes=32"
+  },
+  "mgmt_ping_pre": {
+   "ok": true,
+   "detail": "['2 packets transmitted, 2 received, 0% packet loss, time 1016ms', 'rtt min/avg/max/mdev = 0.343/0.380/0.418/0.037 ms']"
+  },
+  "ssh_banner_rosssh_pre": {
+   "ok": true,
+   "detail": "SSH-2.0-ROSSSH"
+  },
+  "pre_kernel_149": {
+   "ok": true,
+   "detail": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST 2026"
+  },
+  "pre_cmdline_pon_phaseb": {
+   "ok": true,
+   "detail": "ko,/cls_linear.ko,/cls_fw.ko,/imq.ko sysrq_always_enabled=1 ros.netlater=10 panic=0 panic_on_warn=0 ubi.fm_autoconvert=1 ros.insmodpon=/airoha-pon-frontend-core.ko,/airoha-en7572.ko,/airoha-xpon.ko ros.insmodpondelay=45 ubi.fm_autoconvert=1"
+  },
+  "pre_modules_26": {
+   "ok": true,
+   "detail": "count=26 names=['airoha_xpon', 'airoha_en7572', 'airoha_pon_frontend_core', 'imq', 'cls_fw', 'cls_linear', 'sch_htb', 'ip6_gre', 'ip6_tunnel', 'sit', 'ipip', 'portinfo_eth5', 'en7581_fp', 'air_en8811h', 'ebtable_nat', 'ebtable_filter', 'ebtables', 'xt_misc', 'xt_physdev', 'nf_tables', 'bridge2_netfilter', 'bridge2', 'switch', 'phy_helper', 'packet_hook', 'roscompat']"
+  },
+  "pre_mem_77810ccc": {
+   "ok": true,
+   "detail": "77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2"
+  },
+  "pre_init_343dc269": {
+   "ok": true,
+   "detail": "343dc26918f133878af76c5338007fd28dff8c45fac39dc1b51830a41234677f"
+  },
+  "pre_launcher_boot59_056ae244": {
+   "ok": true,
+   "detail": "056ae244b248882a806948d440990b4be6a79a341ded2c5cd939fb6bbde3be72"
+  },
+  "pre_no_provider_no_trace": {
+   "ok": true,
+   "detail": "ls: /ros/nova/bin/pon-provider: No such file or directory | ls: /ros/trace.so: No such file or directory"
+  },
+  "pre_webfig_old_jg": {
+   "ok": true,
+   "detail": "-rw-r--r--    1 root     root        947350 Jan  1  1970 roteros-570de9d592d71b24.jg.gz | -rwxr-xr-x    1 root     root           116 Jan  1  1970 roteros.info | lrwxrwxrwx    1 root     root            30 Jan  1  1970 roteros.jg.gz -> roteros-570de9d592d71b24.jg.gz | { crc: 2208956530, size: 947350, name: \"roteros.jg\", unique: \"roteros-570de9d592d71b24.jg\", version: \"7.26beta7\" },"
+  },
+  "pre_pond_running_b59_manual_repair": {
+   "ok": true,
+   "detail": "Boot #59 manual /var/run repair instance; fresh Boot #60 must start pond unattended (row b).  1285 root      0:00 /ros/usr/sbin/airoha-pond --line line0 | srw-------    1 root     root             0 Nov 18 12:37 /var/run/airoha-pond.line0.sock"
+  },
+  "pre_dmesg_crash_zero": {
+   "ok": true,
+   "detail": "crash_lines=0"
+  }
+ },
+ "w10a_expected_members": {
+  "./init": "343dc26918f133878af76c5338007fd28dff8c45fac39dc1b51830a41234677f",
+  "./ros/nova/lib/console/1073741824.mem": "77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2",
+  "./ros/usr/sbin/pon-launch": "bae2019893d1f14ad99c5c07e7b1784b9f57b9d26f34c5ef8458f60a073e2e53",
+  "./ros/nova/bin/pon-provider": "471b29e4ade32f66f7e85d5241af7014e763057c4cf2259d626ba7619554535e",
+  "./ros/trace.so": "7a384562ab8c073a5aa5d3df7aa98f6eae66ef01447c04ae110340b480de2a1a",
+  "./ros/home/web/webfig/roteros.info": "c21063230f1764ae98ddb0a29253a671537d05d160303dda3098d247ddc0db6f",
+  "./ros/home/web/webfig/roteros-49b6827495d96165.jg.gz": "fd362f85f84bf914113d5700ca1ecde00bb5e223be331be468ce1f392acaa614"
+ },
+ "w10a_initrd_sha_expected": "4c02788a85a5a88c219fc04fca339c29902bbc5f9fd10c5bc6fbb935e4f731bc",
+ "pre_state": {
+  "modules": [
+   "airoha_xpon",
+   "airoha_en7572",
+   "airoha_pon_frontend_core",
+   "imq",
+   "cls_fw",
+   "cls_linear",
+   "sch_htb",
+   "ip6_gre",
+   "ip6_tunnel",
+   "sit",
+   "ipip",
+   "portinfo_eth5",
+   "en7581_fp",
+   "air_en8811h",
+   "ebtable_nat",
+   "ebtable_filter",
+   "ebtables",
+   "xt_misc",
+   "xt_physdev",
+   "nf_tables",
+   "bridge2_netfilter",
+   "bridge2",
+   "switch",
+   "phy_helper",
+   "packet_hook",
+   "roscompat"
+  ],
+  "mem_sha": "77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2",
+  "init_sha": "343dc26918f133878af76c5338007fd28dff8c45fac39dc1b51830a41234677f",
+  "launcher_sha": "056ae244b248882a806948d440990b4be6a79a341ded2c5cd939fb6bbde3be72"
+ }
+}

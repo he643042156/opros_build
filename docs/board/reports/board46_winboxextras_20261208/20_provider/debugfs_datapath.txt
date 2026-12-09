@@ -1,0 +1,7 @@
+tx_packets_submitted: 0
+tx_packets_completed: 0
+tx_packets_dropped: 0
+tx_no_mapping: 0
+rx_packets_delivered: 0
+rx_descriptors_dropped: 0
+rx_crc_errors: 0

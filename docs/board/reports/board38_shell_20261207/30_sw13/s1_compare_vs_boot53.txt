@@ -1,0 +1,10 @@
+/interface ethernet switch print                           exact=True struct_ok=True | switch1/MT7531 rows=['switch1  MediaTek-MT7531AE']
+/interface ethernet switch host print                      exact=True struct_ok=True | host header present=False (rows dynamic, not compared)
+/interface ethernet switch port print                      exact=False struct_ok=True | ports=[('lan2', '1'), ('lan3', '1'), ('lan4', '1'), ('switch1-cpu', '1')]
+/interface ethernet switch port-isolation print            exact=True struct_ok=True | isolation=[('lan2', 'switch1'), ('lan3', 'switch1'), ('lan4', 'switch1'), ('switch1-cpu', 'switch1')]
+/interface ethernet switch rule print                      exact=True struct_ok=True | empty=True
+/interface ethernet switch vlan print                      exact=True struct_ok=True | empty=True
+/interface ethernet switch reset-counters numbers=0        exact=True struct_ok=True | output=''
+
+mismatches=0 []
+VERDICT: PASS

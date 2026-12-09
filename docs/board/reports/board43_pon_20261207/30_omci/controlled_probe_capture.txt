@@ -1,0 +1,13 @@
+start pid=1373 (official Proc contract; xpon bridge)
+listening on 127.0.0.1:3097
+client connected
+cmd "misc check_ready"
+===BRIDGE===
+cat: can't open '/ros/ram/omci-bridge.conf': No such file or directory
+===TCP===
+   0: 0100007F:0C19 00000000:0000 0A 00000000:00000000 00:00000000 00000000     0        0 924 1 000000002b6c7e18 100 0 0 10 0                       
+   3: 0100007F:868D 0100007F:0C19 06 00000000:00000000 03:000005D8 00000000     0        0 0 3 000000007d84564e                                      
+===PS===
+ 1373 root      0:00 /pckg/pon/nova/bin/omcimain
+ 1381 root      0:00 [omcimain]
+PROBE_DONE

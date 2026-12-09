@@ -47,3 +47,34 @@ __pycache__/
 # wp12s11r14 harness kit logs are tracked
 !harness/sw13_20261207/*.log
 !harness/mesh_89f1/**/*.log
+
+# PON campaign evidence logs (W6/W12/W13) are tracked
+!docs/campaign/pon_campaign_20261207/**/*.log
+
+# Boot #56-#68 board evidence logs are tracked
+!docs/board/reports/board37_boot_20261207/*.log
+!docs/board/reports/board37_boot_20261207/**/*.log
+!docs/board/reports/board38_shell_20261207/*.log
+!docs/board/reports/board38_shell_20261207/**/*.log
+!docs/board/reports/board39_pon_20261207/*.log
+!docs/board/reports/board39_pon_20261207/**/*.log
+!docs/board/reports/board40_pon_20261207/*.log
+!docs/board/reports/board40_pon_20261207/**/*.log
+!docs/board/reports/board41_menu_20261207/*.log
+!docs/board/reports/board41_menu_20261207/**/*.log
+!docs/board/reports/board42_menu_20261207/*.log
+!docs/board/reports/board42_menu_20261207/**/*.log
+!docs/board/reports/board43_pon_20261207/*.log
+!docs/board/reports/board43_pon_20261207/**/*.log
+!docs/board/reports/board44_winbox_20261208/*.log
+!docs/board/reports/board44_winbox_20261208/**/*.log
+!docs/board/reports/board45_extras_20261208/*.log
+!docs/board/reports/board45_extras_20261208/**/*.log
+!docs/board/reports/board46_winboxextras_20261208/*.log
+!docs/board/reports/board46_winboxextras_20261208/**/*.log
+!docs/board/reports/board47_winboxapply_20261208/*.log
+!docs/board/reports/board47_winboxapply_20261208/**/*.log
+!docs/board/reports/board48_pagefix_20261208/*.log
+!docs/board/reports/board48_pagefix_20261208/**/*.log
+!docs/board/reports/board49_bootscript_20261209/*.log
+!docs/board/reports/board49_bootscript_20261209/**/*.log

@@ -1,0 +1,289 @@
+{
+ "utc": "2026-12-08T04:51:32Z",
+ "checks": {
+  "w10d_report_sha": {
+   "ok": true,
+   "detail": "23079bdbe9717c6d68944dba6fcf7d6b357f786f53e1978ce556cdf7ddfb7c50"
+  },
+  "fit_src_sha_size": {
+   "ok": true,
+   "detail": "sha=e16ddea41a50d1728a5375fce2b2c332e195c83007963b09c218ef6eefe879cf size=121539103"
+  },
+  "prior_fits_present_before": {
+   "ok": true,
+   "detail": "{'xg-md-boot62-w10c.itb': '791c2ed5134af0b1eae3c010424b41d63eafffe89d9966d37fb263d1f42eea17', 'xg-md-boot61-w10b.itb': '2af4b821eddb2cf78cc2bebafa19006adda5046615cb4c53844a8fc772ee502c', 'xg-md-boot60-w10a.itb': '09eba3868357fa10e04fc3615a2a9c2a996123a30af7a6cef4aa11784d0018de', 'xg-md-phaseb-fix-k149-leds.itb': '1d3f103094b052c14c696fd682a2812b6f9f871562af1a77a2729df5a6edb9e4', 'xg-md-fwdfast-p0-boot54-k149-promo.itb': '122e793caf3fee01f8c52a964defa2a6d8fbebf7a65781a3bf407eb1f972cfe4', 'xg-md-fwdfast-p0-boot57-k149-shell-parity.itb': 'db743ad721937c96b4e3f85a2aa76faa2b8c4f0092e70eb59a73ca4cbb802a32', 'xg-md-phaseb-pon-k149-leds.itb': '7ded0e587a487f911c6b9a123c0ec2dabd09889ff7982807af7f10cd1ffcac37'}"
+  },
+  "fit_tftp_copy": {
+   "ok": true,
+   "detail": ""
+  },
+  "fit_tftp_matches": {
+   "ok": true,
+   "detail": "sha=e16ddea41a50d1728a5375fce2b2c332e195c83007963b09c218ef6eefe879cf size=121539103"
+  },
+  "prior_fits_kept_after": {
+   "ok": true,
+   "detail": "{'xg-md-boot62-w10c.itb': '791c2ed5134a', 'xg-md-boot61-w10b.itb': '2af4b821eddb', 'xg-md-boot60-w10a.itb': '09eba3868357', 'xg-md-phaseb-fix-k149-leds.itb': '1d3f103094b0', 'xg-md-fwdfast-p0-boot54-k149-promo.itb': '122e793caf3f', 'xg-md-fwdfast-p0-boot57-k149-shell-parity.itb': 'db743ad72193', 'xg-md-phaseb-pon-k149-leds.itb': '7ded0e587a48'}"
+  },
+  "bootargs_file_sha_960B": {
+   "ok": true,
+   "detail": "sha=ae88032f24a6dfa190a6398c8aca7877bc49f74d9bdfbc313b5260c1a8d54392 size=960"
+  },
+  "bootargs_line_959B": {
+   "ok": true,
+   "detail": "line_len=959 line_sha=d6a2c608b1ec289e1f5ceca4b33ae4f08fd93993daf97a4bf854df61da3065ff"
+  },
+  "bootargs_staged_bootargs_b63.txt": {
+   "ok": true,
+   "detail": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board63_winbox_20261208/bootargs_b63.txt"
+  },
+  "bootargs_staged_b63_bootargs_pon.txt": {
+   "ok": true,
+   "detail": "/home/free/real/wp11/b63_bootargs_pon.txt"
+  },
+  "single_flight_lock_held": {
+   "ok": true,
+   "detail": "external holder test: LOCK_BUSY"
+  },
+  "lock_holder_log": {
+   "ok": true,
+   "detail": "LOCKED_BY=774533 at 2026-12-08T04:51:16Z path=/home/free/xg-040g-md/fwdfast_rea/work/cli_test_726/.lock"
+  },
+  "fit_member_manifest_3of3": {
+   "ok": true,
+   "detail": "{'kernel': 'OK', 'fdt': 'OK', 'ramdisk': 'OK'}"
+  },
+  "initrd_boot63_prod_sha": {
+   "ok": true,
+   "detail": "sha=7872fb02553ad8bc3e28b81844a9105ff2294308429b6fabffde0e089cbfe4fa size=104424984"
+  },
+  "initrd_boot63_qemu_sha": {
+   "ok": true,
+   "detail": "sha=cf161100aebfc413b41ceed0905244423d059266c3798de8b87ca36580f41fab size=104424704"
+  },
+  "initrd_boot62_base_sha": {
+   "ok": true,
+   "detail": "sha=2fa8a2768bf56c17df04022b0aa4746de22359c6a80ca96137b1326c53ddbef5 size=104540316"
+  },
+  "cpio_counts_boot62_minus1": {
+   "ok": true,
+   "detail": "{'boot63_prod': 1328, 'boot63_qemu': 1328, 'boot62_base': 1329}"
+  },
+  "initrd_key_members_14of14": {
+   "ok": true,
+   "detail": "{'init': 'OK', '1073741824.mem': 'OK', 'pon-launch': 'OK', 'pon-provider': 'OK', 'omcimain': 'OK', 'trace.so': 'OK', 'roteros.info': 'OK', 'roteros-570de9d592d71b24.jg.gz': 'OK', 'loader': 'OK', 'mproxy': 'OK', 'libumsg.so': 'OK', 'portinfo.ko': 'OK', 'net': 'OK', 'parser': 'OK'}"
+  },
+  "initrd_custom_jg_absent": {
+   "ok": true,
+   "detail": "{'./ros/home/web/webfig/roteros-49b6827495d96165.jg.gz': True, './ros/nova/lib/console/1342177280.mem': True}"
+  },
+  "initrd_official_jg_symlink": {
+   "ok": true,
+   "detail": "{'./ros/home/web/webfig/roteros.jg.gz': True}"
+  },
+  "initrd_roteros_info_official_content": {
+   "ok": true,
+   "detail": "{ crc: 2208956530, size: 947350, name: \"roteros.jg\", unique: \"roteros-570de9d592d71b24.jg\", version: \"7.26beta7\" },"
+  },
+  "webfig_only_change_boot62_to_boot63": {
+   "ok": true,
+   "detail": "{'files': (1092, 1091), 'only_boot62': ['ros/home/web/webfig/roteros-49b6827495d96165.jg.gz'], 'only_boot63': [], 'diff': ['ros/home/web/webfig/roteros.info', 'ros/home/web/webfig/roteros.jg.gz'], 'jgsymlink': {'boot62': 'LINK:roteros-49b6827495d96165.jg.gz', 'boot63': 'LINK:roteros-570de9d592d71b24.jg.gz'}}"
+  },
+  "initrd_hash_parity_single_portinfo_diff": {
+   "ok": true,
+   "detail": "{'files_prod': 1091, 'files_qemu': 1091, 'diff': ['ros/lib/modules/6.18.60/misc/portinfo.ko']}"
+  },
+  "relay_ident_c1_13B": {
+   "ok": true,
+   "detail": "console_bytes=0 console_hex_head= | relay_C001 wrote=2 reply_len=13 hex=c1000000000100000000000000 | "
+  },
+  "console_capture_channel": {
+   "ok": true,
+   "detail": "console_bytes=0"
+  },
+  "mgmt_ping_pre": {
+   "ok": true,
+   "detail": "['2 packets transmitted, 2 received, 0% packet loss, time 1009ms', 'rtt min/avg/max/mdev = 0.345/0.367/0.390/0.022 ms']"
+  },
+  "ssh_banner_rosssh_pre": {
+   "ok": true,
+   "detail": "SSH-2.0-ROSSSH"
+  },
+  "pre_kernel_149": {
+   "ok": true,
+   "detail": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST 2026"
+  },
+  "pre_cmdline_pon_phaseb": {
+   "ok": true,
+   "detail": "ko,/cls_linear.ko,/cls_fw.ko,/imq.ko sysrq_always_enabled=1 ros.netlater=10 panic=0 panic_on_warn=0 ubi.fm_autoconvert=1 ros.insmodpon=/airoha-pon-frontend-core.ko,/airoha-en7572.ko,/airoha-xpon.ko ros.insmodpondelay=45 ubi.fm_autoconvert=1"
+  },
+  "pre_modules_26": {
+   "ok": true,
+   "detail": "count=26 names=['airoha_xpon', 'airoha_en7572', 'airoha_pon_frontend_core', 'imq', 'cls_fw', 'cls_linear', 'sch_htb', 'ip6_gre', 'ip6_tunnel', 'sit', 'ipip', 'portinfo_eth5', 'en7581_fp', 'air_en8811h', 'ebtable_nat', 'ebtable_filter', 'ebtables', 'xt_misc', 'xt_physdev', 'nf_tables', 'bridge2_netfilter', 'bridge2', 'switch', 'phy_helper', 'packet_hook', 'roscompat']"
+  },
+  "pre_hash_surface_unchanged_expected": {
+   "ok": true,
+   "detail": "fc7ab1e5a2ac23ad363a9239bd15ca71440932f12adda264653d894be9029c95  /ros/nova/bin/net | 7d5843e05fd384c5847a5d16e69bc2ba6a136a5f46f206bd193a0a4fd05df9bd  /ros/nova/bin/parser | 50089c18cb8b32bf9ba8dcf43bf0cdfa319197e2a886321ad2a2a56944b81660  /ros/nova/bin/loader | e4cf19cdba48ac663a0de4e26bca4c06314e23d83e2790c14231cf9df8771751  /ros/nova/bin/mproxy | e8182610977e056e1328df4811cf35da2a3ad6e4b841c82"
+  },
+  "pre_boot62_custom_webfig_present": {
+   "ok": true,
+   "detail": "-rw-r--r--    1 root     root        115168 Jan  1  1970 roteros-49b6827495d96165.jg.gz | -rw-r--r--    1 root     root        947350 Jan  1  1970 roteros-570de9d592d71b24.jg.gz | -rwxr-xr-x    1 root     root           116 Jan  1  1970 roteros.info | lrwxrwxrwx    1 root     root            30 Jan  1  1970 roteros.jg.gz -> roteros-49b6827495d96165.jg.gz | { crc: 2208956530, size: 950150, name: \"r"
+  },
+  "pre_dmesg_crash_zero": {
+   "ok": true,
+   "detail": "crash_lines=0"
+  }
+ },
+ "cpio_member_counts": {
+  "boot63_prod": 1328,
+  "boot63_qemu": 1328,
+  "boot62_base": 1329
+ },
+ "initrd_members": {
+  "./init": {
+   "got": "a1ec8a3aa156938317234d7a5e31a13f1f81e89cd8c2c63f4ffd5e5d6e20ce09",
+   "expected": "a1ec8a3aa156938317234d7a5e31a13f1f81e89cd8c2c63f4ffd5e5d6e20ce09",
+   "ok": true
+  },
+  "./ros/nova/lib/console/1073741824.mem": {
+   "got": "77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2",
+   "expected": "77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2",
+   "ok": true
+  },
+  "./ros/usr/sbin/pon-launch": {
+   "got": "bae2019893d1f14ad99c5c07e7b1784b9f57b9d26f34c5ef8458f60a073e2e53",
+   "expected": "bae2019893d1f14ad99c5c07e7b1784b9f57b9d26f34c5ef8458f60a073e2e53",
+   "ok": true
+  },
+  "./ros/nova/bin/pon-provider": {
+   "got": "3e4d075fbd629c999fff69ceb9a0324c6e005aa77a8b6db567c5ad8d094e507e",
+   "expected": "3e4d075fbd629c999fff69ceb9a0324c6e005aa77a8b6db567c5ad8d094e507e",
+   "ok": true
+  },
+  "./ros/bndl/pon/nova/bin/omcimain": {
+   "got": "e53e2624d3da05ff88fab71ae09d83099126b59634a629a0741f47b3dd6c6815",
+   "expected": "e53e2624d3da05ff88fab71ae09d83099126b59634a629a0741f47b3dd6c6815",
+   "ok": true
+  },
+  "./ros/trace.so": {
+   "got": "7a384562ab8c073a5aa5d3df7aa98f6eae66ef01447c04ae110340b480de2a1a",
+   "expected": "7a384562ab8c073a5aa5d3df7aa98f6eae66ef01447c04ae110340b480de2a1a",
+   "ok": true
+  },
+  "./ros/home/web/webfig/roteros.info": {
+   "got": "75dd8daed4355fe171c60e50691e37f7e258127e8e83fb7424a7b7daea3983e6",
+   "expected": "75dd8daed4355fe171c60e50691e37f7e258127e8e83fb7424a7b7daea3983e6",
+   "ok": true
+  },
+  "./ros/home/web/webfig/roteros-570de9d592d71b24.jg.gz": {
+   "got": "95d80d1f1fd050e6a1908c42c87cc85da1b8544c25e253c4cd6c5bef787d828f",
+   "expected": "95d80d1f1fd050e6a1908c42c87cc85da1b8544c25e253c4cd6c5bef787d828f",
+   "ok": true
+  },
+  "./ros/nova/bin/loader": {
+   "got": "50089c18cb8b32bf9ba8dcf43bf0cdfa319197e2a886321ad2a2a56944b81660",
+   "expected": "50089c18cb8b32bf9ba8dcf43bf0cdfa319197e2a886321ad2a2a56944b81660",
+   "ok": true
+  },
+  "./ros/nova/bin/mproxy": {
+   "got": "e4cf19cdba48ac663a0de4e26bca4c06314e23d83e2790c14231cf9df8771751",
+   "expected": "e4cf19cdba48ac663a0de4e26bca4c06314e23d83e2790c14231cf9df8771751",
+   "ok": true
+  },
+  "./ros/lib/libumsg.so": {
+   "got": "e8182610977e056e1328df4811cf35da2a3ad6e4b841c82069103cd919de5394",
+   "expected": "e8182610977e056e1328df4811cf35da2a3ad6e4b841c82069103cd919de5394",
+   "ok": true
+  },
+  "./ros/lib/modules/6.18.60/misc/portinfo.ko": {
+   "got": "ed8b6625526a6894d33ea654ef0260ca6c918a76ddf4d2262a01e79390ed4e4f",
+   "expected": "ed8b6625526a6894d33ea654ef0260ca6c918a76ddf4d2262a01e79390ed4e4f",
+   "ok": true
+  },
+  "./ros/nova/bin/net": {
+   "got": "fc7ab1e5a2ac23ad363a9239bd15ca71440932f12adda264653d894be9029c95",
+   "expected": "fc7ab1e5a2ac23ad363a9239bd15ca71440932f12adda264653d894be9029c95",
+   "ok": true
+  },
+  "./ros/nova/bin/parser": {
+   "got": "7d5843e05fd384c5847a5d16e69bc2ba6a136a5f46f206bd193a0a4fd05df9bd",
+   "expected": "7d5843e05fd384c5847a5d16e69bc2ba6a136a5f46f206bd193a0a4fd05df9bd",
+   "ok": true
+  }
+ },
+ "webfig_diff": {
+  "files_boot62": 1092,
+  "files_boot63": 1091,
+  "only_boot62": [
+   "ros/home/web/webfig/roteros-49b6827495d96165.jg.gz"
+  ],
+  "only_boot63": [],
+  "diff": [
+   "ros/home/web/webfig/roteros.info",
+   "ros/home/web/webfig/roteros.jg.gz"
+  ],
+  "diff_detail": {
+   "ros/home/web/webfig/roteros.info": {
+    "boot62": "c21063230f1764ae98ddb0a29253a671537d05d160303dda3098d247ddc0db6f",
+    "boot63": "75dd8daed4355fe171c60e50691e37f7e258127e8e83fb7424a7b7daea3983e6"
+   },
+   "ros/home/web/webfig/roteros.jg.gz": {
+    "boot62": "LINK:roteros-49b6827495d96165.jg.gz",
+    "boot63": "LINK:roteros-570de9d592d71b24.jg.gz"
+   }
+  },
+  "ok": true
+ },
+ "initrd_qemu_parity": {
+  "files_prod": 1091,
+  "files_qemu": 1091,
+  "only_prod": [],
+  "only_qemu": [],
+  "diff": [
+   "ros/lib/modules/6.18.60/misc/portinfo.ko"
+  ],
+  "diff_detail": {
+   "ros/lib/modules/6.18.60/misc/portinfo.ko": {
+    "prod": "ed8b6625526a6894d33ea654ef0260ca6c918a76ddf4d2262a01e79390ed4e4f",
+    "qemu": "6281e27c00762245e746c08a725818944c4682382ed539aacb0c884da10e22ad"
+   }
+  },
+  "ok": true
+ },
+ "pre_state": {
+  "version": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST 2026",
+  "cmdline": "console=ttyS0,115200 ignore_loglevel rdinit=/init mtdram.total_size=8192 mtdparts=mtdram0:64k(boot),64k(p1),-(p2) ros.elf=/nova/bin/loader ros.keepinit=1 ros.bg=/nova/bin/sstore,/nova/bin/mode,/nova/bin/crossfig,/usr/sbin/pon-launch ros.boardname=xg-040g-md ros.nicup=1 ros.novirtiotest=1 ros.ueventinject=1 ros.netif=eth4 ros.cpuhide=1 ros.norename=1 ros.dbgsh=2222 ros.ip=192.168.50.136 ros.netmask=255.255.255.0 ros.gw=192.168.50.1 ros.insmoddelay=1 ros.insmod=/packet_hook.ko,/phy_helper.ko,/switch.ko,/bridge2.ko,/bridge2_netfilter.ko,/nf_tables.ko,/xt_physdev.ko,/xt_misc.ko,/ebtables.ko,/ebtable_filter.ko,/ebtable_nat.ko,/air_en8811h.ko,/en7581_fp.ko,/portinfo.ko,/ipip.ko ros.insmodlate=/sit.ko,/ip6_tunnel.ko,/ip6_gre.ko,/sch_htb.ko,/cls_linear.ko,/cls_fw.ko,/imq.ko sysrq_always_enabled=1 ros.netlater=10 panic=0 panic_on_warn=0 ubi.fm_autoconvert=1 ros.insmodpon=/airoha-pon-frontend-core.ko,/airoha-en7572.ko,/airoha-xpon.ko ros.insmodpondelay=45 ubi.fm_autoconvert=1",
+  "modules": [
+   "airoha_xpon",
+   "airoha_en7572",
+   "airoha_pon_frontend_core",
+   "imq",
+   "cls_fw",
+   "cls_linear",
+   "sch_htb",
+   "ip6_gre",
+   "ip6_tunnel",
+   "sit",
+   "ipip",
+   "portinfo_eth5",
+   "en7581_fp",
+   "air_en8811h",
+   "ebtable_nat",
+   "ebtable_filter",
+   "ebtables",
+   "xt_misc",
+   "xt_physdev",
+   "nf_tables",
+   "bridge2_netfilter",
+   "bridge2",
+   "switch",
+   "phy_helper",
+   "packet_hook",
+   "roscompat"
+  ],
+  "hashes": "fc7ab1e5a2ac23ad363a9239bd15ca71440932f12adda264653d894be9029c95  /ros/nova/bin/net\n7d5843e05fd384c5847a5d16e69bc2ba6a136a5f46f206bd193a0a4fd05df9bd  /ros/nova/bin/parser\n50089c18cb8b32bf9ba8dcf43bf0cdfa319197e2a886321ad2a2a56944b81660  /ros/nova/bin/loader\ne4cf19cdba48ac663a0de4e26bca4c06314e23d83e2790c14231cf9df8771751  /ros/nova/bin/mproxy\ne8182610977e056e1328df4811cf35da2a3ad6e4b841c82069103cd919de5394  /ros/lib/libumsg.so\n77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2  /ros/nova/lib/console/1073741824.mem\na1ec8a3aa156938317234d7a5e31a13f1f81e89cd8c2c63f4ffd5e5d6e20ce09  /init\n3e4d075fbd629c999fff69ceb9a0324c6e005aa77a8b6db567c5ad8d094e507e  /ros/nova/bin/pon-provider\ne53e2624d3da05ff88fab71ae09d83099126b59634a629a0741f47b3dd6c6815  /ros/bndl/pon/nova/bin/omcimain\n7a384562ab8c073a5aa5d3df7aa98f6eae66ef01447c04ae110340b480de2a1a  /ros/trace.so",
+  "webfig": "-rw-r--r--    1 root     root        115168 Jan  1  1970 roteros-49b6827495d96165.jg.gz\n-rw-r--r--    1 root     root        947350 Jan  1  1970 roteros-570de9d592d71b24.jg.gz\n-rwxr-xr-x    1 root     root           116 Jan  1  1970 roteros.info\nlrwxrwxrwx    1 root     root            30 Jan  1  1970 roteros.jg.gz -> roteros-49b6827495d96165.jg.gz\n{ crc: 2208956530, size: 950150, name: \"roteros.jg\", unique: \"roteros-49b6827495d96165.jg\", version: \"7.26beta7\" },\nroteros-49b6827495d96165.jg.gz",
+  "dmesg_crash": "0",
+  "uptime": " 15:00:29 up  2:47,  0 users,  load average: 0.20, 0.04, 0.01\n10031.32 39936.53"
+ }
+}

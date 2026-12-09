@@ -1,0 +1,6 @@
+78BOARD_PARITY_OK
+uid=0 gid=0
+/flash/rw/pckg
+
+
+done

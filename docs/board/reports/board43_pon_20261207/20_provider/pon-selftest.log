@@ -1,0 +1,27 @@
+starting (template /pon/pon.conf, runtime /ram/pon.conf)
+P-B-10: /var/run ready (airoha-pond socket dir)
+kernel PON objects present after 43s
+seeded /ram/pon.conf from /pon/pon.conf
+materialised /etc/config/pon
+config: mode=xgpon serial=4C41420000000001 registration_id=default
+ponctl-mode status=0
+----- ponctl-mode -----
+configured=xgpon
+active=none
+controls=oam0,omci0
+ponctl-identity status=0
+----- ponctl-identity -----
+serial_number: 4c41420000000001
+active_serial_number: none
+registration_id: default-zero
+eth5 up: ok
+omci0 up: ok
+ponctl-status status=0
+----- ponctl-status -----
+{"schema_version":1,"counters":{"full_reinitializations":0,"ploamd_rx":"0","ploamu_tx":"0","recoveries":0,"rx_start_count":1,"sync_losses":0,"upstream_bursts_tx":"0","xgem_rx":"0","xgem_tx":"0","xgtc_rx":"0"},"datapath":{"data_path_configured":false,"service_ready":false},"frontend":{"calibration":"missing","error":0,"rx_power_dbm":-40.0000,"temperature_celsius":39.8203,"tx_bias_ma":0.0000,"tx_gate_enabled":false,"tx_power_dbm":-40.0000,"voltage_volts":3.3320},"line":{"active_mode":"xgpon","configured_mode":"xgpon","last_start_error":0,"lifecycle":"wait-line-sync","mode_pending":false,"optical_signal":false,"pcs_profile":"xgpon","pcs_profile_valid":true,"phy_ready":true,"rx_active":true,"xgtc_sync":"hunt"},"registration":{"mpcp_state":"not-applicable","onu_id_valid":false,"onu_state":"O1","registration_id_configured":false,"serial_configured":true,"upstream_tx_armed":false}}
+P-B-10: /var/run ready (airoha-pond socket dir)
+airoha-pond started pid=1109
+pondctl-status status=0
+----- pondctl-status -----
+{"protocol_version":1,"interface":"omci0","channel_available":false,"loid_configured":false,"authentication_status":null,"authentication_meaning":"not-reported","olt_vendor_id":"","olt_equipment_id":"","olt_version":"","rx_messages":0,"tx_messages":0,"parse_errors":0,"tcont_count":0,"gem_port_count":0,"gem_iwtp_count":0,"vlan_rule_count":0,"vlan_ids":[],"multicast_vlan_ids":[],"igmp_upstream_vlan_ids":[],"igmp_upstream_tag_controls":[],"enhanced_security":true,"broadcast_key_indexes":[],"data_path_candidate_count":0,"data_path_all_vlans":false,"backend_state":"inactive","active_alloc_id":null,"active_gem_id":null,"backend_error":null,"event_sequence":1,"last_transaction":null}
+done

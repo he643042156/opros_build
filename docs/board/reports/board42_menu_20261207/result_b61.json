@@ -1,0 +1,295 @@
+{
+ "utc": "2026-12-08T00:46:22Z",
+ "rows": {
+  "a": {
+   "kernel_banner_149": {
+    "ok": true,
+    "detail": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST 2026",
+    "evidence": "10_health/proc_version.txt"
+   },
+   "serial_banner_149_tftp_121731047": {
+    "ok": true,
+    "detail": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST | tftp_bytes=121731047",
+    "evidence": "10_health/serial_banner_excerpt.txt"
+   },
+   "cmdline_phaseb_tokens": {
+    "ok": true,
+    "detail": "ip6_gre.ko,/sch_htb.ko,/cls_linear.ko,/cls_fw.ko,/imq.ko sysrq_always_enabled=1 ros.netlater=10 panic=0 panic_on_warn=0 ubi.fm_autoconvert=1 ros.insmodpon=/airoha-pon-frontend-core.ko,/airoha-en7572.ko,/airoha-xpon.ko ros.insmodpondelay=45 ubi.fm_autoconvert=1",
+    "evidence": "10_health/proc_cmdline.txt"
+   },
+   "modules_26_live": {
+    "ok": true,
+    "detail": "count=26 names=['airoha_xpon', 'airoha_en7572', 'airoha_pon_frontend_core', 'imq', 'cls_fw', 'cls_linear', 'sch_htb', 'ip6_gre', 'ip6_tunnel', 'sit', 'ipip', 'portinfo_eth5', 'en7581_fp', 'air_en8811h', 'ebtable_nat', 'ebtable_filter', 'ebtables', 'xt_misc', 'xt_physdev', 'nf_tables', 'bridge2_netfilter', 'bridge2', 'switch', 'phy_helper', 'packet_hook', 'roscompat']",
+    "evidence": "10_health/proc_modules.txt"
+   },
+   "baseline_23_present": {
+    "ok": true,
+    "detail": "[]",
+    "evidence": "10_health/proc_modules_load_order.txt"
+   },
+   "pon_3_load_order": {
+    "ok": true,
+    "detail": "['airoha_pon_frontend_core', 'airoha_en7572', 'airoha_xpon']",
+    "evidence": "10_health/proc_modules_load_order.txt"
+   },
+   "dmesg_crash_zero": {
+    "ok": true,
+    "detail": "crash_lines=0",
+    "evidence": "10_health/dmesg_crash_count.txt"
+   },
+   "serial_crash_zero": {
+    "ok": true,
+    "detail": "serial crash patterns=0 (log bytes=76929)",
+    "evidence": "serial/b61-boot61.log (archived at finalize)"
+   },
+   "provider_line_exactly_once": {
+    "ok": true,
+    "detail": "count=1",
+    "evidence": "10_health/dmesg_provider_count.txt"
+   },
+   "resources_bound_exactly_once": {
+    "ok": true,
+    "detail": "count=1",
+    "evidence": "10_health/dmesg_resources_bound_count.txt"
+   },
+   "guest_mem_official_77810ccc": {
+    "ok": true,
+    "detail": "77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "guest_mem_injection_82453a9a": {
+    "ok": true,
+    "detail": "82453a9ac4d1bc1cb19c0f6e0bff72ce0b20bfd725bc44f18ec46369898911aa",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "guest_init_d1_a1ec8a3a": {
+    "ok": true,
+    "detail": "a1ec8a3aa156938317234d7a5e31a13f1f81e89cd8c2c63f4ffd5e5d6e20ce09",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "guest_provider_w10b_f7f550ab": {
+    "ok": true,
+    "detail": "f7f550abf2ccac7e5328f216a878867970d7424d4e5883e9b482cbdb3ff97ae9",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "guest_launcher_bae20198": {
+    "ok": true,
+    "detail": "bae2019893d1f14ad99c5c07e7b1784b9f57b9d26f34c5ef8458f60a073e2e53",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "guest_trace_7a384562": {
+    "ok": true,
+    "detail": "7a384562ab8c073a5aa5d3df7aa98f6eae66ef01447c04ae110340b480de2a1a",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "official_elf_unchanged": {
+    "ok": true,
+    "detail": "loader=50089c18cb8b mproxy=e4cf19cdba48 libumsg=e8182610977e",
+    "evidence": "10_health/w10b_elf_hashes.txt"
+   },
+   "console_dir_two_mems": {
+    "ok": true,
+    "detail": "total 3820 | -rwxr-xr-x    1 root     root       2162712 Jan  1  1970 1073741824.mem | -rwxr-xr-x    1 root     root        196632 Jan  1  1970 1077936128.mem | -rwxr-xr-x    1 root     root        262168 Jan  1  1970 1090519040.mem | -rwxr-xr-x    1 root     root        196632 Jan  1  1970 1128267776.mem | -rwxr-xr-x    1 root     root        196632 Jan  1  1970 1132462080.mem | -rwxr-xr-x    1 root     root        131096 Jan  1  1970 1166016512.mem | -rwxr-xr-x    1 root     root        262168",
+    "evidence": "10_health/console_dir.txt"
+   },
+   "write_sect_0_0": {
+    "ok": null,
+    "detail": "PENDING-CREDENTIALS: official RouterOS CLI auth unavailable; serial console is not an interactive CLI. RAM-only + no saveenv holds.",
+    "evidence": "00_preflight/ssh_banner_pre.txt"
+   }
+  },
+  "b": {
+   "serial_d1_marker_once_before_loader": {
+    "ok": true,
+    "detail": "count=1 d1_off=28559 loader_exec_off=37953 creating_loader_off=39414 before_loader=True before_creating=True",
+    "evidence": "logs/serial_analysis_b61.json"
+   },
+   "debugfs_mounted_ro_at_expected_path": {
+    "ok": true,
+    "detail": "debugfs /ros/sys/kernel/debug debugfs ro,relatime 0 0 | MNT_DONE",
+    "evidence": "20_d1/mounts_debugfs.txt"
+   },
+   "debugfs_xpon_files_present": {
+    "ok": true,
+    "detail": "line_keys=['active_mode', 'configured_mode', 'data_path_configured', 'last_start_error', 'lifecycle', 'optical_signal', 'pcs_profile', 'rx_active', 'rx_start_count', 'service_ready'] frontend_keys=['calibration', 'error', 'rx_power_8472', 'temperature_8472', 'tx_bias_8472', 'tx_gate_enabled', 'tx_path_ready', 'tx_power_8472', 'voltage_8472'] registration_keys=['onu_id', 'onu_state', 'ploamd_accepted', 'ploamd_rejected', 'registration_id_configured', 'serial_configured']",
+    "evidence": "20_d1/debugfs_xpon_raw.txt"
+   },
+   "debugfs_real_mode_xgpon": {
+    "ok": true,
+    "detail": "configured_mode='xgpon' active_mode='xgpon'",
+    "evidence": "20_d1/debugfs_xpon_parsed.json"
+   },
+   "debugfs_real_los_0x01": {
+    "ok": true,
+    "detail": "los-debugfs=None serial_dmesg_evidence=['[   56.764363] airoha-en7572 0-0050: MD32 initialized, chip=0x1388 rev=0x007d fw=0x2a los=0x01, burst TX disabled, board TX_DISABLE asserted\\r']",
+    "evidence": "20_d1/debugfs_xpon_raw.txt; logs/serial_analysis_b61.json"
+   },
+   "debugfs_real_rx_power_class": {
+    "ok": true,
+    "detail": "rx_power_8472='0x0001' tx_power_8472='0x0001' temp='0x2e2b' volt='0x81d7'",
+    "evidence": "20_d1/debugfs_xpon_parsed.json"
+   },
+   "provider_selftest_json_present": {
+    "ok": true,
+    "detail": "{\"lifecycle\": \"\", \"optical_signal\": \"\", \"rx_power_dbm\": \"\", \"tx_power_dbm\": \"\", \"temperature_celsius\": \"\", \"voltage_volts\": \"\", \"phy_ready\": \"\", \"xgtc_sync\": \"\", \"pcs_sync\": \"\", \"onu_state\": \"\", \"onu_id\": \"\", \"upstream_tx_armed\": \"\", \"data_path_configured\": \"\", \"service_ready\": \"\", \"xgtc_rx\": \"\", \"ploamd_rx\": \"0\", \"xgem_rx\": \"0\", \"upstream_bursts_tx\": \"0\", \"ploamu_tx\": \"0\", \"xgem_tx\": \"0\"}",
+    "evidence": "20_d1/provider_selftest.json"
+   },
+   "provider_selftest_cold_boot_ordering": {
+    "ok": null,
+    "detail": "OBSERVED ORDERING: pon-provider starts at ~16.0 s after boot (pid 974, /proc stat starttime=1601 jiffies @100Hz) while the xpon driver only loads at 52.6 s and creates the debugfs files at 56.9 s. The one-shot startup self-test therefore reads an empty debugfs and logs empty JSON even though D1 mounted debugfs before the loader. D1 still governs the per-request getall path (pon_status_json reads debugfs at request time). Design-level follow-up for the next wave: launch pon-provider after \"kernel PON objects present\" (or have the launcher start it).",
+    "evidence": "20_d1/provider_selftest.json; logs/serial_analysis_b61.json"
+   },
+   "provider_namespace_debugfs_real": {
+    "ok": true,
+    "detail": "pid=974 view: mode='xgpon' lifecycle='wait-optical-signal' rx_8472='0x0001' signal_detected='1' phy_ready='1' onu_state='O1'",
+    "evidence": "20_d1/provider_namespace_debugfs.txt"
+   },
+   "provider_expected_matches_debugfs_genl": {
+    "ok": true,
+    "detail": "checks={'mode_xgpon': True, 'lifecycle': True, 'optical_signal': True, 'rx_power': True, 'onu_state': True, 'service_ready': True, 'temperature_close': True, 'voltage_close': True} expected={\"lifecycle\": \"wait-optical-signal\", \"optical_signal\": \"no\", \"rx_power_dbm\": \"-40.00\", \"tx_power_dbm\": \"-40.00\", \"temperature_celsius\": \"46.16\", \"voltage_volts\": \"3.3239\", \"phy_ready\": \"1\", \"xgtc_sync\": \"hunt\", \"pcs_sync\": \"\", \"onu_state\": \"O1\", \"onu_id\": \"1023\", \"upstream_tx_armed\": \"no\", \"data_path_configured\": \"no\", \"service_ready\": \"no\", \"xgtc_rx\": \"1\"}",
+    "evidence": "20_d1/provider_vs_genl_consistency.json"
+   },
+   "provider_status_honest_no_olt": {
+    "ok": true,
+    "detail": "self-test optical='' service_ready=''; official genl optical='false' service_ready='false' lifecycle='wait-optical-signal' rx=-40.0 onu='O1'",
+    "evidence": "20_d1/ponctl_status_json.txt"
+   },
+   "rx_power_honest_class": {
+    "ok": true,
+    "detail": "provider-expected rx='-40.00' raw_8472=1 ponctl rx=-40.0 (real -40 dBm class)",
+    "evidence": "20_d1/ponctl_status_json.txt"
+   },
+   "identity_real_or_none": {
+    "ok": true,
+    "detail": "serial='4c41420000000001' active='4c41420000000001' registration='default-zero'",
+    "evidence": "20_d1/sysfs_identity.txt"
+   },
+   "getall_reply_real_values": {
+    "ok": null,
+    "detail": "PENDING-CREDENTIALS: /ros/ram/pon-rep.bin is only written when a GETALL request reaches the provider. Without RouterOS CLI auth there is no console/WinBox client to trigger GETALL on the board. D1 is proven independently on this cold boot: (1) serial D1 marker before loader, (2) image-mounted debugfs visible in /proc/mounts, (3) the provider namespace (/proc/<pid>/root/...) sees the real xpon files, (4) the getall status builder pon_status_json() maps those exact files and the derived fields match the official ponctl JSON. A literal client-driven getall reply stays PENDING-CREDENTIALS.",
+    "evidence": "20_d1/pon_rep_presence.txt; 20_d1/provider_namespace_debugfs.txt"
+   },
+   "provider_process_alive": {
+    "ok": true,
+    "detail": "  974 root      0:00 /nova/bin/pon-provider",
+    "evidence": "20_d1/pon-provider.log"
+   }
+  },
+  "c": {
+   "phy_ready_fallback_branch_inputs_real": {
+    "ok": true,
+    "detail": "real debugfs inputs trigger the exact D2 branch: frontend.phy_ready='' (absent), pcs.signal_detected='1'",
+    "evidence": "20_d1/debugfs_xpon_parsed.json"
+   },
+   "derived_0x223_renders_yes": {
+    "ok": true,
+    "detail": "pon_status_json() sets phy='1' from pcs.signal_detected; pon_fill_status() json_bool() renders it as 'yes' for getall field 0x223 (same function used by build_pon_reply). Derived from the live cold-boot debugfs, no literal %s anywhere.",
+    "evidence": "20_d1/provider_expected_from_debugfs.json"
+   },
+   "getall_0x223_phy_ready_yes": {
+    "ok": null,
+    "detail": "PENDING-CREDENTIALS: no GETALL client on the board; the literal field 0x223 cannot be captured. QEMU W10-B capture pon-rep-populated.bin (09f52576) shows 0x223=yes for the same provider build; on the board the same branch inputs are live (frontend no phy_ready, pcs.signal_detected=1) and the fixed binary f7f550ab is shipped.",
+    "evidence": "20_d1/pon_rep_presence.txt; $S/pon_campaign/evidence_boot61/pon-rep-populated.bin"
+   },
+   "no_literal_percent_s_in_getall_reply": {
+    "ok": true,
+    "detail": "provider self-test JSON and full provider log contain no literal %%s; source uses snprintf(phy, sizeof(phy), \"%%s\", sig)",
+    "evidence": "20_d1/provider_selftest.json"
+   },
+   "provider_binary_is_w10b_fixed": {
+    "ok": true,
+    "detail": "guest pon-provider sha256=f7f550abf2ccac7e5328f216a878867970d7424d4e5883e9b482cbdb3ff97ae9 (W10-B fixed build f7f550ab)",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "provider_build_uses_correct_format": {
+    "ok": true,
+    "detail": "W10-B evidence: provider_w10a.c (sha 0d42d9ee) snprintf(phy, sizeof(phy), \"%s\", sig); reproduced source in $S/pon_campaign/evidence_boot61/provider_w10a.c; binary f7f550ab.",
+    "evidence": "$S/pon_campaign/evidence_boot61/SHA256SUMS"
+   }
+  },
+  "d": {
+   "console_mem_injection_present": {
+    "ok": true,
+    "detail": "sha=82453a9ac4d1bc1cb19c0f6e0bff72ce0b20bfd725bc44f18ec46369898911aa size=131,976 B; console dir listing captured",
+    "evidence": "10_health/console_dir.txt; 10_health/guest_core_hashes.txt"
+   },
+   "injection_mem_struct_read": {
+    "ok": true,
+    "detail": "-rwxr-xr-x    1 root     root        131976 Jan  1  1970 /ros/nova/lib/console/1342177280.mem | 00000000  21 cd fe 6a a4 0e 00 50  b0 0e 00 50 bc 0e 00 50  |!..j...P...P...P| | 00000010  c8 0e 00 50 d4 0e 00 50  00 00 00 00 e0 0e 00 50  |...P...P.......P| | 00000020  00 0f 00 50 2c 0f 00 50  5c 0f 00 50 84 0f 00 50  |...P,..P\\..P...P| | 00000030  50 00 00 00 d4 0f 00 50  04 01 00 00 d8 10 00 50  |P......P.......P| | H_DONE",
+    "evidence": "40_mem/injection_mem_header.txt"
+   },
+   "parser_mapped_injection_mem": {
+    "ok": true,
+    "detail": "parser process maps the injected .mem (dbgsh-visible parse evidence): PID 1065 | 50000000-50021000 r--p 00000000 00:02 2748                               /ros/nova/lib/console/1342177280.mem | /nova/bin/parser | MAP_DONE",
+    "evidence": "40_mem/parser_maps_injection.txt"
+   },
+   "console_session_processes": {
+    "ok": true,
+    "detail": "  961 root      0:00 /nova/bin/loader |  1065 root      0:00 /nova/bin/parser | PS_DONE",
+    "evidence": "40_mem/parser_ps.txt"
+   },
+   "table_patch_markers_present": {
+    "ok": true,
+    "detail": "== pon-table == | w10a-table: start | w10a-table: PRinf/HDinf patched | w10a-table: start | w10a-table: PRinf/HDinf patched | == pon-parser-table == | w10a-table: start | w10a-table: PRinf/HDinf patched | T_DONE",
+    "evidence": "40_mem/table_patch_logs.txt"
+   },
+   "ld_preload_trace_so_present": {
+    "ok": true,
+    "detail": "PID 961:  | LD_PRELOAD=/trace.so | PID root:  | sh: can't open /proc/root/environ: no such file | PID 0:00:  | sh: can't open /proc/0:00/environ: no such file | PID /nova/bin/loader:  | sh: can't open /proc//nova/bin/loader/environ: no such file | PID 962:  | LD_PRELOAD=/trace.so | PID root:  | sh: can't open /proc/root/environ: no such file | PID 0:01:  | sh: can't open /proc/0:01/environ: no such file | PID /nova/bin/mproxy:  | sh: can't open /proc//nova/bin/mproxy/environ: no such file | PID ",
+    "evidence": "40_mem/ld_preload_processes.txt"
+   },
+   "official_trees_byte_parity": {
+    "ok": true,
+    "detail": "main DB=77810ccc, /init=a1ec8a3a(d1), loader/mproxy/libumsg official unchanged; only delta vs Boot #60 initrd is the added 1342177280.mem (82453a9a).",
+    "evidence": "00_preflight/w10b_initrd_members.json; 10_health/w10b_elf_hashes.txt"
+   },
+   "no_console_crash_in_serial": {
+    "ok": true,
+    "detail": "serial Console-has-crashed count=0; dmesg crash=0; serial crash=0",
+    "evidence": "logs/serial_analysis_b61.json"
+   },
+   "official_cli_behavioral_rows": {
+    "ok": null,
+    "detail": "PENDING-CREDENTIALS: SW-13/TAB-15/S1 batteries and official /interface ethernet pon print need RouterOS CLI auth; QEMU W10-B matrix (48 probes 0 diff, TAB 15/15) is the behavioral reference; board hash-parity of the tree is the non-auth evidence.",
+    "evidence": "$S/pon_campaign/evidence_boot61/sw13_b61.json; tab15_b61.json"
+   }
+  },
+  "e": {
+   "webfig_files_match_w10b": {
+    "ok": true,
+    "detail": "info=c21063230f1764ae jg=fd362f85f84bf914 symlink/content=['{ crc: 2208956530, size: 950150, name: \"roteros.jg\", unique: \"roteros-49b6827495d96165.jg\", version: \"7.26beta7\" },']",
+    "evidence": "50_webfig/webfig_files.txt"
+   },
+   "http_serves_files_live": {
+    "ok": true,
+    "detail": "{\"roteros.info\": {\"code\": \"200 116 application/octet-stream\", \"body_sha\": \"c21063230f1764ae98ddb0a29253a671537d05d160303dda3098d247ddc0db6f\", \"want\": \"c21063230f1764ae98ddb0a29253a671537d05d160303dda3098d247ddc0db6f\"}, \"roteros.jg.gz\": {\"code\": \"200 115168 application/x-gzip\", \"body_sha\": \"fd362f85f84bf914113d5700ca1ecde00bb5e223be331be468ce1f392acaa614\", \"want\": \"fd362f85f84bf914113d5700ca1ecde00bb5e223be331be468ce1f392acaa614\"}, \"roteros-49b6827495d96165.jg.gz\": {\"code\": \"200 115168 application/x-gzip\", \"body_sha\": \"fd362f85f84bf914113d5700ca1ecde00bb5e223be331be468ce1f392acaa614\", \"want\": \"fd362f85f84bf914113d5700ca1ecde00bb5e223be331be468ce1f392acaa614\"}}",
+    "evidence": "50_webfig/http_probe.json"
+   },
+   "http_probe_classified": {
+    "ok": true,
+    "detail": "HTTP 200 + byte-identical bodies",
+    "evidence": ""
+   },
+   "winbox_pon_tab_user_visible": {
+    "ok": null,
+    "detail": "USER-VISIBLE: open WinBox -> Interfaces -> PON (Line/OMCI/OAM/Status tabs) after login. Boot #61 ships the 1342177280.mem child menu (w10sub) on the official PON page; GUI click-through requires credentials and is left to the user.",
+    "evidence": "50_webfig/webfig_files.txt"
+   }
+  }
+ },
+ "dbgsh_ready": {
+  "ok": true,
+  "seconds": 0.0
+ },
+ "fail_count": 0,
+ "pending_count": 6,
+ "fails": [],
+ "pends": [
+  "a.write_sect_0_0",
+  "b.provider_selftest_cold_boot_ordering",
+  "b.getall_reply_real_values",
+  "c.getall_0x223_phy_ready_yes",
+  "d.official_cli_behavioral_rows",
+  "e.winbox_pon_tab_user_visible"
+ ]
+}

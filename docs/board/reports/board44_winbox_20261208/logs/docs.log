@@ -1,0 +1,5 @@
+validate fails: []
+REPORT /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board63_winbox_20261208/report.md
+RESULTS_JSONL 1500 -> 1501 774dcd58e0af -> 71688e00b017
+LEDGER 836cadab7e51 -> 849108bb4b28
+ROW {"id": "XG040G-PON-WINBOX-001", "path": "/interface ethernet pon WinBox 4.5 native PON tab (official webfig assets restored) + Interface->PON custom page removal", "action": "Boot #63 W10-D WinBox PON

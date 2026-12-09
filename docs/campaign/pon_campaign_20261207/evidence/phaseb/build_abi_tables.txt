@@ -1,0 +1,66 @@
+# Phase B build / ABI evidence (regenerated 2026-12-07T22:09:59+08:00)
+
+## Toolchain
+aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0; ARCH=arm64; kernel build tree /home/free/xg-040g-md/fwdfast_rea/work/kernel149/build149 (#149)
+
+## Module hashes
+23d7e14934698e82ce6362dde94cf1f8aee03795a5045c78bdad8a009b906df3  /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/en7581_fp_work_lag/en7581_fp.ko
+9bee641bc6b184c1858983388b03e974d605325893d22f81742a345b5b7e4b80  /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/build/frontend/airoha-pon-frontend-core.ko
+80123708c77a588acdfd08311bc8d44467c3529305b00db09af8d0de0cf23f85  /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/build/frontend/airoha-en7572.ko
+d1dd4c5609e98b7af5fea1f1cb19d295b1241ffda5df3a15377e2a9a3226b095  /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/build/xpon/airoha-xpon.ko
+
+## Module metadata
+--- en7581_fp.ko
+license:        GPL
+depends:        switch,packet_hook,phy_helper
+name:           en7581_fp
+vermagic:       6.18.60 SMP mod_unload aarch64
+--- airoha-pon-frontend-core.ko
+license:        GPL
+depends:        
+name:           airoha_pon_frontend_core
+vermagic:       6.18.60 SMP mod_unload aarch64
+--- airoha-en7572.ko
+license:        GPL
+depends:        airoha-pon-frontend-core
+name:           airoha_en7572
+vermagic:       6.18.60 SMP mod_unload aarch64
+--- airoha-xpon.ko
+license:        GPL
+depends:        airoha-pon-frontend-core
+name:           airoha_xpon
+vermagic:       6.18.60 SMP mod_unload aarch64
+
+## Symbol resolution
+en7581_fp.ko: undefined=187 unresolved=0
+airoha-pon-frontend-core.ko: undefined=10 unresolved=0
+airoha-en7572.ko: undefined=38 unresolved=0
+airoha-xpon.ko: undefined=141 unresolved=0
+en7581_fp resolution set: #149 vmlinux + switch + phy_helper + packet_hook (+ own exports)
+PON resolution set: #149 vmlinux + airoha-pon-frontend-core exports
+
+## Provider export / xpon dual backend
+00000000000108c8 T en7581_pon_provider_get
+0000000000011af0 T en7581_pon_rx_desc
+0000000000011804 T en7581_pon_start_xmit
+000000000001160c T en7581_pon_xmit_fast
+--- xpon built-in fallback refs
+                 U airoha_eth_pon_configure
+                 U airoha_eth_pon_configure_epon
+                 U airoha_eth_pon_get_datapath_stats
+                 U airoha_eth_pon_register_controller
+                 U airoha_eth_pon_replace_flows
+                 U airoha_eth_pon_unregister_controller
+                 U airoha_eth_pon_xmit_control
+--- xpon provider name refs
+en7581_pon_provider_get
+PON data path uses the %s provider
+
+## ABI headers
+eea74c19669ce97df361de2edec3defab92de138e9e74c7d5a95b386b377fc4f  /home/free/xg-040g-md/fwdfast_rea/ros-kernel/linux-6.18.60-realdev/include/linux/airoha-eth.h
+13991cfd88089bc4179100818238fb5a21ee8f5664eea5365fdad3f375db1e22  /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/pon_provider/airoha-pon-provider.h
+
+## Module.symvers discipline
+b2d2f7c81da1dc42e8ec57c07081a56504f136dcf1211a874a24f853e3b2754b  $B/Module.symvers
+b2d2f7c81da1dc42e8ec57c07081a56504f136dcf1211a874a24f853e3b2754b  /home/free/xg-040g-md/fwdfast_rea/work/kernel149/Module.symvers.bak_phaseb
+0x00000000	en7581_pon_provider_get	en7581_fp	EXPORT_SYMBOL_GPL	

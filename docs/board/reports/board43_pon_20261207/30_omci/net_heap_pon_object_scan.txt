@@ -1,0 +1,6 @@
+/pckg/pon/nova/bin/omcimain
+PON@eth5 
+PON@eth5 OmciClient::
+PON@eth5 Proc::
+omciibc_devname=eth5
+SCAN_DONE

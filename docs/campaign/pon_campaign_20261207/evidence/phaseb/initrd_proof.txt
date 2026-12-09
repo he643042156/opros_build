@@ -1,0 +1,91 @@
+# Phase B initrd composition proof (regenerated 2026-12-07T22:10:29+08:00)
+
+## Base and output
+266056d7065248ed75a323dd5eb8fbd2646808059f534c7ec599ae36e2d2caff  /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/system_shell_20261207/impl/initrd-boot57-shell-parity.cpio
+ecc92144849e4e14063c605136bf068a11778eeb6614bcbd7e47d5c1e4a59cf2  /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/impl/initrd-phaseb-pon.cpio
+/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/system_shell_20261207/impl/initrd-boot57-shell-parity.cpio 99732056 bytes
+/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/impl/initrd-phaseb-pon.cpio 104316208 bytes
+base parser entries (incl TRAILER): 1307; output: 1327; cpio members: 1326
+
+## Patcher log (asserts every non-target raw entry byte-identical)
+src=/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/system_shell_20261207/impl/initrd-boot57-shell-parity.cpio size=99732056 entries=1307 used=99732056
+dst=/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/impl/initrd-phaseb-pon.cpio size=104316208 entries=1327 replaced=9 added=20
+
+## Replaced members (9)
+replace init init-phaseb
+replace lib/modules/6.18.60/airoha-pon-frontend-core.ko ../build/frontend/airoha-pon-frontend-core.ko
+replace lib/modules/6.18.60/airoha-en7572.ko ../build/frontend/airoha-en7572.ko
+replace lib/modules/6.18.60/airoha-xpon.ko ../build/xpon/airoha-xpon.ko
+replace ros/lib/modules/6.18.60/airoha-pon-frontend-core.ko ../build/frontend/airoha-pon-frontend-core.ko
+replace ros/lib/modules/6.18.60/airoha-en7572.ko ../build/frontend/airoha-en7572.ko
+replace ros/lib/modules/6.18.60/airoha-xpon.ko ../build/xpon/airoha-xpon.ko
+replace ros/lib/modules/6.18.60/drivers/net/en7581_fp.ko /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/en7581_fp_work_lag/en7581_fp.ko
+replace ros/lib/modules/6.18.60/modules.dep.system modules.dep.system.phaseb
+
+## Added members (20)
+dir     ros/usr 0755
+dir     ros/usr/sbin 0755
+dir     ros/usr/bin 0755
+dir     ros/lib/firmware/airoha 0755
+dir     ros/lib/firmware/airoha/en7572 0755
+dir     ros/pon 0755
+add airoha-pon-frontend-core.ko ../build/frontend/airoha-pon-frontend-core.ko 0644
+add airoha-en7572.ko ../build/frontend/airoha-en7572.ko 0644
+add airoha-xpon.ko ../build/xpon/airoha-xpon.ko 0644
+add ros/airoha-pon-frontend-core.ko ../build/frontend/airoha-pon-frontend-core.ko 0644
+add ros/airoha-en7572.ko ../build/frontend/airoha-en7572.ko 0644
+add ros/airoha-xpon.ko ../build/xpon/airoha-xpon.ko 0644
+add ros/usr/sbin/ponctl initrd_stage/usr/sbin/ponctl 0755
+add ros/usr/sbin/airoha-pond initrd_stage/usr/sbin/airoha-pond 0755
+add ros/usr/bin/pondctl initrd_stage/usr/bin/pondctl 0755
+add ros/lib/libgcc_s.so.1 initrd_stage/lib/libgcc_s.so.1 0644
+add ros/lib/firmware/airoha/en7572/A60993.elf.pm initrd_stage/lib/firmware/airoha/en7572/A60993.elf.pm 0644
+add ros/lib/firmware/airoha/en7572/A60993.elf.dm initrd_stage/lib/firmware/airoha/en7572/A60993.elf.dm 0644
+add ros/pon/pon.conf pon.conf 0644
+add ros/usr/sbin/pon-launch pon-launch 0755
+
+## Key member hashes
+343dc26918f133878af76c5338007fd28dff8c45fac39dc1b51830a41234677f  init
+77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2  ros/nova/lib/console/1073741824.mem
+9bee641bc6b184c1858983388b03e974d605325893d22f81742a345b5b7e4b80  airoha-pon-frontend-core.ko
+80123708c77a588acdfd08311bc8d44467c3529305b00db09af8d0de0cf23f85  airoha-en7572.ko
+d1dd4c5609e98b7af5fea1f1cb19d295b1241ffda5df3a15377e2a9a3226b095  airoha-xpon.ko
+9bee641bc6b184c1858983388b03e974d605325893d22f81742a345b5b7e4b80  ros/airoha-pon-frontend-core.ko
+80123708c77a588acdfd08311bc8d44467c3529305b00db09af8d0de0cf23f85  ros/airoha-en7572.ko
+d1dd4c5609e98b7af5fea1f1cb19d295b1241ffda5df3a15377e2a9a3226b095  ros/airoha-xpon.ko
+9bee641bc6b184c1858983388b03e974d605325893d22f81742a345b5b7e4b80  lib/modules/6.18.60/airoha-pon-frontend-core.ko
+80123708c77a588acdfd08311bc8d44467c3529305b00db09af8d0de0cf23f85  lib/modules/6.18.60/airoha-en7572.ko
+d1dd4c5609e98b7af5fea1f1cb19d295b1241ffda5df3a15377e2a9a3226b095  lib/modules/6.18.60/airoha-xpon.ko
+9bee641bc6b184c1858983388b03e974d605325893d22f81742a345b5b7e4b80  ros/lib/modules/6.18.60/airoha-pon-frontend-core.ko
+80123708c77a588acdfd08311bc8d44467c3529305b00db09af8d0de0cf23f85  ros/lib/modules/6.18.60/airoha-en7572.ko
+d1dd4c5609e98b7af5fea1f1cb19d295b1241ffda5df3a15377e2a9a3226b095  ros/lib/modules/6.18.60/airoha-xpon.ko
+23d7e14934698e82ce6362dde94cf1f8aee03795a5045c78bdad8a009b906df3  ros/lib/modules/6.18.60/drivers/net/en7581_fp.ko
+367719d8c54e147246d9455feb5488ad9e204051decaa0890528989756eaa2b8  ros/usr/sbin/ponctl
+e6f90f81bae92a2546ff450547959b20d7ef8e2a94b4f2880d12e93bc2bc1a93  ros/usr/sbin/airoha-pond
+e6f90f81bae92a2546ff450547959b20d7ef8e2a94b4f2880d12e93bc2bc1a93  ros/usr/bin/pondctl
+2667ec4f063bdfb6118a135b42cdac0d24fe1b56e1d28a5448ee68140be4b399  ros/lib/libgcc_s.so.1
+7a8926b4637f8b7220cf69f11c87f9d9f149cad756dafec9b0fa409cfb342d89  ros/lib/firmware/airoha/en7572/A60993.elf.pm
+47fbdedacca6a861d02375dbec7d8cbd247e65d5260217b9ac286d9d5421713a  ros/lib/firmware/airoha/en7572/A60993.elf.dm
+a91755bba467ae7a99bfd3640e5701491987a09f4d5245e62436d675316a10de  ros/pon/pon.conf
+056ae244b248882a806948d440990b4be6a79a341ded2c5cd939fb6bbde3be72  ros/usr/sbin/pon-launch
+1572415132a9b7ecf8acc5e6a2702499e9aa8932c443ba4b0c643dddb01c1c20  ros/lib/modules/6.18.60/modules.dep.system
+
+## en7581_fp views (only the real payload replaced; 4 links unchanged)
+ros/lib/modules/6.18.60/en7581_fp.ko -> drivers/net/en7581_fp.ko
+ros/en7581_fp.ko -> lib/modules/6.18.60/drivers/net/en7581_fp.ko
+lib/modules/6.18.60/en7581_fp.ko -> /ros/lib/modules/6.18.60/drivers/net/en7581_fp.ko
+lib/modules/6.18.60/drivers/net/en7581_fp.ko -> /ros/lib/modules/6.18.60/drivers/net/en7581_fp.ko
+
+## Boot57 fixes preserved
+official console DB: 77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2
+init option-layout + insmodpon strings:
+compat: pon insmod now
+compat: pon insmod deferred
+compat: /bndl/option mounted from /option
+compat: /pckg/option -> /bndl/option
+
+## Untouched samples (base vs output)
+ros/lib/modules/6.18.60/packet_hook.ko base=10d7909bd17cda1fcb313991a52434121c80fc67341ef7b96e1f8aa86d184fd7 new=10d7909bd17cda1fcb313991a52434121c80fc67341ef7b96e1f8aa86d184fd7
+lib/libgcc_s.so.1 base=2667ec4f063bdfb6118a135b42cdac0d24fe1b56e1d28a5448ee68140be4b399 new=2667ec4f063bdfb6118a135b42cdac0d24fe1b56e1d28a5448ee68140be4b399
+usr/sbin/ponctl base=367719d8c54e147246d9455feb5488ad9e204051decaa0890528989756eaa2b8 new=367719d8c54e147246d9455feb5488ad9e204051decaa0890528989756eaa2b8
+ros/nova/lib/console/1073741824.mem base=77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2 new=77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2

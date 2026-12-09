@@ -1,0 +1,4 @@
+serial_number: 4c41420000000001
+active_serial_number: 4c41420000000001
+registration_id: default-zero
+RC=0

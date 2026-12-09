@@ -1,0 +1,461 @@
+diff -ruN /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/baseline/xpon/src/airoha-xpon-diagnostics.c /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/pon_xpon_src/airoha-xpon-diagnostics.c
+--- /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/baseline/xpon/src/airoha-xpon-diagnostics.c	2026-12-07 17:31:34.424547048 +0800
++++ /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/pon_xpon_src/airoha-xpon-diagnostics.c	2026-12-07 21:32:01.778684626 +0800
+@@ -546,7 +546,7 @@
+ 	unsigned int channel;
+ 	int ret;
+ 
+-	ret = airoha_eth_pon_get_datapath_stats(xpon->pon_netdev, &stats);
++	ret = airoha_xpon_pon_get_datapath_stats(xpon, &stats);
+ 	if (ret)
+ 		return ret;
+ 	seq_printf(m,
+diff -ruN /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/baseline/xpon/src/airoha-xpon-epon.c /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/pon_xpon_src/airoha-xpon-epon.c
+--- /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/baseline/xpon/src/airoha-xpon-epon.c	2026-12-07 17:31:34.425547066 +0800
++++ /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/pon_xpon_src/airoha-xpon-epon.c	2026-12-07 21:32:01.810685214 +0800
+@@ -404,7 +404,7 @@
+ 	}
+ 	airoha_xpon_oam_set_link(xpon->oam, false, 0, 0);
+ 	airoha_xpon_set_data_path_link(xpon, false);
+-	airoha_eth_pon_configure_epon(xpon->pon_netdev, 0, false);
++	airoha_xpon_pon_configure_epon(xpon, 0, false);
+ 	xpon->service_ready = false;
+ 	xpon->data_path.count = 0;
+ 	xpon->data_path.configured = false;
+@@ -813,8 +813,7 @@
+ 
+ 	airoha_xpon_epon_set_discovery_state(xpon,
+ 	                                     AIROHA_EPON_STATE_REGISTERED);
+-	ret = airoha_eth_pon_configure_epon(xpon->pon_netdev,
+-	                                    xpon->epon.channel, true);
++	ret = airoha_xpon_pon_configure_epon(xpon, xpon->epon.channel, true);
+ 	if (ret) {
+ 		xpon->last_start_error = ret;
+ 		airoha_xpon_epon_reset_registration(xpon);
+diff -ruN /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/baseline/xpon/src/airoha-xpon-main.c /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/pon_xpon_src/airoha-xpon-main.c
+--- /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/baseline/xpon/src/airoha-xpon-main.c	2026-12-07 17:31:34.425547066 +0800
++++ /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/pon_xpon_src/airoha-xpon-main.c	2026-12-07 21:32:01.874686390 +0800
+@@ -567,7 +567,7 @@
+ 	 * The phandle identifies airoha_eth's PON GDM2 instance. Carrier remains
+ 	 * down until O5 and a valid GEM mapping publish the data path.
+ 	 */
+-	ret = airoha_eth_pon_configure(xpon->pon_netdev, 0, 0, false);
++	ret = airoha_xpon_pon_configure(xpon, 0, 0, false);
+ 	if (ret)
+ 		return dev_err_probe(
+ 			dev, ret,
+@@ -577,6 +577,53 @@
+ 	return 0;
+ }
+ 
++/*
++ * Phase B backend selection (design §3.2.3): prefer en7581_fp's provider
++ * when its module is loaded, otherwise keep using the built-in airoha_eth
++ * exported PON API (Phase A / stock kernel driver).  symbol_get() warns per
++ * call, so it is resolved once and symbol_put() is paired only after a
++ * successful get; a provider that is present but not ready (PON netdev not
++ * registered / QDMA1 not initialised) defers the probe.
++ */
++static void airoha_xpon_provider_put(void *data)
++{
++	struct airoha_xpon *xpon = data;
++
++	if (xpon->prov_symbol_held) {
++		xpon->prov = NULL;
++		xpon->prov_symbol_held = false;
++		symbol_put(en7581_pon_provider_get);
++	}
++}
++
++static int airoha_xpon_provider_init(struct device *dev,
++				     struct airoha_xpon *xpon)
++{
++	const struct en7581_pon_provider_ops *(*get)(void);
++	const struct en7581_pon_provider_ops *ops;
++	void *sym;
++	int ret;
++
++	sym = symbol_get(en7581_pon_provider_get);
++	if (!sym) {
++		xpon->prov = NULL;
++		return 0;
++	}
++	xpon->prov_symbol_held = true;
++	ret = devm_add_action_or_reset(dev, airoha_xpon_provider_put, xpon);
++	if (ret)
++		return ret;
++
++	get = (const struct en7581_pon_provider_ops *(*)(void))sym;
++	ops = get();
++	if (!ops)
++		return -EPROBE_DEFER;
++
++	xpon->prov = ops;
++	dev_info(dev, "PON data path uses the %s provider\n", ops->name);
++	return 0;
++}
++
+ static int airoha_xpon_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+@@ -590,6 +637,10 @@
+ 	xpon->dev = dev;
+ 	mutex_init(&xpon->state_lock);
+ 	mutex_init(&xpon->ploam_lock);
++	/* Resolve the data-path backend before the netdev lookup below. */
++	ret = airoha_xpon_provider_init(dev, xpon);
++	if (ret)
++		return ret;
+ 	INIT_LIST_HEAD(&xpon->netlink_node);
+ 	INIT_WORK(&xpon->start_work, airoha_xpon_start_work);
+ 	INIT_DELAYED_WORK(&xpon->link_work, airoha_xpon_link_work);
+@@ -725,8 +776,8 @@
+ 		                     "failed to register the PON PHY IRQ\n");
+ 
+ 	platform_set_drvdata(pdev, xpon);
+-	ret = airoha_eth_pon_register_controller(xpon->pon_netdev,
+-	                                         &airoha_xpon_link_ops, xpon);
++	ret = airoha_xpon_pon_register_controller(xpon, &airoha_xpon_link_ops,
++	                                          xpon);
+ 	if (ret)
+ 		return dev_err_probe(
+ 			dev, ret,
+@@ -749,7 +800,7 @@
+ 	/* Stop drains work and closes BEN before devm releases IRQ/MMIO. */
+ 	airoha_xpon_debugfs_remove(xpon);
+ 	airoha_xpon_netlink_unregister(xpon);
+-	airoha_eth_pon_unregister_controller(xpon->pon_netdev, xpon);
++	airoha_xpon_pon_unregister_controller(xpon, xpon);
+ 	airoha_xpon_controller_stop(xpon);
+ }
+ 
+diff -ruN /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/baseline/xpon/src/airoha-xpon-mode.c /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/pon_xpon_src/airoha-xpon-mode.c
+--- /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/baseline/xpon/src/airoha-xpon-mode.c	2026-12-07 17:31:34.425547066 +0800
++++ /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/pon_xpon_src/airoha-xpon-mode.c	2026-12-07 21:32:01.884686573 +0800
+@@ -160,7 +160,7 @@
+ int airoha_xpon_create_control_rtnl(struct airoha_xpon *xpon)
+ {
+ 	ASSERT_RTNL();
+-	xpon->omci = airoha_xpon_omci_create_rtnl(xpon->dev, xpon->pon_netdev);
++	xpon->omci = airoha_xpon_omci_create_rtnl(xpon, xpon->pon_netdev);
+ 	if (IS_ERR(xpon->omci)) {
+ 		int ret = PTR_ERR(xpon->omci);
+ 
+@@ -168,7 +168,7 @@
+ 		return ret;
+ 	}
+ 
+-	xpon->oam = airoha_xpon_oam_create_rtnl(xpon->dev, xpon->pon_netdev);
++	xpon->oam = airoha_xpon_oam_create_rtnl(xpon, xpon->pon_netdev);
+ 	if (IS_ERR(xpon->oam)) {
+ 		int ret = PTR_ERR(xpon->oam);
+ 
+diff -ruN /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/baseline/xpon/src/airoha-xpon-oam.c /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/pon_xpon_src/airoha-xpon-oam.c
+--- /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/baseline/xpon/src/airoha-xpon-oam.c	2026-12-07 17:31:34.425547066 +0800
++++ /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/pon_xpon_src/airoha-xpon-oam.c	2026-12-07 21:32:01.912687088 +0800
+@@ -10,6 +10,7 @@
+ #include <linux/skbuff.h>
+ 
+ #include "airoha-xpon-oam.h"
++#include "airoha-xpon-private.h"
+ 
+ #define AIROHA_OAM_MAX_PDU_LEN      1500
+ #define AIROHA_OAM_CTX_LLID_MASK    GENMASK(15, 0)
+@@ -19,6 +20,8 @@
+ struct airoha_xpon_oam {
+ 	struct net_device *pon_netdev;
+ 	struct net_device *netdev;
++	/* Phase B: backend selector for the shared control TX path. */
++	struct airoha_xpon *xpon;
+ 	u32 tx_context;
+ };
+ 
+@@ -64,7 +67,7 @@
+ 
+ 	info.id = FIELD_GET(AIROHA_OAM_CTX_LLID_MASK, context);
+ 	info.channel = FIELD_GET(AIROHA_OAM_CTX_CHANNEL_MASK, context);
+-	return airoha_eth_pon_xmit_control(oam->pon_netdev, netdev, skb, &info);
++	return airoha_xpon_pon_xmit_control(oam->xpon, netdev, skb, &info);
+ 
+ drop:
+ 	netdev->stats.tx_dropped++;
+@@ -95,8 +98,10 @@
+ }
+ 
+ struct airoha_xpon_oam *
+-airoha_xpon_oam_create_rtnl(struct device *dev, struct net_device *pon_netdev)
++airoha_xpon_oam_create_rtnl(struct airoha_xpon *xpon,
++                            struct net_device *pon_netdev)
+ {
++	struct device *dev = xpon->dev;
+ 	struct airoha_xpon_oam *oam;
+ 	struct net_device *netdev;
+ 	int ret;
+@@ -110,6 +115,7 @@
+ 	oam = netdev_priv(netdev);
+ 	oam->pon_netdev = pon_netdev;
+ 	oam->netdev = netdev;
++	oam->xpon = xpon;
+ 	SET_NETDEV_DEV(netdev, dev);
+ 	dev_net_set(netdev, dev_net(pon_netdev));
+ 	netif_carrier_off(netdev);
+diff -ruN /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/baseline/xpon/src/airoha-xpon-oam.h /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/pon_xpon_src/airoha-xpon-oam.h
+--- /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/baseline/xpon/src/airoha-xpon-oam.h	2026-12-07 17:31:34.425547066 +0800
++++ /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/pon_xpon_src/airoha-xpon-oam.h	2026-12-07 21:32:01.988688483 +0800
+@@ -5,13 +5,15 @@
+ #include <linux/types.h>
+ 
+ struct airoha_pon_ctrl_rx_info;
++struct airoha_xpon;
+ struct airoha_xpon_oam;
+ struct device;
+ struct net_device;
+ struct sk_buff;
+ 
+ struct airoha_xpon_oam *
+-airoha_xpon_oam_create_rtnl(struct device *dev, struct net_device *pon_netdev);
++airoha_xpon_oam_create_rtnl(struct airoha_xpon *xpon,
++                            struct net_device *pon_netdev);
+ void airoha_xpon_oam_destroy_rtnl(struct airoha_xpon_oam *oam);
+ void airoha_xpon_oam_set_link(struct airoha_xpon_oam *oam, bool ready, u16 llid,
+                               u8 channel);
+diff -ruN /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/baseline/xpon/src/airoha-xpon-omci.c /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/pon_xpon_src/airoha-xpon-omci.c
+--- /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/baseline/xpon/src/airoha-xpon-omci.c	2026-12-07 17:31:34.425547066 +0800
++++ /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/pon_xpon_src/airoha-xpon-omci.c	2026-12-07 21:32:01.924687308 +0800
+@@ -11,6 +11,7 @@
+ #include <linux/unaligned.h>
+ 
+ #include "airoha-xpon-omci.h"
++#include "airoha-xpon-private.h"
+ 
+ #define AIROHA_OMCI_BASELINE_WITHOUT_MIC_LEN 44
+ #define AIROHA_OMCI_BASELINE_WITH_MIC_LEN    48
+@@ -27,6 +28,8 @@
+ 	struct device *parent;
+ 	struct net_device *pon_netdev;
+ 	struct net_device *netdev;
++	/* Phase B: backend selector for the shared control TX path. */
++	struct airoha_xpon *xpon;
+ 
+ 	/* A single context publishes OMCC and OIK for the same O5 epoch. */
+ 	u32 tx_context;
+@@ -114,8 +117,7 @@
+ 
+ 	info.id = FIELD_GET(AIROHA_OMCI_CTX_OMCC_MASK, context);
+ 	info.key_index = !!(context & AIROHA_OMCI_CTX_KEY_INDEX);
+-	ret = airoha_eth_pon_xmit_control(omci->pon_netdev, netdev, skb, &info);
+-	return ret;
++	return airoha_xpon_pon_xmit_control(omci->xpon, netdev, skb, &info);
+ 
+ drop:
+ 	netdev->stats.tx_dropped++;
+@@ -146,8 +148,10 @@
+ }
+ 
+ struct airoha_xpon_omci *
+-airoha_xpon_omci_create_rtnl(struct device *dev, struct net_device *pon_netdev)
++airoha_xpon_omci_create_rtnl(struct airoha_xpon *xpon,
++                             struct net_device *pon_netdev)
+ {
++	struct device *dev = xpon->dev;
+ 	struct airoha_xpon_omci *omci;
+ 	struct net_device *netdev;
+ 	int ret;
+@@ -162,6 +166,7 @@
+ 	omci->parent = dev;
+ 	omci->pon_netdev = pon_netdev;
+ 	omci->netdev = netdev;
++	omci->xpon = xpon;
+ 	SET_NETDEV_DEV(netdev, dev);
+ 	dev_net_set(netdev, dev_net(pon_netdev));
+ 	netif_carrier_off(netdev);
+diff -ruN /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/baseline/xpon/src/airoha-xpon-omci.h /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/pon_xpon_src/airoha-xpon-omci.h
+--- /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/baseline/xpon/src/airoha-xpon-omci.h	2026-12-07 17:31:34.425547066 +0800
++++ /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/pon_xpon_src/airoha-xpon-omci.h	2026-12-07 21:32:01.997688649 +0800
+@@ -5,13 +5,15 @@
+ #include <linux/types.h>
+ 
+ struct airoha_pon_ctrl_rx_info;
++struct airoha_xpon;
+ struct airoha_xpon_omci;
+ struct device;
+ struct net_device;
+ struct sk_buff;
+ 
+ struct airoha_xpon_omci *
+-airoha_xpon_omci_create_rtnl(struct device *dev, struct net_device *pon_netdev);
++airoha_xpon_omci_create_rtnl(struct airoha_xpon *xpon,
++                             struct net_device *pon_netdev);
+ void airoha_xpon_omci_destroy_rtnl(struct airoha_xpon_omci *omci);
+ 
+ /*
+diff -ruN /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/baseline/xpon/src/airoha-xpon-ploam.c /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/pon_xpon_src/airoha-xpon-ploam.c
+--- /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/baseline/xpon/src/airoha-xpon-ploam.c	2026-12-07 17:31:34.425547066 +0800
++++ /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/pon_xpon_src/airoha-xpon-ploam.c	2026-12-07 21:32:01.942687639 +0800
+@@ -89,7 +89,7 @@
+ 	airoha_xpon_disarm_upstream(xpon, "clear-assignment");
+ 	if (xpon->pon_netdev) {
+ 		airoha_xpon_set_data_path_link(xpon, false);
+-		airoha_eth_pon_configure(xpon->pon_netdev, 0, 0, false);
++		airoha_xpon_pon_configure(xpon, 0, 0, false);
+ 	}
+ 
+ 	airoha_xgpon_update_bits(
+@@ -352,7 +352,7 @@
+ 		flow_count++;
+ 	}
+ 
+-	ret = airoha_eth_pon_replace_flows(xpon->pon_netdev, flows, flow_count);
++	ret = airoha_xpon_pon_replace_flows(xpon, flows, flow_count);
+ 	if (ret)
+ 		goto out_ploam;
+ 
+@@ -479,7 +479,7 @@
+ 
+ 	airoha_xpon_set_data_path_link(xpon, false);
+ 	mutex_lock(&xpon->ploam_lock);
+-	ret = airoha_eth_pon_replace_flows(xpon->pon_netdev, NULL, 0);
++	ret = airoha_xpon_pon_replace_flows(xpon, NULL, 0);
+ 	if (!ret) {
+ 		unsigned int i;
+ 
+diff -ruN /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/baseline/xpon/src/airoha-xpon-private.h /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/pon_xpon_src/airoha-xpon-private.h
+--- /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/baseline/xpon/src/airoha-xpon-private.h	2026-12-07 17:31:34.425547066 +0800
++++ /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/pon_xpon_src/airoha-xpon-private.h	2026-12-07 21:32:02.011688906 +0800
+@@ -12,6 +12,7 @@
+ #include <linux/types.h>
+ #include <linux/workqueue.h>
+ 
++#include "airoha-pon-provider.h"
+ #include "airoha-xpon-netlink.h"
+ #include "airoha-xpon-regs.h"
+ 
+@@ -21,6 +22,7 @@
+ struct net_device;
+ struct phylink_pcs;
+ struct regmap;
++struct sk_buff;
+ struct airoha_xpon_omci;
+ struct airoha_xpon_oam;
+ 
+@@ -265,6 +267,13 @@
+ 	struct airoha_pon_frontend_link_config frontend_link;
+ 	struct phylink_pcs *pcs;
+ 	struct net_device *pon_netdev;
++	/*
++	 * Phase B: PON data-path provider.  NULL selects the built-in
++	 * airoha_eth backend (Phase A / stock kernel driver); non-NULL is the
++	 * en7581_fp provider obtained through symbol_get().
++	 */
++	const struct en7581_pon_provider_ops *prov;
++	bool prov_symbol_held;
+ 	struct airoha_xpon_omci *omci;
+ 	struct airoha_xpon_oam *oam;
+ 	struct airoha_xpon_leds *leds;
+@@ -329,6 +338,90 @@
+  */
+ #define AIROHA_XPON_FULL_REINIT_PERIOD 5
+ 
++/* ---------------------------------------------------------------- */
++/* PON data-path backend indirection (Phase B, design §3.2.3)       */
++/* ---------------------------------------------------------------- */
++
++/*
++ * A single source tree serves both backends.  When en7581_fp owns the
++ * FE/QDMA/GDM2 blocks, probe resolves en7581_pon_provider_get() and these
++ * helpers call the provider; otherwise (Phase A / stock kernel driver) the
++ * built-in airoha_eth exported symbols are used unchanged.
++ */
++static inline int airoha_xpon_pon_configure(struct airoha_xpon *xpon,
++					    u8 tcont, u16 gem_id, bool valid)
++{
++	if (xpon->prov)
++		return xpon->prov->configure(xpon->pon_netdev, tcont, gem_id,
++					     valid);
++	return airoha_eth_pon_configure(xpon->pon_netdev, tcont, gem_id,
++					valid);
++}
++
++static inline int
++airoha_xpon_pon_replace_flows(struct airoha_xpon *xpon,
++			      const struct airoha_pon_flow_config *flows,
++			      unsigned int count)
++{
++	if (xpon->prov)
++		return xpon->prov->replace_flows(xpon->pon_netdev, flows,
++						 count);
++	return airoha_eth_pon_replace_flows(xpon->pon_netdev, flows, count);
++}
++
++static inline int airoha_xpon_pon_configure_epon(struct airoha_xpon *xpon,
++						 u8 channel, bool valid)
++{
++	if (xpon->prov)
++		return xpon->prov->configure_epon(xpon->pon_netdev, channel,
++						  valid);
++	return airoha_eth_pon_configure_epon(xpon->pon_netdev, channel, valid);
++}
++
++static inline int
++airoha_xpon_pon_xmit_control(struct airoha_xpon *xpon,
++			     struct net_device *ctrl_ndev,
++			     struct sk_buff *skb,
++			     const struct airoha_pon_ctrl_tx_info *info)
++{
++	if (xpon->prov)
++		return xpon->prov->xmit_control(xpon->pon_netdev, ctrl_ndev,
++						skb, info);
++	return airoha_eth_pon_xmit_control(xpon->pon_netdev, ctrl_ndev, skb,
++					   info);
++}
++
++static inline int
++airoha_xpon_pon_get_datapath_stats(struct airoha_xpon *xpon,
++				   struct airoha_pon_datapath_stats *stats)
++{
++	if (xpon->prov)
++		return xpon->prov->get_datapath_stats(xpon->pon_netdev, stats);
++	return airoha_eth_pon_get_datapath_stats(xpon->pon_netdev, stats);
++}
++
++static inline int
++airoha_xpon_pon_register_controller(struct airoha_xpon *xpon,
++				    const struct airoha_pon_link_ops *ops,
++				    void *priv)
++{
++	if (xpon->prov)
++		return xpon->prov->register_controller(xpon->pon_netdev, ops,
++						       priv);
++	return airoha_eth_pon_register_controller(xpon->pon_netdev, ops,
++						  priv);
++}
++
++static inline void
++airoha_xpon_pon_unregister_controller(struct airoha_xpon *xpon, void *priv)
++{
++	if (xpon->prov) {
++		xpon->prov->unregister_controller(xpon->pon_netdev, priv);
++		return;
++	}
++	airoha_eth_pon_unregister_controller(xpon->pon_netdev, priv);
++}
++
+ static inline u32 airoha_xgpon_read(struct airoha_xpon *xpon, u32 reg)
+ {
+ 	return readl(xpon->xgpon_base + reg);
+diff -ruN /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/baseline/xpon/src/Makefile /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/pon_xpon_src/Makefile
+--- /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/baseline/xpon/src/Makefile	2026-12-07 17:31:34.424547048 +0800
++++ /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/pon_xpon_src/Makefile	2026-12-07 21:30:39.763177920 +0800
+@@ -1,5 +1,10 @@
+-# The frontend package supplies the shared provider interface.
+-ccflags-y += -I$(AIROHA_PON_FRONTEND_INCLUDE)
++# SPDX-License-Identifier: GPL-2.0
++# Phase B build file for airoha-xpon against #149.  The two include paths are
++# supplied by the caller:
++#   AIROHA_PON_FRONTEND_INCLUDE  frontend provider header directory
++#   PON_PROVIDER_INCLUDE         en7581_pon_provider_ops contract directory
++ccflags-y += -I$(src) -I$(AIROHA_PON_FRONTEND_INCLUDE) \
++             -I$(PON_PROVIDER_INCLUDE)
+ 
+ obj-m += airoha-xpon.o
+ airoha-xpon-y := airoha-xpon-main.o airoha-xpon-identity.o \

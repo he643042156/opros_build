@@ -1,0 +1,93 @@
+{
+ "utc": "2026-12-07T13:08:47Z",
+ "checks": {
+  "shell_cmd_executes": {
+   "ok": true,
+   "detail": "\u001b7\u001b8BOARD_PARITY_OK\nuid=0 gid=0\n/flash/rw/pckg\n\n\ndone"
+  },
+  "shell_cmd_uid0": {
+   "ok": true,
+   "detail": "['uid=0 gid=0']"
+  },
+  "shell_cmd_workdir": {
+   "ok": true,
+   "detail": "/flash/rw/pckg"
+  },
+  "sh_alias_executes": {
+   "ok": true,
+   "detail": "\u001b7\u001b8ALIAS_PARITY_OK\nuid=0 gid=0\n\n\ndone"
+  },
+  "sh_alias_uid0": {
+   "ok": true,
+   "detail": "['uid=0 gid=0']"
+  },
+  "tab_system_contains_shell": {
+   "ok": true,
+   "detail": "['__TAB_B__', 'admin', 'ax3-lab', 'backup', 'check-in', 'clock', 'console', 'dashboard', 'default-configuration', 'device-mode', 'export', 'health', 'history', 'identity', 'keymat-provider', 'leds', 'license', 'logging', 'note', 'ntp', 'package', 'ptp', 'reboot', 'regulatory', 'reset-configuration', 'resource', 'routerboard', 'rtrace', 'scheduler', 'script', 'serial-interface', 'serial-terminal', 'shell', 'shutdown', 'ssh', 'ssh-exec', 'stallation', 'sup-output', 'sync-e', 'system']"
+  },
+  "interactive_enter": {
+   "ok": true,
+   "detail": "/system/shell[admin@ax3-lab] > /system/shell\n\u001b7\u001b8\u001b7/flash/rw/pckg # "
+  },
+  "interactive_command_ok": {
+   "ok": true,
+   "detail": "/system/shell[admin@ax3-lab] > /system/shell\n\u001b7\u001b8\u001b7/flash/rw/pckg # echo INTERACTIVE_OK\nINTERACTIVE_OK\n/flash/rw/pckg # id\nuid=0 gid=0\n/flash/rw/pckg # pwd\n/flash/rw/pckg\n/flash/rw/pckg # exit\n"
+  },
+  "interactive_exit_returned": {
+   "ok": true,
+   "detail": "/system/shell[admin@ax3-lab] > /system/shell\n\u001b7\u001b8\u001b7/flash/rw/pckg # echo INTERACTIVE_OK\nINTERACTIVE_OK\n/flash/rw/pckg # id\nuid=0 gid=0\n/flash/rw/pckg # pwd\n/flash/rw/pckg\n/flash/rw/pckg # exit\n"
+  }
+ },
+ "transcript": [
+  "=== connected: /system identity print ===\n  name: ax3-lab",
+  ">>> /system/shell cmd=\"echo BOARD_PARITY_OK; id; pwd\"\n\u001b7\u001b8BOARD_PARITY_OK\nuid=0 gid=0\n/flash/rw/pckg\n\n\ndone",
+  ">>> sh cmd=\"echo ALIAS_PARITY_OK; id\"\n\u001b7\u001b8ALIAS_PARITY_OK\nuid=0 gid=0\n\n\ndone",
+  "=== interactive ===\n/system/shell[admin@ax3-lab] > /system/shell\n\u001b7\u001b8\u001b7/flash/rw/pckg # echo INTERACTIVE_OK\nINTERACTIVE_OK\n/flash/rw/pckg # id\nuid=0 gid=0\n/flash/rw/pckg # pwd\n/flash/rw/pckg\n/flash/rw/pckg # exit\n"
+ ],
+ "tab_system_tokens": [
+  "__TAB_B__",
+  "admin",
+  "ax3-lab",
+  "backup",
+  "check-in",
+  "clock",
+  "console",
+  "dashboard",
+  "default-configuration",
+  "device-mode",
+  "export",
+  "health",
+  "history",
+  "identity",
+  "keymat-provider",
+  "leds",
+  "license",
+  "logging",
+  "note",
+  "ntp",
+  "package",
+  "ptp",
+  "reboot",
+  "regulatory",
+  "reset-configuration",
+  "resource",
+  "routerboard",
+  "rtrace",
+  "scheduler",
+  "script",
+  "serial-interface",
+  "serial-terminal",
+  "shell",
+  "shutdown",
+  "ssh",
+  "ssh-exec",
+  "stallation",
+  "sup-output",
+  "sync-e",
+  "system",
+  "telnet",
+  "watchdog"
+ ],
+ "utc_end": "2026-12-07T13:09:07Z",
+ "pass": true
+}

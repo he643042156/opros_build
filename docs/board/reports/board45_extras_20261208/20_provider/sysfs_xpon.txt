@@ -1,0 +1,5 @@
+serial_number=4c41420000000001
+registration_id=default-zero
+active_serial_number=4c41420000000001
+service_ready=0
+data_path=configured=0 count=0 pending=0

@@ -1,0 +1,2 @@
+{"sequence":1,"timestamp_ms":1795005433676,"kind":"lifecycle","message":"OMCI daemon started"}
+RC=0

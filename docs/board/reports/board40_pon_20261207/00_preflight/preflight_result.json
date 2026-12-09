@@ -1,0 +1,106 @@
+{
+ "utc": "2026-12-07T16:19:54Z",
+ "checks": {
+  "fit_src_sha_size": {
+   "ok": true,
+   "detail": "sha=1d3f103094b052c14c696fd682a2812b6f9f871562af1a77a2729df5a6edb9e4 size=121430319"
+  },
+  "fit_tftp_matches": {
+   "ok": true,
+   "detail": "sha=1d3f103094b052c14c696fd682a2812b6f9f871562af1a77a2729df5a6edb9e4 size=121430319"
+  },
+  "prior_fits_kept": {
+   "ok": true,
+   "detail": "{'xg-md-fwdfast-p0-boot54-k149-promo.itb': '122e793caf3fee01f8c52a964defa2a6d8fbebf7a65781a3bf407eb1f972cfe4', 'xg-md-fwdfast-p0-boot57-k149-shell-parity.itb': 'db743ad721937c96b4e3f85a2aa76faa2b8c4f0092e70eb59a73ca4cbb802a32', 'xg-md-phaseb-pon-k149-leds.itb': '7ded0e587a487f911c6b9a123c0ec2dabd09889ff7982807af7f10cd1ffcac37'}"
+  },
+  "bootargs_file_sha": {
+   "ok": true,
+   "detail": "sha=ae88032f24a6dfa190a6398c8aca7877bc49f74d9bdfbc313b5260c1a8d54392 size=960"
+  },
+  "bootargs_line_959B": {
+   "ok": true,
+   "detail": "line_len=959 line_sha=d6a2c608b1ec289e1f5ceca4b33ae4f08fd93993daf97a4bf854df61da3065ff"
+  },
+  "bootargs_staged_container": {
+   "ok": true,
+   "detail": "/home/free/real/wp11/b59_bootargs_pon.txt"
+  },
+  "relay_ident_c1_13B": {
+   "ok": true,
+   "detail": "console_bytes=0 console_hex_head= | relay_C001 wrote=2 reply_len=13 hex=c1000000000100000000000000 | "
+  },
+  "console_capture_channel": {
+   "ok": true,
+   "detail": "console_bytes=0"
+  },
+  "mgmt_ping_pre": {
+   "ok": true,
+   "detail": "['2 packets transmitted, 2 received, 0% packet loss, time 1034ms', 'rtt min/avg/max/mdev = 0.383/0.392/0.401/0.009 ms']"
+  },
+  "ssh_banner_rosssh_pre": {
+   "ok": true,
+   "detail": "SSH-2.0-ROSSSH"
+  },
+  "pre_kernel_149": {
+   "ok": true,
+   "detail": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST"
+  },
+  "pre_cmdline_production_22mod": {
+   "ok": true,
+   "detail": "ortinfo.ko,/ipip.ko ros.insmodlate=/sit.ko,/ip6_tunnel.ko,/ip6_gre.ko,/sch_htb.ko,/cls_linear.ko,/cls_fw.ko,/imq.ko sysrq_always_enabled=1 ros.netlater=10 panic=0 panic_on_warn=0 ubi.fm_autoconvert=1 ubi.fm_autoconvert=1"
+  },
+  "pre_no_pon_modules": {
+   "ok": true,
+   "detail": "count=23 pon=[]"
+  },
+  "pre_eth5_present": {
+   "ok": true,
+   "detail": "erspan0,eth0,eth1,eth2,eth3,eth4,eth5,fp_rps,gre0,gretap0,imq0,imq1,imq10,imq11,imq12,imq13,imq14,imq15,imq16,imq17,imq18,imq19,imq2,imq20,imq21,imq22,imq23,imq3,imq4,imq5,imq6,imq7,imq8,imq9,ip6gre0,ip6tnl0,lo,sit0,switch0,tunl0"
+  },
+  "pre_eth5_f7_down": {
+   "ok": true,
+   "detail": "02:dd:57:d4:b6:f7 | down"
+  },
+  "pre_no_omci_oam": {
+   "ok": true,
+   "detail": "GREP_RC=1"
+  },
+  "pre_dmesg_crash_zero": {
+   "ok": true,
+   "detail": "0"
+  },
+  "pre_state_recorded": {
+   "ok": true,
+   "detail": "modules=23 mem=5a566ab8 init=a61e2478"
+  }
+ },
+ "pre_state": {
+  "modules": [
+   "imq",
+   "cls_fw",
+   "cls_linear",
+   "sch_htb",
+   "ip6_gre",
+   "ip6_tunnel",
+   "sit",
+   "ipip",
+   "portinfo_eth5",
+   "en7581_fp",
+   "air_en8811h",
+   "ebtable_nat",
+   "ebtable_filter",
+   "ebtables",
+   "xt_misc",
+   "xt_physdev",
+   "nf_tables",
+   "bridge2_netfilter",
+   "bridge2",
+   "switch",
+   "phy_helper",
+   "packet_hook",
+   "roscompat"
+  ],
+  "mem_sha": "5a566ab8d959db12f317ed55a3b80462d2e18b94ac044a50f45b2f7619200b13",
+  "init_sha": "a61e2478c6b48bb354b24723f0bb065161e6437ba7da453c04f70261e53eef20"
+ }
+}

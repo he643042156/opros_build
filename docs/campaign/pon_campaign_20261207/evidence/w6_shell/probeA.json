@@ -1,0 +1,8 @@
+{
+ "/system/shell ?": "syntax error (line 1 column 15)",
+ "sh ?": "syntax error (line 1 column 4)",
+ "ls ?": "syntax error (line 1 column 4)",
+ "TAB:/system/": "clock                     logging         check-installation    \nconsole                   note            export                \ndashboard                 ntp             reboot                \ndefault-configuration     package         reset-configuration   \ndevice-mode               regulatory      serial-terminal       \nhealth                    resource        shutdown              \nhistory                   routerboard     ssh                   \nidentity                  rtrace          ssh-exec              \nkeymat-provider           scheduler       sup-output            \nleds                      script          telnet                ",
+ "/system/shell cmd=\"echo SS_QEMU_OK; id; pwd; cat /proc/version\"": "bad command name shell (line 1 column 9)",
+ "/system/shell cmd=\"ls -l /pckg/option/bin/bash /pckg/shell/bin/bash 2>&1; mount | grep -i pckg\"": "bad command name shell (line 1 column 9)"
+}

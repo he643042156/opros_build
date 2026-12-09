@@ -1,0 +1,27 @@
+driver_done                                    PASS | EV pre_relay_query state=powered_expected | EV relay_C001 wrote=2 reply_len=0 hex= | EV power_off | EV power_off_hold=32s console_bytes_during_off=0 | EV power_on | EV prompt=1 | EV CMD mw.l 0x1fb5f01c 0x80a51840 | EV CM
+final_kernel_149                               PASS | Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon
+final_modules_26                               PASS | count=26
+final_provider_alive_fix6_4d78a962             PASS |   976 root      0:00 /nova/bin/pon-provider
+final_net_www_alive                            PASS |   968 root      0:00 /nova/bin/net |   991 root      0:00 /nova/bin/www
+final_webfig_w12a_live                         PASS | -rw-r--r--    1 1000     1000        947350 Jan  1  1970 roteros-570de9d592d71b24.jg.gz | -rw-rw-r--    1 1000     1000        115048 Jan  1  1970 roteros-a635423a1a8ed838.jg.gz | -rwxr-xr-x    1 1000     1000           
+final_http_served_jg_w12a                      PASS | 48475dabba9804034927f86267fd7ca7ce0b4af84cd9471376240a8021c7cf1e  /tmp/b65_final_jg
+final_guest_hashes                             PASS | 4d78a9627afb88355c59ea56b0cbfff129a5a0fc3d630fd9fd7687a46a6e4148  /ros/nova/bin/pon-provider | e53e2624d3da05ff88fab71ae09d83099126b59634a629a0741f47b3dd6c6815  /ros/bndl/pon/nova/bin/omcimain | 77810cccfd0b19d0a9d3e808d
+final_pon_conf_runtime                         PASS | config xpon 'line0' | 	option device 'eth5' | 	option mode 'xgpon' | 	# 16 raw hex digits, or VEND followed by 8 hex digits.  This is the | 	# user-approved lab-only identity (Q5 default), not a vendor clone. | 	option s
+final_debugfs_mode_xgpon                       PASS | configured_mode: xgpon | active_mode: xgpon | lifecycle: wait-optical-signal | last_start_error: 0 | optical_signal: 0 | rx_active: 0 | upstream_tx_armed: 0 | data_path_configured: 0 | service_ready: 0 | rx_start_count: 
+final_portinfo_mask_lines                      PASS | sfp-rate masked lines=3 param flags=1
+final_dmesg_crash_zero                         PASS | 0
+final_ping                                     PASS | ['3 packets transmitted, 3 received, 0% packet loss, time 2029ms', 'rtt min/avg/max/mdev = 0.362/0.410/0.452/0.037 ms']
+final_ssh_banner                               PASS | SSH-2.0-ROSSSH
+final_write_sect                               PENDING | PENDING-CREDENTIALS: official RouterOS CLI auth unavailable; RAM-only and no saveenv hold.
+ARCHIVED /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board65_winboxextras_20261208/serial/b65-boot65.log 138ea619c41b0b72c6fe8df86167099b9be81974faf6f4f2353b0342066804fc 73893
+ARCHIVED /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board65_winboxextras_20261208/serial/b65-boot65.log.marker fcdc7ddf2796b333631bc51a61003653a4fa6e0708b46e1fdb644c7f0b9f883e 935
+ARCHIVED /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board65_winboxextras_20261208/logs/b65_boot_driver.log 83fde9a6840d43422a234fa02c52c20377704bdaf9b747254d7506ff3ab16d8f 792
+ARCHIVED /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board65_winboxextras_20261208/logs/b65_boot_driver.pid 1ccedc280c7c4ac5f5dc72a3ce5e03d1f3897fbe8deaabb20c34c90948dfbb38 7
+ARCHIVED /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board65_winboxextras_20261208/logs/b65_lock_holder.log c86e4bad372b579aecdf13e3482d199edba5092e6c1564dfc50fb5affaf33f8c 104
+ARCHIVED /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board65_winboxextras_20261208/logs/b65_lock_path.txt 3db78770774b9e2f4fb28f22e9305eebffebf4e11fe235af7895aec3debae1eb 58
+ARCHIVED /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board65_winboxextras_20261208/logs/b65_lock_holder.pid fd44ca98ceca8d147d28b9d26f79166a44554e4886dd9382e44cb99bbb1b9075 7
+ARCHIVED /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board65_winboxextras_20261208/logs/b65_lock_hold.out e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 0
+ARCHIVED /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board65_winboxextras_20261208/logs/b65_bootargs_pon.txt ae88032f24a6dfa190a6398c8aca7877bc49f74d9bdfbc313b5260c1a8d54392 960
+ARCHIVED /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board65_winboxextras_20261208/logs/b65_relay_ident.pl bcbd775fed8f1e3962c0e447903e063888248a1add98493db48b2d545f8fb318 1682
+lock_released_free                             PASS | {'holder_pid': '820737', 'killed': True, 'free_after': True, 'probe': 'LOCK_FREE'}
+FINAL /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board65_winboxextras_20261208/60_final/final_state.json

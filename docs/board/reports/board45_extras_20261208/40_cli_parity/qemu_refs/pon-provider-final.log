@@ -1,0 +1,197 @@
+==== cat /ros/ram/pon-provider.log
+~ # pon-provider: start
+pon-provider: looper constructed
+pon-provider: hasHandler0=0x1
+pon-provider: handler added, running
+pon-provider: PON objects absent at start; acquire deferred
+pon-provider: publish: messages constructed
+pon-provider: publish: insert command
+pon-provider: publish: insert type
+pon-provider: publish: no explicit id (add allocates)
+pon-provider: publish: payload inserted
+pon-provider: publish: insert dest
+pon-provider: publish: fields inserted, sending
+pon-provider: AMap object publish sent
+pon-provider: PON objects still absent (t=5s)
+pon-provider: PON objects still absent (t=30s)
+pon-provider: PON objects still absent (t=55s)
+pon-provider: handle cmd=0xfe0004
+pon-provider: cmd=0xfe0004
+pon-provider: PON objects still absent (t=75s)
+pon-provider: reply reqid=0x3cbe12d0
+pon-provider: reply hasid=0x1
+pon-provider: getall from=0xffffffff
+pon-provider: fromv0=0xd0ba70
+pon-provider: fromv1=0xd0ba78
+pon-provider: fromv2=0x0
+pon-provider: sendret=0x1
+pon-provider: reply sent
+pon-provider: handle cmd=0xfe0004
+pon-provider: cmd=0xfe0004
+pon-provider: reply reqid=0x27982472
+pon-provider: reply hasid=0x1
+pon-provider: getall from=0x0
+pon-provider: fromv0=0xd0d140
+pon-provider: fromv1=0xd0d148
+pon-provider: fromv2=0x0
+pon-provider: sendret=0x1
+pon-provider: reply sent
+pon-provider: handle cmd=0xfe0004
+pon-provider: cmd=0xfe0004
+pon-provider: reply reqid=0xb5d5878
+pon-provider: reply hasid=0x1
+pon-provider: getall from=0xffffffff
+pon-provider: fromv0=0xd15370
+pon-provider: fromv1=0xd15378
+pon-provider: fromv2=0x0
+pon-provider: sendret=0x1
+pon-provider: reply sent
+pon-provider: handle cmd=0xfe0004
+pon-provider: cmd=0xfe0004
+pon-provider: reply reqid=0xb999de52
+pon-provider: reply hasid=0x1
+pon-provider: getall from=0x0
+pon-provider: fromv0=0xd16a40
+pon-provider: fromv1=0xd16a48
+pon-provider: fromv2=0x0
+pon-provider: sendret=0x1
+pon-provider: reply sent
+pon-provider: handle cmd=0xfe0004
+pon-provider: cmd=0xfe0004
+pon-provider: PON objects still absent (t=80s)
+pon-provider: reply reqid=0x5feb9690
+pon-provider: reply hasid=0x1
+pon-provider: getall from=0xffffffff
+pon-provider: fromv0=0xd1ebf0
+pon-provider: fromv1=0xd1ebf8
+pon-provider: fromv2=0x0
+pon-provider: sendret=0x1
+pon-provider: reply sent
+pon-provider: handle cmd=0xfe0004
+pon-provider: cmd=0xfe0004
+pon-provider: reply reqid=0x2fe51d24
+pon-provider: reply hasid=0x1
+pon-provider: getall from=0x0
+pon-provider: fromv0=0xd202c0
+pon-provider: fromv1=0xd202c8
+pon-provider: fromv2=0x0
+pon-provider: sendret=0x1
+pon-provider: reply sent
+pon-provider: handle cmd=0xfe0003
+pon-provider: cmd=0xfe0003
+pon-provider: set fields=0x9
+pon-provider: fromv0=0xd17610
+pon-provider: fromv1=0xd17618
+pon-provider: fromv2=0x0
+pon-provider: apply (direct driver)
+pon-provider: PON objects still absent (t=95s)
+pon-provider: handle cmd=0xfe0004
+pon-provider: cmd=0xfe0004
+pon-provider: reply reqid=0xc240921e
+pon-provider: reply hasid=0x1
+pon-provider: getall from=0xffffffff
+pon-provider: fromv0=0xd294b0
+pon-provider: fromv1=0xd294b8
+pon-provider: fromv2=0x0
+pon-provider: sendret=0x1
+pon-provider: reply sent
+pon-provider: handle cmd=0xfe0004
+pon-provider: cmd=0xfe0004
+pon-provider: reply reqid=0x9beb3de2
+pon-provider: reply hasid=0x1
+pon-provider: getall from=0x0
+pon-provider: fromv0=0xd2ae70
+pon-provider: fromv1=0xd2ae78
+pon-provider: fromv2=0x0
+pon-provider: sendret=0x1
+pon-provider: reply sent
+pon-provider: PON objects still absent (t=110s)
+pon-provider: PON objects still absent (t=135s)
+pon-provider: PON objects still absent (t=160s)
+pon-provider: PON objects still absent (t=185s)
+pon-provider: PON objects still absent (t=210s)
+pon-provider: PON objects still absent (t=235s)
+pon-provider: PON objects still absent (t=260s)
+pon-provider: PON objects still absent (t=285s)
+pon-provider: PON objects still absent (t=310s)
+pon-provider: PON objects still absent (t=335s)
+pon-provider: PON objects still absent (t=360s)
+pon-provider: PON objects still absent (t=385s)
+pon-provider: PON objects still absent (t=410s)
+pon-provider: PON objects still absent (t=435s)
+pon-provider: PON objects still absent (t=460s)
+pon-provider: PON objects still absent (t=485s)
+pon-provider: PON objects still absent (t=510s)
+pon-provider: PON objects still absent (t=535s)
+pon-provider: PON objects still absent (t=560s)
+pon-provider: PON objects still absent (t=585s)
+pon-provider: PON objects still absent (t=610s)
+pon-provider: PON objects still absent (t=635s)
+pon-provider: PON objects still absent (t=660s)
+pon-provider: PON objects still absent (t=685s)
+pon-provider: PON objects still absent (t=710s)
+pon-provider: PON objects still absent (t=735s)
+pon-provider: PON objects still absent (t=760s)
+pon-provider: PON objects still absent (t=785s)
+pon-provider: handle cmd=0xfe0004
+pon-provider: cmd=0xfe0004
+pon-provider: reply reqid=0x690db1f0
+pon-provider: reply hasid=0x1
+pon-provider: getall from=0xffffffff
+pon-provider: fromv0=0xd33570
+pon-provider: fromv1=0xd33578
+pon-provider: fromv2=0x0
+pon-provider: sendret=0x1
+pon-provider: reply sent
+pon-provider: handle cmd=0xfe0004
+pon-provider: cmd=0xfe0004
+pon-provider: reply reqid=0x901f263f
+pon-provider: reply hasid=0x1
+pon-provider: getall from=0x0
+pon-provider: fromv0=0xd34f30
+pon-provider: fromv1=0xd34f38
+pon-provider: fromv2=0x0
+pon-provider: sendret=0x1
+pon-provider: reply sent
+pon-provider: handle cmd=0xfe0004
+pon-provider: cmd=0xfe0004
+pon-provider: reply reqid=0x1b4f3ea
+pon-provider: reply hasid=0x1
+pon-provider: getall from=0xffffffff
+pon-provider: fromv0=0xd3d750
+pon-provider: fromv1=0xd3d758
+pon-provider: fromv2=0x0
+pon-provider: sendret=0x1
+pon-provider: reply sent
+pon-provider: handle cmd=0xfe0004
+pon-provider: cmd=0xfe0004
+pon-provider: reply reqid=0x7e2fe01d
+pon-provider: reply hasid=0x1
+pon-provider: getall from=0x0
+pon-provider: fromv0=0xd3f110
+pon-provider: fromv1=0xd3f118
+pon-provider: fromv2=0x0
+pon-provider: sendret=0x1
+pon-provider: reply sent
+pon-provider: handle cmd=0xfe0004
+pon-provider: cmd=0xfe0004
+pon-provider: PON objects still absent (t=785s)
+pon-provider: reply reqid=0xfa3ca8a3
+pon-provider: reply hasid=0x1
+pon-provider: getall from=0xffffffff
+pon-provider: fromv0=0xd478b0
+pon-provider: fromv1=0xd478b8
+pon-provider: fromv2=0x0
+pon-provider: sendret=0x1
+pon-provider: reply sent
+pon-provider: handle cmd=0xfe0004
+pon-provider: cmd=0xfe0004
+pon-provider: reply reqid=0xd3f8338a
+pon-provider: reply hasid=0x1
+pon-provider: getall from=0x0
+pon-provider: fromv0=0xd49270
+pon-provider: fromv1=0xd49278
+pon-provider: fromv2=0x0
+pon-provider: sendret=0x1
+pon-provider: reply sent
+pon-provider: PON objects still absent (t=805s)

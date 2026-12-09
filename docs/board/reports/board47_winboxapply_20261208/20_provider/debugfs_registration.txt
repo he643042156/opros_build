@@ -1,0 +1,6 @@
+onu_state: O1
+onu_id: 1023
+serial_configured: 1
+registration_id_configured: 0
+ploamd_accepted: 0
+ploamd_rejected: 0

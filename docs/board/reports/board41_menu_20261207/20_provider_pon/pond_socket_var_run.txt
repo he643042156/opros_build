@@ -1,0 +1,4 @@
+srw-------    1 root     root             0 Nov 18 12:14 /ros/flash/rw/run/airoha-pond.line0.sock
+/rw/run
+tmp
+drwxr-xr-x    2 root     root            60 Nov 18 12:14 /ros/flash/rw/run

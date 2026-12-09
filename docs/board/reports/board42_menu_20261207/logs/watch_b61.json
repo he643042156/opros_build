@@ -1,0 +1,672 @@
+{
+ "mode": "guard",
+ "start_utc": "2026-12-08T00:34:36Z",
+ "size_seen": 76929,
+ "banner": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST 2026",
+ "t_banner_epoch": 1796690270.2319276,
+ "size_at_banner": 76929,
+ "tftp_bytes_line": "121731047",
+ "status": "PON_BOUND_OK",
+ "end_utc": "2026-12-08T00:44:03Z",
+ "size_at_360s": 76929,
+ "growth_360s": 0,
+ "provider_count": 1,
+ "bound_count": 1,
+ "led_count": 1,
+ "omci_count": 1,
+ "oam_count": 1,
+ "d1_count": 1,
+ "d1_before_loader": true,
+ "console_crash_count": 0,
+ "crash_count": 0,
+ "samples": [
+  {
+   "t": 0.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 5.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 10.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 15.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 20.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 25.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 30.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 35.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 40.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 45.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 50.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 55.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 60.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 65.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 70.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 75.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 80.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 85.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 90.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 95.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 100.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 105.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 110.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 115.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 120.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 125.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 130.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 135.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 140.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 145.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 150.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 155.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 160.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 165.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 170.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 175.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 180.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 185.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 190.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 195.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 200.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 205.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 210.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 215.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 220.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 225.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 230.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 235.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 240.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 245.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 250.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 255.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 260.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 265.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 270.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 275.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 280.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 285.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 290.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 295.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 300.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 305.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 310.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 315.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 320.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 325.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 330.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 335.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 340.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 345.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 350.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  },
+  {
+   "t": 355.0,
+   "size": 76929,
+   "provider": 1,
+   "bound": 1,
+   "d1": 1,
+   "console_crash": 0,
+   "crash": 0
+  }
+ ]
+}

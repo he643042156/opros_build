@@ -1,0 +1,9 @@
+error: 0
+calibration: missing
+tx_gate_enabled: 0
+tx_path_ready: 0
+temperature_8472: 0x2d58
+voltage_8472: 0x81ff
+tx_bias_8472: 0x0000
+tx_power_8472: 0x0001
+rx_power_8472: 0x0001

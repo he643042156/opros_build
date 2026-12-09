@@ -1,0 +1,108 @@
+Warning: Permanently added '[127.0.0.1]:26984' (RSA) to the list of known hosts.
+Z  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  MMM      MMM       KKK                          TTTTTTTTTTT      KKK
+  MMMM    MMMM       KKK                          TTTTTTTTTTT      KKK
+  MMM MMMM MMM  III  KKK  KKK  RRRRRR     OOOOOO      TTT     III  KKK  KKK
+  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK
+  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK
+  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK
+
+  MikroTik RouterOS 7.26beta7 (c) 1999-2026       https://www.mikrotik.com/
+
+
+Press F1 for help
+
+
+(38 messages not shown)
+2026-10-08 11:16:45 system,error,critical router was rebooted without proper shut
+down
+2026-10-08 11:16:46 system,error,critical router was rebooted without proper shut
+down
+2026-10-08 11:16:44 system,error,critical router was rebooted without proper shut
+down
+2026-10-08 11:16:44 system,error,critical router was rebooted without proper shut
+down
+2026-10-08 11:16:46 system,error,critical router was rebooted without proper shut
+down
+2026-10-08 11:16:44 system,error,critical router was rebooted without proper shut
+down
+2026-11-18 12:13:37 system,error,critical router was rebooted without proper shut
+down
+2026-11-18 12:13:37 system,error,critical open /dev/panics failed
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > [admin@ax3-lab] > 
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > [admin@ax3-lab] > 
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > [admin@ax3-lab] > 
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B0__"[admin@ax3-lab] > :put "__B0__"
+__B0__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /system/shell ?[admin@ax3-lab] > /system/shell ?
+syntax error (line 1 column 15)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E0__"[admin@ax3-lab] > :put "__E0__"
+__E0__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B1__"[admin@ax3-lab] > :put "__B1__"
+__B1__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > sh ?[admin@ax3-lab] > sh ?
+syntax error (line 1 column 4)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E1__"[admin@ax3-lab] > :put "__E1__"
+__E1__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B2__"[admin@ax3-lab] > :put "__B2__"
+__B2__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > ls ?[admin@ax3-lab] > ls ?
+syntax error (line 1 column 4)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E2__"[admin@ax3-lab] > :put "__E2__"
+__E2__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B3__"[admin@ax3-lab] > :put "__B3__"
+__B3__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /system/backup                    license         watchdog     
+         
+clock                     logging         check-installation    
+console                   note            export                
+dashboard                 ntp             reboot                
+default-configuration     package         reset-configuration   
+device-mode               regulatory      serial-terminal       
+health                    resource        shutdown              
+history                   routerboard     ssh                   
+identity                  rtrace          ssh-exec              
+keymat-provider           scheduler       sup-output            
+leds                      script          telnet                
+[admin@ax3-lab] > /system/                                                     [admin@ax3-lab] > /system/[admin@ax3-lab] > /system/
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E3__"[admin@ax3-lab] > :put "__E3__"
+__E3__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B4__"[admin@ax3-lab] > :put "__B4__"
+__B4__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /system/shell cmd="echo SS_QEMU_OK; id; pwd; cat /proc/versio[admin@ax3-lab] > /system/shell cmd="echo SS_QEMU_OK; id; pwd; cat /proc/versi><o SS_QEMU_OK; id; pwd; cat /proc/version                                      <o SS_QEMU_OK; id; pwd; cat /proc/version"<o SS_QEMU_OK; id; pwd; cat /proc/version"
+bad command name shell (line 1 column 9)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E4__"[admin@ax3-lab] > :put "__E4__"
+__E4__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B5__"[admin@ax3-lab] > :put "__B5__"
+__B5__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /system/shell cmd="ls -l /pckg/option/bin/bash /pckg/shell/bi[admin@ax3-lab] > /system/shell cmd="ls -l /pckg/option/bin/bash /pckg/shell/b><-l /pckg/option/bin/bash /pckg/shell/bin                                      <-l /pckg/option/bin/bash /pckg/shell/bin/bash 2>&1; mount | grep -i pckg"<-l /pckg/option/bin/bash /pckg/shell/bin/bash 2>&1; mount | grep -i pckg"
+bad command name shell (line 1 column 9)
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E5__"[admin@ax3-lab] > :put "__E5__"
+__E5__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__ZZ__"[admin@ax3-lab] > :put "__ZZ__"
+__ZZ__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 

@@ -1,0 +1,84 @@
+Warning: Permanently added '[127.0.0.1]:26984' (RSA) to the list of known hosts.
+Z  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  MMM      MMM       KKK                          TTTTTTTTTTT      KKK
+  MMMM    MMMM       KKK                          TTTTTTTTTTT      KKK
+  MMM MMMM MMM  III  KKK  KKK  RRRRRR     OOOOOO      TTT     III  KKK  KKK
+  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK
+  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK
+  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK
+
+  MikroTik RouterOS 7.26beta7 (c) 1999-2026       https://www.mikrotik.com/
+
+
+Press F1 for help
+
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > [admin@ax3-lab] > 
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > [admin@ax3-lab] > 
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > [admin@ax3-lab] > 
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B0__"[admin@ax3-lab] > :put "__B0__"
+__B0__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /system/resource print[admin@ax3-lab] > /system/resource print
+                   uptime: 16m49s             
+                  version: 7.26beta7          
+               build-time: 2026-11-19 12:13:35
+              free-memory: 1808.3MiB          
+             total-memory: 2048.0MiB          
+                      cpu: ARM64              
+                cpu-count: 2                  
+                 cpu-load: 1%                 
+           free-hdd-space: 808.6MiB           
+          total-hdd-space: 935.5MiB           
+  write-sect-since-reboot: 0                  
+         write-sect-total: 0                  
+        architecture-name: arm64              
+               board-name: xg-040g-md         
+                 platform: MikroTik           
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E0__"[admin@ax3-lab] > :put "__E0__"
+__E0__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B1__"[admin@ax3-lab] > :put "__B1__"
+__B1__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /system/package print[admin@ax3-lab] > /system/package print
+Columns: NAME, VERSION, BUILD-TIME, SIZE
+# NAME      VERSION    BUILD-TIME           SIZE   
+0 routeros  7.26beta7  2026-11-19 12:13:35  13.3MiB
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E1__"[admin@ax3-lab] > :put "__E1__"
+__E1__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B2__"[admin@ax3-lab] > :put "__B2__"
+__B2__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /system/clock print[admin@ax3-lab] > /system/clock print
+                  time: 12:30:22  
+                  date: 2026-11-18
+  time-zone-autodetect: yes       
+        time-zone-name: manual    
+            gmt-offset: +00:00    
+            dst-active: no        
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E2__"[admin@ax3-lab] > :put "__E2__"
+__E2__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__ZZ__"[admin@ax3-lab] > :put "__ZZ__"
+__ZZ__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 

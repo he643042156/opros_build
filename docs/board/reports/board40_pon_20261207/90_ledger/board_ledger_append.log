@@ -1,0 +1,4 @@
+board_ledger_append
+path=/home/free/xg-040g-md/fwdfast_rea/git/opros_build/docs/board/BOARD_BOOT_LEDGER.md
+before_sha=05e187b7081d8949000e00feb79660d36b99cb95baed20c0e8665fbf04873855 after_sha=47e024972d6cc49b2e86a26931d7ee96deb8f843269d311c5a1201dd1bf72cfb
+bytes_added=5761

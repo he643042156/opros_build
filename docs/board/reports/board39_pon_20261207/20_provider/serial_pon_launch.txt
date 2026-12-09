@@ -1,0 +1,2 @@
+compat:[   14.647322] pon-launch: starting (template /pon/pon.conf, runtime /ram/pon.conf)
+[  134.723581] pon-launch: timeout after 120s: eth5 xpon/omci0 absent; no kernel PON backend, not starting airoha-pond

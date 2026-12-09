@@ -1,0 +1,3 @@
+console_bytes=0 console_hex_head=
+relay_C001_read1 wrote=2 reply_len=13 hex=c1000000000100000000000000
+relay_C001_read2 wrote=2 reply_len=13 hex=c1000000000100000000000000

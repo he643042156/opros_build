@@ -1,0 +1,5 @@
+{
+ "/system/resource print": "                   uptime: 16m49s             \n                  version: 7.26beta7          \n               build-time: 2026-11-19 12:13:35\n              free-memory: 1808.3MiB          \n             total-memory: 2048.0MiB          \n                      cpu: ARM64              \n                cpu-count: 2                  \n                 cpu-load: 1%                 \n           free-hdd-space: 808.6MiB           \n          total-hdd-space: 935.5MiB           \n  write-sect-since-reboot: 0                  \n         write-sect-total: 0                  \n        architecture-name: arm64              \n               board-name: xg-040g-md         \n                 platform: MikroTik           ",
+ "/system/package print": "Columns: NAME, VERSION, BUILD-TIME, SIZE\n# NAME      VERSION    BUILD-TIME           SIZE   \n0 routeros  7.26beta7  2026-11-19 12:13:35  13.3MiB",
+ "/system/clock print": "                  time: 12:30:22  \n                  date: 2026-11-18\n  time-zone-autodetect: yes       \n        time-zone-name: manual    \n            gmt-offset: +00:00    \n            dst-active: no        "
+}

@@ -1,0 +1,123 @@
+{
+ "utc": "2026-12-08T02:22:34Z",
+ "checks": {
+  "final_kernel_149": {
+   "ok": true,
+   "detail": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon",
+   "evidence": ""
+  },
+  "final_modules_26": {
+   "ok": true,
+   "detail": "count=26",
+   "evidence": ""
+  },
+  "final_provider_alive": {
+   "ok": true,
+   "detail": "  978 root      0:00 /nova/bin/pon-provider",
+   "evidence": ""
+  },
+  "final_net_alive": {
+   "ok": true,
+   "detail": "  970 root      0:03 /nova/bin/net",
+   "evidence": ""
+  },
+  "final_pond_alive_unattended": {
+   "ok": true,
+   "detail": " 1109 root      0:00 airoha-pond --line line0",
+   "evidence": ""
+  },
+  "final_pondctl_status_rc0": {
+   "ok": true,
+   "detail": "{\"protocol_version\":1,\"interface\":\"omci0\",\"channel_available\":false,\"loid_configured\":false,\"authentication_status\":null,\"authentication_meaning\":\"not-reported\",\"olt_vendor_id\":\"\",\"olt_equipment_id\":\"\",\"olt_version\":\"\",\"rx_messages\":0,\"tx_m",
+   "evidence": ""
+  },
+  "final_eth5_xpon_identity": {
+   "ok": true,
+   "detail": "down | 0 | 4c41420000000001 | pon1\u0000",
+   "evidence": ""
+  },
+  "final_dt_ros_name_pon1": {
+   "ok": true,
+   "detail": "../../../../../../firmware/devicetree/base/soc/ethernet@1fb50000/ethernet@2 | pon1\u0000 |  00 00 00 02 | DT_DONE",
+   "evidence": ""
+  },
+  "final_provider_state_populated": {
+   "ok": true,
+   "detail": "pon-provider: PON objects still absent (t=30s) | pon-provider: PON objects present after 45s (timer); state acquire | pon-provider: state: {\"lifecycle\":\"wait-optical-signal\",\"optical_signal\":\"no\",\"rx_power_dbm\":\"-40.00\",\"tx_power_dbm\":\"-40.00\",\"temperature_celsius\":\"41.96\",\"voltage_volts\":\"3.3281\",\"",
+   "evidence": ""
+  },
+  "final_no_inject_mem": {
+   "ok": true,
+   "detail": "MEM_DONE",
+   "evidence": ""
+  },
+  "final_guest_hashes": {
+   "ok": true,
+   "detail": "3e4d075fbd629c999fff69ceb9a0324c6e005aa77a8b6db567c5ad8d094e507e  /ros/nova/bin/pon-provider | e53e2624d3da05ff88fab71ae09d83099126b59634a629a0741f47b3dd6c6815  /ros/bndl/pon/nova/bin/omcimain | 77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2  /ros/nova/lib/console/1073741824.mem | a1ec8a3aa156938317234d7a5e31a13f1f81e89cd8c2c63f4ffd5e5d6e20ce09  /init | ed8b6625526a6894d33ea654ef",
+   "evidence": ""
+  },
+  "final_no_omcimain_residue": {
+   "ok": true,
+   "detail": "probe process gone, no 3097 LISTEN, /ram artifacts removed (ls ENOENT is the expected clean state): ls: /ros/ram/omcimain.log: No such file or directory | ls: /ros/ram/omci-bridge.conf: No such file or directory | RESIDUE_DONE",
+   "evidence": "60_final/residue_check.txt"
+  },
+  "final_dmesg_crash_zero": {
+   "ok": true,
+   "detail": "0",
+   "evidence": ""
+  },
+  "final_debugfs_image_mount": {
+   "ok": true,
+   "detail": "debugfs /ros/sys/kernel/debug debugfs ro,relatime 0 0",
+   "evidence": ""
+  },
+  "final_ping": {
+   "ok": true,
+   "detail": "['3 packets transmitted, 3 received, 0% packet loss, time 2042ms', 'rtt min/avg/max/mdev = 0.354/0.402/0.455/0.041 ms']",
+   "evidence": ""
+  },
+  "final_ssh_banner": {
+   "ok": true,
+   "detail": "SSH-2.0-ROSSSH",
+   "evidence": ""
+  },
+  "final_write_sect": {
+   "ok": null,
+   "detail": "PENDING-CREDENTIALS: official RouterOS CLI auth unavailable; RAM-only and no saveenv hold.",
+   "evidence": ""
+  }
+ },
+ "uptime": " 12:31:21 up 18 min,  0 users,  load average: 0.00, 0.00, 0.00\n1083.42 4295.60",
+ "modules": [
+  "airoha_xpon",
+  "airoha_en7572",
+  "airoha_pon_frontend_core",
+  "imq",
+  "cls_fw",
+  "cls_linear",
+  "sch_htb",
+  "ip6_gre",
+  "ip6_tunnel",
+  "sit",
+  "ipip",
+  "portinfo_eth5",
+  "en7581_fp",
+  "air_en8811h",
+  "ebtable_nat",
+  "ebtable_filter",
+  "ebtables",
+  "xt_misc",
+  "xt_physdev",
+  "nf_tables",
+  "bridge2_netfilter",
+  "bridge2",
+  "switch",
+  "phy_helper",
+  "packet_hook",
+  "roscompat"
+ ],
+ "identity_sysfs": "down\n0\n4c41420000000001\npon1\u0000",
+ "dt": "../../../../../../firmware/devicetree/base/soc/ethernet@1fb50000/ethernet@2\npon1\u0000\n 00 00 00 02\nDT_DONE",
+ "provider_tail": "pon-provider: PON objects still absent (t=30s)\npon-provider: PON objects present after 45s (timer); state acquire\npon-provider: state: {\"lifecycle\":\"wait-optical-signal\",\"optical_signal\":\"no\",\"rx_power_dbm\":\"-40.00\",\"tx_power_dbm\":\"-40.00\",\"temperature_celsius\":\"41.96\",\"voltage_volts\":\"3.3281\",\"phy_ready\":\"1\",\"xgtc_sync\":\"\",\"pcs_sync\":\"\",\"onu_state\":\"O1\",\"onu_id\":\"1023\",\"upstream_tx_armed\":\"no\",\"data_path_configured\":\"no\",\"service_ready\":\"no\",\"xgtc_rx\":\"1\",\"ploamd_rx\":\"0\",\"xgem_rx\":\"0\",\"upstream_bursts_tx\":\"0\",\"ploamu_tx\":\"0\",\"xgem_tx\":\"0\"}",
+ "pondctl_tail": "{\"protocol_version\":1,\"interface\":\"omci0\",\"channel_available\":false,\"loid_configured\":false,\"authentication_status\":null,\"authentication_meaning\":\"not-reported\",\"olt_vendor_id\":\"\",\"olt_equipment_id\":\"\",\"olt_version\":\"\",\"rx_messages\":0,\"tx_messages\":0,\"parse_errors\":0,\"tcont_count\":0,\"gem_port_count\":0,\"gem_iwtp_count\":0,\"vlan_rule_count\":0,\"vlan_ids\":[],\"multicast_vlan_ids\":[],\"igmp_upstream_vlan_ids\":[],\"igmp_upstream_tag_controls\":[],\"enhanced_security\":true,\"broadcast_key_indexes\":[],\"data_path_candidate_count\":0,\"data_path_all_vlans\":false,\"backend_state\":\"inactive\",\"active_alloc_id\":null,\"active_gem_id\":null,\"backend_error\":null,\"event_sequence\":1,\"last_transaction\":null}\nRC=0"
+}

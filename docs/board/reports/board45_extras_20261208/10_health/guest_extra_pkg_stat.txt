@@ -1,0 +1,2 @@
+-rw-r--r--    1 root     root        135027 Jan  1  1970 /ros/nova/lib/console/1342177280.mem
+135027

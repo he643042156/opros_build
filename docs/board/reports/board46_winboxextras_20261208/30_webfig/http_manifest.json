@@ -1,0 +1,27 @@
+{
+ "info": {
+  "status": 200,
+  "len": 116,
+  "sha": "6ef634450cd66e26f590ccf18f10de2575f13c5977c2cbc66fa3ae9a59268a09",
+  "body": "{ crc: 2208956530, size: 949632, name: \"roteros.jg\", unique: \"roteros-a635423a1a8ed838.jg\", version: \"7.26beta7\" },\n",
+  "content_type": "application/octet-stream"
+ },
+ "jg_symlink": {
+  "status": 200,
+  "len": 115048,
+  "sha": "48475dabba9804034927f86267fd7ca7ce0b4af84cd9471376240a8021c7cf1e",
+  "content_type": "application/x-gzip",
+  "unzip_sha": "a635423a1a8ed838b13e2a2ad13623a1d1b20568738dc825ebaf9a7eef2b6836",
+  "unzip_size": 949632
+ },
+ "jg_direct": {
+  "status": 200,
+  "len": 115048,
+  "sha": "48475dabba9804034927f86267fd7ca7ce0b4af84cd9471376240a8021c7cf1e"
+ },
+ "jg_old_direct": {
+  "status": 200,
+  "len": 947350,
+  "sha": "95d80d1f1fd050e6a1908c42c87cc85da1b8544c25e253c4cd6c5bef787d828f"
+ }
+}

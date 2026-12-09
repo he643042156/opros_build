@@ -1,0 +1,193 @@
+{
+ "utc": "2026-12-07T16:41:39Z",
+ "rows": {
+  "a": {
+   "kernel_banner_149": {
+    "ok": true,
+    "detail": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST 2026",
+    "evidence": "10_health/proc_version.txt"
+   },
+   "cmdline_phaseb_tokens": {
+    "ok": true,
+    "detail": "ip6_gre.ko,/sch_htb.ko,/cls_linear.ko,/cls_fw.ko,/imq.ko sysrq_always_enabled=1 ros.netlater=10 panic=0 panic_on_warn=0 ubi.fm_autoconvert=1 ros.insmodpon=/airoha-pon-frontend-core.ko,/airoha-en7572.ko,/airoha-xpon.ko ros.insmodpondelay=45 ubi.fm_autoconvert=1",
+    "evidence": "10_health/proc_cmdline.txt"
+   },
+   "modules_26_live": {
+    "ok": true,
+    "detail": "count=26 names=['airoha_xpon', 'airoha_en7572', 'airoha_pon_frontend_core', 'imq', 'cls_fw', 'cls_linear', 'sch_htb', 'ip6_gre', 'ip6_tunnel', 'sit', 'ipip', 'portinfo_eth5', 'en7581_fp', 'air_en8811h', 'ebtable_nat', 'ebtable_filter', 'ebtables', 'xt_misc', 'xt_physdev', 'nf_tables', 'bridge2_netfilter', 'bridge2', 'switch', 'phy_helper', 'packet_hook', 'roscompat']",
+    "evidence": "10_health/proc_modules.txt"
+   },
+   "baseline_23_present": {
+    "ok": true,
+    "detail": "[]",
+    "evidence": "10_health/proc_modules_load_order.txt"
+   },
+   "pon_3_present_in_load_order": {
+    "ok": true,
+    "detail": "['airoha_pon_frontend_core', 'airoha_en7572', 'airoha_xpon']",
+    "evidence": "10_health/proc_modules_load_order.txt"
+   },
+   "dmesg_crash_zero": {
+    "ok": true,
+    "detail": "crash_lines=0",
+    "evidence": "10_health/dmesg_crash_count.txt"
+   },
+   "guest_mem_77810ccc": {
+    "ok": true,
+    "detail": "77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2",
+    "evidence": "10_health/dbg_mem_sha.txt"
+   },
+   "guest_init_343dc269": {
+    "ok": true,
+    "detail": "343dc26918f133878af76c5338007fd28dff8c45fac39dc1b51830a41234677f",
+    "evidence": "10_health/dbg_init_sha.txt"
+   },
+   "provider_line_exactly_once": {
+    "ok": true,
+    "detail": "count=1",
+    "evidence": "10_health/dmesg_provider_count.txt"
+   },
+   "resources_bound_exactly_once": {
+    "ok": true,
+    "detail": "count=1",
+    "evidence": "10_health/dmesg_resources_bound_count.txt"
+   },
+   "write_sect_0_0": {
+    "ok": null,
+    "detail": "PENDING-CREDENTIALS: official RouterOS CLI auth unavailable; serial console has no interactive CLI. RAM-only + no saveenv holds.",
+    "evidence": "00_preflight/ssh_banner_pre.txt"
+   }
+  },
+  "b": {
+   "qdma1_events": {
+    "ok": true,
+    "detail": "count=6",
+    "evidence": "20_provider_pon/dmesg_qdma_count.txt"
+   },
+   "eth5_ready_provider": {
+    "ok": true,
+    "detail": "count=1",
+    "evidence": "20_provider_pon/dmesg_eth5_ready_count.txt"
+   },
+   "eth5_xpon_link": {
+    "ok": true,
+    "detail": "lrwxrwxrwx    1 root     root             0 Nov 18 12:14 /sys/class/net/eth5/xpon -> ../../../1fb64000.ethernet",
+    "evidence": "20_provider_pon/eth5_xpon_link.txt"
+   },
+   "xpon_sysfs_attrs": {
+    "ok": true,
+    "detail": "active_serial_number data_path driver driver_override frontend modalias net of_node omci_msk power registration_id serial_number service_ready subsystem supplier:i2c:0-0050 uevent",
+    "evidence": "20_provider_pon/eth5_xpon_attrs.txt"
+   },
+   "identity_default_none_before_set": {
+    "ok": false,
+    "detail": "serial='4c41420000000001' active='4c41420000000001' reg='default-zero' service_ready='0'",
+    "evidence": "20_provider_pon/attr_serial_number.txt"
+   },
+   "omci0_oam0_present": {
+    "ok": true,
+    "detail": "oam0 omci0 GREP_RC=0",
+    "evidence": "20_provider_pon/control_netdevs.txt"
+   },
+   "led_triggers_eth5": {
+    "ok": true,
+    "detail": "/sys/class/leds/en7581-gsw:0f:green:lan-1/trigger: [none] timer heartbeat default-on netdev eth5-registration eth5-los eth5-online | TRIG_DONE",
+    "evidence": "20_provider_pon/leds_triggers.txt"
+   },
+   "led_state_captured": {
+    "ok": true,
+    "detail": "/sys/class/leds/en7581-gsw:0f:green:lan-1/brightness: 0 | BR_DONE /// /sys/class/leds/en7581-gsw:0f:green:lan-1/brightness: 0 | BR_DONE",
+    "evidence": "20_provider_pon/leds_brightness_1.txt"
+   },
+   "genl_xpon_family": {
+    "ok": null,
+    "detail": "netlink family registers at module_init; /proc/net/genetlink unavailable and no auth-free genl dump tool on guest (same as Boot #58)",
+    "evidence": "20_provider_pon/genl_proc_net.txt"
+   }
+  },
+  "c": {
+   "pon_launch_selfcheck_ok": {
+    "ok": false,
+    "detail": "cat: can't open '/ram/pon-selftest.log': No such file or directory",
+    "evidence": "30_ponwrt/pon-selftest.log"
+   },
+   "airoha_pond_started_log": {
+    "ok": false,
+    "detail": "[]",
+    "evidence": "30_ponwrt/pon-selftest.log"
+   },
+   "ponctl_config_status_zero": {
+    "ok": false,
+    "detail": "[]",
+    "evidence": "30_ponwrt/pon-selftest.log"
+   },
+   "airoha_pond_process": {
+    "ok": false,
+    "detail": "PS_RC=1",
+    "evidence": "30_ponwrt/ps_pond.txt"
+   },
+   "ponctl_list_eth5": {
+    "ok": true,
+    "detail": "device=eth5 controls=oam0,omci0 xpon=/sys/class/net/eth5/xpon | RC=0",
+    "evidence": "30_ponwrt/ponctl_list.txt"
+   },
+   "ponctl_mode_set_rc0": {
+    "ok": true,
+    "detail": "configured=xgpon | active=xgpon | controls=oam0,omci0 | RC=0",
+    "evidence": "30_ponwrt/ponctl_mode_set.txt"
+   },
+   "ponctl_identity_set_rc0": {
+    "ok": true,
+    "detail": "serial_number: 4c41420000000001 | active_serial_number: 4c41420000000001 | registration_id: default-zero | RC=0",
+    "evidence": "30_ponwrt/ponctl_identity_set.txt"
+   },
+   "identity_readback": {
+    "ok": true,
+    "detail": "serial_number: 4c41420000000001 | active_serial_number: 4c41420000000001 | registration_id: default-zero | RC=0 | ---SYSFS--- | 4c41420000000001 | 4c41420000000001 | default-zero",
+    "evidence": "30_ponwrt/ponctl_identity_after.txt"
+   },
+   "status_json_honest_no_olt": {
+    "ok": true,
+    "detail": "lifecycle=wait-optical-signal optical_signal=false rx_power=-40.0000 onu_state=O1 service_ready_true=False",
+    "evidence": "30_ponwrt/ponctl_status_json.txt"
+   },
+   "pondctl_available": {
+    "ok": false,
+    "detail": "No such file or directory (os error 2) | RC=1",
+    "evidence": "30_ponwrt/pondctl_status.txt"
+   }
+  },
+  "d": {
+   "mgmt_lan4_reachable": {
+    "ok": true,
+    "detail": "['2 packets transmitted, 2 received, 0% packet loss, time 1049ms', 'rtt min/avg/max/mdev = 0.366/0.377/0.388/0.011 ms']",
+    "evidence": "40_parity/ping_mgmt.txt"
+   },
+   "official_sshd_alive": {
+    "ok": true,
+    "detail": "SSH-2.0-ROSSSH",
+    "evidence": "40_parity/ssh_banner.txt"
+   },
+   "eth5_kernel_present": {
+    "ok": true,
+    "detail": "02:dd:57:d4:b6:f7 | down | 0",
+    "evidence": "40_parity/eth5_kernel_state.txt"
+   },
+   "official_daemons_running": {
+    "ok": true,
+    "detail": "  835 root      0:00 /nova/bin/sstore |   961 root      0:01 /nova/bin/loader |   964 root      0:00 /nova/bin/moduler |   966 root      0:03 /nova/bin/net |  1064 root      0:00 /nova/bin/parser | PS_RC=0",
+    "evidence": "40_parity/official_daemons.txt"
+   },
+   "official_pon1_surface_cli": {
+    "ok": null,
+    "detail": "PENDING-CREDENTIALS: official RouterOS CLI auth unavailable (ROS_* not provisioned; SSH banner only; serial console is not interactive CLI). Cannot read PON@pon1 / waiting-for-link-up.",
+    "evidence": "00_preflight/ssh_banner_pre.txt"
+   },
+   "delivered_set_regression_spot": {
+    "ok": null,
+    "detail": "PENDING-CREDENTIALS: bridge FDB / mesh / ovpn official CLI spots require auth; kernel-side baseline modules and management path captured.",
+    "evidence": "40_parity/"
+   }
+  }
+ }
+}

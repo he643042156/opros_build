@@ -1,0 +1,44 @@
+=== m18 boot log key excerpts (/home/free/real/m18e_boot.log) ===
+[    0.994548] 0x000000000000-0x000010000000 : "all_flash"
+[    1.567814] 0x000000000000-0x000000020000 : "bl2"
+[    1.572994] 0x000000020000-0x000010000000 : "ubi"
+[    1.578646] ubi0: default fastmap pool size: 100
+[    1.583270] ubi0: default fastmap WL pool size: 50
+[    1.588066] ubi0: attaching mtd3
+[    1.778412] ubi0: fixable bit-flip detected at PEB 257
+[    2.009533] ubi0 error: scan_peb: bad image sequence number 1755713388 in PEB 741, expected 1854686369
+[    2.018859] Erase counter header dump:
+[    2.022600] 	magic          0x55424923
+[    2.026350] 	version        1
+[    2.029311] 	ec             1
+[    2.032271] 	vid_hdr_offset 2048
+[    2.035497] 	data_offset    4096
+[    2.038721] 	image_seq      1755713388
+[    2.042462] 	hdr_crc        0x6a64864b
+[    2.046208] erase counter header hexdump:
+[    2.050216] 00000000: 55 42 49 23 01 00 00 00 00 00 00 00 00 00 00 01 00 00 08 00 00 00 10 00 68 a6 0f 6c 00 00 00 00  UBI#....................h..l....
+[    2.063780] 00000020: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 6a 64 86 4b  ............................jd.K
+[    2.077445] ubi0 error: ubi_attach_mtd_dev: failed to attach mtd3, error -22
+[    2.225780] airoha-npu 1e900000.npu: error -EBUSY: can't request region for resource [mem 0x84000000-0x849fffff]
+---
+at: insmod /lib/modules/6.18.60/airoha[    6.910673] airoha-en7572 0-0050: PON calibration NVMEM is unavailable (-2); using erased stock-compatible BOB
+-p[    6.920806] airoha-en7572 0-0050: BOB A0 calibration area is empty; XE/XES will use erased/default register codes
+on[    6.931219] airoha-en7572 0-0050: BOB A2 calibration area is empty; XG/XGS will use erased/default register codes
+-f[    6.941643] airoha-en7572 0-0050: BOB A0 TX DDMI is erased; copied 4 bytes from A2 (A2 source is also erased)
+ro[    6.951721] airoha-en7572 0-0050: BOB using erased fallback: A0=empty A2=empty
+ntend-core.ko
+compat: insmod /lib/modules/6.18.60/airoha-en7572.ko
+[   10.844662] airoha-en7572 0-0050: installed stock alarm/warning thresholds in the volatile runtime table
+[   10.996995] airoha-en7572 0-0050: MD32 started 100 ms after the image load on probe
+[   11.005834] airoha-en7572 0-0050: MD32 initialized, chip=0x1388 rev=0x007d fw=0x2a los=0x01, burst TX disabled, board TX_DISABLE asserted
+[   11.027114] airoha-en7572 0-0050: state[probe] fw=0x2a mcu_idle=0xff los=0x01 txdis=0x00001918 sys=0x00000000 alarm=0x0000 warn=0x0000 rssi=0x4be4 temp=0x2388 vcc=0x8276 bias=0x0000 txp=0x0001 rxp=0x0001 prepared=0 gate=0
+compat: late insmod deferred
+---
+static(portman)local(WAITSIG)peer(34,ffffffff,,BADID)  entering DEAD
+compat: late insmod now
+compat: insmod /lib/modules/6.18.60/airoha-xpon.ko
+[   56.114988] airoha-xpon 1fb64000.ethernet: PON LED triggers registered: pon0-registration, pon0-los, pon0-online
+[   56.125705] airoha-xpon 1fb64000.ethernet: OMCI raw-PDU interface omci0 registered; carrier remains off until O5
+[   56.136429] airoha-xpon 1fb64000.ethernet: OAM raw-PDU interface oam0 registered; carrier remains off until an LLID is active
+[   56.148204] airoha-xpon 1fb64000.ethernet: PON resources bound to pon0; mode=xgpon, MAC irq=45, PHY irq=46
+Secure key does not exist

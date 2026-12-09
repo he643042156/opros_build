@@ -1,0 +1,2 @@
+> is_omci_ready=1
+> NC_RC=0

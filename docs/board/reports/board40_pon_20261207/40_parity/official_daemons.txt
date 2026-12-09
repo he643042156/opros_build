@@ -1,0 +1,6 @@
+  835 root      0:00 /nova/bin/sstore
+  961 root      0:01 /nova/bin/loader
+  964 root      0:00 /nova/bin/moduler
+  966 root      0:04 /nova/bin/net
+ 1064 root      0:00 /nova/bin/parser
+PS_RC=0

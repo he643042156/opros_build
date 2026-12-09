@@ -1,0 +1,17 @@
+{
+ "roteros.info": {
+  "code": "200 116 application/octet-stream",
+  "body_sha": "c21063230f1764ae98ddb0a29253a671537d05d160303dda3098d247ddc0db6f",
+  "want": "c21063230f1764ae98ddb0a29253a671537d05d160303dda3098d247ddc0db6f"
+ },
+ "roteros.jg.gz": {
+  "code": "200 115168 application/x-gzip",
+  "body_sha": "fd362f85f84bf914113d5700ca1ecde00bb5e223be331be468ce1f392acaa614",
+  "want": "fd362f85f84bf914113d5700ca1ecde00bb5e223be331be468ce1f392acaa614"
+ },
+ "roteros-49b6827495d96165.jg.gz": {
+  "code": "200 115168 application/x-gzip",
+  "body_sha": "fd362f85f84bf914113d5700ca1ecde00bb5e223be331be468ce1f392acaa614",
+  "want": "fd362f85f84bf914113d5700ca1ecde00bb5e223be331be468ce1f392acaa614"
+ }
+}

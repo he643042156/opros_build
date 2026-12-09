@@ -108,3 +108,20 @@
 | Boot #52 FIT（历史） | `014e441586ab74acea2433067f9f0327dc9be413b343897222f8cd25128431ed` |
 | Boot #52 initrd（历史） | `a1e80016912f03b0e9bb8a080f1d5bf80939a91935428e9589b02ecbf61a0921` |
 | `ovpn.ko` #147（历史） | `ea47284c0c77d74b0b71c4da5ac93868b5945a5505550b001db3286c5bbcde5f` / 511,376 B |
+
+## 最近变更（2026-12-09 PON 战役 W6–W14 + Boot #56–#68 归档）
+
+| 项 | 变更 | 说明 |
+|---|---|---|
+| `docs/board/reports/board37..board49_*` | **新增** | staging `board56..board68` 板级证据归档（Boot #56–#68）；排除 itb/cpio/gz/dtb/ko/o/bin 等构建产物；日志经 `.gitignore` 白名单跟踪 |
+| `docs/board/BOARD_BOOT_LEDGER.md` | **追加** | Boot #56–#68（append-only，未改写既有条目） |
+| `docs/campaign/ledger/results.jsonl` | **刷新** | 1494 → **1505** 行，sha256 `2bb591e2816979b360182e90e590763b6cd52d47457f65ecad1e87f953c20c20` |
+| `docs/campaign/pon_campaign_20261207/` | **新增** | PON 战役归档：15 份 PON 报告 + W6-A shell 报告、S-1/S-8 豁免、provider/omcimain/pon-launch 源、phaseb/DT 补丁、JG W12/W13/W14 解压源 + `roteros.info`、W12/W13/W14 证据、W14 REA 伪代码 |
+| `docs/handoff/` | **新增** | `HANDOFF_20261207_0848/1655`、`HANDOFF_20261208_1359`、`HANDOFF_20261209_0834`、`AGENT_RULES_20261209.md`（sha `327ed0dc…`） |
+| `build/portinfo/portinfo.c` | **修改** | W12-A：`ROS_CAP_SFP_RATE_SELECT (0x20)` 从 get_drvinfo caps 中屏蔽（pon1 无 SFP 页） |
+| `harness/board/xg_boot.sh` | **新增** | Boot 自动化脚本副本（canonical `/home/free/xg-040g-md/bin/xg_boot.sh`，`dc3190d3…`；canonical 路径保留） |
+| 子模块 pin | 维持 | `opros_dev ab24ed6…` / `opros_fwdfast f1cda93…`；新提交推送后再 re-pin |
+
+- **凭据纪律（PON R10）**：新增内容凭据扫描 0 命中；未推送 `cdfd328` 中两份测试 PKI
+  导入 JSON 的 RSA 私钥已通过未推送历史重写清除（内容除该两文件外逐字节不变；
+  本地备份 ref 永不推送）。

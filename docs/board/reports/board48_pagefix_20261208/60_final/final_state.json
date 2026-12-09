@@ -1,0 +1,177 @@
+{
+ "utc": "2026-12-08T14:37:20Z",
+ "checks": {
+  "driver_done": {
+   "ok": true,
+   "detail": "EV pre_relay_query state=powered_expected | EV relay_C001 wrote=2 reply_len=13 hex=c1000000000100000000000000 | EV power_off | EV power_off_hold=32s console_bytes_during_off=0 | EV power_on | EV prompt=1 | EV CMD mw.l 0x1fb5f01c 0x80a51840 | EV CMD md.l 0x1fb5f01c 1 | EV CMD md.l 0x1fb5b208 1 | EV p",
+   "evidence": ""
+  },
+  "final_kernel_149": {
+   "ok": true,
+   "detail": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon",
+   "evidence": ""
+  },
+  "final_modules_26": {
+   "ok": true,
+   "detail": "count=26",
+   "evidence": ""
+  },
+  "final_provider_alive_fix11_864b45f4": {
+   "ok": true,
+   "detail": "  979 root      0:05 /nova/bin/pon-provider",
+   "evidence": ""
+  },
+  "final_net_www_alive": {
+   "ok": true,
+   "detail": "  971 root      0:03 /nova/bin/net |   996 root      0:00 /nova/bin/www",
+   "evidence": ""
+  },
+  "final_webfig_w14a_live": {
+   "ok": true,
+   "detail": "-rw-r--r--    1 1000     1000        947350 Jan  1  1970 roteros-570de9d592d71b24.jg.gz | -rw-r--r--    1 root     root        115102 Jan  1  1970 roteros-6d27f169443a12d0.jg.gz | -rw-rw-r--    1 1000     1000        115048 Jan  1  1970 roteros-a635423a1a8ed838.jg.gz | -rw-r--r--    1 root     root        115241 Jan  1  1970 roteros-a9120fe72c49ccc5.jg.gz | -rwxr-xr-x    1 1000     1000           116 Jan  1  1970 roteros.info | lrwxrwxrwx    1 1000     1000            30 Jan  1  1970 roteros.jg.",
+   "evidence": ""
+  },
+  "final_http_served_jg_w14a": {
+   "ok": true,
+   "detail": "25cf3cdc4ad6568f23b4ddbf07eab36149dd0e3ea9b7915a7d2fffa09f4c7d16  /tmp/b67_final_jg",
+   "evidence": ""
+  },
+  "final_guest_hashes": {
+   "ok": true,
+   "detail": "864b45f4e0bda854faced3044e7719ec294cb1bc0b6442599793d6c06f7fb33a  /ros/nova/bin/pon-provider | e53e2624d3da05ff88fab71ae09d83099126b59634a629a0741f47b3dd6c6815  /ros/bndl/pon/nova/bin/omcimain | 77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2  /ros/nova/lib/console/1073741824.mem | fb97c4fbe4b18bc0057dfe956b9a2901705f1d9fb3a140e924b1061fee4aa4b5  /ros/nova/lib/console/1342177280.mem | a1ec8a3aa156938317234d7a5e31a13f1f81e89cd8c2c63f4ffd5e5d6e20ce09  /init | 3aa35baaf660501905b07",
+   "evidence": ""
+  },
+  "final_pon_conf_runtime": {
+   "ok": true,
+   "detail": "config xpon 'line0' | \toption device 'eth5' | \toption mode 'xgpon' | \t# 16 raw hex digits, or VEND followed by 8 hex digits.  This is the | \t# user-approved lab-only identity (Q5 default), not a vendor clone. | \toption serial_number '4C41420000000001' | \t# text:VALUE or hex: followed by 72 hex digit",
+   "evidence": ""
+  },
+  "final_debugfs_mode_xgpon": {
+   "ok": true,
+   "detail": "configured_mode: xgpon | active_mode: xgpon | lifecycle: wait-optical-signal | last_start_error: 0 | optical_signal: 0 | rx_active: 0 | upstream_tx_armed: 0 | data_path_configured: 0 | service_ready: 0 | rx_start_count: 1 | pcs_profile: xgp",
+   "evidence": ""
+  },
+  "final_portinfo_mask_lines": {
+   "ok": true,
+   "detail": "sfp-rate masked lines=3 param flags=1",
+   "evidence": ""
+  },
+  "final_dmesg_crash_zero": {
+   "ok": true,
+   "detail": "0",
+   "evidence": ""
+  },
+  "final_ping": {
+   "ok": true,
+   "detail": "['3 packets transmitted, 3 received, 0% packet loss, time 2067ms', 'rtt min/avg/max/mdev = 0.343/0.406/0.438/0.044 ms']",
+   "evidence": ""
+  },
+  "final_ssh_banner": {
+   "ok": true,
+   "detail": "SSH-2.0-ROSSSH",
+   "evidence": ""
+  },
+  "final_write_sect": {
+   "ok": null,
+   "detail": "PENDING-CREDENTIALS: official RouterOS CLI auth unavailable; RAM-only and no saveenv hold.",
+   "evidence": ""
+  },
+  "lock_released_free": {
+   "ok": true,
+   "detail": "{'holder_pid': '902437', 'killed': True, 'free_after': True, 'probe': 'LOCK_FREE'}",
+   "evidence": ""
+  }
+ },
+ "uptime": " 12:28:19 up 15 min,  0 users,  load average: 0.00, 0.01, 0.00\n900.95 3564.11",
+ "modules": [
+  "airoha_xpon",
+  "airoha_en7572",
+  "airoha_pon_frontend_core",
+  "imq",
+  "cls_fw",
+  "cls_linear",
+  "sch_htb",
+  "ip6_gre",
+  "ip6_tunnel",
+  "sit",
+  "ipip",
+  "portinfo_eth5",
+  "en7581_fp",
+  "air_en8811h",
+  "ebtable_nat",
+  "ebtable_filter",
+  "ebtables",
+  "xt_misc",
+  "xt_physdev",
+  "nf_tables",
+  "bridge2_netfilter",
+  "bridge2",
+  "switch",
+  "phy_helper",
+  "packet_hook",
+  "roscompat"
+ ],
+ "webfig": "-rw-r--r--    1 1000     1000        947350 Jan  1  1970 roteros-570de9d592d71b24.jg.gz\n-rw-r--r--    1 root     root        115102 Jan  1  1970 roteros-6d27f169443a12d0.jg.gz\n-rw-rw-r--    1 1000     1000        115048 Jan  1  1970 roteros-a635423a1a8ed838.jg.gz\n-rw-r--r--    1 root     root        115241 Jan  1  1970 roteros-a9120fe72c49ccc5.jg.gz\n-rwxr-xr-x    1 1000     1000           116 Jan  1  1970 roteros.info\nlrwxrwxrwx    1 1000     1000            30 Jan  1  1970 roteros.jg.gz -> roteros-6d27f169443a12d0.jg.gz\n91dd088c14d7e0d8979c6aa5bdb5e211ce57a41342517ff7457cd2954538a409  /ros/home/web/webfig/roteros.info\n25cf3cdc4ad6568f23b4ddbf07eab36149dd0e3ea9b7915a7d2fffa09f4c7d16  /ros/home/web/webfig/roteros-6d27f169443a12d0.jg.gz\ned8a5edc36afe7b86ebc24f70b5580973ad2303052aeb6ad3eaa1d5088032b6b  /ros/home/web/webfig/roteros-a9120fe72c49ccc5.jg.gz\n48475dabba9804034927f86267fd7ca7ce0b4af84cd9471376240a8021c7cf1e  /ros/home/web/webfig/roteros-a635423a1a8ed838.jg.gz\n95d80d1f1fd050e6a1908c42c87cc85da1b8544c25e253c4cd6c5bef787d828f  /ros/home/web/webfig/roteros-570de9d592d71b24.jg.gz\nroteros-6d27f169443a12d0.jg.gz",
+ "hashes": "864b45f4e0bda854faced3044e7719ec294cb1bc0b6442599793d6c06f7fb33a  /ros/nova/bin/pon-provider\ne53e2624d3da05ff88fab71ae09d83099126b59634a629a0741f47b3dd6c6815  /ros/bndl/pon/nova/bin/omcimain\n77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2  /ros/nova/lib/console/1073741824.mem\nfb97c4fbe4b18bc0057dfe956b9a2901705f1d9fb3a140e924b1061fee4aa4b5  /ros/nova/lib/console/1342177280.mem\na1ec8a3aa156938317234d7a5e31a13f1f81e89cd8c2c63f4ffd5e5d6e20ce09  /init\n3aa35baaf660501905b07b7a244ede7fe26ea86d219a834e8dba81421912e915  /ros/lib/modules/6.18.60/misc/portinfo.ko\n3aa35baaf660501905b07b7a244ede7fe26ea86d219a834e8dba81421912e915  /ros/lib/modules/6.18.60/portinfo.ko\nfc7ab1e5a2ac23ad363a9239bd15ca71440932f12adda264653d894be9029c95  /ros/nova/bin/net\n7d5843e05fd384c5847a5d16e69bc2ba6a136a5f46f206bd193a0a4fd05df9bd  /ros/nova/bin/parser\nfbd6e72bfe8c48d28c023ac411ba854c9dd98ecc2620e6d5f6157c230cceea88  /ros/trace.so",
+ "pon_conf_head": "config xpon 'line0'\n\toption device 'eth5'\n\toption mode 'xgpon'\n\t# 16 raw hex digits, or VEND followed by 8 hex digits.  This is the\n\t# user-approved lab-only identity (Q5 default), not a vendor clone.\n\toption serial_number '4C41420000000001'\n\t# text:VALUE or hex: followed by 72 hex digits; empty keeps the\n\t# G.987.3 default 36 zero bytes.",
+ "debugfs_line": "configured_mode: xgpon\nactive_mode: xgpon\nlifecycle: wait-optical-signal\nlast_start_error: 0\noptical_signal: 0\nrx_active: 0\nupstream_tx_armed: 0\ndata_path_configured: 0\nservice_ready: 0\nrx_start_count: 1\npcs_profile: xgpon",
+ "http_served_jg": "25cf3cdc4ad6568f23b4ddbf07eab36149dd0e3ea9b7915a7d2fffa09f4c7d16  /tmp/b67_final_jg\n",
+ "archived": [
+  {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board67_pagefix_20261208/serial/b67-boot67.log",
+   "sha256": "cd8ba23a8a3cd6dd3d25f48194a6fe599bf0bfe51d0386edfb85b2a33e799855",
+   "size": 77283
+  },
+  {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board67_pagefix_20261208/serial/b67-boot67.log.marker",
+   "sha256": "7ea0a385cdfe14d0b15c21a334781108bf4133dcf99cf6b3cea423c6797b2cdd",
+   "size": 962
+  },
+  {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board67_pagefix_20261208/logs/b67_boot_driver.log",
+   "sha256": "01d826a6d87429863bf3a27d424436f2415a70956263ce4024c88be8b26e677b",
+   "size": 819
+  },
+  {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board67_pagefix_20261208/logs/b67_boot_driver.pid",
+   "sha256": "6599c18adcc45e5fb0f42dc7d49db443ad73d6df8d0a116a24578d4a1950b2e2",
+   "size": 7
+  },
+  {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board67_pagefix_20261208/logs/b67_lock_holder.log",
+   "sha256": "ff920dc390a3bcf91d6124b5685fafdf76e4abed329ab9fe8ccc5db36d6020db",
+   "size": 104
+  },
+  {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board67_pagefix_20261208/logs/b67_lock_path.txt",
+   "sha256": "3db78770774b9e2f4fb28f22e9305eebffebf4e11fe235af7895aec3debae1eb",
+   "size": 58
+  },
+  {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board67_pagefix_20261208/logs/b67_lock_holder.pid",
+   "sha256": "e3ad4c741e635f80dd754131e9e9a74bf30cb54a81d3ce9b0c756e76c66fef4e",
+   "size": 7
+  },
+  {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board67_pagefix_20261208/logs/b67_lock_hold.out",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board67_pagefix_20261208/logs/b67_bootargs_pon.txt",
+   "sha256": "ae88032f24a6dfa190a6398c8aca7877bc49f74d9bdfbc313b5260c1a8d54392",
+   "size": 960
+  },
+  {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board67_pagefix_20261208/logs/b67_relay_ident.pl",
+   "sha256": "b06fe69be431604ec914c16a9484c760358854964161fcd5fae62a53efb41e2f",
+   "size": 1895
+  }
+ ],
+ "lock_release": {
+  "holder_pid": "902437",
+  "killed": true,
+  "free_after": true,
+  "probe": "LOCK_FREE"
+ }
+}

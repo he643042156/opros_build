@@ -1,0 +1,7 @@
+{
+ "file": "serial/b58-rollback-boot54.log",
+ "size": 73815,
+ "sha256": "d40016d4793b30a34f7abcab14e0ff4f3d36735edb144572a1844bacab586767",
+ "marker_present": true,
+ "note": "prefix before AN758X> is the tail of the failed Phase B boot (captured before D0 01 power-off); the only Linux banner in this log is the rollback boot54 one"
+}

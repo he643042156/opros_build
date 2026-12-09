@@ -1,0 +1,22 @@
+{
+ "lifecycle": "wait-optical-signal",
+ "optical_signal": "no",
+ "rx_power_dbm": "-40.00",
+ "tx_power_dbm": "-40.00",
+ "temperature_celsius": "41.92",
+ "voltage_volts": "3.3325",
+ "phy_ready": "1",
+ "xgtc_sync": "",
+ "pcs_sync": "",
+ "onu_state": "O1",
+ "onu_id": "1023",
+ "upstream_tx_armed": "no",
+ "data_path_configured": "no",
+ "service_ready": "no",
+ "xgtc_rx": "1",
+ "ploamd_rx": "0",
+ "xgem_rx": "0",
+ "upstream_bursts_tx": "0",
+ "ploamu_tx": "0",
+ "xgem_tx": "0"
+}

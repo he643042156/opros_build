@@ -1,0 +1,4 @@
+leds
+DEV_RC=0
+DRV_RC=1
+MOD_RC=1

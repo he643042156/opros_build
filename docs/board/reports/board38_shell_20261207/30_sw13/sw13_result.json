@@ -1,0 +1,83 @@
+{
+ "utc": "2026-12-07T13:20:45Z",
+ "checks": {
+  "tab_13_official_entries": {
+   "ok": true,
+   "detail": "['host', 'port', 'port-isolation', 'rule', 'vlan', 'edit', 'export', 'find', 'print', 'reset', 'reset-counters', 'set', 'unset']"
+  },
+  "tab_zero_music": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "tab_extra_only_official_option_children": {
+   "ok": true,
+   "detail": "['debug', 'prbs']"
+  },
+  "probes_absent_40": {
+   "ok": true,
+   "detail": "{'empty': 0, 'table': 0, 'absent': 40}"
+  },
+  "probe_class_split_23_17": {
+   "ok": true,
+   "detail": "{'bad_command': 23, 'syntax_error': 17}"
+  },
+  "probe_negative_control_bad_command": {
+   "ok": true,
+   "detail": "bad_command"
+  },
+  "s1_seven_menus_unchanged": {
+   "ok": true,
+   "detail": "[{'cmd': '/interface ethernet switch print', 'exact': True, 'structure_ok': True, 'note': \"switch1/MT7531 rows=['switch1  MediaTek-MT7531AE']\", 'boot57': 'Columns: NAME, TYPE\\n# NAME     TYPE\\n0 switch1  MediaTek-MT7531AE', 'boot53': 'Columns: NAME, TYPE\\n# NAME     TYPE\\n0 switch1  MediaTek-MT7531AE'}, {'cmd': '/interface ethernet switch host print', 'exact': True, 'structure_ok': True, 'note': 'host header present=False (rows dynamic, not compared)', 'boot57': 'Flags: D - DYNAMIC\\nColumns: SWITCH, MAC-ADDRESS, TIMEOUT, VLAN-ID\\n#   SWITCH   MAC-ADDRESS        TIMEOUT  VLAN-ID\\n0 D switch1  00:00:00:00:00:00  0s             0', 'boot53': 'Flags: D - DYNAMIC\\nColumns: SWITCH, MAC-ADDRESS, TIMEOUT, VLAN-ID\\n#   SWITCH   MAC-ADDRESS        TIMEOUT  VLAN-ID\\n0 D switch1  00:00:00:00:00:00  0s             0'}, {'cmd': '/interface ethernet switch port print', 'exact': False, 'structure_ok': True, 'note': \"ports=[('lan2', '1'), ('lan3', '1'), ('lan4', '1'), ('switch1-cpu', '1')]\", 'boot57': 'Flags: R - RUNNING\\nColumns: NAME, SWITCH, DEFAULT-VLAN-ID\\n#   NAME         SWITCH   DEFAULT-VLAN-ID\\n0 R lan2         switch1                1\\n1 R lan3         switch1                1\\n2 R lan4         switch1                1\\n3 R switch1-cpu  switch1                1', 'boot53': 'Flags: R - RUNNING\\nColumns: NAME, SWITCH, DEFAULT-VLAN-ID\\n#   NAME         SWITCH   DEFAULT-VLAN-ID\\n0 R lan2         switch1                1\\n1   lan3         switch1                1\\n2 R lan4         switch1                1\\n3 R switch1-cpu  switch1                1'}, {'cmd': '/interface ethernet switch port-isolation print', 'exact': True, 'structure_ok': True, 'note': \"isolation=[('lan2', 'switch1'), ('lan3', 'switch1'), ('lan4', 'switch1'), ('switch1-cpu', 'switch1')]\", 'boot57': '0  name=\"lan2\" switch=switch1 current-forwarding-override=\"\"\\n1  name=\"lan3\" switch=switch1 current-forwarding-override=\"\"\\n2  name=\"lan4\" switch=switch1 current-forwarding-override=\"\"\\n3  name=\"switch1-cpu\" switch=switch1 current-forwarding-override=\"\"', 'boot53': '0  name=\"lan2\" switch=switch1 current-forwarding-override=\"\"\\n1  name=\"lan3\" switch=switch1 current-forwarding-override=\"\"\\n2  name=\"lan4\" switch=switch1 current-forwarding-override=\"\"\\n3  name=\"switch1-cpu\" switch=switch1 current-forwarding-override=\"\"'}, {'cmd': '/interface ethernet switch rule print', 'exact': True, 'structure_ok': True, 'note': 'empty=True', 'boot57': '', 'boot53': ''}, {'cmd': '/interface ethernet switch vlan print', 'exact': True, 'structure_ok': True, 'note': 'empty=True', 'boot57': '', 'boot53': ''}, {'cmd': '/interface ethernet switch reset-counters numbers=0', 'exact': True, 'structure_ok': True, 'note': \"output=''\", 'boot57': '', 'boot53': ''}]"
+  }
+ },
+ "batch": "BOOT57-SHELL",
+ "tab_present": [
+  "host",
+  "port",
+  "port-isolation",
+  "rule",
+  "vlan",
+  "edit",
+  "export",
+  "find",
+  "print",
+  "reset",
+  "reset-counters",
+  "set",
+  "unset"
+ ],
+ "tab_music_hits": [],
+ "tab_tokens": [
+  "TAB_B__",
+  "debug",
+  "edit",
+  "export",
+  "find",
+  "host",
+  "port",
+  "port-isolation",
+  "prbs",
+  "print",
+  "reset",
+  "reset-counters",
+  "rule",
+  "set",
+  "unset",
+  "vlan"
+ ],
+ "tab_extra": [
+  "debug",
+  "prbs"
+ ],
+ "probe_counts": {
+  "empty": 0,
+  "table": 0,
+  "absent": 40
+ },
+ "probe_classes": {
+  "bad_command": 23,
+  "syntax_error": 17
+ },
+ "utc_end": "2026-12-07T13:21:06Z",
+ "pass": true
+}

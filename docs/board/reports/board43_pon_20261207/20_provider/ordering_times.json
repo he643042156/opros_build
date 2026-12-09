@@ -1,0 +1,8 @@
+{
+ "provider_pid": "978",
+ "provider_starttime_s": 16.05,
+ "acquire_elapsed_s": 45,
+ "acquire_abs_s": 61.05,
+ "xpon_bound_ts_s": 56.936387,
+ "bound_line": "[   56.936387] airoha-xpon 1fb64000.ethernet: PON resources bound to eth5"
+}

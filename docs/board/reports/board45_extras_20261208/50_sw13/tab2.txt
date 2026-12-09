@@ -1,0 +1,158 @@
+### TAB '/interface ethernet switch '
+                                                             [admin@ax3-lab] > /interface ethernet switch host               prbs     debug   
+   find      reset-counters   
+port               rule     edit       print     set              
+port-isolation     vlan     export     reset     unset            
+[admin@ax3-lab] > /interface ethernet switch                                   [admin@ax3-lab] > /interface ethernet switch [admin@ax3-lab] > [admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "
+### END
+### TAB '/interface ethernet '
+:put "__T0__"
+__T0__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet pon            comment     eeprom-write    
+ monitor       reset-counters      
+switch         debug       enable           phy-write     reset-mac-address   
+blink          disable     export           print         set                 
+cable-test     edit        find             reset         unset               
+[admin@ax3-lab] > /interface ethernet                                          [admin@ax3-lab] > /interface ethernet [admin@ax3-lab] > [admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "
+### END
+### TAB '/interface '
+:put "__T1__"
+__T1__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface 6to4                l2tp-client      pppoe-server   
+  comment           
+batman-adv          l2tp-ether       pptp-client      disable           
+bonding             l2tp-server      pptp-server      edit              
+bridge              list             sstp-client      enable            
+detect-internet     lte              sstp-server      export            
+dot1x               macsec           vlan             find              
+eoip                macvlan          vpls             monitor-traffic   
+eoipv6              mesh             vrrp             print             
+ethernet            ovpn-client      vxlan            reset             
+gre                 ovpn-server      wifi             reset-counters    
+gre6                ppp-client       wireguard        set               
+ipip                ppp-server       xfrm             
+ipipv6              pppoe-client     blink            
+[admin@ax3-lab] > /interface                                                   [admin@ax3-lab] > /interface [admin@ax3-lab] > [admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "
+### END
+### TAB '/ip '
+:put "__T2__"
+__T2__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /ip address         dns             nat-pmp           route    
+    ssh            
+arp             firewall        neighbor          service      tftp           
+cloud           hotspot         packing           settings     traffic-flow   
+dhcp-client     ipsec           pool              smb          upnp           
+dhcp-relay      kid-control     proxy             socks        vrf            
+dhcp-server     media           reverse-proxy     socksify     export         
+[admin@ax3-lab] > /ip                                                          [admin@ax3-lab] > /ip [admin@ax3-lab] > [admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "
+### END
+### TAB '/system '
+:put "__T3__"
+__T3__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /system backup                    note                 check-in
+stallation    
+clock                     ntp                  export                
+console                   package              reboot                
+dashboard                 ptp                  reset-configuration   
+default-configuration     regulatory           serial-terminal       
+device-mode               resource             shell                 
+health                    routerboard          shutdown              
+history                   rtrace               ssh                   
+identity                  scheduler            ssh-exec              
+keymat-provider           script               sup-output            
+leds                      serial-interface     telnet                
+license                   sync-e               
+logging                   watchdog             
+[admin@ax3-lab] > /system                                                      [admin@ax3-lab] > /system [admin@ax3-lab] > [admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "
+### END
+### TAB '/interface ethernet switch port '
+:put "__T4__"
+__T4__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch port edit       find      reset     
+         set     
+export     print     reset-counters     unset   
+[admin@ax3-lab] > /interface ethernet switch port                              [admin@ax3-lab] > /interface ethernet switch port [admin@ax3-lab] > [admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "
+### END
+### TAB '/interface ethernet switch port-isolation '
+:put "__T5__"
+__T5__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch port-isolation edit     export     f
+ind     print     reset     set     unset   
+[admin@ax3-lab] > /interface ethernet switch port-isolation                    [admin@ax3-lab] > /interface ethernet switch port-isolation [admin@ax3-lab] > [admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "
+### END
+### TAB '/interface ethernet switch rule '
+:put "__T6__"
+__T6__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch rule add         disable     enable 
+    find     print      reset     unset   
+comment     edit        export     move     remove     set       
+[admin@ax3-lab] > /interface ethernet switch rule                              [admin@ax3-lab] > /interface ethernet switch rule [admin@ax3-lab] > [admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "
+### END
+### TAB '/interface ethernet switch vlan '
+:put "__T7__"
+__T7__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet switch vlan add         disable     enable 
+    find      remove     set   
+comment     edit        export     print     reset      
+[admin@ax3-lab] > /interface ethernet switch vlan                              [admin@ax3-lab] > /interface ethernet switch vlan [admin@ax3-lab] > [admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "
+### END
+### TAB '/ip firewall '
+:put "__T8__"
+__T8__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /ip firewall address-list     connection     layer7-protocol   
+  nat     service-port   
+calea            filter         mangle              raw     export         
+[admin@ax3-lab] > /ip firewall                                                 [admin@ax3-lab] > /ip firewall [admin@ax3-lab] > [admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "
+### END
+### TAB '/ip route '
+:put "__T9__"
+__T9__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /ip route add       comment     edit       export     print    
+  reset     unset   
+check     disable     enable     find       remove     set       
+[admin@ax3-lab] > /ip route                                                    [admin@ax3-lab] > /ip route [admin@ax3-lab] > [admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "
+### END
+### TAB '/system resource '
+:put "__T10__"
+__T10__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /system resource cpu     hardware     irq     export     get   
+  monitor     print   
+[admin@ax3-lab] > /system resource                                             [admin@ax3-lab] > /system resource [admin@ax3-lab] > [admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "
+### END
+### TAB '/tool '
+:put "__T11__"
+__T11__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /tool apptraffic           sms                   fetch         
+ profile      
+bandwidth-server     sniffer               flood-ping     snmp-get     
+e-mail               traffic-generator     ip-scan        snmp-walk    
+graphing             traffic-monitor       mac-scan       speed-test   
+mac-server           bandwidth-test        mac-telnet     torch        
+netwatch             dns-update            ping           traceroute   
+romon                export                ping-speed     wol          
+[admin@ax3-lab] > /tool                                                        [admin@ax3-lab] > /tool [admin@ax3-lab] > [admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "
+### END
+### TAB '/interface bridge '
+:put "__T12__"
+__T12__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface bridge calea      msti         vlan        edit     
+  monitor     set     
+filter     nat          add         enable     print       unset   
+host       port         comment     export     remove      
+mdb        settings     disable     find       reset       
+[admin@ax3-lab] > /interface bridge                                            [admin@ax3-lab] > /interface bridge [admin@ax3-lab] > [admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "
+### END
+### TAB '/interface ethernet pon '
+:put "__T13__"
+__T13__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet pon config      edit       export     monit
+or     reset   
+disable     enable     find       print       set     
+[admin@ax3-lab] > /interface ethernet pon                                      [admin@ax3-lab] > /interface ethernet pon [admin@ax3-lab] > [admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "
+### END
+### TAB '/interface ethernet pon config '
+:put "__T14__"
+__T14__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet pon config export     print     set   
+[admin@ax3-lab] > /interface ethernet pon config                               [admin@ax3-lab] > /interface ethernet pon config [admin@ax3-lab] > [admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "
+### END

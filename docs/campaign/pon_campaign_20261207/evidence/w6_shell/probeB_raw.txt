@@ -1,0 +1,81 @@
+Warning: Permanently added '[127.0.0.1]:26984' (RSA) to the list of known hosts.
+Z  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  MMM      MMM       KKK                          TTTTTTTTTTT      KKK
+  MMMM    MMMM       KKK                          TTTTTTTTTTT      KKK
+  MMM MMMM MMM  III  KKK  KKK  RRRRRR     OOOOOO      TTT     III  KKK  KKK
+  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK
+  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK
+  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK
+
+  MikroTik RouterOS 7.26beta7 (c) 1999-2026       https://www.mikrotik.com/
+
+
+Press F1 for help
+
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > [admin@ax3-lab] > 
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > [admin@ax3-lab] > 
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > [admin@ax3-lab] > 
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B0__"[admin@ax3-lab] > :put "__B0__"
+__B0__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /system/backup                    logging                export
+                
+clock                     note                   reboot                
+console                   ntp                    reset-configuration   
+dashboard                 package                serial-terminal       
+default-configuration     regulatory             shell                 
+device-mode               resource               shutdown              
+health                    routerboard            ssh                   
+history                   rtrace                 ssh-exec              
+identity                  scheduler              sup-output            
+keymat-provider           script                 telnet                
+leds                      watchdog               
+license                   check-installation     
+[admin@ax3-lab] > /system/                                                     [admin@ax3-lab] > /system/[admin@ax3-lab] > /system/
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E0__"[admin@ax3-lab] > :put "__E0__"
+__E0__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B1__"[admin@ax3-lab] > :put "__B1__"
+__B1__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /system/shell cmd="echo SS_QEMU_OK; id; pwd; cat /proc/versio[admin@ax3-lab] > /system/shell cmd="echo SS_QEMU_OK; id; pwd; cat /proc/versi><o SS_QEMU_OK; id; pwd; cat /proc/version                                      <o SS_QEMU_OK; id; pwd; cat /proc/version"<o SS_QEMU_OK; id; pwd; cat /proc/version"
+78SS_QEMU_OK
+uid=0 gid=0
+/flash/rw/pckg
+Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST 2026
+done
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E1__"[admin@ax3-lab] > :put "__E1__"
+__E1__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B2__"[admin@ax3-lab] > :put "__B2__"
+__B2__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /system/shell cmd="ls -l /pckg/option/bin/bash; mount | grep [admin@ax3-lab] > /system/shell cmd="ls -l /pckg/option/bin/bash; mount | grep><-l /pckg/option/bin/bash; mount | grep -                                      <-l /pckg/option/bin/bash; mount | grep -E \"pckg|syscap\""<-l /pckg/option/bin/bash; mount | grep -E \"pckg|syscap\""
+78-rwxr-xr-x    1 0        0           703552 Jan  1  1970 /pckg/option/bin/bash
+rootfs on /ram/pckg/option type rootfs (rw,size=957924k,nr_inodes=239481)
+done
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__E2__"[admin@ax3-lab] > :put "__E2__"
+__E2__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__ZZ__"[admin@ax3-lab] > :put "__ZZ__"
+__ZZ__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 

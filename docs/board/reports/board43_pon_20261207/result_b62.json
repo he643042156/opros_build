@@ -1,0 +1,320 @@
+{
+ "utc": "2026-12-08T02:19:32Z",
+ "rows": {
+  "a": {
+   "kernel_banner_149": {
+    "ok": true,
+    "detail": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST 2026",
+    "evidence": "10_health/proc_version.txt"
+   },
+   "serial_banner_149_tftp_121654431": {
+    "ok": true,
+    "detail": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST | tftp_bytes=121654431",
+    "evidence": "10_health/serial_banner_excerpt.txt"
+   },
+   "cmdline_pon_tokens": {
+    "ok": true,
+    "detail": "ip6_gre.ko,/sch_htb.ko,/cls_linear.ko,/cls_fw.ko,/imq.ko sysrq_always_enabled=1 ros.netlater=10 panic=0 panic_on_warn=0 ubi.fm_autoconvert=1 ros.insmodpon=/airoha-pon-frontend-core.ko,/airoha-en7572.ko,/airoha-xpon.ko ros.insmodpondelay=45 ubi.fm_autoconvert=1",
+    "evidence": "10_health/proc_cmdline.txt"
+   },
+   "modules_26_live": {
+    "ok": true,
+    "detail": "count=26 names=['airoha_xpon', 'airoha_en7572', 'airoha_pon_frontend_core', 'imq', 'cls_fw', 'cls_linear', 'sch_htb', 'ip6_gre', 'ip6_tunnel', 'sit', 'ipip', 'portinfo_eth5', 'en7581_fp', 'air_en8811h', 'ebtable_nat', 'ebtable_filter', 'ebtables', 'xt_misc', 'xt_physdev', 'nf_tables', 'bridge2_netfilter', 'bridge2', 'switch', 'phy_helper', 'packet_hook', 'roscompat']",
+    "evidence": "10_health/proc_modules.txt"
+   },
+   "baseline_23_present": {
+    "ok": true,
+    "detail": "[]",
+    "evidence": "10_health/proc_modules_load_order.txt"
+   },
+   "pon_3_load_order": {
+    "ok": true,
+    "detail": "['airoha_pon_frontend_core', 'airoha_en7572', 'airoha_xpon']",
+    "evidence": "10_health/proc_modules_load_order.txt"
+   },
+   "dmesg_crash_zero": {
+    "ok": true,
+    "detail": "crash_lines=0",
+    "evidence": "10_health/dmesg_crash_count.txt"
+   },
+   "serial_crash_zero": {
+    "ok": true,
+    "detail": "serial crash patterns=0 (log bytes=77123)",
+    "evidence": "serial/b62-boot62.log (archived at finalize)"
+   },
+   "provider_line_exactly_once": {
+    "ok": true,
+    "detail": "count=1",
+    "evidence": "10_health/dmesg_provider_count.txt"
+   },
+   "resources_bound_exactly_once": {
+    "ok": true,
+    "detail": "count=1",
+    "evidence": "10_health/dmesg_resources_bound_count.txt"
+   },
+   "guest_mem_official_77810ccc": {
+    "ok": true,
+    "detail": "77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "guest_init_d1_a1ec8a3a": {
+    "ok": true,
+    "detail": "a1ec8a3aa156938317234d7a5e31a13f1f81e89cd8c2c63f4ffd5e5d6e20ce09",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "guest_provider_w10c_3e4d075f": {
+    "ok": true,
+    "detail": "3e4d075fbd629c999fff69ceb9a0324c6e005aa77a8b6db567c5ad8d094e507e",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "guest_omcimain_pon_e53e2624": {
+    "ok": true,
+    "detail": "e53e2624d3da05ff88fab71ae09d83099126b59634a629a0741f47b3dd6c6815",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "guest_launcher_bae20198": {
+    "ok": true,
+    "detail": "bae2019893d1f14ad99c5c07e7b1784b9f57b9d26f34c5ef8458f60a073e2e53",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "guest_trace_7a384562": {
+    "ok": true,
+    "detail": "7a384562ab8c073a5aa5d3df7aa98f6eae66ef01447c04ae110340b480de2a1a",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "guest_portinfo_eth5_ed8b6625": {
+    "ok": true,
+    "detail": "ed8b6625526a6894d33ea654ef0260ca6c918a76ddf4d2262a01e79390ed4e4f",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "official_elf_unchanged": {
+    "ok": true,
+    "detail": "loader=50089c18cb8b mproxy=e4cf19cdba48 libumsg=e8182610977e",
+    "evidence": "10_health/w10c_elf_hashes.txt"
+   },
+   "console_no_inject_mem_1342177280": {
+    "ok": true,
+    "detail": "has_1342177280=False | total 3688 | -rwxr-xr-x    1 root     root       2162712 Jan  1  1970 1073741824.mem | -rwxr-xr-x    1 root     root        196632 Jan  1  1970 1077936128.mem | -rwxr-xr-x    1 root     root        262168 Jan  1  1970 1090519040.mem | -rwxr-xr-x    1 root     root        196632 Jan  1  1970 1128267776.mem | -rwxr-xr-x    1 root     root        196632 Jan  1  1970 1132462080.mem | -rwxr-xr-x    1 r",
+    "evidence": "10_health/console_dir.txt"
+   },
+   "pckg_pon_bundle_exposed": {
+    "ok": true,
+    "detail": "-rwxr-xr-x    1 0        0           485716 Jan  1  1970 /pckg/pon/nova/bin/omcimain | EXEC_RC=0 | -rwxr-xr-x    1 root     root        485716 Jan  1  1970 /ros/bndl/pon/nova/bin/omcimain",
+    "evidence": "10_health/pckg_pon.txt"
+   },
+   "write_sect_0_0": {
+    "ok": null,
+    "detail": "PENDING-CREDENTIALS: official RouterOS CLI auth unavailable; RAM-only + no saveenv holds.",
+    "evidence": "00_preflight/ssh_banner_pre.txt"
+   },
+   "storm_guard_provider_bound_1_growth_small": {
+    "ok": true,
+    "detail": "provider=1 bound=1 serial_bytes=77123 five_min_window=61616",
+    "evidence": "logs/serial_analysis_b62.json"
+   }
+  },
+  "b": {
+   "compat_bundle_overlay_packages": {
+    "ok": true,
+    "detail": "compat: bundle overlay: 8 (console interleave drops the \"packages/files\" tail after the count; count>=8 is the hasPackage(pon) bundle-overlay marker)",
+    "evidence": "10_health/serial_destuffed.txt"
+   },
+   "portinfo_vendor_magic_hook": {
+    "ok": true,
+    "detail": "hook=1 get_drvinfo=3",
+    "evidence": "10_health/serial_destuffed.txt"
+   },
+   "portinfo_pon_scan_mode_note": {
+    "ok": true,
+    "detail": "Board variant loads ifname='eth5' pon_scan=0 (memory scan debug helper off); the official-net precondition is the GDRVINFO magic/caps, not the scan. QEMU generic variant used ifname='' pon_scan=1 for the same ABI.",
+    "evidence": "10_health/serial_destuffed.txt"
+   },
+   "official_net_pon_object_in_heap": {
+    "ok": true,
+    "detail": "net_pid=970 heap=(29356032, 29712384) strings='/pckg/pon/nova/bin/omcimain | PON@eth5  | PON@eth5 OmciClient:: | PON@eth5 Proc:: | omciibc_devname=eth5 | SCAN_DONE'",
+    "evidence": "30_omci/net_heap_pon_object_scan.txt"
+   },
+   "omcimain_natural_spawn": {
+    "ok": null,
+    "detail": "Official net holds the PON@eth5 PonTrex object in its heap (executable /pckg/pon/nova/bin/omcimain and argv omciibc_devname=eth5 are present), but it has NOT forked/exec'd omcimain: eth5/pon1 carrier=0 (no OLT) and net defers the OmciClient process until PON link/state advances. This is honest no-OLT behavior, not a missing package. Internal object name is PON@eth5 (W10-C wrote PON@pon1; RouterOS display name remains pon1). Observation: 'PS_DONE'",
+    "evidence": "30_omci/omcimain_natural_ps.txt"
+   },
+   "official_pon_object_since58_note": {
+    "ok": true,
+    "detail": "Official PON object presence now proven directly from net's live heap (PON@eth5 + /pckg/pon/nova/bin/omcimain + omciibc_devname=eth5), not only by inference. Direct CLI row remains PENDING-CREDENTIALS. Established since Boot #58/#59.",
+    "evidence": "30_omci/net_heap_pon_object_scan.txt"
+   }
+  },
+  "c": {
+   "provider_acquire_after_objects": {
+    "ok": true,
+    "detail": "PON objects present after 45s (timer); state acquire",
+    "evidence": "20_provider/pon-provider.log.live"
+   },
+   "provider_state_populated": {
+    "ok": true,
+    "detail": "{'lifecycle': 'wait-optical-signal', 'optical_signal': 'no', 'rx_power_dbm': '-40.00', 'tx_power_dbm': '-40.00', 'temperature_celsius': '41.96', 'voltage_volts': '3.3281', 'phy_ready': '1', 'xgtc_sync': '', 'pcs_sync': '', 'onu_state': 'O1', 'onu_id': '1023', 'upstream_tx_armed': 'no', 'data_path_configured': 'no', 'service_ready': 'no', 'xgtc_rx': '1', 'ploamd_rx': '0', 'xgem_rx': '0', 'upstream_bursts_tx': '0', 'ploamu_tx': '0', 'xgem_tx': '0'}",
+    "evidence": "20_provider/provider_state.json"
+   },
+   "provider_state_not_empty_16s_selftest": {
+    "ok": true,
+    "detail": "Boot #61 class defect was an empty one-shot startup self-test at ~16 s; this build defers and acquires populated state. log_has_empty_lifecycle=False",
+    "evidence": "20_provider/provider_state.json"
+   },
+   "acquire_absolute_after_xpon_bound": {
+    "ok": true,
+    "detail": "provider_start=16.1s + elapsed=45s = acquire_abs=61.05 vs xpon_bound=56.936387 (delta=4.11)",
+    "evidence": "20_provider/ordering_times.json"
+   },
+   "debugfs_real_mode_xgpon": {
+    "ok": true,
+    "detail": "configured_mode='xgpon' active_mode='xgpon'",
+    "evidence": "20_provider/debugfs_xpon_parsed.json"
+   },
+   "debugfs_real_los_0x01": {
+    "ok": true,
+    "detail": "los=None serial_los_lines=['[   56.824163] airoha-en7572 0-0050: MD32 initialized, chip=0x1388 rev=0x007d fw=0x2a los=0x01, burst TX disabled, board TX_DISABLE asserted\\r', '[   56.845889] airoha-en7572 0-0050: state[probe] fw=0x2a mcu_idle=0xff los=0x01 txdis=0x00001918 sys=0x00000000 alarm=0x0000 warn=0x0000 rssi=0x4c02 temp=0x24a5 vcc=0x8241 bias=0x0000 txp=0x0001 rxp=0x0001 prepared=0 gate=0\\r']",
+    "evidence": "20_provider/debugfs_xpon_raw.txt"
+   },
+   "debugfs_real_rx_power_class": {
+    "ok": true,
+    "detail": "rx_power_8472='0x0001' (provider renders -40 dBm class)",
+    "evidence": "20_provider/debugfs_xpon_parsed.json"
+   },
+   "identity_as_set_4c41420000000001": {
+    "ok": true,
+    "detail": "4c41420000000001 | 4c41420000000001 | default-zero",
+    "evidence": "20_provider/sysfs_identity.txt"
+   },
+   "provider_not_empty_at_start": {
+    "ok": true,
+    "detail": "deferred-start marker present=True",
+    "evidence": "20_provider/pon-provider.log.live"
+   }
+  },
+  "d": {
+   "natural_omcimain_process_absent_no_link": {
+    "ok": null,
+    "detail": "OMCIMAIN NOT STARTED NATURALLY: eth5/pon1 operstate='down' carrier=0 (no OLT); official net keeps the PON@eth5 object but defers the OmciClient process. Consequence: no /ros/ram/omcimain.log, no /ros/ram/omci-bridge.conf in the natural boot. Raw='ls: /ros/ram/omcimain.log: No such file or directory | ls: /ros/ram/omci-bridge.conf: No such file or directory | NAT_DONE'",
+    "evidence": "30_omci/natural_omci_artifacts.txt"
+   },
+   "pond_alive_unattended_pb10": {
+    "ok": true,
+    "detail": " 1109 root      0:00 airoha-pond --line line0 | 00000000e8dfc3ce: 00000002 00000000 00010000 0001 01  2508 /var/run/airoha-pond.line0.sock | XPON_PRESENT",
+    "evidence": "30_omci/pond_state.txt"
+   },
+   "readiness_inputs_present": {
+    "ok": true,
+    "detail": "xpon sysfs + pond unix socket both present (omci_ready inputs).  1109 root      0:00 airoha-pond --line line0 | 00000000e8dfc3ce: 00000002 00000000 00010000 0001 01  2508 /var/run/airoha-pond.line0.sock | XPON_PRESENT",
+    "evidence": "30_omci/pond_state.txt"
+   },
+   "pondctl_status_rc0": {
+    "ok": true,
+    "detail": "{\"protocol_version\":1,\"interface\":\"omci0\",\"channel_available\":false,\"loid_configured\":false,\"authentication_status\":null,\"authentication_meaning\":\"not-reported\",\"olt_vendor_id\":\"\",\"olt_equipment_id\":\"\",\"olt_version\":\"\",\"rx_messages\":0,\"tx_messages\":0,\"parse_errors\":0,\"tcont_count\":0,\"gem_port_count\":0,\"gem_iwtp_count\":0,\"vlan_rule_count\":0,\"vlan_ids\":[],\"multicast_vlan_ids\":[],\"igmp_upstream_vlan_",
+    "evidence": "30_omci/pondctl_status.txt"
+   },
+   "net_omci_tcp_3097_natural_absent": {
+    "ok": true,
+    "detail": "no listener/connection on 3097 in natural state (no omcimain process). TCP_DONE",
+    "evidence": "30_omci/proc_net_tcp_3097_natural.txt"
+   },
+   "controlled_probe_label": {
+    "ok": true,
+    "detail": "CONTROLLED PROBE, NOT OFFICIAL ACTIVATION: omcimain is started manually for ~45 s to exercise the W10-C Proc contract on the real board while link is down; process is killed and /ram artifacts removed afterwards. Natural no-OLT lifecycle remains the verdict basis.",
+    "evidence": ""
+   },
+   "controlled_probe_started": {
+    "ok": true,
+    "detail": "pid=1373 raw='PROBE_STARTED=1373 |  1373 root      0:00 /pckg/pon/nova/bin/omcimain | PS2_DONE'",
+    "evidence": "30_omci/controlled_probe_start.txt"
+   },
+   "is_omci_ready_honest_value": {
+    "ok": true,
+    "detail": "is_omci_ready=1 via direct Proc query during controlled probe (inputs: xpon sysfs + pond socket present; no OLT so net stays non-online). raw='> is_omci_ready=1 | > NC_RC=0'",
+    "evidence": "30_omci/controlled_probe_ready_query.txt"
+   },
+   "controlled_probe_net_connected": {
+    "ok": true,
+    "detail": "client_connected=1 check_ready=1 (net only connects when its PON state machine runs the OmciClient tick)",
+    "evidence": "30_omci/controlled_probe_mib_vector.json"
+   },
+   "controlled_probe_mib_config_vector": {
+    "ok": null,
+    "detail": "mib_attr_set_count=0 sample=[]",
+    "evidence": "30_omci/controlled_probe_mib_vector.json"
+   },
+   "controlled_probe_bridge_active_serial": {
+    "ok": null,
+    "detail": "active_serial=? |  | cat: can't open '/ros/ram/omci-bridge.conf': No such file or directory | ",
+    "evidence": "30_omci/controlled_probe_capture.txt"
+   },
+   "controlled_probe_bridge_identity_fields": {
+    "ok": null,
+    "detail": " | cat: can't open '/ros/ram/omci-bridge.conf': No such file or directory | ",
+    "evidence": "30_omci/controlled_probe_capture.txt"
+   },
+   "controlled_probe_cleanup": {
+    "ok": true,
+    "detail": "process gone and no 3097 LISTEN (TIME_WAIT from the probe connection is tolerated):    2: 0100007F:868D 0100007F:0C19 06 00000000:00000000 03:00000571 00000000     0        0 0 3 000000007d84564e                                       | CLEAN_DONE",
+    "evidence": "30_omci/controlled_probe_cleanup.txt"
+   }
+  },
+  "e": {
+   "image_bytes_qemu_hash_parity": {
+    "ok": null,
+    "detail": "PENDING-CREDENTIALS for CLI rows. HASH-PARITY PROOF: loaded FIT=791c2ed5134af0b1eae3c010424b41d63eafffe89d9966d37fb263d1f42eea17 (TFTP bytes=121654431, banner #149); production initrd=2fa8a2768bf56c17df04022b0aa4746de22359c6a80ca96137b1326c53ddbef5 differs from QEMU-validated c4 initrd=16adcc3c5143fee77ac5d236b95c9597a9d8e9a0e9990df55e35b7f934a1ae48 in exactly one member ros/lib/modules/6.18.60/misc/portinfo.ko (board eth5 ed8b6625 vs generic 6281e27c); the other 1091/1092 members are byte-identical, including official main DB, net, parser, provider, omcimain, /init. QEMU CLI evidence (c5_cli.json sha 77581978...) is therefore applicable to this image except the board-specific portinfo shim. CLI rows NOT executed (no ROS_* credentials; do not improvise).",
+    "evidence": "00_preflight/initrd_qemu_parity.json"
+   },
+   "cli_print_detail_print_set_monitor": {
+    "ok": null,
+    "detail": "PENDING-CREDENTIALS: /interface ethernet pon print/detail/value-list/terse/set/monitor require official RouterOS CLI authentication. QEMU expected outputs recorded in W10-C evidence c5_cli.json (sha 77581978...). No credentials were provided and none were guessed or stored.",
+    "evidence": ""
+   }
+  },
+  "f": {
+   "sw13_48_probes_hash_parity": {
+    "ok": null,
+    "detail": "PENDING-CREDENTIALS for CLI/TAB/S1 probes. HASH-PARITY: official net/parser/console DB and provider/omcimain bytes equal QEMU-validated build; QEMU c5_sw13.json (sha dfe7f427...) records 48 probes with 0 decision-token diff and c5_tab15.json (sha 67e37d05...) records 15/15 completions. dbgsh-allowable portions checked separately.",
+    "evidence": ""
+   },
+   "dbgsh_parser_loader_net_alive": {
+    "ok": true,
+    "detail": "  965 root      0:01 /nova/bin/loader |   970 root      0:02 /nova/bin/net |  1069 root      0:00 /nova/bin/parser",
+    "evidence": "40_cli_parity/ps_parser_loader_net.txt"
+   },
+   "parser_maps_official_main_db_only": {
+    "ok": true,
+    "detail": "parser_pid=1069 | 40000000-40210000 r--p 00000000 00:02 2465                               /ros/nova/lib/console/1073741824.mem | MAPS_DONE",
+    "evidence": "40_cli_parity/parser_maps_mems.txt"
+   },
+   "console_crash_zero": {
+    "ok": true,
+    "detail": "serial/console crash marker absent; QEMU battery no-crash applies by hash-parity.",
+    "evidence": "serial/b62-boot62.log"
+   }
+  },
+  "g": {
+   "webfig_files_live": {
+    "ok": true,
+    "detail": "-rw-r--r--    1 root     root        115168 Jan  1  1970 roteros-49b6827495d96165.jg.gz | -rw-r--r--    1 root     root        947350 Jan  1  1970 roteros-570de9d592d71b24.jg.gz | -rwxr-xr-x    1 root     root           116 Jan  1  1970 roteros.info | lrwxrwxrwx    1 root     root            30 Jan  1  1970 roteros.jg.gz -> roteros-49b6827495d96165.jg.gz | { crc: 2208956530, size: 950150, name: \"roteros.jg\", unique: \"roteros-49b6827495d96165.jg\", version: \"7.26beta7\" },",
+    "evidence": "50_webfig/guest_webfig.txt"
+   },
+   "webfig_http_hashes": {
+    "ok": true,
+    "detail": "{'roteros.info': {'rc': 0, 'bytes': 116, 'sha': 'c21063230f1764ae98ddb0a29253a671537d05d160303dda3098d247ddc0db6f', 'want': 'c21063230f1764ae98ddb0a29253a671537d05d160303dda3098d247ddc0db6f'}, 'roteros-49b6827495d96165.jg.gz': {'rc': 0, 'bytes': 115168, 'sha': 'fd362f85f84bf914113d5700ca1ecde00bb5e223be331be468ce1f392acaa614', 'want': 'fd362f85f84bf914113d5700ca1ecde00bb5e223be331be468ce1f392acaa614'}}",
+    "evidence": "50_webfig/http_hashes.json"
+   },
+   "pon_tab_user_visible": {
+    "ok": null,
+    "detail": "USER-VISIBLE: WinBox Interfaces -> PON requires user login/credentials; the served JG (fd362f85...) is the Boot #60/#61 validated file and is byte-identical here. Official-field-consumption in the WinBox 4 Ethernet dialog remains a user-side check (W10-C §8.4).",
+    "evidence": ""
+   }
+  }
+ },
+ "dbgsh_ready": {
+  "ok": true,
+  "seconds": 0.0
+ },
+ "serial_bytes": 77123,
+ "five_min_window": 61616
+}

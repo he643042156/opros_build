@@ -1,0 +1,2 @@
+device=eth5 controls=oam0,omci0 xpon=/sys/class/net/eth5/xpon
+RC=0

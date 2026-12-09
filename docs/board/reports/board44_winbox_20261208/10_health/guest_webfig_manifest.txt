@@ -1,0 +1,5 @@
+-rw-r--r--    1 root     root        947350 Jan  1  1970 roteros-570de9d592d71b24.jg.gz
+-rwxr-xr-x    1 root     root           116 Jan  1  1970 roteros.info
+lrwxrwxrwx    1 root     root            30 Jan  1  1970 roteros.jg.gz -> roteros-570de9d592d71b24.jg.gz
+{ crc: 2208956530, size: 947350, name: "roteros.jg", unique: "roteros-570de9d592d71b24.jg", version: "7.26beta7" },
+roteros-570de9d592d71b24.jg.gz

@@ -1,0 +1,55 @@
+Warning: Permanently added '[127.0.0.1]:34984' (RSA) to the list of known hosts.
+__B__
+Columns: NAME, VENDOR-ID, SERIAL-NUMBER, REGISTRATION-ID, SW-VERSION, 
+         HW-VERSION, OMCC-VERSION
+# NAME  VENDOR-ID  SERIAL-NUMBER  REGISTRA  SW-VERSION  HW-V  OMCC-VERSION
+0 sfp1  QCOM       0012347B       0012347B  v7.99       v1.1  v1.1-ext    
+
+0  name="sfp1" loid="" vendor-id="QCOM" serial-number="0012347B"
+   equipment-id="" registration-id="0012347B" sw-version="v7.99"
+   hw-version="v1.1" omcc-version=v1.1-ext
+
+       name: sfp1        
+     status: starting-onu
+  onu-state: UNKNOWN     
+
+0  ;;; PON line
+   mode="gpon" operator-id="W13A" disable-enhanced-security="0"
+   alloc-id-timeout="60" oam-operator="ctc" oam-model="MODL"
+   oam-firmware-version="FW1" oam-chipset-id="0011223344556677"
+   oam-ge-ports="8" line-state="" optical-signal="" rx-power="" phy-status=""
+   xgtc-state="" onu-state="" onu-id="" upstream-tx-armed=""
+   data-path-configured="" service-ready="" xgtc-rx="" ploamd-rx="0"
+   xgem-rx="0" upstream-bursts-tx="0" ploamu-tx="0" xgem-tx="0"
+   omci-channel-online="" loid-auth="" omci-rx-messages="" omci-tx-messages=""
+   omci-parse-errors="" tcont-count="" gem-port-count="" gem-iwtp-count=""
+   vlan-rule-count="" vlan-ids="" data-path-state="" active-alloc-id=""
+   active-gem-id="" data-path-errors=""
+
+0  ;;; PON line
+   mode="gpon" operator-id="W13A" disable-enhanced-security="0"
+   alloc-id-timeout="60" oam-operator="ctc" oam-model="MODL"
+   oam-firmware-version="FW1" oam-chipset-id="0011223344556677"
+   oam-ge-ports="8" line-state="" optical-signal="" rx-power="" phy-status=""
+   xgtc-state="" onu-state="" onu-id="" upstream-tx-armed=""
+   data-path-configured="" service-ready="" xgtc-rx="" ploamd-rx="0"
+   xgem-rx="0" upstream-bursts-tx="0" ploamu-tx="0" xgem-tx="0"
+   omci-channel-online="" loid-auth="" omci-rx-messages="" omci-tx-messages=""
+   omci-parse-errors="" tcont-count="" gem-port-count="" gem-iwtp-count=""
+   vlan-rule-count="" vlan-ids="" data-path-state="" active-alloc-id=""
+   active-gem-id="" data-path-errors=""
+
+0  ;;; PON line
+   mode="xgspon" operator-id="W13A" disable-enhanced-security="1"
+   alloc-id-timeout="45" oam-operator="ieee" oam-model="MODL"
+   oam-firmware-version="FW1" oam-chipset-id="0011223344556677"
+   oam-ge-ports="4" line-state="" optical-signal="" rx-power="" phy-status=""
+   xgtc-state="" onu-state="" onu-id="" upstream-tx-armed=""
+   data-path-configured="" service-ready="" xgtc-rx="" ploamd-rx="0"
+   xgem-rx="0" upstream-bursts-tx="0" ploamu-tx="0" xgem-tx="0"
+   omci-channel-online="" loid-auth="" omci-rx-messages="" omci-tx-messages=""
+   omci-parse-errors="" tcont-count="" gem-port-count="" gem-iwtp-count=""
+   vlan-rule-count="" vlan-ids="" data-path-state="" active-alloc-id=""
+   active-gem-id="" data-path-errors=""
+
+__E__

@@ -1,0 +1,1 @@
+at this snapshot all 22 boot modules are loaded; xt_physdev/xt_misc were still present with refcnt 0 (official userspace may unload them later at refcount 0, board55-known behavior; not a fault).

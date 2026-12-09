@@ -1,0 +1,77 @@
+{
+ "utc": "2026-12-08T05:41:42Z",
+ "log": "/home/free/real/wp11/b64.log",
+ "size": 76951,
+ "sha256": "7785c4cdf7d86d76871a639553e8271cc95bde3c37e497d5d75806398e13accd",
+ "line_count": 1232,
+ "banner_149": true,
+ "banner_line": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST 2026",
+ "tftp_bytes_line": "121674275",
+ "d1": {
+  "marker": "compat: D1 debugfs mounted ro at /ros/sys/kernel/debug",
+  "offset": 28565,
+  "count": 1,
+  "loader_exec_offset": 37959
+ },
+ "stack_markers": {
+  "ld_preload_trace": 1,
+  "bundle_overlay_count": "",
+  "pckg_bundle_links": "8",
+  "portinfo_loading_eth5": 1,
+  "portinfo_hook_magic": 1,
+  "portinfo_get_drvinfo_eth5": 3,
+  "md32_initialized": 1,
+  "md32_los_0x01": 3,
+  "provider_data_path": 1,
+  "resources_bound": 1,
+  "led_triggers": 1,
+  "omci_registered": 1,
+  "oam_registered": 1,
+  "launcher_objects_present": 1,
+  "pb10_var_run_ready": 2,
+  "pond_started": 1,
+  "selftest_done": 1,
+  "default_pon_serial_warn": 0,
+  "console_has_crashed": 0,
+  "parse_errors": 0,
+  "extra_pkg_mentions": 0,
+  "extras_word_mentions": 0
+ },
+ "timestamps": {
+  "xpon_bound_s": 56.896674,
+  "md32_s": 56.774333,
+  "provider_data_path_s": 56.819002,
+  "launcher_objects_s": 57.655808,
+  "launcher_delay_s": 43,
+  "bound_line": "[   56.896674] airoha-xpon 1fb64000.ethernet: PON resources bound to eth5",
+  "launcher_line": "[   57.655808] pon-launch: kernel PON objects present after 43s"
+ },
+ "crash_patterns": {
+  "oops": 0,
+  "warning": 0,
+  "bug": 0,
+  "panic": 0,
+  "call_trace": 0,
+  "segfault": 0
+ },
+ "ubi": {
+  "attaching_mtd3": 1,
+  "bitflip": 1,
+  "bad_image_seq": 1,
+  "attach_failed": 1
+ },
+ "five_min_window": null,
+ "marker_events_n": 0,
+ "marker_events": {},
+ "relay": {
+  "len": -1,
+  "hex": "",
+  "c1_prefix": false,
+  "proper_13B": false
+ },
+ "power_off": {},
+ "tftp_driver_bytes": "",
+ "prompt_ok": false,
+ "phy_readback": {}
+}
+PON_EVENTS_LINES 80

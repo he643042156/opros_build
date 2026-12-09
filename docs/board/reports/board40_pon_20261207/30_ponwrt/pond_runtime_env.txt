@@ -1,0 +1,12 @@
+drwxrwxr-x    3 root     root            80 Nov 18 12:37 /tmp
+lrwxrwxrwx    1 root     root             3 Jan  1  1970 /var -> tmp
+drwxr-xr-x    2 root     root            60 Nov 18 12:37 /var/run
+---
+total 0
+srw-------    1 root     root             0 Nov 18 12:37 airoha-pond.line0.sock
+---
+     1151 /etc/config/pon
+     1151 /ros/etc/config/pon
+     2302 total
+---
+ 1285 root      0:00 /ros/usr/sbin/airoha-pond --line line0

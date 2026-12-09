@@ -1,0 +1,74 @@
+Warning: Permanently added '[127.0.0.1]:25984' (RSA) to the list of known hosts.
+[9999B[9999BZ  [6n
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  MMM      MMM       KKK                          TTTTTTTTTTT      KKK
+  MMMM    MMMM       KKK                          TTTTTTTTTTT      KKK
+  MMM MMMM MMM  III  KKK  KKK  RRRRRR     OOOOOO      TTT     III  KKK  KKK
+  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK
+  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK
+  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK
+
+  MikroTik RouterOS 7.26beta7 (c) 1999-2026       https://www.mikrotik.com/
+
+
+Press F1 for help
+
+
+(38 messages not shown)
+2026-10-08 11:16:45 system,error,critical router was rebooted without proper shut
+down
+2026-10-08 11:16:46 system,error,critical router was rebooted without proper shut
+down
+2026-10-08 11:16:44 system,error,critical router was rebooted without proper shut
+down
+2026-10-08 11:16:44 system,error,critical router was rebooted without proper shut
+down
+2026-10-08 11:16:46 system,error,critical router was rebooted without proper shut
+down
+2026-10-08 11:16:44 system,error,critical router was rebooted without proper shut
+down
+2026-11-18 12:13:37 system,error,critical router was rebooted without proper shut
+down
+2026-11-18 12:13:37 system,error,critical open /dev/panics failed
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B__/interface ethernet pon config set numbers=0 mode=xgspon operator-id=W12A__"/interface ethernet pon config set numbers=0 mode=xgspon operator-id=W12A:put "__B__/interface ethernet pon config set numbers=0 mode=[admin@ax3-lab] > :put "__B__/interface ethernet pon config set numbers=0 mode><ethernet pon config set numbers=0 mode=x                                      <ethernet pon config set numbers=0 mode=xgspon operator-id=W12A__"<ethernet pon config set numbers=0 mode=xgspon operator-id=W12A__"
+__B__/interface ethernet pon config set numbers=0 mode=xgspon operator-id=W12A__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B__/interface ethernet pon config print detail__"/interface ethernet pon config print detail:put "__DONE__"/interface ethernet pon config set numbers=0 mode=xgspon oper[admin@ax3-lab] > /interface ethernet pon config set numbers=0 mode=xgspon ope><n config set numbers=0 mode=xgspon opera                                      <n config set numbers=0 mode=xgspon operator-id=W12A<n config set numbers=0 mode=xgspon operator-id=W12A
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__B__/interface ethernet pon config print detail__"[admin@ax3-lab] > :put "__B__/interface ethernet pon config print detail__"
+__B__/interface ethernet pon config print detail__
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > /interface ethernet pon config print detail[admin@ax3-lab] > /interface ethernet pon config print detail
+0  ;;; PON line
+   mode="xgspon" operator-id="W12A" disable-enhanced-security=""
+   alloc-id-timeout="" oam-operator="" oam-model="" oam-firmware-version=""
+   oam-chipset-id="" oam-ge-ports="" line-state="" optical-signal=""
+   rx-power="" phy-status="" xgtc-state="" onu-state="" onu-id=""
+   upstream-tx-armed="" data-path-configured="" service-ready="" xgtc-rx=""
+   ploamd-rx="0" xgem-rx="0" upstream-bursts-tx="0" ploamu-tx="0" xgem-tx="0"
+   omci-channel-online="" loid-auth="" omci-rx-messages="" omci-tx-messages=""
+   omci-parse-errors="" tcont-count="" gem-port-count="" gem-iwtp-count=""
+   vlan-rule-count="" vlan-ids="" data-path-state="" active-alloc-id=""
+   active-gem-id="" data-path-errors=""
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > :put "__DONE__"[admin@ax3-lab] > :put "__DONE__"
+

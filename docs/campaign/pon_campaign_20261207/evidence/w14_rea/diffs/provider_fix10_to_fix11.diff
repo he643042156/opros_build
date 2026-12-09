@@ -1,0 +1,114 @@
+--- /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/winbox_apply_20261208_work/provider_fix10.c	2026-12-08 19:26:57.495887076 +0800
++++ /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/winbox_pagefix_20261208_work/provider_fix11.c	2026-12-08 22:06:59.255248887 +0800
+@@ -24,6 +24,16 @@
+ typedef unsigned char u8;
+ 
+ #define PON_PROGRAM_ID 0x6c
++/* W14-A: one fixed object id shared by the AMap registration (cmdAddObj
++ * 0xfe0006, top-level 0xfe0001) and the getall reply object (0xfe0001).
++ * Official AMap::cmdAddObj (libubox 0x185c8) allocates a fresh id when
++ * 0xfe0001 is absent; the client AMapMirror::notifyObj (libumsg 0x57a28)
++ * keys objects only by 0xfe0001, so an allocated id != the getall id shows
++ * as an extra row per registration.  mproxy's AMap id range is [1,
++ * 0xffffffff] (AMap::AMap call site mproxy 0x1c35c: r3=1, stack=0xffffffff),
++ * so id 0 is invalid; 0x40000108 is a stable program-tagged id far above
++ * the sequential allocator. */
++#define PON_OBJECT_ID 0x40000108u
+ #define SIGALRM 14
+ 
+ extern void *malloc(u32);
+@@ -1747,7 +1757,8 @@
+      * DEAD; a missing field defaults to -1.  Mark both payload copies alive. */
+     MsgInsertU32(sub, 0xfe0013, 0);
+     MsgInsertU32(props, 0xfe0013, 0);
+-    MsgInsertU32(sub, 0xfe0001, 0);      /* single PON object id: 0-based */
++    MsgInsertU32(sub, 0xfe0001, PON_OBJECT_ID); /* W14-A: must equal the
++                                         * AMap-registered object id. */
+     MsgInsertU32(sub, 0xff001e, 0);   /* WP13-A: menu object type = JG path[1] */   /* object type */
+     MsgInsertStr(sub, 0xfe0010, "pon1"); /* STD_NAME */
+     MsgInsertStr(sub, 0xfe0009, "PON line"); /* STD_DESCR */
+@@ -2337,47 +2348,51 @@
+     return 0;
+ }
+ 
+-/* Publish object (type=pid, id=0) into mproxy's AMap.
++/* Publish object (type=0, id=PON_OBJECT_ID) into mproxy's AMap.
+  *
+  * Field ids are from libubox/AMap::cmdAddObj and Handler::handle:
+  *   0xff0007 command (0xfe0006 = add object)
+  *   0xff001e object type
+- *   0xfe0001 object id
++ *   0xfe0001 object id (W14-A: explicit, same id as the getall object)
+  *   0xfe0026 object payload message
+  *   0xff0001 destination handler list ([2] = mproxy)
++ *
++ * W14-A lifecycle fix: official AMap::cmdAddObj allocates a fresh id when
++ * 0xfe0001 is absent (libubox 0x185c8; the id literal 0xfe0001 is read at
++ * 0x189e4), and AMapMirror::notifyObj dedups only by 0xfe0001 (libumsg
++ * 0x57a28).  A second registration with the same explicit id is rejected
++ * with 0xfe0007 without creating an object, so the startup publish plus
++ * the first-getall republish stay at exactly one AMap object and the
++ * client mirror shows one row.
+  */
+ static void zero(void *p, u32 n);
+ 
+ static void publish_pon_object(void *handler, u32 pid)
+ {
+     void *msg = malloc(0x800);
+-    void *sub = malloc(0x800);
+-    if (!msg || !sub) {
++    void *rep;
++
++    if (!msg) {
+         logmsg("pon-provider: publish malloc failed\n");
+         return;
+     }
+     zero(msg, 0x800);
+-    zero(sub, 0x800);
+     MessageC1(msg);
+-    MessageC1(sub);
+-    logmsg("pon-provider: publish: messages constructed\n");
+-    logmsg("pon-provider: publish: insert command\n");
++    logmsg("pon-provider: publish: message constructed\n");
+     MsgInsertU32(msg, 0xff0007, 0xfe0006); /* add object */
+-    logmsg("pon-provider: publish: insert type\n");
+     (void)pid;
+-    MsgInsertU32(msg, 0xff001e, 0);        /* WP13-A: menu object type 0 */      /* object type */
+-    /* No top-level 0xfe0001: command 0xfe0006 dispatches to cmdAddObj only
+-     * when the object id is absent; cmdAddObj then allocates one. */
+-    logmsg("pon-provider: publish: no explicit id (add allocates)\n");
+-    /* Official message_id payload: build a submessage, flatten it into a
+-     * vector<unsigned char>, then insert with field 0xfe0026. */
+-    MsgInsertU32(sub, 2, 0x02000000);
+-    MsgInsertU32(sub, 0x1f0, 111);
+-    MsgInsertU32(sub, 0x1f1, 222);
+-    {
+-        u32 vec[3] = { 0, 0, 0 };
+-        MessageFlatten(sub, vec);
+-        MsgInsertMessageId(msg, 0xfe0026, vec);
++    MsgInsertU32(msg, 0xff001e, 0);       /* menu object type 0 */
++    MsgInsertU32(msg, 0xfe0001, PON_OBJECT_ID); /* explicit object id */
++    logmsg("pon-provider: publish: explicit id inserted\n");
++    /* Official message_id payload: reuse the getall object's property
++     * block (real config/status values) instead of the old placeholder
++     * u32 fields, so a client that sees the AMap object before the first
++     * getall still renders valid values.  build_pon_reply(0) fills
++     * g_pon_props_vec. */
++    rep = build_pon_reply(0);
++    (void)rep;
++    if (g_pon_props) {
++        MsgInsertMessageId(msg, 0xfe0026, g_pon_props_vec);
+         logmsg("pon-provider: publish: payload inserted\n");
+     }
+     logmsg("pon-provider: publish: insert dest\n");
+@@ -2385,8 +2400,8 @@
+     logmsg("pon-provider: publish: fields inserted, sending\n");
+     HandlerSendMessage(handler, msg);
+     logmsg("pon-provider: AMap object publish sent\n");
+-    /* Leak msg/sub for the P0 experiment: ownership of a sent message is
+-     * not documented, and destroying it immediately may double-free. */
++    /* Leak msg/rep: ownership of a sent message is not documented, and
++     * destroying it immediately may double-free (existing P0 behavior). */
+ }
+ 
+ 

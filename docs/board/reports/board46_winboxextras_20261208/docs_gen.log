@@ -1,0 +1,6 @@
+validate fails: []
+validate pending: ['a.write_sect_0_0', 'c.config_getall_getobj_fix6_shape', 'e.official_cli_literal_rows', 'f.parser_boot_wave_observation', 'f.board_tab_cli_s1_probes']
+REPORT /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board65_winboxextras_20261208/report.md
+RESULTS_JSONL 1502 -> 1503 c0fece5faae2 -> bc881e331e0a
+LEDGER da5ff17c7f72 -> 95fa8980419d
+ROW {"id": "XG040G-PON-WINBOXEX-001", "path": "/interface ethernet pon (WinBox official PON tab + sibling \"PON Status\" tab; SFP tab removed for pon1; provider fix6)", "action": "Boot #65 W12-A WinBox 增补

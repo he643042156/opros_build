@@ -1,0 +1,81 @@
+{
+ "utc": "2026-12-07T16:47:38Z",
+ "checks": {
+  "final_kernel_149": {
+   "ok": true,
+   "detail": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon",
+   "evidence": ""
+  },
+  "final_modules_26": {
+   "ok": true,
+   "detail": "count=26",
+   "evidence": ""
+  },
+  "final_xpon_bound": {
+   "ok": true,
+   "detail": "XPON_RC=0 | oam0 | omci0",
+   "evidence": ""
+  },
+  "final_pond_alive": {
+   "ok": true,
+   "detail": "pond_count=1",
+   "evidence": ""
+  },
+  "final_selftest_done": {
+   "ok": true,
+   "detail": "pondctl-status status=256 | ----- pondctl-status ----- | No such file or directory (os error 2) | done",
+   "evidence": ""
+  },
+  "final_ping": {
+   "ok": true,
+   "detail": "['3 packets transmitted, 3 received, 0% packet loss, time 2035ms', 'rtt min/avg/max/mdev = 0.363/0.367/0.370/0.003 ms']",
+   "evidence": ""
+  },
+  "final_ssh_banner": {
+   "ok": true,
+   "detail": "SSH-2.0-ROSSSH",
+   "evidence": ""
+  },
+  "final_dmesg_crash_zero": {
+   "ok": true,
+   "detail": "0",
+   "evidence": ""
+  },
+  "final_write_sect": {
+   "ok": null,
+   "detail": "PENDING-CREDENTIALS: official RouterOS CLI auth unavailable; RAM-only and no saveenv hold.",
+   "evidence": ""
+  }
+ },
+ "uptime": " 12:38:53 up 25 min,  0 users,  load average: 0.00, 0.02, 0.00",
+ "modules": [
+  "airoha_xpon",
+  "airoha_en7572",
+  "airoha_pon_frontend_core",
+  "imq",
+  "cls_fw",
+  "cls_linear",
+  "sch_htb",
+  "ip6_gre",
+  "ip6_tunnel",
+  "sit",
+  "ipip",
+  "portinfo_eth5",
+  "en7581_fp",
+  "air_en8811h",
+  "ebtable_nat",
+  "ebtable_filter",
+  "ebtables",
+  "xt_misc",
+  "xt_physdev",
+  "nf_tables",
+  "bridge2_netfilter",
+  "bridge2",
+  "switch",
+  "phy_helper",
+  "packet_hook",
+  "roscompat"
+ ],
+ "eth5_xpon": "XPON_RC=0\noam0\nomci0",
+ "selftest_tail": "pondctl-status status=256\n----- pondctl-status -----\nNo such file or directory (os error 2)\ndone"
+}

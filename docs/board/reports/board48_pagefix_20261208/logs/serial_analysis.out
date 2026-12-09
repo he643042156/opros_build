@@ -1,0 +1,120 @@
+{
+ "utc": "2026-12-08T14:50:26Z",
+ "log": "/home/free/real/wp11/b67.log",
+ "size": 77283,
+ "sha256": "cd8ba23a8a3cd6dd3d25f48194a6fe599bf0bfe51d0386edfb85b2a33e799855",
+ "line_count": 1238,
+ "banner_149": true,
+ "banner_line": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST 2026",
+ "tftp_bytes_line": "122025035",
+ "d1": {
+  "marker": "compat: D1 debugfs mounted ro at /ros/sys/kernel/debug",
+  "offset": 28580,
+  "count": 1,
+  "loader_exec_offset": 37974
+ },
+ "stack_markers": {
+  "ld_preload_trace": 1,
+  "bundle_overlay_count": "8",
+  "pckg_bundle_links": "8",
+  "portinfo_loading_eth5": 1,
+  "portinfo_hook_magic": 1,
+  "portinfo_get_drvinfo_eth5": 3,
+  "portinfo_sfp_rate_masked": 3,
+  "md32_initialized": 1,
+  "md32_los_0x01": 3,
+  "provider_data_path": 1,
+  "resources_bound": 1,
+  "led_triggers": 1,
+  "omci_registered": 1,
+  "oam_registered": 1,
+  "launcher_objects_present": 1,
+  "pb10_var_run_ready": 2,
+  "pond_started": 1,
+  "selftest_done": 1,
+  "default_pon_serial_warn": 0,
+  "console_has_crashed": 0,
+  "parse_errors": 0,
+  "extra_pkg_mentions": 0,
+  "extras_word_mentions": 0,
+  "jg_new_unique_mentions": 0,
+  "jg_w13a_unique_mentions": 0,
+  "jg_w12a_unique_mentions": 0,
+  "republish_line": 0,
+  "static_parser_started": 1,
+  "static_user_started": 1,
+  "static_loader_started": 0,
+  "pon_provider_peer_108": 1,
+  "webfig_old_jg_mentions": 0
+ },
+ "timestamps": {
+  "xpon_bound_s": 56.936732,
+  "md32_s": 56.804528,
+  "provider_data_path_s": 56.849443,
+  "launcher_objects_s": 57.695604,
+  "launcher_delay_s": 43,
+  "bound_line": "[   56.936732] airoha-xpon 1fb64000.ethernet: PON resources bound to eth5",
+  "launcher_line": "[   57.695604] pon-launch: kernel PON objects present after 43s"
+ },
+ "crash_patterns": {
+  "oops": 0,
+  "warning": 0,
+  "bug": 0,
+  "panic": 0,
+  "call_trace": 0,
+  "segfault": 0
+ },
+ "ubi": {
+  "attaching_mtd3": 1,
+  "bitflip": 1,
+  "bad_image_seq": 1,
+  "attach_failed": 1
+ },
+ "five_min_window": null,
+ "marker_log_size": "77283",
+ "marker_events_n": 21,
+ "marker_events": {
+  "pre_relay_query state=powered_expected": 0,
+  "relay_C001 wrote=2 reply_len=13 hex=c1000000000100000000000000": 0,
+  "power_off": 0,
+  "power_off_hold=32s console_bytes_during_off=0": 32,
+  "power_on": 32,
+  "prompt=1": 37,
+  "CMD mw.l 0x1fb5f01c 0x80a51840": 37,
+  "CMD md.l 0x1fb5f01c 1": 38,
+  "CMD md.l 0x1fb5b208 1": 39,
+  "phy10_readback_bmcr_ok=1 pmsr_link_down_ok=1": 40,
+  "CMD setenv serverip 192.168.50.112": 40,
+  "CMD setenv ipaddr 192.168.50.135": 41,
+  "CMD setenv netmask 255.255.255.0": 41,
+  "CMD setenv gatewayip 192.168.50.1": 42,
+  "CMD setenv bootargs \"console=ttyS0,115200 ignore_loglevel rdinit=/init mtdram.total_size=8192 mtdparts=mtdram0:64k(boot),64k(p1),-(p2) ros.elf=/nova/bin/loader ros.": 42,
+  "CMD tftpboot 0x87000000 xg-md/xg-md-boot67-w14a.itb": 43,
+  "tftp_fit_ok": 75,
+  "tftp_bytes=122025035": 75,
+  "CMD bootm 0x87000000": 75,
+  "bootm_sent_drain_900s": 75,
+  "drain_done": 975
+ },
+ "relay": {
+  "wrote": "2",
+  "len": 13,
+  "hex": "c1000000000100000000000000",
+  "c1_prefix": true,
+  "proper_13B": true,
+  "note": "driver pre-power C0 01 result recorded as-is; the read-only preflight C0 01 identity (two reads) plus console channel, SSH banner and dbgsh pre-state confirm the board"
+ },
+ "power_off": {
+  "hold_s": 32,
+  "console_bytes_during_off": 0
+ },
+ "tftp_driver_bytes": "122025035",
+ "prompt_ok": true,
+ "phy_readback": {
+  "phy10_readback_bmcr_ok=1 pmsr_link_down_ok=1": [
+   true,
+   40
+  ]
+ }
+}
+PON_EVENTS_LINES 79

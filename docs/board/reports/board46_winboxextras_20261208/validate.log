@@ -1,0 +1,60 @@
+[a] kernel_banner_149                                              PASS | Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST 2026
+[a] serial_banner_149_tftp_121794563                               PASS | Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST | tftp_bytes=121794563
+[a] cmdline_pon_tokens                                             PASS | ip6_gre.ko,/sch_htb.ko,/cls_linear.ko,/cls_fw.ko,/imq.ko sysrq_always_enabled=1 ros.netlater=10 panic=0 panic_on_warn=0 ubi.fm_autoconvert=1 ros.insmodpon=/airoha-pon-frontend-core.ko,/airoha-en7572.ko,/airoha-xpon.ko ros.insmodpondelay=45 
+[a] modules_26_live                                                PASS | count=26 names=['airoha_xpon', 'airoha_en7572', 'airoha_pon_frontend_core', 'imq', 'cls_fw', 'cls_linear', 'sch_htb', 'ip6_gre', 'ip6_tunnel', 'sit', 'ipip', 'portinfo_eth5', 'en7581_fp', 'air_en8811h', 'ebtable_nat', 'ebtable_filter', 'ebt
+[a] baseline_23_present                                            PASS | []
+[a] pon_3_load_order                                               PASS | ['airoha_pon_frontend_core', 'airoha_en7572', 'airoha_xpon']
+[a] dmesg_crash_zero                                               PASS | crash_lines=0
+[a] serial_crash_zero                                              PASS | serial crash patterns=0 (log bytes=73634)
+[a] provider_line_exactly_once                                     PASS | count=1
+[a] resources_bound_exactly_once                                   PASS | count=1
+[a] guest_mem_official_77810ccc                                    PASS | 77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2
+[a] guest_extra_pkg_1342177280_fb97c4fb                            PASS | fb97c4fbe4b18bc0057dfe956b9a2901705f1d9fb3a140e924b1061fee4aa4b5
+[a] guest_init_a1ec8a3a                                            PASS | a1ec8a3aa156938317234d7a5e31a13f1f81e89cd8c2c63f4ffd5e5d6e20ce09
+[a] guest_provider_fix6_4d78a962                                   PASS | 4d78a9627afb88355c59ea56b0cbfff129a5a0fc3d630fd9fd7687a46a6e4148
+[a] guest_omcimain_pon_e53e2624                                    PASS | e53e2624d3da05ff88fab71ae09d83099126b59634a629a0741f47b3dd6c6815
+[a] guest_launcher_bae20198                                        PASS | bae2019893d1f14ad99c5c07e7b1784b9f57b9d26f34c5ef8458f60a073e2e53
+[a] guest_trace_7a384562                                           PASS | 7a384562ab8c073a5aa5d3df7aa98f6eae66ef01447c04ae110340b480de2a1a
+[a] guest_portinfo_3aa35baa_misc_and_top                           PASS | misc=3aa35baaf6605019 top=3aa35baaf6605019
+[a] guest_net_official_fc7ab1e5                                    PASS | fc7ab1e5a2ac23ad363a9239bd15ca71440932f12adda264653d894be9029c95
+[a] guest_parser_official_7d5843e0                                 PASS | 7d5843e05fd384c5847a5d16e69bc2ba6a136a5f46f206bd193a0a4fd05df9bd
+[a] extra_pkg_present_expected_mount_path                          PASS | -rw-r--r--    1 1000     1000        135027 Jan  1  1970 /ros/nova/lib/console/1342177280.mem | 135027
+[a] official_elf_unchanged                                         PASS | loader=50089c18cb8b mproxy=e4cf19cdba48 libumsg=e8182610977e
+[a] guest_webfig_w12a_assets_present                               PASS | 6ef634450cd66e26f590ccf18f10de2575f13c5977c2cbc66fa3ae9a59268a09  /ros/home/web/webfig/roteros.info | 48475dabba9804034927f86267fd7ca7ce0b4af84cd9471376240a8021c7cf1e  /ros/home/web/webfig/roteros-a635423a1a8ed838.jg.gz | 95d80d1f1fd050e6a1
+[a] guest_custom_jg_absent_old_official_kept                       PASS | custom JG absent; Boot #64 official JG file kept (unreferenced)
+[a] guest_webfig_symlink_points_w12a_unique                        PASS | ['lrwxrwxrwx    1 1000     1000            30 Jan  1  1970 roteros.jg.gz -> roteros-a635423a1a8ed838.jg.gz']
+[a] write_sect_0_0                                                 PENDING | PENDING-CREDENTIALS: official RouterOS CLI auth unavailable; RAM-only + no saveenv holds.
+[a] storm_guard_provider_bound_1_growth_small                      PASS | provider=1 bound=1 serial_bytes=73634 five_min_window=None
+[b] http_roteros_info_byte_identical                               PASS | {'status': 200, 'len': 116, 'sha': '6ef634450cd66e26f590ccf18f10de2575f13c5977c2cbc66fa3ae9a59268a09'}
+[b] http_roteros_jg_byte_identical                                 PASS | {'status': 200, 'len': 115048, 'sha': '48475dabba9804034927f86267fd7ca7ce0b4af84cd9471376240a8021c7cf1e', 'content_type': 'application/x-gzip'}
+[b] http_direct_w12a_jg_byte_identical                             PASS | {'status': 200, 'len': 115048, 'sha': '48475dabba9804034927f86267fd7ca7ce0b4af84cd9471376240a8021c7cf1e'}
+[b] served_jg_decompresses_a635423a                                PASS | unzip_sha=a635423a1a8ed838b13e2a2ad13623a1d1b20568738dc825ebaf9a7eef2b6836 size=949632
+[b] http_bodies_match_guest_files                                  PASS | served info=6ef634450cd6 guest=6ef634450cd6 ; served jg=48475dabba98 guest=48475dabba98
+[b] http_old_official_jg_kept_unreferenced                         PASS | {'status': 200, 'len': 947350, 'sha': '95d80d1f1fd050e6a1908c42c87cc85da1b8544c25e253c4cd6c5bef787d828f'}
+[b] symlink_unique_size_coherent                                   PASS | unique/size/symlink/served body all coherent (949632 decompressed)
+[c] provider_loaded_sequence                                       PASS | ['pon-provider: start', 'pon-provider: looper constructed', 'pon-provider: hasHandler0=0x1', 'pon-provider: handler added, running', 'pon-provider: PON objects absent at start; acquire deferred', 'pon-provider: AMap object publish sent']
+[c] provider_process_alive                                         PASS |   976 root      0:00 /nova/bin/pon-provider
+[c] provider_program_0x6c_contract                                 PASS | live loader registration (hasHandler0=0x1, AMap publish sent) with fix6 binary 4d78a9627afb8835 carrying PON_PROGRAM_ID=0x6c (source provider_fix6.c, sha 48dfa26f...); QEMU parity same binary. cmdline=/nova/bin/pon-provider ~ # D_END
+[c] provider_loader_peer_108_program_0x6c                          PASS | static(pon-provider)local(DEAD)peer(108,
+[c] provider_acquire_after_objects                                 PASS | PON objects present after 45s (timer); state acquire
+[c] provider_state_populated                                       PASS | {'lifecycle': 'wait-optical-signal', 'optical_signal': 'no', 'rx_power_dbm': '-40.00', 'tx_power_dbm': '-40.00', 'temperature_celsius': '41.96', 'voltage_volts': '3.3317', 'phy_ready': '1', 'xgtc_sync': '', 'pcs_sync': '', 'onu_state': 'O1'
+[c] provider_no_spin_idle                                          PASS | pid=976 jiffies 1->1 delta=0 loadavg 0.00 0.00 0.00 1/187 1347 -> 0.00 0.00 0.00 1/187 1351
+[c] config_getall_getobj_fix6_shape                                PENDING | PENDING-USER: no config-menu client request has reached the provider on the board yet (provider log has no "handle cmd=" line; /ros/ram/pon-req.bin|pon-rep.bin absent). The provider is idle and blocked in the loader looper, not spinning. fi
+[c] runtime_pon_conf_seeded                                        PASS | config xpon 'line0' | 	option device 'eth5' | 	option mode 'xgpon' | 	# 16 raw hex digits, or VEND followed by 8 hex digits.  This is the | 	# user-approved lab-only identity (Q5 default), not a vendor clone. | 	option serial_number '4C4142
+[c] status_honest_no_olt                                           PASS | lifecycle=wait-optical-signal optical=0 service_ready=0 datapath=0 onu_state=O1
+[d] portinfo_eth5_caps_bit20_cleared                               PASS | masked_lines=3 hook_lines=1 flags=0x1 bit0x20=0 param=1 ifname=eth5
+[d] portinfo_mask_in_serial_capture                                PASS | serial sfp-rate masked lines=3
+[d] portinfo_live_hash_matches_w12a_build                          PASS | live misc/portinfo.ko=3aa35baaf6605019 (Boot #64 was ed8b6625526a6894)
+[e] official_surfaces_hash_parity                                  PASS | net=fc7ab1e5a2ac parser=7d5843e05fd3 mem=77810cccfd0b launcher=bae2019893d1 omcimain=e53e2624d3da trace=7a384562ab8c (byte-identical to Boot #64 baselines)
+[e] qemu_w12a_evidence_refs_hash_verified                          PASS | {'official_cli_q3.txt': 'OK', 'q3-console.log': 'OK', 'q4_config_cli.txt': 'OK', 'q4-console.log': 'OK', 'q4_final_winbox_ocr.log': 'OK', 's_740.png': 'OK', 's_810.png': 'OK', 'sw13_b63_baseline.json': 'OK', 'sw13_q3_raw.txt': 'OK'}
+[e] official_cli_hash_parity                                       PASS | loader/mproxy/libumsg/net/parser unchanged; QEMU official_cli_q3 0864138b... and q4_config_cli ae80b24c... hash-verified
+[e] official_cli_literal_rows                                      PENDING | PENDING-CREDENTIALS: /interface ethernet pon print/detail/value-list/terse/set/monitor and config print/detail/value-list/set/readback need official RouterOS CLI auth (no ROS_*; SSH shows only SSH-2.0-ROSSSH; serial is not an interactive CL
+[f] loader_net_mproxy_www_alive                                    PASS |   963 root      0:00 /nova/bin/loader |   964 root      0:00 /nova/bin/mproxy |   968 root      0:00 /nova/bin/net |   991 root      0:00 /nova/bin/www |  1287 root      0:00 /nova/bin/user
+[f] console_frontend_login_prompt_on_demand_user                   PASS | banner=b"\xff\xfd\x18\xff\xfd \xff\xfd#\xff\xfd'" | after_cr=b'\xff\xfd\x1f\xff\xfb\x01\xff\xfb\x03Login: \r\nLogin: ' | pidof: | 1287 | u_rc=0 | p_rc=1 | 
+[f] parser_boot_wave_observation                                   PENDING | Boot #65 serial has no static(parser) start in the pre-32 s wave: the loader start wave was cut by the 32.48 s termination phase (Boot #63/#64 started parser at line ~1035 after static(user); QEMU q3/q4 also start parser). loader/net/mproxy
+[f] qemu_sw13_refs_hash_verified                                   PASS | sw13_q3_raw f4c528bd... / baseline b721b372... hash-verified; W12-A QEMU 48 probes token-identical to Boot #63 baseline (24 bad command + 17 syntax + 1 no such item).
+[f] board_console_crash_zero                                       PASS | serial/provider console-crash marker absent; dmesg crash=0
+[f] board_tab_cli_s1_probes                                        PENDING | PENDING-CREDENTIALS: on-board TAB-15/S1 seven-menu/CLI probes need CLI auth. QEMU W12-A battery applies by hash-parity (prod/QEMU initrd differs only in misc/portinfo.ko).
+FAILS 0 []
+PENDING 5 ['a.write_sect_0_0', 'c.config_getall_getobj_fix6_shape', 'e.official_cli_literal_rows', 'f.parser_boot_wave_observation', 'f.board_tab_cli_s1_probes']
+RESULT /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board65_winboxextras_20261208/result_b65.json

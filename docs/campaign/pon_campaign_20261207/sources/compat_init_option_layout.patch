@@ -1,0 +1,43 @@
+--- compat_init.c.orig	2026-12-07 19:41:28.327559573 +0800
++++ compat_init.c	2026-12-07 19:42:34.721773793 +0800
+@@ -3062,17 +3062,36 @@
+ 	make_gum_list();
+ 
+ 	/* RouterOS' /pckg is a symlink to /ram/pckg; the separate "option"
+-	 * NPK is expected there (loader waits for /pckg/option at startup). */
++	 * NPK is expected there (loader waits for /pckg/option at startup).
++	 *
++	 * Wave 6-A parity: nv::hasPackage("option") only accepts the official
++	 * package layouts - a squashfs mount, or a symlink whose target is
++	 * exactly /bndl/<name>.  A bind-mounted directory at /pckg/option is
++	 * NOT recognised, so the ROS mode daemon computed feature 0x12
++	 * ("option") as off and parser hid /system/shell and the "sh" alias.
++	 * Mount the payload under /bndl (after overlay_bundles() ran, so it
++	 * is not overlaid onto /ros) and create the official symlink.  No
++	 * official binary or console .mem change. */
+ 	mkdir("/ros/ram/pckg", 0755);
+ 	register_bundle_pckg();
+-	mkdir("/ros/ram/pckg/option", 0755);
+ 	if (access("/option", F_OK) == 0) {
+-		if (mount("/option", "/ros/ram/pckg/option", NULL, MS_BIND, NULL) != 0) {
++		(void)mkdir("/ros/bndl/option", 0755);
++		if (mount("/option", "/ros/bndl/option", NULL, MS_BIND, NULL) != 0) {
+ 			msg("compat: bind /option failed: ");
+ 			msg(strerror(errno));
+ 			msg("\n");
+ 		} else {
+-			msg("compat: /pckg/option mounted from /option\n");
++			msg("compat: /bndl/option mounted from /option\n");
++		}
++	}
++	if (access("/ros/bndl/option/bin/bash", F_OK) == 0) {
++		(void)unlink("/ros/ram/pckg/option");
++		if (symlink("/bndl/option", "/ros/ram/pckg/option") == 0) {
++			msg("compat: /pckg/option -> /bndl/option\n");
++		} else {
++			msg("compat: symlink /pckg/option failed: ");
++			msg(strerror(errno));
++			msg("\n");
+ 		}
+ 	}
+ 

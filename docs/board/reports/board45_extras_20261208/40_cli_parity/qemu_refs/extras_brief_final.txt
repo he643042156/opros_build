@@ -1,0 +1,6 @@
+Warning: Permanently added '[127.0.0.1]:21984' (RSA) to the list of known hosts.
+Columns: NAME, OMCC-VERSION
+# NAME  OMCC-VERSION
+;;; PON line
+0 pon1  v1.0        
+

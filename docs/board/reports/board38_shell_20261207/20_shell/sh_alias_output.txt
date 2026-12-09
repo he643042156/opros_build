@@ -1,0 +1,5 @@
+78ALIAS_PARITY_OK
+uid=0 gid=0
+
+
+done

@@ -1,0 +1,1 @@
+[   12.375052] en7581_fp 1fb50000.ethernet: QDMA0 started: 32 RX rings, 4 TX rings, RX slot capacity 1664 B

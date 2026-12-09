@@ -1,0 +1,9 @@
+SW-13 completion check (reverted)
+transcript: tab_parity_raw.txt
+expected: 13 entries (S1 only)
+observed exact universe tokens: 13 -> edit export find host port port-isolation print reset reset-counters rule set unset vlan
+wrap-joined (present after whitespace strip): []
+missing (substring): []
+unexpected exact tokens: []
+Music tokens leaked into listing: []
+VERDICT: PASS

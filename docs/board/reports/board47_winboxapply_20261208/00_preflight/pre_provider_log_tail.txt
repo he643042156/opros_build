@@ -1,0 +1,14 @@
+pon-provider: start
+pon-provider: looper constructed
+pon-provider: hasHandler0=0x1
+pon-provider: handler added, running
+pon-provider: PON objects present after 0s (startup); state acquire
+pon-provider: state: {"lifecycle":"wait-optical-signal","optical_signal":"no","rx_power_dbm":"-40.00","tx_power_dbm":"-40.00","temperature_celsius":"46.04","voltage_volts":"3.3281","phy_ready":"1","xgtc_sync":"","pcs_sync":"","onu_state":"O1","onu_id":"1023","upstream_tx_armed":"no","data_path_configured":"no","service_ready":"no","xgtc_rx":"1","ploamd_rx":"0","xgem_rx":"0","upstream_bursts_tx":"0","ploamu_tx":"0","xgem_tx":"0"}
+pon-provider: publish: messages constructed
+pon-provider: publish: insert command
+pon-provider: publish: insert type
+pon-provider: publish: no explicit id (add allocates)
+pon-provider: publish: payload inserted
+pon-provider: publish: insert dest
+pon-provider: publish: fields inserted, sending
+pon-provider: AMap object publish sent

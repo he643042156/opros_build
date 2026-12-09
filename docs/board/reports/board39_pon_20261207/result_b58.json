@@ -1,0 +1,175 @@
+{
+ "utc": "2026-12-07T15:05:28Z",
+ "rows": {
+  "a": {
+   "kernel_banner_149": {
+    "ok": true,
+    "detail": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST 2026",
+    "evidence": "10_health/proc_version.txt"
+   },
+   "cmdline_phaseb_tokens": {
+    "ok": true,
+    "detail": "ip6_gre.ko,/sch_htb.ko,/cls_linear.ko,/cls_fw.ko,/imq.ko sysrq_always_enabled=1 ros.netlater=10 panic=0 panic_on_warn=0 ubi.fm_autoconvert=1 ros.insmodpon=/airoha-pon-frontend-core.ko,/airoha-en7572.ko,/airoha-xpon.ko ros.insmodpondelay=45 ubi.fm_autoconvert=1",
+    "evidence": "10_health/proc_cmdline.txt"
+   },
+   "modules_26_live": {
+    "ok": true,
+    "detail": "count=26 names=['airoha_xpon', 'airoha_en7572', 'airoha_pon_frontend_core', 'imq', 'cls_fw', 'cls_linear', 'sch_htb', 'ip6_gre', 'ip6_tunnel', 'sit', 'ipip', 'portinfo_eth5', 'en7581_fp', 'air_en8811h', 'ebtable_nat', 'ebtable_filter', 'ebtables', 'xt_misc', 'xt_physdev', 'nf_tables', 'bridge2_netfilter', 'bridge2', 'switch', 'phy_helper', 'packet_hook', 'roscompat']",
+    "evidence": "10_health/proc_modules.txt"
+   },
+   "baseline_23_present": {
+    "ok": true,
+    "detail": "[]",
+    "evidence": "10_health/proc_modules_load_order.txt"
+   },
+   "pon_3_present_in_load_order": {
+    "ok": true,
+    "detail": "['airoha_pon_frontend_core', 'airoha_en7572', 'airoha_xpon']",
+    "evidence": "10_health/proc_modules_load_order.txt"
+   },
+   "dmesg_crash_zero": {
+    "ok": true,
+    "detail": "crash_lines=0",
+    "evidence": "10_health/dmesg_crash_count.txt"
+   },
+   "guest_mem_77810ccc": {
+    "ok": true,
+    "detail": "77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2",
+    "evidence": "10_health/dbg_mem_sha.txt"
+   },
+   "guest_init_343dc269": {
+    "ok": true,
+    "detail": "343dc26918f133878af76c5338007fd28dff8c45fac39dc1b51830a41234677f",
+    "evidence": "10_health/dbg_init_sha.txt"
+   },
+   "write_sect_0_0": {
+    "ok": null,
+    "detail": "PENDING-CREDENTIALS: official RouterOS CLI auth unavailable; serial console has no interactive CLI (CR probe no prompt). RAM-only + no saveenv holds.",
+    "evidence": "00_preflight/ssh_banner.txt"
+   }
+  },
+  "b": {
+   "provider_get_logged": {
+    "ok": true,
+    "detail": "count=1440",
+    "evidence": "20_provider/dmesg_provider_line_count.txt"
+   },
+   "pon_resources_bound_eth5": {
+    "ok": false,
+    "detail": "count=0",
+    "evidence": "20_provider/dmesg_resources_bound_count.txt"
+   },
+   "xpon_probe_completed": {
+    "ok": false,
+    "detail": "xpon_probe returns -EPROBE_DEFER (-517) continuously; stuck in airoha_xpon_identity_init",
+    "evidence": "20_provider/kprobe_identity_init.txt"
+   },
+   "identity_nvmem_provider_ready": {
+    "ok": false,
+    "detail": "pon-serial nvmem cell provider absent: /sys/bus/nvmem/devices has only mtd0-3; cell is ubi-volume-factory/nvmem-layout/pon-serial@1a",
+    "evidence": "20_provider/nvmem_provider_state.txt"
+   },
+   "row_b_overall": {
+    "ok": false,
+    "detail": "provider symbol resolved but xpon resource binding FAILED: probe defer loop at identity nvmem cell; no QDMA1 provider claim; no omci0/oam0",
+    "evidence": "20_provider/"
+   }
+  },
+  "c": {
+   "omci0_oam0_present": {
+    "ok": false,
+    "detail": "absent (only pre-existing netdevs; grep RC reflects no match)",
+    "evidence": "30_pon_objects/sys_class_net.txt"
+   },
+   "eth5_xpon_sysfs": {
+    "ok": false,
+    "detail": "ls: /sys/class/net/eth5/xpon: No such file or directory",
+    "evidence": "30_pon_objects/eth5_xpon_sysfs.txt"
+   },
+   "genl_xpon_family": {
+    "ok": null,
+    "detail": "netlink family registers at module_init (module loaded, refcnt readable); /proc/net/genetlink unavailable; no auth-free genl dump tool on guest",
+    "evidence": "30_pon_objects/genl_proc_net.txt"
+   },
+   "led_triggers_eth5": {
+    "ok": false,
+    "detail": "eth5-* trigger registration happens in xpon probe (deferred), so expected triggers are absent; class leds: en7581-gsw:0f:green:lan-1",
+    "evidence": "30_pon_objects/leds.txt"
+   },
+   "row_c_overall": {
+    "ok": false,
+    "detail": "no PON control netdevs / sysfs / LED triggers due to probe defer",
+    "evidence": "30_pon_objects/"
+   }
+  },
+  "d": {
+   "pon_launch_ran": {
+    "ok": true,
+    "detail": "starting (template /pon/pon.conf, runtime /ram/pon.conf) | timeout after 120s: eth5 xpon/omci0 absent; no kernel PON backend, not starting airoha-pond",
+    "evidence": "40_ponwrt/pon-selftest.log"
+   },
+   "pon_launch_kernel_objects_ok": {
+    "ok": false,
+    "detail": "timeout after 120s: eth5 xpon/omci0 absent; no kernel PON backend, not starting airoha-pond",
+    "evidence": "40_ponwrt/pon-selftest.log"
+   },
+   "airoha_pond_started": {
+    "ok": false,
+    "detail": "no airoha-pond process (launcher timed out before fork)",
+    "evidence": "40_ponwrt/ps_pond.txt"
+   },
+   "ponctl_mode_identity_set_readback": {
+    "ok": false,
+    "detail": "commands fail cleanly: PON device eth5 has no xpon binding (probe deferred)",
+    "evidence": "40_ponwrt/ponctl_*.txt"
+   },
+   "status_json_honest_no_olt": {
+    "ok": false,
+    "detail": "not reachable: xpon genl binding absent; no fake-online risk observed",
+    "evidence": "40_ponwrt/ponctl_status_json.txt"
+   },
+   "pondctl_works": {
+    "ok": false,
+    "detail": "no pond/line object because airoha-pond was not started",
+    "evidence": "40_ponwrt/pondctl_*.txt"
+   },
+   "row_d_overall": {
+    "ok": false,
+    "detail": "launcher ran and honestly timed out; no PONWRT service, no config latch",
+    "evidence": "40_ponwrt/"
+   }
+  },
+  "e": {
+   "mgmt_lan4_reachable": {
+    "ok": true,
+    "detail": "['2 packets transmitted, 2 received, 0% packet loss, time 1037ms', 'rtt min/avg/max/mdev = 0.263/0.330/0.398/0.067 ms']",
+    "evidence": "50_parity/ping_mgmt.txt"
+   },
+   "official_sshd_alive": {
+    "ok": true,
+    "detail": "SSH-2.0-ROSSSH",
+    "evidence": "50_parity/ssh_banner.txt"
+   },
+   "eth5_present_kernel": {
+    "ok": true,
+    "detail": "ETH5_DIR_RC=0 | 02:dd:57:d4:b6:f7 | down",
+    "evidence": "50_parity/eth5_kernel_state.txt"
+   },
+   "official_pon1_surface_cli": {
+    "ok": null,
+    "detail": "PENDING-CREDENTIALS: official CLI auth unavailable (ROS_* not provisioned; SSH banner only; serial CR probe shows no interactive CLI). Cannot read /interface ethernet PON@pon1 or waiting-for-link-up.",
+    "evidence": "00_preflight/ssh_banner.txt"
+   },
+   "delivered_set_regression_spot": {
+    "ok": null,
+    "detail": "PENDING-CREDENTIALS: bridge FDB / mesh control-plane / ovpn spots require official CLI configuration; kernel-side baseline modules and management path recorded",
+    "evidence": "50_parity/"
+   },
+   "row_e_overall": {
+    "ok": null,
+    "detail": "official CLI rows PENDING-CREDENTIALS; non-auth kernel/official-daemon evidence captured",
+    "evidence": "50_parity/"
+   }
+  }
+ }
+}

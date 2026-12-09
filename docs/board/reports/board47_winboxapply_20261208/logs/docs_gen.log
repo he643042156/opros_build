@@ -1,0 +1,5 @@
+ROW /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board66_winboxapply_20261208/row_b66.json
+REPORT /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board66_winboxapply_20261208/report.md
+SUMS /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board66_winboxapply_20261208/SHA256SUMS 116 files
+RESULTS_JSONL 1503 -> 1504 9d1c8136f130 -> 901b7ef7b451
+LEDGER 25b516e8ffac -> 49fc4fafff38

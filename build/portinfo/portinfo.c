@@ -52,6 +52,14 @@
 #include <linux/delay.h>
 
 #define ROS_GDRVINFO_MAGIC	0xafaf4554u
+/* W12-A: capability bit 0x20 is the vendor SFP rate-select/diagnostics
+ * flag.  net (7.26beta7 FUN_0003f3e8) turns it into iface field 0x40f
+ * ("sfprate"), the official JG gate of the Ethernet dialog SFP tab.
+ * The XG-040G-MD PON port is a soldered BOSA, not an SFP cage, so the
+ * board shim must never advertise it: the JG SFP tab then stays hidden
+ * for pon1 while the type-0 port-info (bits 0/6/11, needed for PON@pon1)
+ * is unchanged. */
+#define ROS_CAP_SFP_RATE_SELECT	0x00000020u
 #define MAX_OPS_PAIRS		8
 #define PON_VTABLE_RUNTIME	0x1a71f0u
 #define PON_VTABLE_INIT		0x1a717cu
@@ -324,12 +332,17 @@ static void ros_get_drvinfo(struct net_device *dev,
 		orig->get_drvinfo(dev, info);
 
 	put_unaligned(ROS_GDRVINFO_MAGIC, (u32 *)(info->reserved2 + 0));
-	put_unaligned(flags, (u32 *)(info->reserved2 + 4));
+	{
+		u32 caps = flags & ~ROS_CAP_SFP_RATE_SELECT;
+
+		put_unaligned(caps, (u32 *)(info->reserved2 + 4));
+	}
 	put_unaligned(extra, (u32 *)(info->reserved2 + 8));
 
 	if (n <= 8)
-		pr_info("portinfo: get_drvinfo #%d dev=%s cmd=%u driver='%s' -> flags=%#x\n",
-			n, dev->name, info->cmd, info->driver, flags);
+		pr_info("portinfo: get_drvinfo #%d dev=%s cmd=%u driver='%s' -> flags=%#x (sfp-rate masked)\n",
+			n, dev->name, info->cmd, info->driver,
+			flags & ~ROS_CAP_SFP_RATE_SELECT);
 
 	if (pon_scan && pon_wq && atomic_xchg(&scan_queued, 1) == 0) {
 		pr_info("portinfo: scheduling PonTrex memory scan\n");

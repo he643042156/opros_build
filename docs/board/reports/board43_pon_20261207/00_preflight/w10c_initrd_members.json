@@ -1,0 +1,68 @@
+{
+ "initrd": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/w10c_impl/fit/initrd-boot62.cpio",
+ "sha256": "2fa8a2768bf56c17df04022b0aa4746de22359c6a80ca96137b1326c53ddbef5",
+ "cpio_index_members": 1329,
+ "inject_mem_count": 0,
+ "members": {
+  "./init": {
+   "got": "a1ec8a3aa156938317234d7a5e31a13f1f81e89cd8c2c63f4ffd5e5d6e20ce09",
+   "expected": "a1ec8a3aa156938317234d7a5e31a13f1f81e89cd8c2c63f4ffd5e5d6e20ce09",
+   "ok": true
+  },
+  "./ros/nova/lib/console/1073741824.mem": {
+   "got": "77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2",
+   "expected": "77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2",
+   "ok": true
+  },
+  "./ros/usr/sbin/pon-launch": {
+   "got": "bae2019893d1f14ad99c5c07e7b1784b9f57b9d26f34c5ef8458f60a073e2e53",
+   "expected": "bae2019893d1f14ad99c5c07e7b1784b9f57b9d26f34c5ef8458f60a073e2e53",
+   "ok": true
+  },
+  "./ros/nova/bin/pon-provider": {
+   "got": "3e4d075fbd629c999fff69ceb9a0324c6e005aa77a8b6db567c5ad8d094e507e",
+   "expected": "3e4d075fbd629c999fff69ceb9a0324c6e005aa77a8b6db567c5ad8d094e507e",
+   "ok": true
+  },
+  "./ros/bndl/pon/nova/bin/omcimain": {
+   "got": "e53e2624d3da05ff88fab71ae09d83099126b59634a629a0741f47b3dd6c6815",
+   "expected": "e53e2624d3da05ff88fab71ae09d83099126b59634a629a0741f47b3dd6c6815",
+   "ok": true
+  },
+  "./ros/trace.so": {
+   "got": "7a384562ab8c073a5aa5d3df7aa98f6eae66ef01447c04ae110340b480de2a1a",
+   "expected": "7a384562ab8c073a5aa5d3df7aa98f6eae66ef01447c04ae110340b480de2a1a",
+   "ok": true
+  },
+  "./ros/home/web/webfig/roteros.info": {
+   "got": "c21063230f1764ae98ddb0a29253a671537d05d160303dda3098d247ddc0db6f",
+   "expected": "c21063230f1764ae98ddb0a29253a671537d05d160303dda3098d247ddc0db6f",
+   "ok": true
+  },
+  "./ros/home/web/webfig/roteros-49b6827495d96165.jg.gz": {
+   "got": "fd362f85f84bf914113d5700ca1ecde00bb5e223be331be468ce1f392acaa614",
+   "expected": "fd362f85f84bf914113d5700ca1ecde00bb5e223be331be468ce1f392acaa614",
+   "ok": true
+  },
+  "./ros/nova/bin/loader": {
+   "got": "50089c18cb8b32bf9ba8dcf43bf0cdfa319197e2a886321ad2a2a56944b81660",
+   "expected": "50089c18cb8b32bf9ba8dcf43bf0cdfa319197e2a886321ad2a2a56944b81660",
+   "ok": true
+  },
+  "./ros/nova/bin/mproxy": {
+   "got": "e4cf19cdba48ac663a0de4e26bca4c06314e23d83e2790c14231cf9df8771751",
+   "expected": "e4cf19cdba48ac663a0de4e26bca4c06314e23d83e2790c14231cf9df8771751",
+   "ok": true
+  },
+  "./ros/lib/libumsg.so": {
+   "got": "e8182610977e056e1328df4811cf35da2a3ad6e4b841c82069103cd919de5394",
+   "expected": "e8182610977e056e1328df4811cf35da2a3ad6e4b841c82069103cd919de5394",
+   "ok": true
+  },
+  "./ros/lib/modules/6.18.60/misc/portinfo.ko": {
+   "got": "ed8b6625526a6894d33ea654ef0260ca6c918a76ddf4d2262a01e79390ed4e4f",
+   "expected": "ed8b6625526a6894d33ea654ef0260ca6c918a76ddf4d2262a01e79390ed4e4f",
+   "ok": true
+  }
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "utc": "2026-12-07T14:44:51Z",
+ "checks": {
+  "mgmt_ping": {
+   "ok": true,
+   "detail": "['2 packets transmitted, 2 received, 0% packet loss, time 1035ms', 'rtt min/avg/max/mdev = 0.330/0.337/0.344/0.007 ms']"
+  },
+  "ssh_banner_rosssh": {
+   "ok": true,
+   "detail": "SSH-2.0-ROSSSH"
+  },
+  "kernel_149": {
+   "ok": true,
+   "detail": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon"
+  },
+  "boot57_22module_cmdline": {
+   "ok": true,
+   "detail": "ros.insmodlate=/sit.ko,/ip6_tunnel.ko,/ip6_gre.ko,/sch_htb.ko,/cls_linear.ko,/cls_fw.ko,/imq.ko sysrq_always_enabled=1 ros.netlater=10 panic=0 panic_on_warn=0 ubi.fm_autoconvert=1 ubi.fm_autoconvert=1"
+  },
+  "boot57_module_count_23": {
+   "ok": true,
+   "detail": "count=23"
+  },
+  "eth5_present": {
+   "ok": true,
+   "detail": "erspan0,eth0,eth1,eth2,eth3,eth4,eth5,fp_rps,gre0,gretap0,imq0,imq1,imq10,imq11,imq12,imq13,imq14,imq15,imq16,imq17,imq18,imq19,imq2,imq20,imq21,imq22,imq23,imq3,imq4,imq5,imq6,imq7,imq8,imq9,ip6gre0,ip6tnl0,lo,sit0,switch0,tunl0"
+  },
+  "eth5_no_xpon_pre": {
+   "ok": true,
+   "detail": "addr_assign_type | addr_len | address | broadcast | carrier | carrier_changes | carrier_down_count | carrier_up_count | dev_id | dev_port | device | dormant | d"
+  },
+  "no_pon_ctrl_pre": {
+   "ok": false,
+   "detail": "RC=0"
+  },
+  "dmesg_pre_no_crash": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "mem_77810ccc": {
+   "ok": true,
+   "detail": "77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2"
+  },
+  "init_f659b641": {
+   "ok": true,
+   "detail": "f659b64168960a098e3922d750ef17539ba33ea78435d6cb89e224e1892dc711"
+  }
+ }
+}

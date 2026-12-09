@@ -1,0 +1,322 @@
+{
+ "utc": "2026-12-07T19:32:33Z",
+ "rows": {
+  "a": {
+   "kernel_banner_149": {
+    "ok": true,
+    "detail": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST 2026",
+    "evidence": "10_health/proc_version.txt"
+   },
+   "serial_banner_149_tftp_121598987": {
+    "ok": true,
+    "detail": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST | tftp_bytes=121598987",
+    "evidence": ""
+   },
+   "cmdline_phaseb_tokens": {
+    "ok": true,
+    "detail": "ip6_gre.ko,/sch_htb.ko,/cls_linear.ko,/cls_fw.ko,/imq.ko sysrq_always_enabled=1 ros.netlater=10 panic=0 panic_on_warn=0 ubi.fm_autoconvert=1 ros.insmodpon=/airoha-pon-frontend-core.ko,/airoha-en7572.ko,/airoha-xpon.ko ros.insmodpondelay=45 ubi.fm_autoconvert=1",
+    "evidence": "10_health/proc_cmdline.txt"
+   },
+   "modules_26_live": {
+    "ok": true,
+    "detail": "count=26 names=['airoha_xpon', 'airoha_en7572', 'airoha_pon_frontend_core', 'imq', 'cls_fw', 'cls_linear', 'sch_htb', 'ip6_gre', 'ip6_tunnel', 'sit', 'ipip', 'portinfo_eth5', 'en7581_fp', 'air_en8811h', 'ebtable_nat', 'ebtable_filter', 'ebtables', 'xt_misc', 'xt_physdev', 'nf_tables', 'bridge2_netfilter', 'bridge2', 'switch', 'phy_helper', 'packet_hook', 'roscompat']",
+    "evidence": "10_health/proc_modules.txt"
+   },
+   "baseline_23_present": {
+    "ok": true,
+    "detail": "[]",
+    "evidence": "10_health/proc_modules_load_order.txt"
+   },
+   "pon_3_load_order": {
+    "ok": true,
+    "detail": "['airoha_pon_frontend_core', 'airoha_en7572', 'airoha_xpon']",
+    "evidence": "10_health/proc_modules_load_order.txt"
+   },
+   "dmesg_crash_zero": {
+    "ok": true,
+    "detail": "crash_lines=0",
+    "evidence": "10_health/dmesg_crash_count.txt"
+   },
+   "serial_crash_zero": {
+    "ok": true,
+    "detail": "serial crash patterns=0 (log bytes=78180)",
+    "evidence": "serial/b60-boot60.log (archived at finalize)"
+   },
+   "provider_line_exactly_once": {
+    "ok": true,
+    "detail": "count=1",
+    "evidence": "10_health/dmesg_provider_count.txt"
+   },
+   "resources_bound_exactly_once": {
+    "ok": true,
+    "detail": "count=1",
+    "evidence": "10_health/dmesg_resources_bound_count.txt"
+   },
+   "guest_mem_official_77810ccc": {
+    "ok": true,
+    "detail": "77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "guest_init_w10a_343dc269": {
+    "ok": true,
+    "detail": "343dc26918f133878af76c5338007fd28dff8c45fac39dc1b51830a41234677f",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "official_elf_unchanged": {
+    "ok": true,
+    "detail": "loader=50089c18cb8b mproxy=e4cf19cdba48 libumsg=e8182610977e",
+    "evidence": "10_health/w10a_elf_hashes.txt"
+   },
+   "w10a_provider_trace_hashes": {
+    "ok": true,
+    "detail": "pon-provider=471b29e4ade32f66f7e85d5241af7014e763057c4cf2259d626ba7619554535e trace.so=7a384562ab8c073a5aa5d3df7aa98f6eae66ef01447c04ae110340b480de2a1a",
+    "evidence": "10_health/w10a_elf_hashes.txt"
+   },
+   "w10a_launcher_hash": {
+    "ok": true,
+    "detail": "bae2019893d1f14ad99c5c07e7b1784b9f57b9d26f34c5ef8458f60a073e2e53",
+    "evidence": "10_health/guest_core_hashes.txt"
+   },
+   "write_sect_0_0": {
+    "ok": null,
+    "detail": "PENDING-CREDENTIALS: official RouterOS CLI auth unavailable; serial console is not interactive CLI. RAM-only + no saveenv holds.",
+    "evidence": "00_preflight/ssh_banner_pre.txt"
+   }
+  },
+  "b": {
+   "pb10_var_run_ready_logged": {
+    "ok": true,
+    "detail": "[   14.653060] pon-launch: P-B-10: /var/run ready (airoha-pond socket dir)\n[   58.007995] pon-launch: P-B-10: /var/run ready (airoha-pond socket dir)",
+    "evidence": "20_provider_pon/dmesg_pb10.txt"
+   },
+   "pond_started_unattended": {
+    "ok": true,
+    "detail": "['airoha-pond started pid=1128']",
+    "evidence": "20_provider_pon/pon-selftest.log"
+   },
+   "pond_pid_matches_launcher_spawn": {
+    "ok": true,
+    "detail": "launcher_pid=1128 ps= 1128 root      0:00 airoha-pond --line line0",
+    "evidence": "20_provider_pon/ps_pond.txt"
+   },
+   "pond_socket_present": {
+    "ok": true,
+    "detail": "RouterOS root view: /ros/var/run -> /rw/run, socket at /ros/flash/rw/run/airoha-pond.line0.sock; dbgsh /var -> tmp is a different view, so dbgsh-direct pondctl path lookup is not the launcher view. srw-------    1 root     root             0 Nov 18 12:14 /ros/flash/rw/run/airoha-pond.line0.sock | /rw/run | tmp | drwxr-xr-x    2 root     root            60 Nov 18 12:14 /ros/flash/rw/run",
+    "evidence": "20_provider_pon/pond_socket_var_run.txt"
+   },
+   "pondctl_status_rc0": {
+    "ok": true,
+    "detail": "{\"protocol_version\":1,\"interface\":\"omci0\",\"channel_available\":false,\"loid_configured\":false,\"authentication_status\":null,\"authentication_meaning\":\"not-reported\",\"olt_vendor_id\":\"\",\"olt_equipment_id\":\"\",\"olt_version\":\"\",\"rx_messages\":0,\"tx_messages\":0,\"parse_errors\":0,\"tcont_count\":0,\"gem_port_count\":0,\"gem_iwtp_count\":0,\"vlan_rule_count\":0,\"vlan_ids\":[],\"multicast_vlan_ids\":[],\"igmp_upstream_vlan_",
+    "evidence": "20_provider_pon/pondctl_status.txt"
+   },
+   "pondctl_status_honest_channel": {
+    "ok": true,
+    "detail": "channel_available=false / backend_state=inactive / authentication_status=null (no OLT; no fake online)",
+    "evidence": "20_provider_pon/pondctl_status.txt"
+   },
+   "pondctl_events_rc0": {
+    "ok": true,
+    "detail": "{\"sequence\":1,\"timestamp_ms\":1795004056333,\"kind\":\"lifecycle\",\"message\":\"OMCI daemon started\"} | RC=0",
+    "evidence": "20_provider_pon/pondctl_events.txt"
+   },
+   "no_manual_mkdir_or_restart": {
+    "ok": true,
+    "detail": "validator is read-only: no mkdir /var/run, no airoha-pond restart was issued in any Boot #60 transcript; pond pid equals launcher-spawned pid.",
+    "evidence": "20_provider_pon/ps_pond.txt"
+   }
+  },
+  "c": {
+   "provider_loaded_by_loader": {
+    "ok": true,
+    "detail": "['pon-provider: start', 'pon-provider: looper constructed', 'pon-provider: hasHandler0=0x1', 'pon-provider: handler added, running', 'pon-provider: AMap object publish sent']",
+    "evidence": "40_menu/provider/pon-provider.log"
+   },
+   "provider_process_alive": {
+    "ok": true,
+    "detail": "  980 root      0:00 /nova/bin/pon-provider",
+    "evidence": "40_menu/provider/ps_pon_provider.txt"
+   },
+   "provider_no_spin_idle": {
+    "ok": true,
+    "detail": "pid=980 jiffies 0->0 delta=0 loadavg 0.38 0.91 0.84 1/665 592871 -> 0.35 0.89 0.83 1/665 592878",
+    "evidence": "40_menu/provider/provider_cpu_samples.txt"
+   },
+   "provider_selftest_json_present": {
+    "ok": true,
+    "detail": "{\"lifecycle\": \"\", \"optical_signal\": \"\", \"rx_power_dbm\": \"\", \"tx_power_dbm\": \"\", \"temperature_celsius\": \"\", \"voltage_volts\": \"\", \"phy_ready\": \"\", \"xgtc_sync\": \"\", \"pcs_sync\": \"\", \"onu_state\": \"\", \"onu_id\": \"\", \"upstream_tx_armed\": \"\", \"data_path_configured\": \"\", \"service_ready\": \"\", \"xgtc_rx\": \"\", \"ploamd_rx\": \"0\", \"xgem_rx\": \"0\", \"upstream_bursts_tx\": \"0\", \"ploamu_tx\": \"0\", \"xgem_tx\": \"0\"}",
+    "evidence": "40_menu/provider/provider_selftest.json"
+   },
+   "debugfs_mount_shipped_stack_gap": {
+    "ok": false,
+    "detail": "GAP: shipped Boot #60 FIT never mounts debugfs (pre-mount /proc/mounts had none). Provider source files live at /sys/kernel/debug/airoha-xpon-eth5/*; without the mount the startup self-test (observed) and per-request getall are empty. A read-only runtime mount was performed RAM-only for verification (not part of the image; lost on reboot). mrc=",
+    "evidence": "40_menu/provider/debugfs_mount_runtime.txt"
+   },
+   "debugfs_xpon_present": {
+    "ok": true,
+    "detail": "line_keys=['active_mode', 'configured_mode', 'data_path_configured', 'last_start_error', 'lifecycle', 'optical_signal', 'pcs_profile', 'rx_active', 'rx_start_count', 'service_ready'] frontend_keys=['calibration', 'error', 'rx_power_8472', 'temperature_8472', 'tx_bias_8472', 'tx_gate_enabled', 'tx_path_ready', 'tx_power_8472', 'voltage_8472'] registration_keys=['onu_id', 'onu_state', 'ploamd_accepted', 'ploamd_rejected', 'registration_id_configured', 'serial_configured']",
+    "evidence": "40_menu/provider/debugfs_xpon_raw.txt"
+   },
+   "identity_real_or_none": {
+    "ok": true,
+    "detail": "serial='4c41420000000001' active='4c41420000000001' registration='default-zero'",
+    "evidence": "40_menu/provider/sysfs_identity.txt"
+   },
+   "mode_xgpon_real": {
+    "ok": true,
+    "detail": "[   56.764190] airoha-en7572 0-0050: MD32 initialized, chip=0x1388 rev=0x007d fw=0x2a los=0x01, burst TX disabled, board TX_DISABLE asserted | [   56.785727] airoha-en7572 0-0050: state[probe] fw=0x2a mcu_idle=0xff los=0x01 txdis=0x00001918 sys=0x00000000 alarm=0x0000 warn=0x0000 rssi=0x4be5 temp=0x2539 vcc=0x825e bias=0x0000 txp=0x0001 rxp=0x0001 prepared=0 gate=0 | [   56.886458] airoha-xpon 1fb",
+    "evidence": "40_menu/provider/dmesg_pon_real_state.txt"
+   },
+   "los_0x01_real": {
+    "ok": true,
+    "detail": "dmesg/debugfs los evidence: [   56.764190] airoha-en7572 0-0050: MD32 initialized, chip=0x1388 rev=0x007d fw=0x2a los=0x01, burst TX disabled, board TX_DISABLE asserted | [   56.785727] airoha-en7572 0-0050: state[probe] fw=0x2a mcu_idle=0xff los=0x01 txdis=0x00001918 sys=0x00000000 alarm=0x0000 warn=0x0000 rssi=0x4be5 temp=0x2539 vcc=0x825e bias=0x0000 txp=0x0001 rxp=0x0001 prepared=0 gate=0",
+    "evidence": "40_menu/provider/dmesg_pon_real_state.txt"
+   },
+   "provider_mapping_consistent_with_genl": {
+    "ok": true,
+    "detail": "checks={'mode_xgpon': True, 'lifecycle': True, 'optical_signal': True, 'rx_power': True, 'onu_state': True, 'service_ready': True, 'temperature_close': True, 'voltage_close': True} expected={\"lifecycle\": \"wait-optical-signal\", \"optical_signal\": \"no\", \"rx_power_dbm\": \"-40.00\", \"tx_power_dbm\": \"-40.00\", \"temperature_celsius\": \"46.12\", \"voltage_volts\": \"3.3276\", \"phy_ready\": \"%s\", \"xgtc_sync\": \"hunt\", \"pcs_sync\": \"\", \"onu_state\": \"O1\", \"onu_id\": \"1023\", \"upstream_tx_armed\": \"no\", \"data_path_configured\": \"no\", \"service_ready\": \"no\", \"xgtc_rx\": \"1\"}",
+    "evidence": "40_menu/provider/provider_vs_genl_consistency.json"
+   },
+   "provider_status_honest_no_olt": {
+    "ok": true,
+    "detail": "provider-expected optical='no' service_ready='no'; official genl optical='false' service_ready='false' lifecycle='wait-optical-signal' rx=-40.0 onu='O1'",
+    "evidence": "40_menu/provider/ponctl_status_json.txt"
+   },
+   "rx_power_honest_class": {
+    "ok": true,
+    "detail": "provider-expected rx='-40.00' raw_8472=1 ponctl rx=-40.0 (real -40 dBm class, no fake high power)",
+    "evidence": "40_menu/provider/ponctl_status_json.txt"
+   },
+   "provider_phy_ready_format_bug": {
+    "ok": false,
+    "detail": "DEFECT: provider_w10a.c line 1157 uses snprintf(phy, sizeof(phy), \"%s\", sig), so when frontend has no phy_ready and pcs.signal_detected=1 the Status field phy_ready becomes the literal string \"%s\" instead of the signal value. debugfs inputs: frontend.phy_ready=<absent>, pcs.signal_detected='1', pcs.phy_ready='1'. Needs next-build one-line fix.",
+    "evidence": "40_menu/provider/provider_expected_from_debugfs.json"
+   },
+   "provider_real_getall_snapshot": {
+    "ok": null,
+    "detail": "PENDING-CREDENTIALS: a live getall needs a WinBox/console client. The startup self-test snapshot (pre-mount) was honestly empty because debugfs was unmounted; with the runtime RO mount the per-request getall sources now hold REAL values, and the provider mapping reproduces the official genl status: {\"lifecycle\": \"wait-optical-signal\", \"optical_signal\": \"no\", \"rx_power_dbm\": \"-40.00\", \"tx_power_dbm\": \"-40.00\", \"temperature_celsius\": \"46.12\", \"voltage_volts\": \"3.3276\", \"phy_ready\": \"%s\", \"xgtc_sync\": \"hunt\", \"pcs_sync\": \"\", \"onu_state\": \"O1\", \"onu_id\": \"1023\", \"upstream_tx_armed\": \"no\", \"data_path_configured\": \"no\", \"service_ready\": \"no\", \"xgtc_rx\": \"1\"}",
+    "evidence": "40_menu/provider/provider_expected_from_debugfs.json"
+   }
+  },
+  "d": {
+   "webfig_files_match_w10a": {
+    "ok": true,
+    "detail": "info=c21063230f1764ae jg=fd362f85f84bf914 symlink/content=['{ crc: 2208956530, size: 950150, name: \"roteros.jg\", unique: \"roteros-49b6827495d96165.jg\", version: \"7.26beta7\" },']",
+    "evidence": "30_menu/webfig/webfig_files.txt"
+   },
+   "http_serves_new_files": {
+    "ok": true,
+    "detail": "{\"roteros.info\": {\"code\": \"200 116 application/octet-stream\", \"body_sha\": \"c21063230f1764ae98ddb0a29253a671537d05d160303dda3098d247ddc0db6f\", \"want\": \"c21063230f1764ae98ddb0a29253a671537d05d160303dda3098d247ddc0db6f\"}, \"roteros.jg.gz\": {\"code\": \"200 115168 application/x-gzip\", \"body_sha\": \"fd362f85f84bf914113d5700ca1ecde00bb5e223be331be468ce1f392acaa614\", \"want\": \"fd362f85f84bf914113d5700ca1ecde00bb5e223be331be468ce1f392acaa614\"}, \"roteros-49b6827495d96165.jg.gz\": {\"code\": \"200 115168 application/x-gzip\", \"body_sha\": \"fd362f85f84bf914113d5700ca1ecde00bb5e223be331be468ce1f392acaa614\", \"want\": \"fd362f85f84bf914113d5700ca1ecde00bb5e223be331be468ce1f392acaa614\"}}",
+    "evidence": "30_menu/webfig/http_probe.json"
+   },
+   "http_probe_classified": {
+    "ok": true,
+    "detail": "HTTP 200 + byte-identical bodies",
+    "evidence": ""
+   },
+   "winbox_pon_tab_user_visible": {
+    "ok": null,
+    "detail": "USER-VISIBLE: open WinBox -> Interfaces -> PON (Line/OMCI/OAM/Status tabs) after login; GUI click-through requires credentials and is left to the user. Files/hashes + loader paths above are the machine evidence.",
+    "evidence": "30_menu/webfig/webfig_files.txt"
+   }
+  },
+  "e": {
+   "no_injected_base_mem": {
+    "ok": true,
+    "detail": "total 3688 | -rwxr-xr-x    1 root     root       2162712 Jan  1  1970 1073741824.mem | -rwxr-xr-x    1 root     root        196632 Jan  1  1970 1077936128.mem | -rwxr-xr-x    1 root     root        262168 Jan  1  1970 1090519040.mem | -rwxr-xr-x    1 root     root        196632 Jan  1  1970 1128267776.mem | -rwxr-xr-x    1 root     root        196632 Jan  1  1970 1132462080.mem | -rwxr-xr-x    1 r",
+    "evidence": "30_menu/sw13/console_dir.txt"
+   },
+   "official_cli_hash_parity": {
+    "ok": true,
+    "detail": "byte-parity vs QEMU-validated W10-A build: .mem=77810ccc, /init=343dc269, loader/mproxy/libumsg official hashes unchanged; no .mem injection shipped in this FIT (behavioral battery below PENDING).",
+    "evidence": "10_health/guest_core_hashes.txt; 10_health/w10a_elf_hashes.txt"
+   },
+   "sw13_40_probes": {
+    "ok": null,
+    "detail": "PENDING-CREDENTIALS: official CLI auth unavailable; board serial console is not an interactive RouterOS CLI. QEMU W10-A reference: absent=40, empty=0, table=0 (40 probes). Byte-parity above is the non-auth evidence.",
+    "evidence": "QEMU evidence referenced from W10-A report; not re-run on board"
+   },
+   "sw13_tab_completion_15": {
+    "ok": null,
+    "detail": "PENDING-CREDENTIALS: TAB battery needs CLI auth. QEMU W10-A reference: 15 tokens = 13 S1 + prbs + debug. Same .mem byte-parity applies.",
+    "evidence": "QEMU evidence referenced from W10-A report; not re-run on board"
+   },
+   "sw13_s1_seven_menus": {
+    "ok": null,
+    "detail": "PENDING-CREDENTIALS: S1 seven-menu battery needs CLI auth. QEMU W10-A reference: 6 empty tables + reset-counters -> no such item (baseline).",
+    "evidence": "QEMU evidence referenced from W10-A report; not re-run on board"
+   },
+   "official_pon1_surface": {
+    "ok": null,
+    "detail": "PENDING-CREDENTIALS: /interface ethernet pon print detail cannot be run without auth; official main DB and ELF hashes are unchanged.",
+    "evidence": "10_health/w10a_elf_hashes.txt"
+   }
+  },
+  "f": {
+   "delivered_modules_live": {
+    "ok": true,
+    "detail": "{'bridge2': {'size': '262144', 'refcnt': '1', 'users': 'bridge2_netfilter,'}, 'bridge2_netfilter': {'size': '24576', 'refcnt': '0', 'users': '-'}, 'switch': {'size': '65536', 'refcnt': '1', 'users': 'en7581_fp,'}, 'packet_hook': {'size': '102400', 'refcnt': '18', 'users': 'en7581_fp,xt_misc,switch,'}, 'en7581_fp': {'size': '126976', 'refcnt': '1', 'users': '-'}, 'nf_tables': {'size': '221184', 'refcnt': '0', 'users': '-'}, 'xt_physdev': {'size': '12288', 'refcnt': '0', 'users': '-'}, 'xt_misc': {'size': '20480', 'refcnt': '0', 'users': '-'}, 'ebtables': {'size': '36864', 'refcnt': '2', 'users': 'ebtable_nat,ebtable_filter,'}, 'ebtable_filter': {'size': '12288', 'refcnt': '0', 'users': '-'}, 'ebtable_nat': {'size': '12288', 'refcnt': '0', 'users': '-'}, 'imq': {'size': '12288', 'refcnt': '1', 'users': '-'}, 'portinfo_eth5': {'size': '16384', 'refcnt': '0', 'users': '-'}, 'air_en8811h': {'size': '16384', 'refcnt': '1', 'users': '-'}, 'roscompat': {'size': '61440', 'refcnt': '50', 'users': '-'}}",
+    "evidence": "60_spot/proc_modules.txt"
+   },
+   "bridge_nf_sysctls": {
+    "ok": true,
+    "detail": "bridge-nf-call-arptables | bridge-nf-call-ip6tables | bridge-nf-call-iptables | bridge-nf-filter-pppoe-tagged | bridge-nf-filter-vlan-tagged | bridge-nf-pass-vlan-input-dev | /proc/sys/net/bridge/bridge-nf-call-arptables=1 | /proc/sys/net/bridge/bridge-nf-call-ip6tables=0 | /proc/sys/net/bridge/bridge-nf-call-iptables=0 | /proc/sys/net/bridge/bridge-nf-filter-pppoe-tagged=0 | /proc/sys/net/bridge/bridge-nf-filter-vlan-tagged=0 | /proc/sys/net/bridge/bridge-nf-pass-vlan-input-dev=0 | BR_DONE",
+    "evidence": "60_spot/bridge_sysctls.txt"
+   },
+   "bridge2_sysfs_present": {
+    "ok": true,
+    "detail": "ls: /sys/module/bridge2/parameters/: No such file or directory | P_DONE | coresize | holders | initsize",
+    "evidence": "60_spot/bridge2_sysfs.txt"
+   },
+   "delivered_ko_hash_parity": {
+    "ok": true,
+    "detail": "{'bridge2.ko': 'OK', 'bridge2_netfilter.ko': 'OK', 'mesh.ko': 'OK', 'ovpn.ko': 'OK', 'macsec.ko': 'OK', 'switch.ko': 'OK', 'packet_hook.ko': 'OK'}",
+    "evidence": "60_spot/delivered_ko_hashes.txt"
+   },
+   "mesh_ovpn_tools_present": {
+    "ok": true,
+    "detail": "-rwxr-xr-x    1 root     root        408520 Jan  1  1970 /ros/lib/mesh_probe | -rwxr-xr-x    1 root     root        308728 Jan  1  1970 /ros/lib/ovpn_selftest | -rwxr-xr-x    1 root     root         83832 Jan  1  1970 /ros/nova/bin/mesh",
+    "evidence": "60_spot/mesh_ovpn_tools.txt"
+   },
+   "official_daemons_healthy": {
+    "ok": true,
+    "detail": "  837 root      0:00 /nova/bin/sstore |   967 root      0:00 /nova/bin/loader |   968 root      0:01 /nova/bin/mproxy |   970 root      0:00 /nova/bin/moduler |   972 root      0:01 /nova/bin/net |  1071 root      0:00 /nova/bin/parser | PS_DONE",
+    "evidence": "60_spot/official_daemons.txt"
+   },
+   "mgmt_lan4_reachable": {
+    "ok": true,
+    "detail": "['3 packets transmitted, 3 received, 0% packet loss, time 2058ms', 'rtt min/avg/max/mdev = 0.345/0.391/0.416/0.033 ms']",
+    "evidence": "60_spot/ping_mgmt.txt"
+   },
+   "official_sshd_alive": {
+    "ok": true,
+    "detail": "SSH-2.0-ROSSSH",
+    "evidence": "60_spot/ssh_banner.txt"
+   },
+   "bridge_mesh_ovpn_cli_spot": {
+    "ok": null,
+    "detail": "PENDING-CREDENTIALS: bridge FDB / mesh active-port-type / ovpn official CLI spots need auth (Boot #55 CLI spot not reproducible without ROS_*). Non-auth spot above: modules/refcnts, bridge-nf sysctls, delivered .ko hash parity, mesh/ovpn tools, daemon health.",
+    "evidence": "60_spot/"
+   }
+  }
+ },
+ "dbgsh_ready": {
+  "ok": true,
+  "seconds": 0.0
+ },
+ "fail_count": 2,
+ "pending_count": 8,
+ "fails": [
+  "c.debugfs_mount_shipped_stack_gap",
+  "c.provider_phy_ready_format_bug"
+ ],
+ "pends": [
+  "a.write_sect_0_0",
+  "c.provider_real_getall_snapshot",
+  "d.winbox_pon_tab_user_visible",
+  "e.sw13_40_probes",
+  "e.sw13_tab_completion_15",
+  "e.sw13_s1_seven_menus",
+  "e.official_pon1_surface",
+  "f.bridge_mesh_ovpn_cli_spot"
+ ]
+}

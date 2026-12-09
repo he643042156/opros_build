@@ -1,0 +1,45 @@
+w13a_report_sha                                            PASS | bd7d1a7c9ded9e841bd01a2a0cc723497dafdad65fcb48644c080dd57b7b8b6e
+fit_src_sha_size                                           PASS | sha=f2b47fadc85d85be314e67d932d1138d1e6352293731a9dd07e70d488a39c48d size=121909675
+prior_fits_present_before                                  PASS | {'xg-md-boot65-w12a.itb': '68f6e198d6319e72087c259cae1fd781fb697e978a6a666da7a702e3b89f81ee', 'xg-md-boot64-w11a-w10d.itb': 'e57a8f0f84b8e26318284904fc478e6831483e3890b731399af10102c8dd51fb', 'xg-md-boot63-w10d.itb': 'e16ddea41a50d1728a5375
+fit_tftp_matches                                           PASS | sha=f2b47fadc85d85be314e67d932d1138d1e6352293731a9dd07e70d488a39c48d size=121909675
+prior_fits_kept_after                                      PASS | {'xg-md-boot65-w12a.itb': '68f6e198d631', 'xg-md-boot64-w11a-w10d.itb': 'e57a8f0f84b8', 'xg-md-boot63-w10d.itb': 'e16ddea41a50', 'xg-md-boot62-w10c.itb': '791c2ed5134a', 'xg-md-boot61-w10b.itb': '2af4b821eddb', 'xg-md-boot60-w10a.itb': '09e
+bootargs_file_sha_960B                                     PASS | sha=ae88032f24a6dfa190a6398c8aca7877bc49f74d9bdfbc313b5260c1a8d54392 size=960
+bootargs_line_959B                                         PASS | line_len=959 line_sha=d6a2c608b1ec289e1f5ceca4b33ae4f08fd93993daf97a4bf854df61da3065ff
+bootargs_staged_bootargs_b66.txt                           PASS | /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board66_winboxapply_20261208/bootargs_b66.txt
+bootargs_staged_b66_bootargs_pon.txt                       PASS | /home/free/real/wp11/b66_bootargs_pon.txt
+single_flight_lock_held                                    PASS | external holder test: LOCK_BUSY
+lock_holder_log                                            PASS | LOCKED_BY=867790 at 2026-12-08T11:52:40Z path=/home/free/xg-040g-md/fwdfast_rea/work/cli_test_726/.lock
+no_competing_boot_drivers                                  PASS | none
+fit_member_manifest_3of3                                   PASS | {'kernel': 'OK', 'fdt': 'OK', 'ramdisk': 'OK'}
+fit_layout_has_ramdisk_104795560                           PASS | [' Image 2 (ramdisk)', '  Type:         RAMDisk Image', '  Data Size:    104795560 Bytes = 102339.41 KiB = 99.94 MiB', '  Init Ramdisk: ramdisk']
+initrd_boot66_prod_sha                                     PASS | sha=5024403b51ac3130d536e35eaa33559f9ac0f21d25b28465b936d686b0c7f156 size=104795560
+initrd_boot66_qemu_sha                                     PASS | sha=b3fb11281c255f047f781f1bf48ef809bd6c1c144c9f7b62ba643c57c0b79445 size=104794800
+initrd_boot65_base_sha                                     PASS | sha=abfc5edd41200c564595065d5a36c543dae7cf1d97dcf18757c86045c56903b8 size=104680448
+cpio_counts_boot66_vs_boot65                               PASS | {'boot66_prod': 1331, 'boot66_qemu': 1331, 'boot65_base': 1330}
+initrd_key_members_18of18                                  PASS | {'init': 'OK', '1073741824.mem': 'OK', '1342177280.mem': 'OK', 'pon-launch': 'OK', 'pon-provider': 'OK', 'omcimain': 'OK', 'trace.so': 'OK', 'roteros.info': 'OK', 'roteros-a9120fe72c49ccc5.jg.gz': 'OK', 'roteros-a635423a1a8ed838.jg.gz': 'OK
+initrd_custom_jg_absent                                    PASS | {'./ros/home/web/webfig/roteros-49b6827495d96165.jg.gz': True, './ros/home/web/webfig/roteros-fd362f85f84bf914.jg.gz': True}
+initrd_jg_symlink_new_unique                               PASS | {'./ros/home/web/webfig/roteros.jg.gz': True}
+initrd_roteros_info_extras_content                         PASS | { crc: 2208956530, size: 950472, name: "roteros.jg", unique: "roteros-a9120fe72c49ccc5.jg", version: "7.26beta7" },
+initrd_new_jg_decompresses_a9120fe7                        PASS | sha=a9120fe72c49ccc5e8ed5e6cefb998e94f7b5bd7833ee5443f7ad619bcbbe521 size=950472 gz_size=115241
+boot65_to_boot66_delta_w13a_exact                          PASS | {'files': (1093, 1094), 'only_boot66': ['ros/home/web/webfig/roteros-a9120fe72c49ccc5.jg.gz'], 'diff': ['ros/home/web/webfig/roteros.info', 'ros/home/web/webfig/roteros.jg.gz', 'ros/nova/bin/pon-provider', 'ros/trace.so']}
+initrd_hash_parity_only_portinfo_diff                      PASS | {'files_prod': 1094, 'files_qemu': 1094, 'diff': ['ros/lib/modules/6.18.60/misc/portinfo.ko']}
+relay_ident_c1_13B                                         PASS | console_bytes=0 console_hex_head= | relay_C001 wrote=2 reply_len=13 hex=c1000000000100000000000000 | 
+console_capture_channel                                    PASS | console_bytes=0
+mgmt_ping_pre                                              PASS | ['2 packets transmitted, 2 received, 0% packet loss, time 1004ms', 'rtt min/avg/max/mdev = 0.372/0.386/0.400/0.014 ms']
+ssh_banner_pre_rosssh                                      PASS | SSH-2.0-ROSSSH
+dbgsh_ready_pre                                            PASS | after 0.0s
+pre_boot65_kernel_149                                      PASS | Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST 2026
+pre_boot65_modules_26                                      PASS | count=26
+pre_boot65_provider_fix6                                   PASS | 4d78a9627afb88355c59ea56b0cbfff129a5a0fc3d630fd9fd7687a46a6e4148
+pre_boot65_trace_7a384562                                  PASS | 7a384562ab8c073a5aa5d3df7aa98f6eae66ef01447c04ae110340b480de2a1a
+pre_boot65_info_w12a                                       PASS | 6ef634450cd66e26f590ccf18f10de2575f13c5977c2cbc66fa3ae9a59268a09
+pre_boot65_jg_w12a_a635                                    PASS | 48475dabba9804034927f86267fd7ca7ce0b4af84cd9471376240a8021c7cf1e
+pre_boot65_mem_unchanged                                   PASS | mem=77810cccfd0b extra=fb97c4fbe4b1 init=a1ec8a3aa156
+pre_boot65_portinfo_3aa35baa                               PASS | 3aa35baaf660501905b07b7a244ede7fe26ea86d219a834e8dba81421912e915
+pre_boot65_net_parser_unchanged                            PASS | net=fc7ab1e5a2ac parser=7d5843e05fd3
+pre_boot65_pon_set_bin_absent                              PASS | ls: /ros/ram/pon-set.bin: No such file or directory
+pre_boot65_portinfo_flags_1                                PASS | 1 | eth5
+pre_boot65_pon_conf_seeded                                 PASS | config xpon 'line0' | 	option device 'eth5' | 	option mode 'xgpon' | 	# 16 raw hex digits, or VEND followed by 8 hex digits.  This is the | 	# user-approved lab-only identity (Q5 default), not a vendo
+FAILS 0 []
+PENDING 0 []
+RESULT /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board66_winboxapply_20261208/00_preflight/preflight_result.json

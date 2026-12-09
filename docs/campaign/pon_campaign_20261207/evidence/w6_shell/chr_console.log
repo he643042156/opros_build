@@ -1,0 +1,141 @@
+UEFI firmware (version 2024.02-2ubuntu0.10 built at 15:40:28 on Sep 23 2026)
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI Misc Device" from VenHw(837DCA9E-E874-4D82-B29A-23FE0E23D1E2,003E000A00000000)
+BdsDxe: starting Boot0001 "UEFI Misc Device" from VenHw(837DCA9E-E874-4D82-B29A-23FE0E23D1E2,003E000A00000000)
+EFI stub: Booting Linux Kernel...
+EFI stub: Generating empty DTB
+EFI stub: Exiting boot services and installing virtual address map...
+Starting...
+machine_apply_elf_rel: ERROR Unknown type: 299
+Starting services...
+[1;1H[H[JcMikroTik 7.26beta7
+CHR Login: 
+[1;1H[H[JcMikroTik 7.26beta7
+CHR Login: admin
+Password: 
+Login failed, incorrect username or password
+[1;1H[H[JcMikroTik 7.26beta7
+CHR Login: admin
+Password: 
+Login failed, incorrect username or password
+[1;1H[H[JcMikroTik 7.26beta7
+CHR Login: 1
+Password: 
+Login failed, incorrect username or password
+[1;1H[H[JcMikroTik 7.26beta7
+CHR Login: 1
+Password: 
+Login failed, incorrect username or password
+[1;1H[H[JcMikroTik 7.26beta7
+CHR Login: 1
+Password: 
+Login failed, incorrect username or password
+[1;1H[H[JcMikroTik 7.26beta7
+CHR Login: 1
+Password: 
+Login failed, incorrect username or password
+[1;1H[H[JcMikroTik 7.26beta7
+CHR Login: 1
+Password: 
+Login failed, incorrect username or password
+[1;1H[H[JcMikroTik 7.26beta7
+CHR Login: 1
+Password: 
+Login failed, incorrect username or password
+[1;1H[H[JcMikroTik 7.26beta7
+CHR Login: 1
+Password: 
+Login failed, incorrect username or password
+[1;1H[H[JcMikroTik 7.26beta7
+CHR Login: 1
+Password: 
+Login failed, incorrect username or password
+[1;1H[H[JcMikroTik 7.26beta7
+CHR Login: 1
+Password: 
+Login failed, incorrect username or password
+[1;1H[H[JcMikroTik 7.26beta7
+CHR Login: 1
+Password: 
+Login failed, incorrect username or password
+[1;1H[H[JcMikroTik 7.26beta7
+CHR Login: 1
+Password: 
+Login failed, incorrect username or password
+[1;1H[H[JcMikroTik 7.26beta7
+CHR Login: 1
+Password: 
+Login failed, incorrect username or password
+[1;1H[H[JcMikroTik 7.26beta7
+CHR Login: 
+[1;1H[H[JcMikroTik 7.26beta7
+CHR Login: admin
+Password: 
+[9999B[9999BZ  [6n[4l[20l[?7h[?5l[?25h[H[9999B[6n[H[9999BD[9999A[6n[H[9999C[6n[HěH[6n   [H[9999C[6n [6n [6n[6n[?47l[1;2r[H[6n
+
+[6n[9999B[6n[r[1;9999r
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  MMM      MMM       KKK                          TTTTTTTTTTT      KKK
+  MMMM    MMMM       KKK                          TTTTTTTTTTT      KKK
+  MMM MMMM MMM  III  KKK  KKK  RRRRRR     OOOOOO      TTT     III  KKK  KKK
+  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK
+  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK
+  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK
+
+  MikroTik RouterOS 7.26beta7 (c) 1999-2026       https://www.mikrotik.com/
+
+
+Press F1 for help
+
+
+(6 messages not shown)
+2026-12-07 11:58:37 system,error,critical login failure for user 1 via local
+2026-12-07 11:58:38 system,error,critical login failure for user 1 via local
+2026-12-07 11:58:40 system,error,critical login failure for user 1 via local
+2026-12-07 11:58:42 system,error,critical login failure for user 1 via local
+2026-12-07 11:58:44 system,error,critical login failure for user 1 via local
+2026-12-07 11:58:46 system,error,critical login failure for user 1 via local
+2026-12-07 11:58:47 system,error,critical login failure for user 1 via local
+2026-12-07 11:58:49 system,error,critical login failure for user 1 via local
+
+Change your password (Ctrl-C to skip)
+[9999B[Knew password> 
+[9999B[Krepeat new password> *
+Try again, error: New passwords do not match!
+[9999B[Knew password> *
+[9999B[Krepeat new password> *
+
+Password changed
+[9999B[K[[m[36madmin[m@[m[32mCHR[m] > /system/shell cmd="echo CHR_SHELL_PROBE"[[m[36madmin[m@[m[32mCHR[m] > [m[36m/system/[m[31mshell[m cmd[m[33m=[m"echo CHR_SHELL_PROBE"
+bad command name shell (line 1 column 9)
+[9999B[K[[m[36madmin[m@[m[32mCHR[m] > sh[2D[m[31msh[m
+bad command name sh (line 1 column 1)
+[9999B[K[[m[36madmin[m@[m[32mCHR[m] > /system/shell[13D[m[36m/system/[m[31mshell[m
+bad command name shell (line 1 column 9)
+[9999B[K[[m[36madmin[m@[m[32mCHR[m] > /system/package print[[m[36madmin[m@[m[32mCHR[m] > [m[36m/system/package[m [m[35mprint[m
+[KColumns: [m[1mNAME[m, [m[1mVERSION[m, [m[1mBUILD-TIME[m, [m[1mSIZE
+#[m [m[1mNAME[m      [m[1mVERSION[m    [m[1mBUILD-TIME[m           [m[1mSIZE[m   
+0 routeros  7.26beta7  2026-11-19 12:13:35  13.3MiB
+[9999B[K[[m[36madmin[m@[m[32mCHR[m] > 

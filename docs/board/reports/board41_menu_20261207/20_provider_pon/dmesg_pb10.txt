@@ -1,0 +1,2 @@
+[   14.653060] pon-launch: P-B-10: /var/run ready (airoha-pond socket dir)
+[   58.007995] pon-launch: P-B-10: /var/run ready (airoha-pond socket dir)

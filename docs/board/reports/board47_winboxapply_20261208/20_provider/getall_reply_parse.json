@@ -1,0 +1,13 @@
+{
+ "raw_size": 7738,
+ "payload_size": 7730,
+ "wait_optical_signal": true,
+ "waiting_for_link_up": true,
+ "stopped": false,
+ "xgpon": true,
+ "fe0013_tags": 10,
+ "fe0003_cursor": false,
+ "top_1f0_string": true,
+ "top_1389_string": true,
+ "obj_array_0xfe0002": true
+}

@@ -1,0 +1,8 @@
+config xpon 'line0'
+	option device 'eth5'
+	option mode "xgpon"
+	# 16 raw hex digits, or VEND followed by 8 hex digits.  This is the
+	# user-approved lab-only identity (Q5 default), not a vendor clone.
+	option serial_number "4C41420000000001"
+	# text:VALUE or hex: followed by 72 hex digits; empty keeps the
+	# G.987.3 default 36 zero bytes.

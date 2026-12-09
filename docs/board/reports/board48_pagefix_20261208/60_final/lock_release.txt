@@ -1,0 +1,6 @@
+{
+ "holder_pid": "902437",
+ "killed": true,
+ "free_after": true,
+ "probe": "LOCK_FREE"
+}

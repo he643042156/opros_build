@@ -1,0 +1,3 @@
+-rwxr-xr-x    1 0        0           485716 Jan  1  1970 /pckg/pon/nova/bin/omcimain
+EXEC_RC=0
+-rwxr-xr-x    1 root     root        485716 Jan  1  1970 /ros/bndl/pon/nova/bin/omcimain

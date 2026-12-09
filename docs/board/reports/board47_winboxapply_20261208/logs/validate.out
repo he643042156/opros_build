@@ -1,0 +1,66 @@
+[a] kernel_banner_149                                              PASS | Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST 2026
+[a] serial_banner_149_tftp_121909675                               PASS | Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST | tftp_bytes=121909675
+[a] cmdline_pon_tokens                                             PASS | ip6_gre.ko,/sch_htb.ko,/cls_linear.ko,/cls_fw.ko,/imq.ko sysrq_always_enabled=1 ros.netlater=10 panic=0 panic_on_warn=0 ubi.fm_autoconvert=1 ros.insmodpon=/airoha-pon-frontend-core.ko,/airoha-en7572.ko,/airoha-xpon.ko ros.insmodpondelay=45 
+[a] modules_26_live                                                PASS | count=26 names=['airoha_xpon', 'airoha_en7572', 'airoha_pon_frontend_core', 'imq', 'cls_fw', 'cls_linear', 'sch_htb', 'ip6_gre', 'ip6_tunnel', 'sit', 'ipip', 'portinfo_eth5', 'en7581_fp', 'air_en8811h', 'ebtable_nat', 'ebtable_filter', 'ebt
+[a] baseline_23_present                                            PASS | []
+[a] pon_3_load_order                                               PASS | ['airoha_pon_frontend_core', 'airoha_en7572', 'airoha_xpon']
+[a] dmesg_crash_zero                                               PASS | crash_lines=0
+[a] serial_crash_zero                                              PASS | serial crash patterns=0 (log bytes=77298)
+[a] provider_line_exactly_once                                     PASS | count=1
+[a] resources_bound_exactly_once                                   PASS | count=1
+[a] guest_mem_official_77810ccc                                    PASS | 77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2
+[a] guest_extra_pkg_1342177280_fb97c4fb                            PASS | fb97c4fbe4b18bc0057dfe956b9a2901705f1d9fb3a140e924b1061fee4aa4b5
+[a] guest_init_a1ec8a3a                                            PASS | a1ec8a3aa156938317234d7a5e31a13f1f81e89cd8c2c63f4ffd5e5d6e20ce09
+[a] guest_provider_fix9_2c84ce8f                                   PASS | 2c84ce8f255e690ddaaa39a3043928d2864774823f1c733e99fb5f7fe6800a20
+[a] guest_omcimain_pon_e53e2624                                    PASS | e53e2624d3da05ff88fab71ae09d83099126b59634a629a0741f47b3dd6c6815
+[a] guest_launcher_bae20198                                        PASS | bae2019893d1f14ad99c5c07e7b1784b9f57b9d26f34c5ef8458f60a073e2e53
+[a] guest_trace_hdinf_fix_fbd6e72b                                 PASS | fbd6e72bfe8c48d28c023ac411ba854c9dd98ecc2620e6d5f6157c230cceea88
+[a] guest_portinfo_3aa35baa_misc_and_top                           PASS | misc=3aa35baaf6605019 top=3aa35baaf6605019
+[a] guest_net_official_fc7ab1e5                                    PASS | fc7ab1e5a2ac23ad363a9239bd15ca71440932f12adda264653d894be9029c95
+[a] guest_parser_official_7d5843e0                                 PASS | 7d5843e05fd384c5847a5d16e69bc2ba6a136a5f46f206bd193a0a4fd05df9bd
+[a] extra_pkg_present_expected_mount_path                          PASS | -rw-r--r--    1 1000     1000        135027 Jan  1  1970 /ros/nova/lib/console/1342177280.mem | 135027
+[a] official_elf_unchanged                                         PASS | loader=50089c18cb8b mproxy=e4cf19cdba48 libumsg=e8182610977e
+[a] guest_webfig_w13a_assets_present                               PASS | a1946fa22c8898d5207a7f94c07859f73873fe51169854b62a5d6a978f99b17a  /ros/home/web/webfig/roteros.info | ed8a5edc36afe7b86ebc24f70b5580973ad2303052aeb6ad3eaa1d5088032b6b  /ros/home/web/webfig/roteros-a9120fe72c49ccc5.jg.gz | 48475dabba98040349
+[a] guest_custom_jg_absent_w12a_kept                               PASS | custom JG absent; W12-A JG file kept (unreferenced)
+[a] guest_webfig_symlink_points_w13a_unique                        PASS | ['lrwxrwxrwx    1 1000     1000            30 Jan  1  1970 roteros.jg.gz -> roteros-a9120fe72c49ccc5.jg.gz']
+[a] write_sect_0_0                                                 PENDING | PENDING-CREDENTIALS: official RouterOS CLI auth unavailable; RAM-only + no saveenv holds.
+[a] storm_guard_provider_bound_1_growth_small                      PASS | provider=1 bound=1 serial_bytes=77298 five_min_window=None
+[b] http_roteros_info_byte_identical                               PASS | {'status': 200, 'len': 116, 'sha': 'a1946fa22c8898d5207a7f94c07859f73873fe51169854b62a5d6a978f99b17a'}
+[b] http_roteros_jg_byte_identical                                 PASS | {'status': 200, 'len': 115241, 'sha': 'ed8a5edc36afe7b86ebc24f70b5580973ad2303052aeb6ad3eaa1d5088032b6b', 'content_type': 'application/x-gzip'}
+[b] http_direct_w13a_jg_byte_identical                             PASS | {'status': 200, 'len': 115241, 'sha': 'ed8a5edc36afe7b86ebc24f70b5580973ad2303052aeb6ad3eaa1d5088032b6b'}
+[b] served_jg_decompresses_a9120fe7                                PASS | unzip_sha=a9120fe72c49ccc5e8ed5e6cefb998e94f7b5bd7833ee5443f7ad619bcbbe521 size=950472
+[b] http_bodies_match_guest_files                                  PASS | served info=a1946fa22c88 guest=a1946fa22c88 ; served jg=ed8a5edc36af guest=ed8a5edc36af
+[b] http_w12a_jg_kept_unreferenced                                 PASS | {'status': 200, 'len': 115048, 'sha': '48475dabba9804034927f86267fd7ca7ce0b4af84cd9471376240a8021c7cf1e'}
+[b] http_old_official_jg_kept_unreferenced                         PASS | {'status': 200, 'len': 947350, 'sha': '95d80d1f1fd050e6a1908c42c87cc85da1b8544c25e253c4cd6c5bef787d828f'}
+[b] symlink_unique_size_coherent                                   PASS | unique/size/symlink/served body all coherent (950472 decompressed)
+[c] provider_loaded_sequence                                       PASS | ['pon-provider: start', 'pon-provider: looper constructed', 'pon-provider: hasHandler0=0x1', 'pon-provider: handler added, running', 'pon-provider: PON objects absent at start; acquire deferred', 'pon-provider: AMap object publish sent', 'p
+[c] provider_process_alive                                         PASS |   982 root      0:02 /nova/bin/pon-provider
+[c] provider_fix9_hash_live                                        PASS | live /ros/nova/bin/pon-provider=2c84ce8f255e690d (Boot #65 fix6 was 4d78a9627afb8835)
+[c] provider_republish_path_present                                PASS | /ros/nova/bin/pon-provider | rc=0 | 1
+[c] provider_republish_live_first_getall                           PASS | live log: republish on first getall fired (client getall observed)
+[c] provider_loader_peer_108_program_0x6c                          PASS | static(pon-provider)local(DEAD)peer(108,
+[c] provider_acquire_after_objects                                 PASS | PON objects present after 40s (request); state acquire | reason=request: with fix9 the client sees the re-published AMap object and polls getall; the first getall observed the xpon objects at 40 s and acquired immediately (Boot #65 fix6 acq
+[c] provider_state_acquire_snapshot_honest                         PASS | {'lifecycle': 'stopped', 'optical_signal': 'no', 'rx_power_dbm': '-40.00', 'tx_power_dbm': '-40.00', 'temperature_celsius': '39.40', 'voltage_volts': '3.3356', 'phy_ready': '', 'xgtc_sync': '', 'pcs_sync': '', 'onu_state': 'O1', 'onu_id': '
+[c] provider_no_spin_idle                                          PASS | pid=982 jiffies 218->223 delta=5 loadavg 0.00 0.03 0.00 1/195 1351 -> 0.00 0.03 0.00 1/195 1355
+[c] getall_reply_live_honest_state                                 PASS | {'raw_size': 7738, 'payload_size': 7730, 'wait_optical_signal': True, 'waiting_for_link_up': True, 'stopped': False, 'xgpon': True, 'fe0013_tags': 10, 'fe0003_cursor': False, 'top_1f0_string': True, 'top_1389_string': True, 'obj_array_0xfe0
+[c] getall_reply_fe0013_present                                    PASS | fix9 reply carries 10 0xfe0013 tag(s) (dead/status field); QEMU qf renders the PON page with this binary
+[c] pon_set_bin_after_first_apply                                  PENDING | PENDING-USER: /ram/pon-set.bin not present yet; fix9 writes the raw SET flatten bytes there on the first real WinBox Apply (QEMU 743 B). It will appear after the user selects a dropdown and clicks Apply.
+[c] runtime_pon_conf_seeded                                        PASS | config xpon 'line0' | 	option device 'eth5' | 	option mode 'xgpon' | 	# 16 raw hex digits, or VEND followed by 8 hex digits.  This is the | 	# user-approved lab-only identity (Q5 default), not a vendor clone. | 	option serial_number '4C4142
+[c] status_honest_no_olt                                           PASS | debugfs lifecycle=wait-optical-signal optical=0 service_ready=0 datapath=0 onu_state=O1; live getall reply wait-optical-signal=True/stopped=False. Acquire snapshot was taken at the first-getall 40 s acquire (lifecycle=stopped, optical=no) b
+[d] portinfo_eth5_caps_bit20_cleared                               PASS | masked_lines=3 hook_lines=1 flags=0x1 bit0x20=0 param=1 ifname=eth5
+[d] portinfo_mask_in_serial_capture                                PASS | serial sfp-rate masked lines=3
+[d] portinfo_live_hash_matches_w12a_build                          PASS | live misc/portinfo.ko=3aa35baaf6605019 (unchanged since Boot #65)
+[d] sfp_tab_gated_off_in_jg                                        PASS | SFP tab: {name:'SFP',type:'tab',on:'sfprate'}=1, {name:'SFP',type:'tab',on:'sfp'}=0 (served JG); global on:'sfprate'=3 and on:'sfp'=45 (the latter are hassfp/cond uses on other interface pages, byte-identical W12-A prefix/suffix)
+[e] official_surfaces_hash_parity                                  PASS | net=fc7ab1e5a2ac parser=7d5843e05fd3 mem=77810cccfd0b launcher=bae2019893d1 omcimain=e53e2624d3da (byte-identical to Boot #65 baselines); trace is the intended W13-A change fbd6e72bfe8c
+[e] qemu_w13a_evidence_refs_hash_verified                          PASS | {'cli_final_qf.txt': 'OK', 'provider_final_qf.txt': 'OK', 'qf66_matrix.json': 'OK', 'qf66_matrix_raw.txt': 'OK', 'matrix.log': 'OK', 'qf_mode2_02_list.png': 'OK', 'qf_mode2_04_after.png': 'OK', 'qf_oam_02_list.png': 'OK', 'qf_oam_04_after.p
+[e] official_cli_hash_parity                                       PASS | loader/mproxy/libumsg/net/parser unchanged; QEMU cli_final_qf b04f13c03fa9 and provider_final_qf 0aae52e8357a hash-verified
+[e] official_cli_literal_rows                                      PENDING | PENDING-CREDENTIALS: /interface ethernet pon print/detail/value-list/terse/set/monitor, config print/detail/value-list/set/readback and write-sect need official RouterOS CLI auth (no ROS_*; SSH shows only SSH-2.0-ROSSSH; serial is not an in
+[f] loader_net_mproxy_www_alive                                    PASS |   969 root      0:00 /nova/bin/loader |   970 root      0:01 /nova/bin/mproxy |   974 root      0:01 /nova/bin/net |  1003 root      0:00 /nova/bin/www |  1077 root      0:00 /nova/bin/user |  1079 root      0:00 /nova/bin/parser
+[f] console_frontend_login_prompt_on_demand_user                   PASS | banner=b"\xff\xfd\x18\xff\xfd \xff\xfd#\xff\xfd'" | after_cr=b'\xff\xfd\x1f\xff\xfb\x01\xff\xfb\x03Login: \r\nLogin: ' | pidof: | 1077 | u_rc=0 | 1079 | p_rc=0 | 
+[f] parser_boot_wave_observation                                   PENDING | Boot #66 serial static(parser) start=True (Boot #65 had none: loader start wave cut by the 32.48 s termination phase; Boot #63/#64 and QEMU started parser). loader/net/mproxy/www/sermgr alive; unauthenticated telnet spawns /nova/bin/user an
+[f] qemu_sw13_refs_hash_verified                                   PASS | qf66_matrix 46365de3... / qf66_matrix_raw 5880b75e... / matrix.log 6149247e... hash-verified; W13-A QEMU SW-13 48 probes token sequence identical to the W10-D/W12-A baselines (24 bad command + 17 syntax + 1 no such item).
+[f] board_console_crash_zero                                       PASS | serial/provider console-crash marker absent; dmesg crash=0
+[f] board_tab_cli_s1_probes                                        PENDING | PENDING-CREDENTIALS: on-board TAB-15/S1 seven-menu/CLI probes need CLI auth. QEMU W13-A battery applies by hash-parity (prod/QEMU initrd differs only in misc/portinfo.ko).
+FAILS 0 []
+PENDING 5 ['a.write_sect_0_0', 'c.pon_set_bin_after_first_apply', 'e.official_cli_literal_rows', 'f.parser_boot_wave_observation', 'f.board_tab_cli_s1_probes']
+RESULT /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board66_winboxapply_20261208/result_b66.json

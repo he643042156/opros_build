@@ -1,0 +1,12 @@
+{
+ "counts": {
+  "absent": 40,
+  "empty": 0,
+  "table": 0
+ },
+ "control_class": "bad_command",
+ "probe_class_mismatches": [],
+ "s1_mismatches": [],
+ "console_crashed": 0,
+ "verdict": "PASS"
+}

@@ -1,0 +1,36 @@
+FIT description: xg-md-boot67-w14a-pon-pagefix
+Created:         Tue Dec  8 22:05:06 2026
+ Image 0 (kernel)
+  Description:  k
+  Created:      Tue Dec  8 22:05:06 2026
+  Type:         Kernel Image
+  Compression:  gzip compressed
+  Data Size:    17088104 Bytes = 16687.60 KiB = 16.30 MiB
+  Architecture: AArch64
+  OS:           Linux
+  Load Address: 0x82000000
+  Entry Point:  0x82000000
+ Image 1 (fdt)
+  Description:  d
+  Created:      Tue Dec  8 22:05:06 2026
+  Type:         Flat Device Tree
+  Compression:  uncompressed
+  Data Size:    24213 Bytes = 23.65 KiB = 0.02 MiB
+  Architecture: AArch64
+  Load Address: 0x8fc00000
+ Image 2 (ramdisk)
+  Description:  r
+  Created:      Tue Dec  8 22:05:06 2026
+  Type:         RAMDisk Image
+  Compression:  uncompressed
+  Data Size:    104910920 Bytes = 102452.07 KiB = 100.05 MiB
+  Architecture: AArch64
+  OS:           Linux
+  Load Address: 0x90000000
+  Entry Point:  unavailable
+ Default Configuration: 'conf'
+ Configuration 0 (conf)
+  Description:  unavailable
+  Kernel:       kernel
+  Init Ramdisk: ramdisk
+  FDT:          fdt

@@ -1,0 +1,1215 @@
+Secure key does not exist
+
+AN7581DRAMC V0.9
+pkg_type is BGA2
+MPLL setting done !!!
+dram_type = PCDDR4, data_rate = 2666
+DIV mode = 1
+APHY RG Setting
+DelayCellTimex100 (cell=1013)
+MRW RK0 MR#2 = 0x830
+MRW RK0 MR#3 = 0x200
+MRW RK0 MR#1 = 0x101
+MRW RK0 MR#4 = 0x800
+MRW RK0 MR#5 = 0x400
+MRW RK0 MR#6 = 0xce0
+MRW RK0 MR#6 = 0xce0
+MRW RK0 MR#6 = 0xc60
+MRW RK0 MR#0 = 0xf44
+[Dramc] PCDDR AC Timing update 
+DRVP driving setting info: 40
+ODTP driving setting info: 40
+DRVN driving setting info: 61
+ODTN driving setting info: 61
+MRW RK0 MR#2 = 0x30
+MRW RK0 MR#1 = 0x181
+MRW RK0 MR#1 = 0x101
+MRW RK0 MR#2 = 0x830
+MRW RK0 MR#3 = 0x204
+MRW RK0 MR#3 = 0x200
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xc40
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcc2
+MRW RK0 MR#6 = 0xc42
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcc4
+MRW RK0 MR#6 = 0xc44
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcc6
+MRW RK0 MR#6 = 0xc46
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcc8
+MRW RK0 MR#6 = 0xc48
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcca
+MRW RK0 MR#6 = 0xc4a
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xccc
+MRW RK0 MR#6 = 0xc4c
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcce
+MRW RK0 MR#6 = 0xc4e
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcd0
+MRW RK0 MR#6 = 0xc50
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcd2
+MRW RK0 MR#6 = 0xc52
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcd4
+MRW RK0 MR#6 = 0xc54
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcd6
+MRW RK0 MR#6 = 0xc56
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcd8
+MRW RK0 MR#6 = 0xc58
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcda
+MRW RK0 MR#6 = 0xc5a
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcdc
+MRW RK0 MR#6 = 0xc5c
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcde
+MRW RK0 MR#6 = 0xc5e
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xce0
+MRW RK0 MR#6 = 0xc60
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xce2
+MRW RK0 MR#6 = 0xc62
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xce4
+MRW RK0 MR#6 = 0xc64
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xce6
+MRW RK0 MR#6 = 0xc66
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xce8
+MRW RK0 MR#6 = 0xc68
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcea
+MRW RK0 MR#6 = 0xc6a
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcec
+MRW RK0 MR#6 = 0xc6c
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcee
+MRW RK0 MR#6 = 0xc6e
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcf0
+MRW RK0 MR#6 = 0xc70
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcf2
+MRW RK0 MR#6 = 0xc72
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xce7
+MRW RK0 MR#6 = 0xc67
+DRAM FLOW DONE!!!
+Secure key does not exist
+L2C_type:512K_L2C
+
+
+U-Boot 2025.01 (Oct 01 2025 - 09:07:19 +0800)
+
+CPU:   Airoha AN7581
+DRAM:  512 MiB
+Core:  23 devices, 18 uclasses, devicetree: separate
+MMC:   mmc@1fa0e000: 0
+Loading Environment from MTD... spi-nand: spi_nand nand@0: skyhigh SPI NAND was found.
+spi-nand: spi_nand nand@0: 256 MiB, block size: 128 KiB, page size: 2048, OOB size: 128
+*** Warning - bad CRC, using default environment
+
+In:    serial
+Out:   serial
+Err:   serial
+Net:   
+Warning: ethernet@1fb50000 (eth0) using random MAC address - 2e:c5:67:1b:73:e7
+eth0: ethernet@1fb50000
+Check Reset button status
+Hit any key to stop autoboot:  3  0
+AN758X> mw.l 0x1fb5f01c 0x80a51840
+AN758X> md.l 0x1fb5f01c 1
+1fb5f01c: 00a51840                             @...
+AN758X> md.l 0x1fb5b208 1
+1fb5b208: 00000000                             ....
+AN758X> setenv serverip 192.168.50.112
+AN758X> setenv ipaddr 192.168.50.135
+AN758X> setenv netmask 255.255.255.0
+AN758X> setenv gatewayip 192.168.50.1
+AN758X> setenv bootargs "console=ttyS0,115200 ignore_loglevel rdinit=/init mtdram.total_size=8192 mtdparts=mtdram0:64k(boot),64k(p1),-(p2) ros.elf=/nova/bin/loader ros.keepinit=1 ros.bg=/nova/bin/sstore,/nova/bin/mode,/nova/bin/crossfig,/usr/sbin/pon-launch ros.boardname=xg-040g-md ros.nicup=1 ros.novirtiotest=1 ros.ueventinject=1 ros.netif=eth4 ros.cpuhide=1 ros.norename=1 ros.dbgsh=2222 ros.ip=192.168.50.136 ros.netmask=255.255.255.0 ros.gw=192.168.50.1 ros.insmoddelay=1 ros.insmod=/packet_hook.ko,/phy_helper.ko,/switch.ko,/bridge2.ko,/bridge2_netfilter.ko,/nf_tables.ko,/xt_physdev.ko,/xt_misc.ko,/ebtables.ko,/ebtable_filter.ko,/ebtable_nat.ko,/air_en8811h.ko,/en7581_fp.ko,/portinfo.ko,/ipip.ko ros.insmodlate=/sit.ko,/ip6_tunnel.ko,/ip6_gre.ko,/sch_htb.ko,/cls_linear.ko,/cls_fw.ko,/imq.ko sysrq_always_enabled=1 ros.netlater=10 panic=0 panic_on_warn=0 ubi.fm_autoconvert=1 ros.insmodpon=/airoha-pon-frontend-core.ko,/airoha-en7572.ko,/airoha-xpon.ko ros.insmodpondelay=45"
+AN758X> tftpboot 0x87000000 xg-md/xg-md-boot67-w14a.itb
+Using ethernet@1fb50000 device
+TFTP from server 192.168.50.112; our IP address is 192.168.50.135
+Filename 'xg-md/xg-md-boot67-w14a.itb'.
+Load address: 0x87000000
+Loading: *#################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 ##########################################################
+	 3.7 MiB/s
+done
+Bytes transferred = 122025035 (745f44b hex)
+AN758X> bootm 0x87000000
+## Loading kernel from FIT Image at 87000000 ...
+   Using 'conf' configuration
+   Trying 'kernel' kernel subimage
+     Description:  k
+     Type:         Kernel Image
+     Compression:  gzip compressed
+     Data Start:   0x870000c0
+     Data Size:    17088104 Bytes = 16.3 MiB
+     Architecture: AArch64
+     OS:           Linux
+     Load Address: 0x82000000
+     Entry Point:  0x82000000
+   Verifying Hash Integrity ... OK
+## Loading ramdisk from FIT Image at 87000000 ...
+   Using 'conf' configuration
+   Trying 'ramdisk' ramdisk subimage
+     Description:  r
+     Type:         RAMDisk Image
+     Compression:  uncompressed
+     Data Start:   0x88051ed0
+     Data Size:    104910920 Bytes = 100.1 MiB
+     Architecture: AArch64
+     OS:           Linux
+     Load Address: 0x90000000
+     Entry Point:  unavailable
+   Verifying Hash Integrity ... OK
+   Loading ramdisk from 0x88051ed0 to 0x90000000
+## Loading fdt from FIT Image at 87000000 ...
+   Using 'conf' configuration
+   Trying 'fdt' fdt subimage
+     Description:  d
+     Type:         Flat Device Tree
+     Compression:  uncompressed
+     Data Start:   0x8804bfc0
+     Data Size:    24213 Bytes = 23.6 KiB
+     Architecture: AArch64
+     Load Address: 0x8fc00000
+   Verifying Hash Integrity ... OK
+   Loading fdt from 0x8804bfc0 to 0x8fc00000
+   Booting using the fdt blob at 0x8fc00000
+Working FDT set to 8fc00000
+   Uncompressing Kernel Image to 82000000
+   Loading Ramdisk to 9869f000, end 9eaac048 ... OK
+   Loading Device Tree to 0000000098696000, end 000000009869ee94 ... OK
+Working FDT set to 98696000
+
+Starting kernel ...
+
+Booting Linux on physical CPU 0x0000000000 [0x410fd034]
+Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST 2026
+KASLR disabled due to lack of seed
+Machine model: Nokia XG-040G-MD (UBI)
+printk: debug: ignoring loglevel setting.
+OF: reserved mem: Reserved memory: failed to reserve memory for node 'npu-binary@84000000': base 0x0000000084000000, size 10 MiB
+OF: reserved mem: 0x0000000080000000..0x00000000801fffff (2048 KiB) nomap non-reusable atf@80000000
+OF: reserved mem: 0x0000000084000000..0x00000000849fffff (10240 KiB) nomap non-reusable npu-binary@84000000
+OF: reserved mem: 0x0000000087000000..0x0000000088ffffff (32768 KiB) nomap non-reusable qdma0-buf@87000000
+OF: reserved mem: 0x0000000089000000..0x0000000089ffffff (16384 KiB) nomap non-reusable qdma1-buf@89000000
+Zone ranges:
+DMA      [mem 0x0000000080000000-0x000000009fffffff]
+DMA32    empty
+Normal   empty
+Movable zone start for each node
+Early memory node ranges
+node   0: [mem 0x0000000080000000-0x00000000801fffff]
+node   0: [mem 0x0000000080200000-0x0000000086ffffff]
+node   0: [mem 0x0000000087000000-0x0000000089ffffff]
+node   0: [mem 0x000000008a000000-0x000000009fffffff]
+Initmem setup node 0 [mem 0x0000000080000000-0x000000009fffffff]
+psci: probing for conduit method from DT.
+psci: PSCIv1.1 detected in firmware.
+psci: Using standard PSCI v0.2 function IDs
+psci: MIGRATE_INFO_TYPE not supported.
+psci: SMC Calling Convention v1.2
+percpu: Embedded 58 pages/cpu s76952 r131072 d29544 u237568
+pcpu-alloc: s76952 r131072 d29544 u237568 alloc=58*4096
+pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 
+Detected VIPT I-cache on CPU0
+CPU features: detected: GICv3 CPU interface
+CPU features: kernel page table isolation disabled by kernel configuration
+alternatives: applying boot alternatives
+Kernel command line: console=ttyS0,115200 ignore_loglevel rdinit=/init mtdram.total_size=8192 mtdparts=mtdram0:64k(boot),64k(p1),-(p2) ros.elf=/nova/bin/loader ros.keepinit=1 ros.bg=/nova/bin/sstore,/nova/bin/mode,/nova/bin/crossfig,/usr/sbin/pon-launch ros.boardname=xg-040g-md ros.nicup=1 ros.novirtiotest=1 ros.ueventinject=1 ros.netif=eth4 ros.cpuhide=1 ros.norename=1 ros.dbgsh=2222 ros.ip=192.168.50.136 ros.netmask=255.255.255.0 ros.gw=192.168.50.1 ros.insmoddelay=1 ros.insmod=/packet_hook.ko,/phy_helper.ko,/switch.ko,/bridge2.ko,/bridge2_netfilter.ko,/nf_tables.ko,/xt_physdev.ko,/xt_misc.ko,/ebtables.ko,/ebtable_filter.ko,/ebtable_nat.ko,/air_en8811h.ko,/en7581_fp.ko,/portinfo.ko,/ipip.ko ros.insmodlate=/sit.ko,/ip6_tunnel.ko,/ip6_gre.ko,/sch_htb.ko,/cls_linear.ko,/cls_fw.ko,/imq.ko sysrq_always_enabled=1 ros.netlater=10 panic=0 panic_on_warn=0 ubi.fm_autoconvert=1 ros.insmodpon=/airoha-pon-frontend-core.ko,/airoha-en7572.ko,/airoha-xpon.ko ros.insmodpondelay=45 ubi.fm_autoconvert=1
+sysrq: sysrq always enabled.
+printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+Dentry cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+Inode-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+software IO TLB: SWIOTLB bounce buffer size adjusted to 0MB
+software IO TLB: area num 4.
+software IO TLB: SWIOTLB bounce buffer size roundup to 1MB
+software IO TLB: mapped [mem 0x000000009f418000-0x000000009f518000] (1MB)
+Built 1 zonelists, mobility grouping on.  Total pages: 131072
+mem auto-init: stack:off, heap alloc:off, heap free:off
+SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+rcu: Hierarchical RCU implementation.
+Tracing variant of Tasks RCU enabled.
+rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+RCU Tasks Trace: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+GICv3: GIC: Using split EOI/Deactivate mode
+GICv3: 256 SPIs implemented
+GICv3: 0 Extended SPIs implemented
+Root IRQ handler: gic_handle_irq
+GICv3: GICv3 features: 16 PPIs
+GICv3: GICD_CTLR.DS=0, SCR_EL3.FIQ=0
+GICv3: CPU0: found redistributor 0 region 0:0x0000000009080000
+rcu: srcu_init: Setting srcu_struct sizes based on contention.
+clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+arch_timer: cp15 timer running at 25.00MHz (phys).
+clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x5c40939b5, max_idle_ns: 440795202646 ns
+sched_clock: 56 bits at 25MHz, resolution 40ns, wraps every 4398046511100ns
+Calibrating delay loop (skipped), value calculated using timer frequency.. 50.00 BogoMIPS (lpj=250000)
+pid_max: default: 32768 minimum: 301
+Mount-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
+Mountpoint-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
+rcu: Hierarchical SRCU implementation.
+rcu: 	Max phase no-delay instances is 1000.
+Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+smp: Bringing up secondary CPUs ...
+Detected VIPT I-cache on CPU1
+GICv3: CPU1: found redistributor 1 region 0:0x00000000090a0000
+CPU1: Booted secondary processor 0x0000000001 [0x410fd034]
+Detected VIPT I-cache on CPU2
+GICv3: CPU2: found redistributor 2 region 0:0x00000000090c0000
+CPU2: Booted secondary processor 0x0000000002 [0x410fd034]
+Detected VIPT I-cache on CPU3
+GICv3: CPU3: found redistributor 3 region 0:0x00000000090e0000
+CPU3: Booted secondary processor 0x0000000003 [0x410fd034]
+smp: Brought up 1 node, 4 CPUs
+SMP: Total of 4 processors activated.
+CPU: All CPU(s) started at EL2
+CPU features: detected: 32-bit EL0 Support
+CPU features: detected: CRC32 instructions
+alternatives: applying system-wide alternatives
+CPU features: emulated: Privileged Access Never (PAN) using TTBR0_EL1 switching
+Memory: 313888K/524288K available (10048K kernel code, 1346K rwdata, 2932K rodata, 26432K init, 322K bss, 207020K reserved, 0K cma-reserved)
+devtmpfs: initialized
+posixtimers hash table entries: 2048 (order: 3, 32768 bytes, linear)
+futex hash table entries: 1024 (65536 bytes on 1 NUMA nodes, total 64 KiB, linear).
+22448 pages in range for non-PLT usage
+513968 pages in range for PLT usage
+pinctrl core: initialized pinctrl subsystem
+NET: Registered PF_NETLINK/PF_ROUTE protocol family
+DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
+DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+thermal_sys: Registered thermal governor 'step_wise'
+ASID allocator initialised with 65536 entries
+Serial: AMBA PL011 UART driver
+/soc/interrupt-controller@9000000: Fixed dependency cycle(s) with /soc/interrupt-controller@9000000
+clocksource: Switched to clocksource arch_sys_counter
+NET: Registered PF_INET protocol family
+IP idents hash table entries: 8192 (order: 4, 65536 bytes, linear)
+tcp_listen_portaddr_hash hash table entries: 256 (order: 0, 4096 bytes, linear)
+Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+TCP established hash table entries: 4096 (order: 3, 32768 bytes, linear)
+TCP bind hash table entries: 4096 (order: 5, 131072 bytes, linear)
+TCP: Hash tables configured (established 4096 bind 4096)
+MPTCP token hash table entries: 512 (order: 2, 12288 bytes, linear)
+UDP hash table entries: 256 (order: 2, 16384 bytes, linear)
+UDP-Lite hash table entries: 256 (order: 2, 16384 bytes, linear)
+NET: Registered PF_UNIX/PF_LOCAL protocol family
+PCI: CLS 0 bytes, default 64
+workingset: timestamp_bits=46 max_order=17 bucket_order=0
+squashfs: version 4.0 (2009/01/31) Phillip Lougher
+jffs2: version 2.2 (NAND) (SUMMARY) (LZMA) (RTIME) (CMODE_PRIORITY) (c) 2001-2006 Red Hat, Inc.
+Serial: 8250/16550 driver, 5 ports, IRQ sharing enabled
+printk: legacy console [ttyS0] disabled
+1fbf0000.serial: ttyS0 at MMIO 0x1fbf0000 (irq = 15, base_baud = 115200) is a 16550
+printk: legacy console [ttyS0] enabled
+Unpacking initramfs...
+random: crng init done
+Freeing initrd memory: 102452K
+spi-nand spi0.0: SkyHigh SPI NAND was found.
+spi-nand spi0.0: 256 MiB, block size: 128 KiB, page size: 2048, OOB size: 128
+3 fixed-partitions partitions found on MTD device spi0.0
+Creating 3 MTD partitions on "spi0.0":
+0x000000000000-0x000010000000 : "all_flash"
+0x000000000000-0x000000020000 : "bl2"
+0x000000020000-0x000010000000 : "ubi"
+ubi0: default fastmap pool size: 100
+ubi0: default fastmap WL pool size: 50
+ubi0: attaching mtd3
+ubi0: fixable bit-flip detected at PEB 257
+ubi0 error: scan_peb: bad image sequence number 1755713388 in PEB 741, expected 1854686369
+Erase counter header dump:
+magic          0x55424923
+version        1
+ec             1
+vid_hdr_offset 2048
+data_offset    4096
+image_seq      1755713388
+hdr_crc        0x6a64864b
+erase counter header hexdump:
+00000000: 55 42 49 23 01 00 00 00 00 00 00 00 00 00 00 01 00 00 08 00 00 00 10 00 68 a6 0f 6c 00 00 00 00  UBI#....................h..l....
+00000020: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 6a 64 86 4b  ............................jd.K
+ubi0 error: ubi_attach_mtd_dev: failed to attach mtd3, error -22
+i2c_dev: i2c /dev entries driver
+i2c-mt7621 1fbf8000.i2c0: clock 100 kHz
+cpufreq: cpufreq_policy_online: ->get() failed
+cpufreq: cpufreq_policy_online: ->get() failed
+cpufreq: cpufreq_policy_online: ->get() failed
+cpufreq: cpufreq_policy_online: ->get() failed
+cpufreq-dt cpufreq-dt: failed register driver: -19
+SMCCC: SOC_ID: ARCH_SOC_ID not implemented, skipping ....
+xt_time: kernel timezone is -0000
+gre: GRE over IPv4 demultiplexer driver
+ip_gre: GRE over IPv4 tunneling driver
+Initializing XFRM netlink socket
+IPsec XFRM device driver
+NET: Registered PF_INET6 protocol family
+Segment Routing with IPv6
+In-situ OAM (IOAM) with IPv6
+NET: Registered PF_PACKET protocol family
+NET: Registered PF_KEY protocol family
+8021q: 802.1Q VLAN Support v1.8
+clk: Disabling unused clocks
+PM: genpd: Disabling unused power domains
+Freeing unused kernel memory: 26432K
+Run /init as init process
+with arguments:
+/init
+with environment:
+HOME=/
+TERM=linux
+compat: start
+compat: core dumps -> /core.%e.%p
+compat: net device left down until later
+compat: extra nic up: gre0
+ip: SIOCS/dev/vda: Can't lookup blockdev
+IF/dev/vda: Can't lookup blockdev
+NAME: No such device
+compat: renamed eth0 -> cpu0compat: dbgsh listening on port 2222
+compat: using /ros from the initramfs
+compat: bundle overlay: 8 roscompat: flash license seed loaded
+packages, 96 files
+compat: D1 debugfs mounted ro at /ros/sys/kernel/debug
+roscompat: logring at 60:0..255
+roscompat: NETLINK_NFLOG stub registered
+roscompat: openflow/mpls fp counters + arpn/proc ready; shared fp_* owned by packet_hook/bridge
+roscompat: soft watchdog not registered (-16)
+roscompat: flash(10:248) jiffies(10:61) logring(60:0..255) rb/ticker/fastpath/watchdog/nflog ready
+compat: roscompat.ko loaded
+compacket_hook: loading out-of-tree module taints kernel.
+pat: open module /ropacket_hook: tunnel fast path loaded
+s/packet_hook: IPv4 FastTrack engine initialised
+fwpacket_hook: IPv6 FastTrack engine initialised
+dfast.ko failedpacket_hook: fast path framework loaded
+: No such file or directory
+compsizeof(struct phy):784
+at: fwdfast.ko not loaded
+coswitch: RouterOS NETLINK 31 control plane up
+mpat: insmod /packet_hook.ko
+compat: insmod /phy_helper.ko
+compat: insmod /switch.ko
+compat: insmod /bridge2.ko
+compaBridge firewalling registered
+t: insmod /bridge2_netfilter.ko
+compat: insmod /nf_tables.ko
+compat: insmod /xt_physdev.ko
+compat: insmod /xt_misc.ko
+compat: insmod /ebtables.ko
+compat: insmod /ebtable_filen7581_fp 1fb50000.ethernet: DT: switch /soc/switch@1fb58000 data {51,39}, GDM1=1 GDM4=1, 4 MDIO PHY(s), qdma0-buf=1 qdma1-buf=1
+ter.ko
+compat: insmod /ebtable_nat.ko
+compat: insmod /air_en8811h.ko
+compat: insmod /en7581_fp.ko
+en7581_fp 1fb50000.ethernet: GSW id: CREV[0x7ffc]=0x75300000 (name 0x7530) CREV[0x781c]=0xdeadbeef (name 0xdead) -> MT7530
+en7581_fp 1fb50000.ethernet: GSW MT7530 static setup applied (DSA common + ffsw halves)
+en7581_fp 1fb50000.ethernet: dp ready: eth0=eth0 eth1=eth1 master=switch0
+en7581_fp 1fb50000.ethernet: GSW MT7530 static setup applied (DSA common + ffsw halves)
+switch0: max_tx_buffers_per_port=681, tx_buffer_count=2048, cpu_port_count=1, stat_count=1, port_count=3, max_tx_buffers_per_pack=1, num_tx_queues:4
+en7581_fp 1fb50000.ethernet: eth5 ready: GDM2 PON netdev MAC 02:dd:57:d4:b6:f7, QDMA1 provider ready
+Airoha EN8811H en7581-gsw:0f: MD32 firmware version: 25062302
+en7581_fp 1fb50000.ethernet: GSW MDIO bus registered, EN8811H at 15
+en7581_fp 1fb50000.ethernet: GDM4 phylink created (2500base-x, PCS yes)
+en7581_fp 1fb50000.ethernet: MDIO 10: id 03a2:94c1
+en7581_fp 1fb50000.ethernet: MDIO 11: id 03a2:94c1
+en7581_fp 1fb50000.ethernet: MDIO 12: id 03a2:94c1
+en7581_fp 1fb50000.ethernet: MDIO 15: id 03a2:a411 (GDM4)
+en7581_fp 1fb50000.ethernet: GSW MT7530 static setup applied (DSA common + ffsw halves)
+en7581_fp 1fb50000.ethernet: GSW id: CREV[0x7ffc]=0x75300000 (name 0x7530) CREV[0x781c]=0xdeadbeef (name 0xdead) -> MT7530
+en7581_fp: LAG ready (group 0 pair 3+4, notifier up)
+en7581_fp 1fb50000.ethernet: en7581_fp ready: switch0 id=51 variant=39 ports=3 CPU port GSW6 -> GDM1
+en7581_fp: loaded (switch_type id 51)
+portinfo: loading (flags=0x1 extra=0x0 ifname='eth5' pon_scan=0)
+portinfo: hooked eth5 flags=0x1 extra=0x0 magic=0xafaf4554
+portinfo: 1 port(s) hooked
+compat: insipip: IPv4 and MPLS over IPv4 tunneling driver
+mod /portinfo.ko
+compat: insmod /ipip.ko
+compat: late insmod deferred
+compat: pon insmod deferred
+commtdblock: MTD device 'bl2' is NAND, please consider using UBI block devices instead.
+pat: mirrored /dev/util into the chroot
+compat: mirrored /dev/flash into the chroot
+compat: mirrored /dev/jiffies into the chroot
+compat: mirrored /dev/rb into the chroot
+compat: mirrored /dev/ticker into the chroot
+compat: mirrored /dev/watchdog into the chroot
+compat: mirrored /dev/fast_path_rps into the chroot
+compat: mirrored /dev/fast_path_sniffer into the chroot
+compat: mirrored /dev/addrlist into the chroot
+compat: mirrored /dev/vrrp into the chroot
+compat: mirrored /dev/log0 into the chroot
+compat: mirrored /dev/log244 into the chroot
+compat: devpts mounted at /ros/dev/pts
+compat: initramfs visible at /openwrt
+compat: /ram/gum.list built for WinBox (8 pages)
+compat: /pckg bundle links: 8
+compat: /bndl/option mounted from /option
+compat: /pckg/option -> /bndl/option
+compat: /flash/rw seeded from the official flash
+compat: /dev/{flash,jiffies,rb,ticker,watchdog,fast_path_rps,log244} from roscompat
+compat: /proc/mtd:
+dev:    size   erasesize  name
+mtd0: 00800000 00020000 "mtdram test device"
+mtd1: 10000000 00020000 "all_flash"
+mtd2: 00020000 00020000 "bl2"
+mtd3: 0ffe0000 00020000 "ubi"
+compat: MBR image written to /dev/mtd2
+compat: mtdblock2 size 131072
+compat: cannot open ELF
+compat: console db not patched (open failed)
+compat: LD_PRELOAD=/trace.so
+compat: /nova/bin/loader: magic=7f454c46 class=1 machine=40 type=2
+compat: netfilter extensions preloaded
+compat: bg /nova/bin/sstore
+run
+sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+compat: late insmod now
+compat: insmod /sit.kip6_gre: GRE over IPv6 tunneling driver
+o
+compat: insmod /ip6_tunnel.ko
+compat: insmod /ip6_gre.ko
+compat: insmod /sch_htb.ko
+compat: insmod /cls_linear.ko
+compat: insmod /cimq: 24 devices imq0..imq23, hooks=on, self-retained
+ls_fw.ko
+compat: insmod /imq.ko
+skb_bin: max frame length 2112
+en7581_fp 1fb50000.ethernet: QDMA0 started: 32 RX rings, 4 TX rings, RX slot capacity 1664 B
+eth4: phy reg access: 61080ns
+eth4: phy already enabled
+compat: using netdev from ros.netif
+compat: keeping kernel netdev name
+compat: netdev default route failed
+compat: netdev eth4 192.168.50.136 netmask 255.255.255.0 gw 192.168.50.1
+compat: storereg ready
+compat: bg /nova/bin/mode
+rosmode:1 wr 157
+compat: bg /nova/bin/crossfig
+crossfig will upgrade version 6 configuration
+net/vrf:0 wr 0
+net/vrf:-2 wr 0
+r5/routing/ubgp/cfg:1 wr 0
+net/vrf:-2 wr 15
+v6 filter store empty
+objs::load: /nova/store/mpls/instance ordered 0
+  does not exist
+objs::load: /nova/store/mpls/iface ordered 0
+  does not exist
+objs::save: /nova/store/r5/mpls/ldp/iface ordered 0
+  no objs
+objs::load: /nova/store/mpls/libin ordered 0
+  does not exist
+objs::save: /nova/store/r5/mpls/ldp/local ordered 0
+  no objs
+objs::load: /nova/store/mpls/libout ordered 0
+  does not exist
+objs::save: /nova/store/r5/mpls/ldp/remote ordered 0
+  no objs
+objs::load: /nova/store/mpls/peers ordered 0
+  does not exist
+objs::save: /nova/store/r5/mpls/ldp/neigh ordered 0
+  no objs
+objs::load: /nova/store/mpls/filterin ordered 1
+  does not exist
+objs::save: /nova/store/r5/mpls/ldp/filterin ordered 1
+  no objs
+objs::load: /nova/store/mpls/filterout ordered 1
+  does not exist
+objs::save: /nova/store/r5/mpls/ldp/filterout ordered 1
+  no objs
+objs::load: /nova/store/mpls/bgpvpls ordered 0
+  does not exist
+objs::load: /nova/store/mpls/ciscobgpvpls ordered 0
+  does not exist
+objs::save: /nova/store/r5/mpls/bgpvpls ordered 0
+  no objs
+objs::load: /nova/store/mpls/rsvpiface ordered 0
+  does not exist
+objs::save: /nova/store/r5/mpls/rsvp/iface ordered 0
+  no objs
+objs::load: /nova/store/mpls/rsvppath ordered 0
+  does not exist
+objs::save: /nova/store/r5/mpls/rsvp/path ordered 0
+  no objs
+objs::load: /nova/store/mpls/rsvppath ordered 0
+  does not exist
+objs::save: /nova/store/r5/mpls/iface ordered 1
+  no objs
+objs::save: /nova/store/r5/mpls/rsvp/tun ordered 0
+  no objs
+objs::load: /nova/store/mpls/main ordered 0
+  does not exist
+r5/bfd/cfg:-2 wr 2
+r5/version:1 wr 7
+r5/version:3 wr 7
+bgp upgrade from 0 to 1
+r5/version:5 wr 7
+ospf upgrade from 0 to 1
+r5/version:7 wr 7
+PIMSM crossfig upgrade from 0 to 1
+r5/routing/pimsm/igmp-tmpl:-2 wr 2
+r5/version:8 wr 7
+compat: injected add uevent for eth0
+en7581_fp 1fb50000.ethernet eth1: PHY [en7581-gsw:0f] driver [Airoha EN8811H] (irq=POLL)
+en7581_fp 1fb50000.ethernet eth1: configuring for phy/2500base-x link mode
+compat: injected addeth2: phy already enabled
+ uevent eth3: phy already enabled
+for compat: injected adden7581_fp 1fb50000.ethernet: QDMA1 started: 32 RX rings, 4 TX rings, RX slot capacity 1664 B
+ uevent for eth1eth0
+
+compat: injected add uevent for eth1
+compat: injecteden7581_fp 1fb50000.ethernet: QDMA1 started: 32 RX rings, 4 TX rings, RX slot capacity 1664 B
+ add uevent for eth2
+compat: injected add uevent for eth3
+compat: injected add uevent for eth4
+compat: injected add uevent for eth2
+compat: injected add uevent for eth3compat: injected add uevent for 
+eth5
+compat: injected add uevent for compat: injected add uevent for eth4lo
+
+compat: injected add uevent for eth5
+compat: injected add uevent for lo
+compat: pon-launch: starting (template /pon/pon.conf, runtime /ram/pon.conf)
+bgpon-launch: P-B-10: /var/run ready (airoha-pond socket dir)
+ /usr/sbin/pon-launch
+eth4: phy link up (1000/full)
+compat: exec /nova/bin/loader
+compat: keepinit, child started
+forked
+reading configuration
+loaded 1 entries from [bserv]
+loaded 1 entries from [cerm]
+loaded 3 entries from [dhcp/client_options]
+loaded 1 entries from [dot1x/mka-profile]
+loaded 3 entries from [group]
+loaded 1 entries from [ipsec/modecfg]
+loaded 1 entries from [ipsec/peer_proposal]
+loaded 1 entries from [ipsec/peer]
+loaded 1 entries from [ipsec/policy_group]
+loaded 2 entries from [ipsec/policy]
+loaded 1 entries from [ipsec/sainfo]
+loaded 1 entries from [lcdtouch]
+loaded 1 entries from [led_triggers]
+loaded 4 entries from [log-actions]
+loaded 4 entries from [log-rules]
+loaded 1 entries from [net/addrs]
+loaded 1 entries from [net/apn]
+loaded 2 entries from [net/devices]
+loaded 1 entries from [net/raw]
+loaded 10 entries from [net/queuetypes]
+loaded 1 entries from [net/vrf]
+loaded 1 entries from [ntp]
+loaded 1 entries from [port_lock]
+loaded 2 entries from [ppp/profile]
+loaded 1 entries from [r5/bfd/cfg]
+loaded 1 entries from [r5/routing/pimsm/igmp-tmpl]
+loaded 1 entries from [r5/routing/route]
+loaded 1 entries from [radvd/iface]
+loaded 1 entries from [rps]
+loaded 1 entries from [serial-login]
+loaded 1 entries from [sermgr]
+loaded 1 entries from [sim_settings]
+loaded 1 entries from [snmp-communities]
+loaded 1 entries from [ssh-forwarding]
+loaded 1 entries from [user]
+loaded 1 entries from [user/aaa]
+loaded 1 entries from [wproxy/config]
+creating loader
+sigusr1
+scheduling service startup...
+Features: system advanced-tools !container !calea !cloud-server !devtools dfstest dhcp !dude !gps hotspot !iot ipv6 !kvm !modemlog ! !netinstall !openflow option ppp !rb-netinstall !rose-storage security !terragraph !tr069-client !training !ups !user-manager !wireless wifi !ww2-testcmd !wipe-vm !zerotier !rbmeta rbswitch notvm smp !lcd !poe !poeattiny !poepwrchg !poesettings !musicswitch switch !multiswitch !chr nochr !sim-slot !modem-antenna-switch !modem-antenna-scan !rb-gps 60ghz oldswitch !crs_prestera !swos !pwrlink !wpssync ptp !gpio !nband !pcie_passthrough switch-mirror1 !switch-mv88e6xxx !switch-mirror-prestera !switch-rate !storage !switch-marvell !wireguard-relay cloud-vpn !ww2-mtktest !uefi !prestera-ac3 !prestera-bc2 !prestera-cpss health health-settings !fix-rb !iot-bt-extra !mode-tainted mode-tainting-enabled mode-scheduler mode-socks mode-fetch mode-pptp mode-l2tp mode-btest !mode-trafgen mode-sniff mode-ipsec mode-romon mode-proxy mode-hotspot mode-smb mode-email mode-zerotier !mode-container !mode-downgrade !mode-partitions !mode-bootloader !poe-4p-power !lora-test !dev-testing !partitions !rb-usb !button-mode !button-wps !ww2-sigmadut !sim-link rps !dev-sfp !ww2-mmtest !cmr app !ww2-be-testcmd !dev-nfc !iot-bt-test !poe-in !usb-hub synce
+Peeinit multiplepeer 89, cpu count 4 percpu 80 maxproc 30 resulting n 3
+rs: netwatch fping macscan pspeed ddns scanner wakeonlan !calea !backup-server !container !apps dhcp dhcpclient !dudes !fixrb !gps hotspot !bluetooth !modbus !mqtt !gpio !lora !wiliot ippool6 radvd !kvmmgr !netinstall !ofclient ppp ppp-worker !rbinstall ssinit multiplepeer 61, cpu count 4 percpu 50 maxproc 30 resulting n 2
+init multiplepeer 75, cpu count 4 percpu 50 maxproc 12 resulting n 2
+hd ipsec ipsec-worker !filesync log radius moduler user resolver mactel undo macping cerm cerm-worker net fileman ping sys2 traceroute upnp btest snmp email route sniffer ntp profiler traf_con portman modem tftpd keyman parser backup sermgr www discover seinit multiplepeer 12, cpu count 4 percpu 400 maxproc 1 resulting n 16
+rtcp ippool arpd mepty vrrp msgfw mproxy wproxy socks graphing trafflow bridge2 mesh mtget diskd igmpproxy agent vm led trafficgen quickset partd lcdstat ssld cloud romon modprobed watchdog dot1x detnet cloudpingd kidcontrol ptp letsencrypt figman rtrace !terragraph !wireguard_relay !fileshare_relay !tr069-client !training !ups !manager !wiper !wireless ww2 !qcatestcmdrn !myftmrn !mtktest !mmtest !sigmadut !zerotier !cpss natpmp bth login !sx1302-test !picogw-test pon-provider telser socksify synce !dev-sfp apptraffic !cmr rproxy !dev-nfc !dev-nfc-testing !bttest
+Start: mproxy log moduler discover net sys2 upnp dhcpclient route modprobed sermgr diskd pon-provider apptraffic led quickset watchdog cloudpingd ww2 bth mactel bridge2 macping btest radvd cloud
+entering run...
+static(mproxy)local(DEAD)peer(2,ffffffff,,BADID)  run!  started, pid 967
+static(mproxy pid=967)local(DEAD)peer(2,ffffffff,,BADID)  entering WAITING
+static(log)local(DEAD)peer(3,ffffffff,,BADID)  run!  started, pid 968
+static(log pid=968)local(DEAD)peer(3,ffffffff,,BADID)  entering WAITING
+static(moduler)local(DEAD)peer(6,ffffffff,,BADID)  run!  started, pid 969
+static(moduler pid=969)local(DEAD)peer(6,ffffffff,,BADID)  entering WAITING
+static(discover)local(DEAD)peer(10,ffffffff,,BADID)  run!  started, pid 970
+static(discover pid=970)local(DEAD)peer(10,ffffffff,,BADID)  entering WAITING
+static(net)local(DEAD)peer(20,ffffffff,,BADID)  run!  started, pid 971
+static(net pid=971)local(DEAD)peer(20,ffffffff,,BADID)  entering WAITING
+static(sys2)local(DEAD)peer(24,ffffffff,,BADID)  run!  started, pid 972
+static(sys2 pid=972)local(DEAD)peer(24,ffffffff,,BADID)  entering WAITING
+static(upnp)local(DEAD)peer(28,ffffffff,,BADID)  run!  started, pid 973
+static(upnp pid=973)local(DEAD)peer(28,ffffffff,,BADID)  entering WAITING
+static(dhcpclient)local(DEAD)peer(43,ffffffff,,BADID)  run!  started, pid 974
+static(dhcpclient pid=974)local(DEAD)peer(43,ffffffff,,BADID)  entering WAITING
+static(route)local(DEAD)peer(44,ffffffff,,BADID)  run!  started, pid 975
+static(route pid=975)local(DEAD)peer(44,ffffffff,,BADID)  entering WAITING
+static(modprobed)local(DEAD)peer(53,ffffffff,,BADID)  run!  started, pid 976
+static(modprobed pid=976)local(DEAD)peer(53,ffffffff,,BADID)  entering WAITING
+static(sermgr)local(DEAD)peer(68,ffffffff,,BADID)  run!  started, pid 977
+static(sermgr pid=977)local(DEAD)peer(68,ffffffff,,BADID)  entering WAITING
+static(diskd)local(DEAD)peer(79,ffffffff,,BADID)  run!  started, pid 978
+static(diskd pid=978)local(DEAD)peer(79,ffffffff,,BADID)  entering WAITING
+static(pon-provider)local(DEAD)peer(108,ffffffff,,BADID)  run!  started, pid 979
+static(pon-provider pid=979)local(DEAD)peer(108,ffffffff,,BADID)  entering WAITING
+static(apptraffic)local(DEAD)peer(117,ffffffff,,BADID)  run!  started, pid 980
+static(apptraffic pid=980)local(DEAD)peer(117,ffffffff,,BADID)  entering WAITING
+static(led)local(DEAD)peer(118,ffffffff,,BADID)  run!  started, pid 981
+static(led pid=981)local(DEAD)peer(118,ffffffff,,BADID)  entering WAITING
+static(quickset)local(DEAD)peer(120,ffffffff,,BADID)  run!  started, pid 982
+static(quickset pid=982)local(DEAD)peer(120,ffffffff,,BADID)  entering WAITING
+static(watchdog)local(DEAD)peer(129,ffffffff,,BADID)  run!  started, pid 983
+static(watchdog pid=983)local(DEAD)peer(129,ffffffff,,BADID)  entering WAITING
+static(cloudpingd)local(DEAD)peer(133,ffffffff,,BADID)  run!  started, pid 984
+static(cloudpingd pid=984)local(DEAD)peer(133,ffffffff,,BADID)  entering WAITING
+static(ww2)local(DEAD)peer(138,ffffffff,,BADID)  run!  started, pid 985
+static(ww2 pid=985)local(DEAD)peer(138,ffffffff,,BADID)  entering WAITING
+static(bth)local(DEAD)peer(156,ffffffff,,BADID)  run!  started, pid 986
+static(bth pid=986)local(DEAD)peer(156,ffffffff,,BADID)  entering WAITING
+static(mactel)local(DEAD)peer(15,ffffffff,,BADID)  run!  started, pid 987
+static(mactel pid=987)local(DEAD)peer(15,ffffffff,,BADID)  entering WAITING
+static(bridge2)local(DEAD)peer(16,ffffffff,,BADID)  run!  started, pid 988
+static(bridge2 pid=988)local(DEAD)peer(16,ffffffff,,BADID)  entering WAITING
+static(macping)local(DEAD)peer(18,ffffffff,,BADID)  run!  started, pid 989
+static(macping pid=989)local(DEAD)peer(18,ffffffff,,BADID)  entering WAITING
+static(btest)local(DEAD)peer(29,ffffffff,,BADID)  run!  started, pid 990
+static(btest pid=990)local(DEAD)peer(29,ffffffff,,BADID)  entering WAITING
+static(radvd)local(DEAD)peer(31,ffffffff,,BADID)  run!  started, pid 991
+static(radvd pid=991)local(DEAD)peer(31,ffffffff,,BADID)  entering WAITING
+static(cloud)local(DEAD)peer(123,ffffffff,,BADID)  run!  started, pid 992
+static(cloud pid=992)local(DEAD)peer(123,ffffffff,,BADID)  entering WAITING
+static(btest pid=990)local(WAITING)peer(29,ffffffff,,BADID)  entering READY
+static(btest pid=990)local(READY)peer(29,ffffffff,,BADID)  sending READY_CONFIRM message
+static(btest pid=990)local(READY)peer(29,ffffffff,,BADID)  flushing queue
+static(macping pid=989)local(WAITING)peer(18,ffffffff,,BADID)  entering READY
+static(macping pid=989)local(READY)peer(18,ffffffff,,BADID)  sending READY_CONFIRM message
+static(macping pid=989)local(READY)peer(18,ffffffff,,BADID)  flushing queue
+static(bridge2 pid=988)local(WAITING)peer(16,ffffffff,,BADID)  entering READY
+static(bridge2 pid=988)local(READY)peer(16,ffffffff,,BADID)  sending READY_CONFIRM message
+static(bridge2 pid=988)local(READY)peer(16,ffffffff,,BADID)  flushing queue
+static(mactel pid=987)local(WAITING)peer(15,ffffffff,,BADID)  entering READY
+static(mactel pid=987)local(READY)peer(15,ffffffff,,BADID)  sending READY_CONFIRM message
+static(mactel pid=987)local(READY)peer(15,ffffffff,,BADID)  flushing queue
+static(bth pid=986)local(WAITING)peer(156,ffffffff,,BADID)  entering READY
+static(bth pid=986)local(READY)peer(156,ffffffff,,BADID)  sending READY_CONFIRM message
+static(bth pid=986)local(READY)peer(156,ffffffff,,BADID)  flushing queue
+static(ww2 pid=985)local(WAITING)peer(138,ffffffff,,BADID)  entering READY
+static(ww2 pid=985)local(READY)peer(138,ffffffff,,BADID)  sending READY_CONFIRM message
+static(ww2 pid=985)local(READY)peer(138,ffffffff,,BADID)  flushing queue
+read failed (EOF)
+static(cloudpingd pid=984)local(WAITING)peer(133,ffffffff,,BADID)  entering WAITSIG
+static(cloudpingd pid=984)local(WAITING)peer(133,ffffffff,,BADID)  becoming ZOMBIE, draining queue
+request to reply with error to NON-REQUEST message [1]->[133]
+static(watchdog pid=983)local(WAITING)peer(129,ffffffff,,BADID)  entering READY
+static(watchdog pid=983)local(READY)peer(129,ffffffff,,BADID)  sending READY_CONFIRM message
+static(watchdog pid=983)local(READY)peer(129,ffffffff,,BADID)  flushing queue
+static(led pid=981)local(WAITING)peer(118,ffffffff,,BADID)  entering READY
+static(led pid=981)local(READY)peer(118,ffffffff,,BADID)  sending READY_CONFIRM message
+static(led pid=981)local(READY)peer(118,ffffffff,,BADID)  flushing queue
+static(apptraffic pid=980)local(WAITING)peer(117,ffffffff,,BADID)  entering READY
+static(apptraffic pid=980)local(READY)peer(117,ffffffff,,BADID)  sending READY_CONFIRM message
+static(apptraffic pid=980)local(READY)peer(117,ffffffff,,BADID)  flushing queue
+static(pon-provider pid=979)local(WAITING)peer(108,ffffffff,,BADID)  entering READY
+static(pon-provider pid=979)local(READY)peer(108,ffffffff,,BADID)  sending READY_CONFIRM message
+static(pon-provider pid=979)local(READY)peer(108,ffffffff,,BADID)  flushing queue
+static(diskd pid=978)local(WAITING)peer(79,ffffffff,,BADID)  entering READY
+static(diskd pid=978)local(READY)peer(79,ffffffff,,BADID)  sending READY_CONFIRM message
+static(diskd pid=978)local(READY)peer(79,ffffffff,,BADID)  flushing queue
+static(sermgr pid=977)local(WAITING)peer(68,ffffffff,,BADID)  entering READY
+static(sermgr pid=977)local(READY)peer(68,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sermgr pid=977)local(READY)peer(68,ffffffff,,BADID)  flushing queue
+static(modprobed pid=976)local(WAITING)peer(53,ffffffff,,BADID)  entering READY
+static(modprobed pid=976)local(READY)peer(53,ffffffff,,BADID)  sending READY_CONFIRM message
+static(modprobed pid=976)local(READY)peer(53,ffffffff,,BADID)  flushing queue
+static(route pid=975)local(WAITING)peer(44,ffffffff,,BADID)  entering READY
+static(route pid=975)local(READY)peer(44,ffffffff,,BADID)  sending READY_CONFIRM message
+static(route pid=975)local(READY)peer(44,ffffffff,,BADID)  flushing queth2: phy link up (1000/full)
+eue
+seth3: phy link up (1000/full)
+tatic(dhcpclient pid=974)local(WAITING)peer(43,ffffffff,,BADID)  entering READY
+static(dhcpclient pid=974)local(READY)peer(43,ffffffff,,BADID)  sending READY_CONFIRM message
+static(dhcpclient pid=974)local(READY)peer(43,ffffffff,,BADID)  flushing queue
+static(upnp pid=973)local(WAITING)peer(28,ffffffff,,BADID)  entering READY
+static(upnp pid=973)local(READY)peer(28,ffffffff,,BADID)  sending READY_CONFIRM message
+static(upnp pid=973)local(READY)peer(28,ffffffff,,BADID)  flushing queue
+static(sys2 pid=972)local(WAITING)peer(24,ffffffff,,BADID)  entering READY
+static(sys2 pid=972)local(READY)peer(24,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sys2 pid=972)local(READY)peer(24,ffffffff,,BADID)  flushing queue
+static(net pid=971)local(WAITING)peer(20,ffffffff,,BADID)  entering READY
+static(net pid=971)local(READY)peer(20,ffffffff,,BADID)  sending READY_CONFIRM message
+static(net pid=971)local(READY)peer(20,ffffffff,,BADID)  flushing queue
+static(discover pid=970)local(WAITING)peer(10,ffffffff,,BADID)  entering READY
+static(discover pid=970)local(READY)peer(10,ffffffff,,BADID)  sending READY_CONFIRM message
+static(discover pid=970)local(READY)peer(10,ffffffff,,BADID)  flushing queue
+static(moduler pid=969)local(WAITING)peer(6,ffffffff,,BADID)  entering READY
+static(moduler pid=969)local(READY)peer(6,ffffffff,,BADID)  sending READY_CONFIRM message
+static(moduler pid=969)local(READY)peer(6,ffffffff,,BADID)  flushing queue
+static(log pid=968)local(WAITING)peer(3,ffffffff,,BADID)  entering READY
+static(log pid=968)local(READY)peer(3,ffffffff,,BADID)  sending READY_CONFIRM message
+static(log pid=968)local(READY)peer(3,ffffffff,,BADID)  flushing queue
+static(mproxy pid=967)local(WAITING)peer(2,ffffffff,,BADID)  entering READY
+static(mproxy pid=967)local(READY)peer(2,ffffffff,,BADID)  sending READY_CONFIRM message
+static(mproxy pid=967)local(READY)peer(2,ffffffff,,BADID)  flushing queue
+static(cloudpingd)local(ZOMBIE)peer(133,ffffffff,,BADID)  SIGCHLD, status 0x100
+static(cloudpingd)local(ZOMBIE)peer(85,ffffffff,,BADID)  entering FINISHING
+static(cloudpingd)local(ZOMBIE)peer(133,ffffffff,,BADID)  will stay in ZOMBIE
+static(radvd pid=991)local(WAITING)peer(31,ffffffff,,BADID)  entering READY
+static(radvd pid=991)local(READY)peer(31,ffffffff,,BADID)  sending READY_CONFIRM message
+static(radvd pid=991)local(READY)peer(31,ffffffff,,BADID)  flushing queue
+static(cloud pid=992)local(WAITING)peer(123,ffffffff,,BADID)  entering READY
+static(cloud pid=992)local(READY)peer(123,ffffffff,,BADID)  sending READY_CONFIRM message
+static(cloud pid=992)local(READY)peer(123,ffffffff,,BADID)  flushing queue
+static(quickset pid=982)local(WAITING)peer(120,ffffffff,,BADID)  entering READY
+static(quickset pid=982)local(READY)peer(120,ffffffff,,BADID)  sending READY_CONFIRM message
+static(quickset pid=982)local(READY)peer(120,ffffffff,,BADID)  flushing queue
+static(btest pid=990)local(READY)peer(29,ffffffff,,BADID)  entering RUNNING
+static(macping pid=989)local(READY)peer(18,ffffffff,,BADID)  entering RUNNING
+static(pon-provider pid=979)local(READY)peer(108,ffffffff,,BADID)  entering RUNNING
+static(modprobed pid=976)local(READY)peer(53,ffffffff,,BADID)  entering RUNNING
+static(keyman)local(DEAD)peer(65,ffffffff,,BADID)  run!  started, pid 994
+static(keyman pid=994)local(DEAD)peer(65,ffffffff,,BADID)  entering WAITING
+static(mactel pid=987)local(READY)peer(15,ffffffff,,BADID)  entering RUNNING
+static(cloud pid=992)local(READY)peer(123,ffffffff,,BADID)  entering RUNNING
+static(ntp)local(DEAD)peer(47,ffffffff,,BADID)  run!  started, pid 995
+static(ntp pid=995)local(DEAD)peer(47,ffffffff,,BADID)  entering WAITING
+static(www)local(DEAD)peer(70,ffffffff,,BADID)  run!  started, pid 996
+static(www pid=996)local(DEAD)peer(70,ffffffff,,BADID)  entering WAITING
+static(ntp pid=995)local(WAITING)peer(47,ffffffff,,BADID)  entering READY
+static(ntp pid=995)local(READY)peer(47,ffffffff,,BADID)  sending READY_CONFIRM message
+static(ntp pid=995)local(READY)peer(47,ffffffff,,BADID)  flushing queue
+static(keyman pid=994)local(WAITING)peer(65,ffffffff,,BADID)  entering READY
+static(keyman pid=994)local(READY)peer(65,ffffffff,,BADID)  sending READY_CONFIRM message
+static(keyman pid=994)local(READY)peer(65,ffffffff,,BADID)  flushing queue
+static(radvd pid=991)local(READY)peer(31,ffffffff,,BADID)  entering RUNNING
+static(apptraffic pid=980)local(READY)peer(117,ffffffff,,BADID)  entering RUNNING
+static(apptraffic pid=980)local(RUNNING)peer(117,ffffffff,,BADID)  SETUP timeout to:1000
+static(discover pid=970)local(READY)peer(10,ffffffff,,BADID)  entering RUNNING
+static(resolver)local(DEAD)peer(14,ffffffff,,BADID)  run!  started, pid 1002
+static(resolver pid=1002)local(DEAD)peer(14,ffffffff,,BADID)  entering WAITING
+static(www pid=996)local(WAITING)peer(70,ffffffff,,BADID)  entering READY
+static(www pid=996)local(READY)peer(70,ffffffff,,BADID)  sending READY_CONFIRM message
+static(www pid=996)local(READY)peer(70,ffffffff,,BADID)  flushing queue
+static(keyman pid=994)local(READY)peer(65,ffffffff,,BADID)  entering RUNNING
+static(www pid=996)local(READY)peer(70,ffffffff,,BADID)  entering RUNNING
+static(portman)local(DEAD)peer(52,ffffffff,,BADID)  run!  started, pid 1020
+static(portman pid=1020)local(DEAD)peer(52,ffffffff,,BADID)  entering WAITING
+dhcp/client_options6:-14 wr 72
+static(dhcpclient pid=974)local(READY)peer(43,ffffffff,,BADID)  entering RUNNING
+static(dhcpclient pid=974)local(RUNNING)peer(43,ffffffff,,BADID)  SETUP timeout to:1100
+static(upnp pid=973)local(READY)peer(28,ffffffff,,BADID)  entering RUNNING
+static(upnp pid=973)local(RUNNING)peer(28,ffffffff,,BADID)  SETUP timeout to:1000
+static(ntp pid=995)local(READY)peer(47,ffffffff,,BADID)  entering RUNNING
+static(ntp pid=995)local(RUNNING)peer(47,ffffffff,,BADID)  SETUP timeout to:1roscompat: flash unknown ioctl 0x4631
+00
+staticroscompat: flash unknown ioctl 0x4639
+(led pid=981)local(READY)peer(118,ffffffff,,BADID)  entering RUNNING
+r5/routing/ubgp/cfg:1 wr 56
+static(led pid=981)local(RUNNING)peer(118,ffffffff,,BADID)  SETUP timeout to:1000
+could not find destination 58
+request to reply with error to NON-REQUEST message [118]->[58, 1]
+static(portman pid=1020)local(WAITING)peer(52,ffffffff,,BADID)  entering READY
+static(portman pid=1020)local(READY)peer(52,ffffffff,,BADID)  sending READY_CONFIRM message
+static(portman pid=1020)local(READY)peer(52,ffffffff,,BADID)  flushing queue
+static(resolver pid=1002)local(WAITING)peer(14,ffffffff,,BADID)  entering READY
+static(resolver pid=1002)local(READY)peer(14,ffffffff,,BADID)  sending READY_CONFIRM message
+static(resolver pid=1002)local(READY)peer(14,ffffffff,,BADID)  flushing queue
+static(moduler pien7581_fp: first SIOCDEVPRIVATE cmd=0x89f1 on switch0
+d=969)local(READY)peer(6,ffffffff,,BADID)  entering RUNNING
+could nportinfo: get_drvinfo #1 dev=eth5 cmd=3 driver='en7581_fp' -> flags=0x1 (sfp-rate masked)
+ot portinfo: get_drvinfo #2 dev=eth5 cmd=3 driver='en7581_fp' -> flags=0x1 (sfp-rate masked)
+find dportinfo: get_drvinfo #3 dev=eth5 cmd=3 driver='en7581_fp' -> flags=0x1 (sfp-rate masked)
+estination 144
+requesten7581_fp 1fb50000.ethernet: QDMA1 started: 32 RX rings, 4 TX rings, RX slot capacity 1664 B
+ ten7581_fp 1fb50000.ethernet eth1: Link is Up - 1Gbps/Full - flow control rx/tx
+oen7581_fp 1fb50000.ethernet: QDMA1 started: 32 RX rings, 4 TX rings, RX slot capacity 1664 B
+ reply with error to NON-REQUEST message [6]->[144, 1]
+could not find destination 144
+request to reply with error to NON-REQUEST message [6]->[144, 1]
+port_lock:2 wr 125
+static(resolver pid=1002)local(READY)peer(14,ffffffff,,BADID)  entering RUNNING
+static(diskd pid=978)local(READY)peer(79,ffffffff,,BADID)  entering RUNNING
+static(portman pid=1020)local(READY)peer(52,ffffffff,,BADID)  entering RUNNING
+static(portman pid=1020)local(RUNNING)peer(52,ffffffff,,BADID)  SETUP troscompat: flash unknown ioctl 0x4624
+imeout to:2000
+static(sys2 pid=972)local(READY)peer(24,ffffffff,,BADID)  entering RUNNING
+static(log pid=968)local(READY)peer(3,ffffffff,,BADID)  entering RUNNING
+static(bth pid=986)local(READY)peer(156,ffffffff,,BADID)  entering RUNNING
+system-hw:2 wr 131
+static(watchdog pid=983)local(READY)peer(129,ffffffff,,BADID)  entering RUNNING
+static(ww2 pid=985)local(READY)peer(138,ffffffff,,BADID)  entering RUNNING
+net/vrf:0 wr 59
+net/vrf:-2 wr 15
+rps:2 wr 16
+net/devices:1 wr 111
+static(net pid=971)local(READY)peer(20,ffffffff,,BADID)  entering RUNNING
+static(ippool6)local(DEAD)peer(30,ffffffff,,BADID)  run!  started, pid 1066
+static(ippool6 pid=1066)local(DEAD)peer(30,ffffffff,,BADID)  entering WAITING
+static(ippool6 pid=1066)local(WAITING)peer(30,ffffffff,,BADID)  entering READYen7581_fp 1fb50000.ethernet eth1: Caught tx_queue_len zero misconfig
+
+neth2: Caught tx_queue_len zero misconfig
+eteth3: Caught tx_queue_len zero misconfig
+/seth4: Caught tx_queue_len zero misconfig
+wien7581_fp 1fb50000.ethernet eth0: Caught tx_queue_len zero misconfig
+tcen7581_fp 1fb50000.ethernet eth5: Caught tx_queue_len zero misconfig
+h-config:0 wr 247
+static(ippool6 pid=1066)local(READY)peer(30,ffffffff,,BADID)  sending READY_CONFIRM message
+static(ippool6 pid=1066)local(READY)peer(30,ffffffff,,BADID)  flushing queue
+net/switch-config:0 wr 254
+net/devices:3 wr 369
+static(ippool6 pid=1066)local(READY)peer(30,ffffffff,,BADID)  entering RUNNING
+net/devices:4 wr 244
+static(ippool6 pid=1066)local(RUNNING)peer(30,ffffffff,,BADID)  SETUP timeout to:1000
+net/devices:5 wr 270
+net/devices:6 wr 270
+static(mproxy pid=967)local(READY)peer(2,ffffffff,,BADID)  entering RUNNING
+static(rproxy)local(DEAD)peer(168,ffffffff,,BADID)  run!  started, pid 1067
+static(rproxy pid=1067)local(DEAD)peer(168,ffffffff,,BADID)  entering WAITING
+static(bridge2 pid=988)local(READY)peer(16,ffffffff,,BADID)  entering RUNNING
+static(bridge2 pid=988)local(RUNNING)peer(16,ffffffff,,BADID)  SETUP timeout to:1000
+static(rproxy pid=1067)local(WAITING)peer(168,ffffffff,,BADID)  entering READY
+static(rproxy pid=1067)local(READY)peer(168,ffffffff,,BADID)  sending READY_CONFIRM message
+static(rproxy pid=1067)local(READY)peer(168,ffffffff,,BADID)  flushing queue
+static(rproxy pid=1067)local(READY)peer(168,ffffffff,,BADID)  entering RUNNING
+static(quickset pid=982)local(READY)peer(120,ffffffff,,BADID)  entering RUNNING
+static(sermgr pid=977)local(READY)peer(68,ffffffff,,BADID)  entering RUNNING
+could not find destination 146
+request to reply with error to NON-REQUEST message [68, 100]->[146, 1]
+could not find destination 146
+queuing error message
+platform fitblk: deferred probe pending: (reason unknown)
+ (2x, wr 646)
+net/switch-ports:5 wr 89
+net/switch-ports:6 wr 89
+net/switch-ports:7 wr 89
+net/switch-ports:16777216 wr 91
+static(user)local(DEAD)peer(13,ffffffff,,BADID)  run!  started, pid 1068
+static(user pid=1068)local(DEAD)peer(13,ffffffff,,BADID)  entering WAITING
+static(user pid=1068)local(WAITING)peer(13,ffffffff,,BADID)  entering READY
+static(user pid=1068)local(READY)peer(13,ffffffff,,BADID)  sending READY_CONFIRM message
+static(user pid=1068)local(READY)peer(13,ffffffff,,BADID)  flushing queue
+static(user pid=1068)local(READY)peer(13,ffffffff,,BADID)  entering RUNNING
+user:1 wr 194
+static(parser)local(DEAD)peer(48,ffffffff,,BADID)  run!  started, pid 1070
+static(parser pid=1070)local(DEAD)peer(48,ffffffff,,BADID)  entering WAITING
+static(parser pid=1070)local(WAITING)peer(48,ffffffff,,BADID)  entering READY
+static(parser pid=1070)local(READY)peer(48,ffffffff,,BADID)  sending READY_CONFIRM message
+static(parser pid=1070)local(READY)peer(48,ffffffff,,BADID)  flushing queue
+static(parser pid=1070)local(READY)peer(48,ffffffff,,BADID)  entering RUNNING
+static(parser pid=1070)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+NEWID is!!
+static(fileman)local(DEAD)peer(72,ffffffff,,BADID)  run!  started, pid 1071
+static(fileman pid=1071)local(DEAD)peer(72,ffffffff,,BADID)  entering WAITING
+static(igmpproxy)local(DEAD)peer(80,ffffffff,,BADID)  run!  started, pid 1072
+static(igmpproxy pid=1072)local(DEAD)peer(80,ffffffff,,BADID)  entering WAITING
+static(ppp)local(DEAD)peer(27,ffffffff,,BADID)  run!  started, pid 1073
+static(ppp pid=1073)local(DEAD)peer(27,ffffffff,,BADID)  entering WAITING
+static(fileman pid=1071)local(WAITING)peer(72,ffffffff,,BADID)  entering READY
+static(fileman pid=1071)local(READY)peer(72,ffffffff,,BADID)  sending READY_CONFIRM message
+static(fileman pid=1071)local(READY)peer(72,ffffffff,,BADID)  flushing queue
+static(ppp pid=1073)local(WAITING)peer(27,ffffffff,,BADID)  entering READY
+static(ppp pid=1073)local(READY)peer(27,ffffffff,,BADID)  sending READY_CONFIRM message
+static(ppp pid=1073)local(READY)peer(27,ffffffff,,BADID)  flushing queue
+static(igmpproxy pid=1072)local(WAITING)peer(80,ffffffff,,BADID)  entering READY
+static(igmpproxy pid=1072)local(READY)peer(80,ffffffff,,BADID)  sending READY_CONFIRM message
+static(igmpproxy pid=1072)local(READY)peer(80,ffffffff,,BADID)  flushing queue
+static(igmpproxy pid=1072)local(READY)peer(80,ffffffff,,BADID)  entering RUNNING
+static(igmpproxy pid=1072)local(RUNNING)peer(80,ffffffff,,BADID)  SETUP timeout to:1000
+static(mepty)local(DEAD)peer(76,ffffffff,,BADID)  run!  started, pid 1074
+static(mepty pid=1074)local(DEAD)peer(76,ffffffff,,BADID)  entering WAITING
+static(mepty pid=1074)local(WAITING)peer(76,ffffffff,,BADID)  entering READY
+static(mepty pid=1074)local(READY)peer(76,ffffffff,,BADID)  sending READY_CONFIRM message
+static(mepty pid=1074)local(READY)peer(76,ffffffff,,BADID)  flushing queue
+static(fileman pid=1071)local(READY)peer(72,ffffffff,,BADID)  entering RUNNING
+static(fileman pid=1071)local(RUNNING)peer(72,ffffffff,,BADID)  SETUP timeout to:1000
+static(mepty pid=1074)local(READY)peer(76,ffffffff,,BADID)  entering RUNNING
+building dynamic peer
+dynamic(47)local(READY)peer(1047,ffffffff,,BADID)  sending READY_CONFIRM message
+dynamic(47)local(READY)peer(1047,ffffffff,,BADID)  flushing queue
+building dynamic peer
+dynamic(48)local(READY)peer(1048,ffffffff,,BADID)  sending READY_CONFIRM message
+dynamic(48)local(READY)peer(1048,ffffffff,,BADID)  flushing queue
+building dynamic peer
+dynamic(49)local(READY)peer(1049,ffffffff,,BADID)  sending READY_CONFIRM message
+dynamic(49)local(READY)peer(1049,ffffffff,,BADID)  flushing queue
+static(ppp pid=1073)local(READY)peer(27,ffffffff,,BADID)  entering RUNNING
+static(ppp pid=1073)local(RUNNING)peer(27,ffffffff,,BADID)  SETUP timeout to:1000
+building dynamic peer
+dynamic(50)local(READY)peer(1050,ffffffff,,BADID)  sending READY_CONFIRM message
+dynamic(50)local(READY)peer(1050,ffffffff,,BADID)  flushing queue
+static(parser pid=1070)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:0
+static(fileman pid=1071)local(RUNNING)peer(72,ffffffff,,BADID)  SETUP timeout to:0
+static(fileman pid=1071)local(RUNNING)peer(72,ffffffff,,BADID)  SETUP timeout to:1000
+static(ntp pid=995)local(RUNNING)peer(47,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(ntp pid=995)local(RUNNING)peer(47,ffffffff,,BADID)  entering TRYTERM
+static(ntp pid=995)local(TRYTERM)peer(47,ffffffff,,BADID)  sending TERM message
+static(ntp pid=995)local(TRYTERM)peer(47,ffffffff,,BADID)  TERMOK, terminating
+read failed (EOF)
+static(ntp pid=995)local(TRYTERM)peer(47,ffffffff,,BADID)  entering WAITSIG
+static(ntp)local(WAITSIG)peer(47,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(ntp)local(WAITSIG)peer(2f,ffffffff,,BADID)  entering DEAD
+usb-5v: disabling
+static(bridge2 pid=988)local(RUNNING)peer(16,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(bridge2 pid=988)local(RUNNING)peer(16,ffffffff,,BADID)  entering TRYTERM
+static(bridge2 pid=988)local(TRYTERM)peer(16,ffffffff,,BADID)  sending TERM message
+static(ppp pid=1073)local(RUNNING)peer(27,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(ppp pid=1073)local(RUNNING)peer(27,ffffffff,,BADID)  entering TRYTERM
+static(ppp pid=1073)local(TRYTERM)peer(27,ffffffff,,BADID)  sending TERM message
+static(upnp pid=973)local(RUNNING)peer(28,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(upnp pid=973)local(RUNNING)peer(28,ffffffff,,BADID)  entering TRYTERM
+static(upnp pid=973)local(TRYTERM)peer(28,ffffffff,,BADID)  sending TERM message
+static(ippool6 pid=1066)local(RUNNING)peer(30,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(ippool6 pid=1066)local(RUNNING)peer(30,ffffffff,,BADID)  entering TRYTERM
+static(ippool6 pid=1066)local(TRYTERM)peer(30,ffffffff,,BADID)  sending TERM message
+static(dhcpclient pid=974)local(RUNNING)peer(43,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(dhcpclient pid=974)local(RUNNING)peer(43,ffffffff,,BADID)  entering TRYTERM
+static(dhcpclient pid=974)local(TRYTERM)peer(43,ffffffff,,BADID)  sending TERM message
+static(fileman pid=1071)local(RUNNING)peer(72,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(fileman pid=1071)local(RUNNING)peer(72,ffffffff,,BADID)  entering TRYTERM
+static(fileman pid=1071)local(TRYTERM)peer(72,ffffffff,,BADID)  sending TERM message
+static(apptraffic pid=980)local(RUNNING)peer(117,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(apptraffic pid=980)local(RUNNING)peer(117,ffffffff,,BADID)  entering TRYTERM
+static(apptraffic pid=980)local(TRYTERM)peer(117,ffffffff,,BADID)  sending TERM message
+static(led pid=981)local(RUNNING)peer(118,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(led pid=981)local(RUNNING)peer(118,ffffffff,,BADID)  entering TRYTERM
+static(led pid=981)local(TRYTERM)peer(118,ffffffff,,BADID)  sending TERM message
+static(ppp pid=1073)local(TRYTERM)peer(27,ffffffff,,BADID)  TERMOK, terminating
+read failed (EOF)
+static(ppp pid=1073)local(TRYTERM)peer(27,ffffffff,,BADID)  entering WAITSIG
+static(fileman pid=1071)local(TRYTERM)peer(72,ffffffff,,BADID)  TERMOK, terminating
+read failed (EOF)
+static(fileman pid=1071)local(TRYTERM)peer(72,ffffffff,,BADID)  entering WAITSIG
+static(ippool6 pid=1066)local(TRYTERM)peer(30,ffffffff,,BADID)  TERMOK, terminating
+read failed (EOF)
+static(ippool6 pid=1066)local(TRYTERM)peer(30,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(bridge2 pid=988)local(TRYTERM)peer(16,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(led pid=981)local(TRYTERM)peer(118,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(upnp pid=973)local(TRYTERM)peer(28,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(apptraffic pid=980)local(TRYTERM)peer(117,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(dhcpclient pid=974)local(TRYTERM)peer(43,ffffffff,,BADID)  entering WAITSIG
+static(upnp)local(WAITSIG)peer(28,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(upnp)local(WAITSIG)peer(1c,ffffffff,,BADID)  entering DEAD
+static(dhcpclient)local(WAITSIG)peer(43,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(dhcpclient)local(WAITSIG)peer(2b,ffffffff,,BADID)  entering DEAD
+static(apptraffic)local(WAITSIG)peer(117,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(apptraffic)local(WAITSIG)peer(75,ffffffff,,BADID)  entering DEAD
+static(led)local(WAITSIG)peer(118,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(led)local(WAITSIG)peer(76,ffffffff,,BADID)  entering DEAD
+static(bridge2)local(WAITSIG)peer(16,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(bridge2)local(WAITSIG)peer(10,ffffffff,,BADID)  entering DEAD
+static(ippool6)local(WAITSIG)peer(30,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(ippool6)local(WAITSIG)peer(1e,ffffffff,,BADID)  entering DEAD
+static(fileman)local(WAITSIG)peer(72,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(fileman)local(WAITSIG)peer(48,ffffffff,,BADID)  entering DEAD
+static(ppp)local(WAITSIG)peer(27,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(ppp)local(WAITSIG)peer(1b,ffffffff,,BADID)  entering DEAD
+static(portman pid=1020)local(RUNNING)peer(52,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(portman pid=1020)local(RUNNING)peer(52,ffffffff,,BADID)  entering TRYTERM
+static(portman pid=1020)local(TRYTERM)peer(52,ffffffff,,BADID)  sending TERM message
+static(portman pid=1020)local(TRYTERM)peer(52,ffffffff,,BADID)  TERMOK, terminating
+read failed (EOF)
+static(portman pid=1020)local(TRYTERM)peer(52,ffffffff,,BADID)  entering WAITSIG
+static(portman)local(WAITSIG)peer(52,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(portman)local(WAITSIG)peer(34,ffffffff,,BADID)  entering DEAD
+compat: pon insmod nowairoha-en7572 0-0050: PON calibration NVMEM is unavailable (-2); using erased stock-compatible BOB
+
+cairoha-en7572 0-0050: BOB A0 calibration area is empty; XE/XES will use erased/default register codes
+omairoha-en7572 0-0050: BOB A2 calibration area is empty; XG/XGS will use erased/default register codes
+paairoha-en7572 0-0050: BOB A0 TX DDMI is erased; copied 4 bytes from A2 (A2 source is also erased)
+t:airoha-en7572 0-0050: BOB using erased fallback: A0=empty A2=empty
+ insmod /airoha-pon-frontend-core.ko
+compat: insmod /airoha-en7572.ko
+airoha-en7572 0-0050: installed stock alarm/warning thresholds in the volatile runtime table
+airoha-en7572 0-0050: MD32 started 100 ms after the image load on probe
+airoha-en7572 0-0050: MD32 initialized, chip=0x1388 rev=0x007d fw=0x2a los=0x01, burst TX disabled, board TX_DISABLE asserted
+airoha-en7572 0-0050: state[probe] fw=0x2a mcu_idle=0xff los=0x01 txdis=0x00001918 sys=0x00000000 alarm=0x0000 warn=0x0000 rssi=0x4c01 temp=0x2431 vcc=0x8243 bias=0x0000 txp=0x0001 rxp=0x0001 prepared=0 gate=0
+compat: insmod /airoha-xpon.ko
+airoha-xpon 1fb64000.ethernet: PON data path uses the en7581_fp provider
+airoha-xpon 1fb64000.ethernet: PON LED triggers registered: eth5-registration, eth5-los, eth5-online
+airoha-xpon 1fb64000.ethernet: OMCI raw-PDU interface omci0 registered; carrier remains off until O5
+airoha-xpon 1fb64000.ethernet: OAM raw-PDU interface oam0 registered; carrier remains off until an LLID is active
+airoha-xpon 1fb64000.ethernet: PON resources bound to eth5; mode=xgpon, MAC irq=28, PHY irq=29
+pon-launch: kernel PON objects present after 43s
+pon-launch: seeded /ram/pon.conf from /pon/pon.conf
+pon-launch: materialised /etc/config/pon
+pon-launch: config: mode=xgpon serial=4C41420000000001 registration_id=default
+pon-launch: ponctl-mode status=0
+pon-launch: ponctl-identity status=0
+en7581_fp 1fb50000.ethernet: QDMA1 started: 32 RX rings, 4 TX rings, RX slot capacity 1664 B
+pon-launch: eth5 up: ok
+airoha-en7572 0-0050: preparing xgpon-a2 with an empty BOB table using stock-compatible register codes
+pon-launch: omci0 up: ok
+airoha-en7572 0-0050: state[prepared] fw=0x2a mcu_idle=0xff los=0x01 txdis=0x00001918 sys=0x00000000 alarm=0x0000 warn=0x0000 rssi=0x4bd9 temp=0x2768 vcc=0x822d bias=0x0000 txp=0x0001 rxp=0x0001 prepared=1 gate=0
+airoha-pcs 1fa08000.pcs: PON PrCal: mode=1 attempt=1 idac=0x449 lock=1 fl=0xa4c1 target=0xa49a
+static(led)local(DEAD)peer(118,ffffffff,,BADID)  run!  started, pid 1134
+static(led pid=1134)local(DEAD)peer(118,ffffffff,,BADID)  entering WAITING
+static(bridge2)local(DEAD)peer(16,ffffffff,,BADID)  run!  started, pid 1135
+static(bridge2 pid=1135)local(DEAD)peer(16,ffffffff,,BADID)  entering WAITING
+static(bridge2 pid=1135)local(WAITING)peer(16,fffffffairoha-pcs 1fa08000.pcs: PON PMA sequence finished: mode=1 lock=0 fl=0xa59b prcal=0 eo(gain=1 peak=0 fom=449)
+f,airoha-pcs 1fa08000.pcs: PON line configured: mode=1, WAN_SEL=9, full SerDes analog init
+,BADID)  entering READY
+statairoha-xpon 1fb64000.ethernet: XG-PON RX started, irq=28, ONU-ID=1023 (invalid), burst TX remains disabled
+ic(bridgeairoha-xpon 1fb64000.ethernet: PON RX stopping: optical signal absent, PHY events=0x00000000
+2 pon-launch: ponctl-status status=0
+pipon-launch: P-B-10: /var/run ready (airoha-pond socket dir)
+d=11pon-launch: airoha-pond started pid=1137
+35)local(READY)peer(16,ffffffff,,BADID)  sending READY_CONFIRM message
+static(bridge2 pid=1135)local(READY)peer(16,ffffffff,,BADID)  flushing queue
+static(led pid=1134)local(WAITING)peer(118,ffffffff,,BADID)  entering READY
+static(led pid=1134)local(READY)peer(118,ffffffff,,BADID)  sending READY_CONFIRM message
+static(led pid=1134)local(READY)peer(118,ffffffff,,BADID)  flushing queue
+static(led pid=1134)local(READY)peer(118,ffffffff,,BADID)  entering RUNNING
+static(led pid=1134)local(RUNNING)peer(118,ffffffff,,BADID)  SETUP timeout to:1000
+could not find destination 58
+request to reply with error to NON-REQUEST message [118]->[58, 1]
+static(bridge2 pid=1135)local(READY)peer(16,ffffffff,,BADID)  entering RUNNING
+static(bridge2 pid=1135)local(RUNNING)peer(16,ffffffff,,BADID)  SETUP timeout to:1000
+PON agent selected OMCI: line=line0 interface=omci0 mode=xgpon
+OMCI agent started: interface=omci0 control_socket=/var/run/airoha-pond.line0.sock loid_configured=false omcc_version=0xb0 disable_enhanced_security=false
