@@ -1,0 +1,16 @@
+### 2026-12-10T12:02:29Z DBGSH: mount -t tracefs nodev /sys/kernel/tracing 2>/dev/null; echo 0 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/kprobe_events; echo "p:mrcv br_multicast_rcv" >> /sys/kernel/tracing/kprobe_events; echo 1 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/trace; echo SETUP_MRCV; grep eth3 /proc/net/dev
+SETUP_MRCV
+  eth3:  218380    1312    0    0    0     0          0         0   105993    2001    0    0    0     0       0          0
+### dbgsh-rc=0
+### 2026-12-10T12:02:30Z DBGSH: echo AFTER_BCAST; grep eth3 /proc/net/dev; echo MRCV_BCAST=$(grep -c "mrcv:" /sys/kernel/tracing/trace)
+AFTER_BCAST
+  eth3:  218380    1312    0    0    0     0          0         0   105993    2001    0    0    0     0       0          0
+MRCV_BCAST=0
+### dbgsh-rc=0
+### 2026-12-10T12:02:31Z DBGSH: echo AFTER_MCAST; grep eth3 /proc/net/dev; echo MRCV_MCAST=$(grep -c "mrcv:" /sys/kernel/tracing/trace); echo TRACE_TAIL; grep "mrcv:" /sys/kernel/tracing/trace | tail -3; echo 0 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/kprobe_events; umount /sys/kernel/tracing 2>&1; echo CLEAN_DONE
+AFTER_MCAST
+  eth3:  218380    1312    0    0    0     0          0         0   105993    2001    0    0    0     0       0          0
+MRCV_MCAST=0
+TRACE_TAIL
+CLEAN_DONE
+### dbgsh-rc=0

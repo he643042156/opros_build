@@ -1,0 +1,200 @@
+### 2026-12-10T11:49:45Z CMD: :put "=== T0 baseline ==="; /ip firewall connection tracking print; :put "=== A1 add redirect ==="; /ip firewall nat add chain=dstnat action=redirect protocol=tcp dst-port=8080 to-ports=80 comment=tst-na; /ip firewall connection tracking print; :put "=== A2 add tarpit ==="; /ip firewall filter add chain=forward action=tarpit protocol=tcp comment=tst-ta; /ip firewall connection tracking print; /ip firewall nat print detail where comment=tst-na; /ip firewall filter print detail where comment=tst-ta; :put "=== A3 remove both ==="; /ip firewall nat remove [find comment=tst-na]; /ip firewall filter remove [find comment=tst-ta]; /ip firewall connection tracking print; :put "=== B1 add connbytes ==="; /ip firewall filter add chain=forward action=accept connection-bytes=0-1000000 comment=tst-cb; /ip firewall connection tracking print; /ip firewall filter print detail where comment=tst-cb; :put "=== B2 add tarpit ==="; /ip firewall filter add chain=forward action=tarpit protocol=tcp comment=tst-tb; /ip firewall connection tracking print; /ip firewall filter print detail where comment~"tst-cb|tst-tb"; :put "=== B3 add content ==="; /ip firewall filter add chain=forward action=accept content=abc comment=tst-ct; /ip firewall filter print detail where comment=tst-ct; :put "=== B4 remove all ==="; /ip firewall filter remove [find comment~"tst-cb|tst-tb|tst-ct"]; /ip firewall connection tracking print; :put "=== END ==="
+=== T0 baseline ===
+                   enabled: auto 
+               active-ipv4: no   
+               active-ipv6: no   
+      tcp-syn-sent-timeout: 5s   
+  tcp-syn-received-timeout: 5s   
+   tcp-established-timeout: 1d   
+      tcp-fin-wait-timeout: 10s  
+    tcp-close-wait-timeout: 10s  
+      tcp-last-ack-timeout: 10s  
+     tcp-time-wait-timeout: 10s  
+         tcp-close-timeout: 10s  
+   tcp-max-retrans-timeout: 5m   
+       tcp-unacked-timeout: 5m   
+        loose-tcp-tracking: yes  
+      liberal-tcp-tracking: no   
+               udp-timeout: 30s  
+        udp-stream-timeout: 3m   
+              icmp-timeout: 10s  
+           generic-timeout: 10m  
+               max-entries: 26624
+             total-entries: 5    
+         total-ip4-entries: 5    
+         total-ip6-entries: 0    
+
+=== A1 add redirect ===
+                   enabled: auto 
+               active-ipv4: yes  
+               active-ipv6: no   
+      tcp-syn-sent-timeout: 5s   
+  tcp-syn-received-timeout: 5s   
+   tcp-established-timeout: 1d   
+      tcp-fin-wait-timeout: 10s  
+    tcp-close-wait-timeout: 10s  
+      tcp-last-ack-timeout: 10s  
+     tcp-time-wait-timeout: 10s  
+         tcp-close-timeout: 10s  
+   tcp-max-retrans-timeout: 5m   
+       tcp-unacked-timeout: 5m   
+        loose-tcp-tracking: yes  
+      liberal-tcp-tracking: no   
+               udp-timeout: 30s  
+        udp-stream-timeout: 3m   
+              icmp-timeout: 10s  
+           generic-timeout: 10m  
+               max-entries: 26624
+             total-entries: 5    
+         total-ip4-entries: 5    
+         total-ip6-entries: 0    
+
+=== A2 add tarpit ===
+                   enabled: auto 
+               active-ipv4: yes  
+               active-ipv6: no   
+      tcp-syn-sent-timeout: 5s   
+  tcp-syn-received-timeout: 5s   
+   tcp-established-timeout: 1d   
+      tcp-fin-wait-timeout: 10s  
+    tcp-close-wait-timeout: 10s  
+      tcp-last-ack-timeout: 10s  
+     tcp-time-wait-timeout: 10s  
+         tcp-close-timeout: 10s  
+   tcp-max-retrans-timeout: 5m   
+       tcp-unacked-timeout: 5m   
+        loose-tcp-tracking: yes  
+      liberal-tcp-tracking: no   
+               udp-timeout: 30s  
+        udp-stream-timeout: 3m   
+              icmp-timeout: 10s  
+           generic-timeout: 10m  
+               max-entries: 26624
+             total-entries: 5    
+         total-ip4-entries: 5    
+         total-ip6-entries: 0    
+
+9  ;;; tst-na
+   chain=dstnat action=redirect to-ports=80 protocol=tcp dst-port=8080
+
+23  ;;; tst-ta
+    chain=forward action=tarpit protocol=tcp
+
+=== A3 remove both ===
+                   enabled: auto 
+               active-ipv4: yes  
+               active-ipv6: no   
+      tcp-syn-sent-timeout: 5s   
+  tcp-syn-received-timeout: 5s   
+   tcp-established-timeout: 1d   
+      tcp-fin-wait-timeout: 10s  
+    tcp-close-wait-timeout: 10s  
+      tcp-last-ack-timeout: 10s  
+     tcp-time-wait-timeout: 10s  
+         tcp-close-timeout: 10s  
+   tcp-max-retrans-timeout: 5m   
+       tcp-unacked-timeout: 5m   
+        loose-tcp-tracking: yes  
+      liberal-tcp-tracking: no   
+               udp-timeout: 30s  
+        udp-stream-timeout: 3m   
+              icmp-timeout: 10s  
+           generic-timeout: 10m  
+               max-entries: 26624
+             total-entries: 5    
+         total-ip4-entries: 5    
+         total-ip6-entries: 0    
+
+=== B1 add connbytes ===
+                   enabled: auto 
+               active-ipv4: yes  
+               active-ipv6: no   
+      tcp-syn-sent-timeout: 5s   
+  tcp-syn-received-timeout: 5s   
+   tcp-established-timeout: 1d   
+      tcp-fin-wait-timeout: 10s  
+    tcp-close-wait-timeout: 10s  
+      tcp-last-ack-timeout: 10s  
+     tcp-time-wait-timeout: 10s  
+         tcp-close-timeout: 10s  
+   tcp-max-retrans-timeout: 5m   
+       tcp-unacked-timeout: 5m   
+        loose-tcp-tracking: yes  
+      liberal-tcp-tracking: no   
+               udp-timeout: 30s  
+        udp-stream-timeout: 3m   
+              icmp-timeout: 10s  
+           generic-timeout: 10m  
+               max-entries: 26624
+             total-entries: 5    
+         total-ip4-entries: 5    
+         total-ip6-entries: 0    
+
+Flags: I - INVALID
+24  I ;;; tst-cb
+      chain=forward action=accept connection-bytes=0-1000000
+
+=== B2 add tarpit ===
+                   enabled: auto 
+               active-ipv4: yes  
+               active-ipv6: no   
+      tcp-syn-sent-timeout: 5s   
+  tcp-syn-received-timeout: 5s   
+   tcp-established-timeout: 1d   
+      tcp-fin-wait-timeout: 10s  
+    tcp-close-wait-timeout: 10s  
+      tcp-last-ack-timeout: 10s  
+     tcp-time-wait-timeout: 10s  
+         tcp-close-timeout: 10s  
+   tcp-max-retrans-timeout: 5m   
+       tcp-unacked-timeout: 5m   
+        loose-tcp-tracking: yes  
+      liberal-tcp-tracking: no   
+               udp-timeout: 30s  
+        udp-stream-timeout: 3m   
+              icmp-timeout: 10s  
+           generic-timeout: 10m  
+               max-entries: 26624
+             total-entries: 5    
+         total-ip4-entries: 5    
+         total-ip6-entries: 0    
+
+Flags: I - INVALID
+24  I ;;; tst-cb
+      chain=forward action=accept connection-bytes=0-1000000
+ 
+25  I ;;; tst-tb
+      chain=forward action=tarpit protocol=tcp
+
+=== B3 add content ===
+Flags: I - INVALID
+26  I ;;; tst-ct
+      chain=forward action=accept content=abc
+
+=== B4 remove all ===
+                   enabled: auto 
+               active-ipv4: yes  
+               active-ipv6: no   
+      tcp-syn-sent-timeout: 5s   
+  tcp-syn-received-timeout: 5s   
+   tcp-established-timeout: 1d   
+      tcp-fin-wait-timeout: 10s  
+    tcp-close-wait-timeout: 10s  
+      tcp-last-ack-timeout: 10s  
+     tcp-time-wait-timeout: 10s  
+         tcp-close-timeout: 10s  
+   tcp-max-retrans-timeout: 5m   
+       tcp-unacked-timeout: 5m   
+        loose-tcp-tracking: yes  
+      liberal-tcp-tracking: no   
+               udp-timeout: 30s  
+        udp-stream-timeout: 3m   
+              icmp-timeout: 10s  
+           generic-timeout: 10m  
+               max-entries: 26624
+             total-entries: 5    
+         total-ip4-entries: 5    
+         total-ip6-entries: 0    
+
+=== END ===
+### rc=0

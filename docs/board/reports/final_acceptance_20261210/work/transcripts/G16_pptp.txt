@@ -1,0 +1,39 @@
+### 2026-12-10T11:50:33Z CMD: :put "=== G16 STEP1 add pptp-client ==="; /interface pptp-client add name=tst-pptp user=tstuser password=tstpass connect-to=192.0.2.20 disabled=yes; :put "=== STEP2 print detail ==="; /interface pptp-client print detail where name=tst-pptp; :put "=== STEP3 remove ==="; /interface pptp-client remove [find name=tst-pptp]; :put "=== STEP4 after ==="; /interface pptp-client print where name=tst-pptp; :put "=== STEP5 resource ==="; /system resource print
+=== G16 STEP1 add pptp-client ===
+=== STEP2 print detail ===
+Flags: X - DISABLED
+0  X ;;; PPTP connections are considered unsafe, it is suggested to use a more 
+         modern VPN protocol instead
+     name="tst-pptp" max-mtu=1450 max-mru=1450 mrru=disabled
+     connect-to=192.0.2.20 user="tstuser" profile=default-encryption
+     keepalive-timeout=60 use-peer-dns=no add-default-route=no
+     dial-on-demand=no allow=pap,chap,mschap1,mschap2
+
+=== STEP3 remove ===
+=== STEP4 after ===
+
+=== STEP5 resource ===
+                   uptime: 1h7m52s            
+                  version: 7.26beta7          
+               build-time: 2026-11-19 12:13:35
+              free-memory: 34.8MiB            
+             total-memory: 512.0MiB           
+                      cpu: ARM64              
+                cpu-count: 4                  
+                 cpu-load: 0%                 
+           free-hdd-space: 18.8MiB            
+          total-hdd-space: 153.6MiB           
+  write-sect-since-reboot: 0                  
+         write-sect-total: 0                  
+        architecture-name: arm64              
+               board-name: xg-040g-md         
+                 platform: MikroTik           
+
+### rc=0
+### 2026-12-10T11:50:34Z DBGSH: ls -l /dev/pptp /dev/sstp 2>/dev/null; grep -E "pptp|sstp" /proc/modules
+crw-------    1 root     root       10, 263 Jan  1  1970 /dev/pptp
+crw-------    1 root     root       10, 264 Jan  1  1970 /dev/sstp
+sstp 28672 0 - Live 0xffffffc07aaaa000 (O)
+pptp 81920 0 - Live 0xffffffc07aa8e000 (O)
+ppp_generic 49152 2 sstp,pptp, Live 0xffffffc07a975000
+### dbgsh-rc=0

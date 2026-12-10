@@ -1,0 +1,63 @@
+### lan2 192.168.50.211
+add lan2
+2  ;;; tst-conn
+   address=192.168.50.211/24 network=192.168.50.0 interface=lan2
+   actual-interface=lan2 vrf=main
+
+PING 192.168.50.211 (192.168.50.211) 56(84) bytes of data.
+64 bytes from 192.168.50.211: icmp_seq=1 ttl=64 time=0.678 ms
+64 bytes from 192.168.50.211: icmp_seq=2 ttl=64 time=0.510 ms
+
+--- 192.168.50.211 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1050ms
+rtt min/avg/max/mdev = 0.510/0.594/0.678/0.084 ms
+ping-rc=0
+192.168.50.211 dev ens18 lladdr 02:dd:57:d4:b6:a4 REACHABLE 
+### board arp for server
+arp
+Flags: D - DYNAMIC; C - COMPLETE
+0  DC address=192.168.50.112 mac-address=12:83:18:64:A3:50 interface=lan4
+      published=no status="delay" vrf=main
+
+### ether2 192.168.50.212
+add ether2
+3  ;;; tst-conn
+   address=192.168.50.212/24 network=192.168.50.0 interface=ether2
+   actual-interface=ether2 vrf=main
+
+PING 192.168.50.212 (192.168.50.212) 56(84) bytes of data.
+64 bytes from 192.168.50.212: icmp_seq=1 ttl=64 time=0.617 ms
+64 bytes from 192.168.50.212: icmp_seq=2 ttl=64 time=0.460 ms
+
+--- 192.168.50.212 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1008ms
+rtt min/avg/max/mdev = 0.460/0.538/0.617/0.078 ms
+ping-rc=0
+192.168.50.212 dev ens18 lladdr 02:dd:57:d4:b6:a4 REACHABLE 
+### board arp for server
+arp
+Flags: D - DYNAMIC; C - COMPLETE
+0  DC address=192.168.50.112 mac-address=12:83:18:64:A3:50 interface=lan4
+      published=no status="delay" vrf=main
+
+### ether3 192.168.50.213
+add ether3
+4  ;;; tst-conn
+   address=192.168.50.213/24 network=192.168.50.0 interface=ether3
+   actual-interface=ether3 vrf=main
+
+PING 192.168.50.213 (192.168.50.213) 56(84) bytes of data.
+64 bytes from 192.168.50.213: icmp_seq=1 ttl=64 time=0.657 ms
+64 bytes from 192.168.50.213: icmp_seq=2 ttl=64 time=0.453 ms
+
+--- 192.168.50.213 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 0.453/0.555/0.657/0.102 ms
+ping-rc=0
+192.168.50.213 dev ens18 lladdr 02:dd:57:d4:b6:a4 REACHABLE 
+### board arp for server
+arp
+Flags: D - DYNAMIC; C - COMPLETE
+0  DC address=192.168.50.112 mac-address=12:83:18:64:A3:50 interface=lan4
+      published=no status="reachable" vrf=main
+

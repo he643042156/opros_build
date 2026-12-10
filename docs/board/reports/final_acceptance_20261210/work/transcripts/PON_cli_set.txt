@@ -1,0 +1,182 @@
+### 2026-12-10T11:53:16Z CMD: :put "=== SET mode=epon-1g ==="; :do { /interface ethernet pon mode set 0 mode=epon-1g } on-error={ :put SET_MODE_ERROR }; :delay 4s; /interface ethernet pon mode print detail; :put "=== SET omci des=0 ==="; :do { /interface ethernet pon omci set 0 disable-enhanced-security=0 } on-error={ :put SET_DES_ERROR }; :delay 4s; /interface ethernet pon omci print detail; :put "=== SET omci operator-id=456 ==="; :do { /interface ethernet pon omci set 0 operator-id=456 } on-error={ :put SET_OID_ERROR }; :delay 4s; /interface ethernet pon omci print detail; :put "=== SET oam operator=ieee ==="; :do { /interface ethernet pon oam set 0 oam-operator=ieee } on-error={ :put SET_OAM_ERROR }; :delay 4s; /interface ethernet pon oam print detail; :put "=== STATUS after set ==="; /interface ethernet pon status print
+=== SET mode=epon-1g ===
+0  ;;; PON line
+   mode="epon-1g"
+
+=== SET omci des=0 ===
+0  ;;; PON line
+   operator-id="123" disable-enhanced-security="0" alloc-id-timeout="30"
+
+=== SET omci operator-id=456 ===
+0  ;;; PON line
+   operator-id="456" disable-enhanced-security="0" alloc-id-timeout="30"
+
+=== SET oam operator=ieee ===
+0  ;;; PON line
+   oam-operator="ieee" oam-model="" oam-firmware-version="" oam-chipset-id=""
+   oam-ge-ports="1"
+
+=== STATUS after set ===
+Columns: LINE-STATE, OPTICAL-SIGNAL, RX-POWER, ONU-STATE, SERVICE-READY, 
+         XGTC-RX
+# LINE-STATE           OP  RX-POWER  ONU-STATE  SERVICE-READY  XGTC-RX
+;;; PON line
+0 wait-optical-signal  no  -40       O1         no                   1
+
+### rc=0
+### 2026-12-10T11:53:34Z DBGSH: echo PON_CONF_MID; cat /ros/ram/pon.conf; echo PROVIDER_LOG; tail -14 /ros/ram/pon-provider.log
+PON_CONF_MID
+config xpon 'line0'
+	option device 'eth5'
+	option mode "epon-1g"
+	# 16 raw hex digits, or VEND followed by 8 hex digits.  This is the
+	# user-approved lab-only identity (Q5 default), not a vendor clone.
+	option serial_number '4C41420000000001'
+	# text:VALUE or hex: followed by 72 hex digits; empty keeps the
+	# G.987.3 default 36 zero bytes.
+	option registration_id ''
+config omci 'line0_omci'
+	option line 'line0'
+	option device 'omci0'
+	option omcc_version '0xb0'
+	option disable_enhanced_security "0"
+	option vendor_id ''
+	option equipment_id ''
+	option hardware_version ''
+	option software_version ''
+	option operator_id "456"
+	option loid ''
+	option loid_password ''
+	option alloc_id_timeout "30"
+config oam 'line0_oam'
+	option line 'line0'
+	option device 'oam0'
+	# ieee selects 802.3ah; ctc enables CTC extensions.
+	option operator "ieee"
+	option ctc_oui '111111'
+	option ctc_versions '21 30'
+	option vendor_id ''
+	option model ""
+	option equipment_id ''
+	option hardware_version ''
+	option software_version ''
+	option firmware_version ""
+	# 8-byte wire-order value encoded as 16 hex digits.
+	option chipset_id ""
+	option loid ''
+	option loid_password ''
+	option ge_ports "1"
+PROVIDER_LOG
+pon-provider: reply sent
+pon-provider: handle cmd=0xfe0004
+pon-provider: cmd=0xfe0004
+pon-provider: reply reqid=0xc0331abd
+pon-provider: reply hasid=0x1
+pon-provider: getall from=0xffffffff
+pon-provider: insert bool 0x1802
+pon-provider: insert bool 0x1802
+pon-provider: insert bool 0x1802
+pon-provider: fromv0=0x1f73d40
+pon-provider: fromv1=0x1f73d48
+pon-provider: fromv2=0x0
+pon-provider: sendret=0x1
+pon-provider: reply sent
+### dbgsh-rc=0
+### 2026-12-10T11:53:35Z CMD: :put "=== RESTORE mode=xgpon ==="; :do { /interface ethernet pon mode set 0 mode=xgpon } on-error={ :put REST_MODE_ERROR }; :delay 4s; :put "=== RESTORE omci des=1 ==="; :do { /interface ethernet pon omci set 0 disable-enhanced-security=1 } on-error={ :put REST_DES_ERROR }; :delay 4s; :put "=== RESTORE omci operator-id=123 ==="; :do { /interface ethernet pon omci set 0 operator-id=123 } on-error={ :put REST_OID_ERROR }; :delay 4s; :put "=== RESTORE oam operator=ctc ==="; :do { /interface ethernet pon oam set 0 oam-operator=ctc } on-error={ :put REST_OAM_ERROR }; :delay 4s; :put "=== FINAL prints ==="; /interface ethernet pon mode print detail; /interface ethernet pon omci print detail; /interface ethernet pon oam print detail; /interface ethernet pon status print; :put "=== RESOURCE ==="; /system resource print
+=== RESTORE mode=xgpon ===
+=== RESTORE omci des=1 ===
+=== RESTORE omci operator-id=123 ===
+=== RESTORE oam operator=ctc ===
+=== FINAL prints ===
+0  ;;; PON line
+   mode="xgpon"
+
+0  ;;; PON line
+   operator-id="123" disable-enhanced-security="1" alloc-id-timeout="30"
+
+0  ;;; PON line
+   oam-operator="ctc" oam-model="" oam-firmware-version="" oam-chipset-id=""
+   oam-ge-ports="1"
+
+Columns: LINE-STATE, OPTICAL-SIGNAL, RX-POWER, ONU-STATE, SERVICE-READY, 
+         XGTC-RX
+# LINE-STATE           OP  RX-POWER  ONU-STATE  SERVICE-READY  XGTC-RX
+;;; PON line
+0 wait-optical-signal  no  -40       O1         no                   1
+
+=== RESOURCE ===
+                   uptime: 1h11m12s           
+                  version: 7.26beta7          
+               build-time: 2026-11-19 12:13:35
+              free-memory: 32.0MiB            
+             total-memory: 512.0MiB           
+                      cpu: ARM64              
+                cpu-count: 4                  
+                 cpu-load: 0%                 
+           free-hdd-space: 18.8MiB            
+          total-hdd-space: 153.6MiB           
+  write-sect-since-reboot: 0                  
+         write-sect-total: 0                  
+        architecture-name: arm64              
+               board-name: xg-040g-md         
+                 platform: MikroTik           
+
+### rc=0
+### 2026-12-10T11:53:54Z DBGSH: echo PON_CONF_FINAL; cat /ros/ram/pon.conf; echo PROVIDER_LOG; tail -14 /ros/ram/pon-provider.log
+PON_CONF_FINAL
+config xpon 'line0'
+	option device 'eth5'
+	option mode "xgpon"
+	# 16 raw hex digits, or VEND followed by 8 hex digits.  This is the
+	# user-approved lab-only identity (Q5 default), not a vendor clone.
+	option serial_number '4C41420000000001'
+	# text:VALUE or hex: followed by 72 hex digits; empty keeps the
+	# G.987.3 default 36 zero bytes.
+	option registration_id ''
+config omci 'line0_omci'
+	option line 'line0'
+	option device 'omci0'
+	option omcc_version '0xb0'
+	option disable_enhanced_security "1"
+	option vendor_id ''
+	option equipment_id ''
+	option hardware_version ''
+	option software_version ''
+	option operator_id "123"
+	option loid ''
+	option loid_password ''
+	option alloc_id_timeout "30"
+config oam 'line0_oam'
+	option line 'line0'
+	option device 'oam0'
+	# ieee selects 802.3ah; ctc enables CTC extensions.
+	option operator "ctc"
+	option ctc_oui '111111'
+	option ctc_versions '21 30'
+	option vendor_id ''
+	option model ""
+	option equipment_id ''
+	option hardware_version ''
+	option software_version ''
+	option firmware_version ""
+	# 8-byte wire-order value encoded as 16 hex digits.
+	option chipset_id ""
+	option loid ''
+	option loid_password ''
+	option ge_ports "1"
+PROVIDER_LOG
+pon-provider: reply sent
+pon-provider: handle cmd=0xfe0004
+pon-provider: cmd=0xfe0004
+pon-provider: reply reqid=0x8f2bf4ce
+pon-provider: reply hasid=0x1
+pon-provider: getall from=0xffffffff
+pon-provider: insert bool 0x1802
+pon-provider: insert bool 0x1802
+pon-provider: insert bool 0x1802
+pon-provider: fromv0=0x1fa5610
+pon-provider: fromv1=0x1fa5618
+pon-provider: fromv2=0x0
+pon-provider: sendret=0x1
+pon-provider: reply sent
+### dbgsh-rc=0

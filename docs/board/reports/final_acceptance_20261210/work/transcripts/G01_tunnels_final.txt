@@ -1,0 +1,51 @@
+### 2026-12-10T11:33:55Z DBGSH: cat /proc/net/dev | grep -E "^ *(eoip|greip4|ip4ip4)" || echo NONE
+NONE
+### dbgsh-rc=0
+### 2026-12-10T11:33:56Z CMD: :put "=== STEP1 add eoip/gre/ipip ==="; /interface eoip add name=tst-eoip remote-address=192.0.2.1 tunnel-id=1; /interface gre add name=tst-gre remote-address=192.0.2.2; /interface ipip add name=tst-ipip remote-address=192.0.2.3; :put "=== STEP2 print detail ==="; /interface print detail where name~"tst-"; :put "=== STEP3 set gre mtu=1400 ==="; /interface gre set [find name=tst-gre] mtu=1400; :delay 3s; /interface print detail where name=tst-gre; :put "=== STEP4 remove all ==="; /interface eoip remove [find name=tst-eoip]; /interface gre remove [find name=tst-gre]; /interface ipip remove [find name=tst-ipip]; :put "=== STEP5 print after remove ==="; /interface print where name~"tst-"; :put "=== STEP6 resource ==="; /system resource print
+=== STEP1 add eoip/gre/ipip ===
+=== STEP2 print detail ===
+17  name="tst-eoip" type="eoip" mtu=auto actual-mtu=1458 l2mtu=1500 vrf=main
+    mac-address=FE:FB:D7:6A:C6:0C status="--LE-U---------p---------"
+    caps=" ARP DHCP USERARP BRIDGE VLAN BOND" ifname="eoip19" ifindex=54
+    flags=" UP BROADCAST MULTICAST (0x1003)" id=19 link-downs=0
+ 
+18  name="tst-gre" type="gre-tunnel" mtu=auto actual-mtu=1476 vrf=main
+    status="--L--U-------------------" caps="" ifname="greip4-20" ifindex=55
+    flags=" UP POINTOPOINT RUNNING NOARP (0xd1)" id=20 link-downs=0
+ 
+19  name="tst-ipip" type="ipip-tunnel" mtu=auto actual-mtu=1480 vrf=main
+    status="--L--U-------------------" caps="" ifname="ip4ip4-21" ifindex=56
+    flags=" UP POINTOPOINT RUNNING NOARP (0xd1)" id=21 link-downs=0
+
+=== STEP3 set gre mtu=1400 ===
+18  name="tst-gre" type="gre-tunnel" mtu=1400 actual-mtu=1400 vrf=main
+    status="--L--U-------------------" caps="" ifname="greip4-20" ifindex=55
+    flags=" UP POINTOPOINT NOARP (0x91)" id=20 link-downs=0
+
+=== STEP4 remove all ===
+=== STEP5 print after remove ===
+
+=== STEP6 resource ===
+                   uptime: 51m18s             
+                  version: 7.26beta7          
+               build-time: 2026-11-19 12:13:35
+              free-memory: 46.2MiB            
+             total-memory: 512.0MiB           
+                      cpu: ARM64              
+                cpu-count: 4                  
+                 cpu-load: 0%                 
+           free-hdd-space: 18.8MiB            
+          total-hdd-space: 153.6MiB           
+  write-sect-since-reboot: 0                  
+         write-sect-total: 0                  
+        architecture-name: arm64              
+               board-name: xg-040g-md         
+                 platform: MikroTik           
+
+### rc=0
+### 2026-12-10T11:34:01Z DBGSH: for d in /sys/class/net/greip4-* /sys/class/net/eoip* /sys/class/net/ip4ip4-*; do [ -e "$d" ] && echo "$d present"; done; echo AFTER_DONE
+AFTER_DONE
+### dbgsh-rc=0
+### 2026-12-10T11:34:02Z DBGSH: cat /proc/net/dev | grep -E "^ *(eoip|greip4|ip4ip4)" || echo NONE
+NONE
+### dbgsh-rc=0

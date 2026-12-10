@@ -1,0 +1,98 @@
+### 2026-12-10T11:39:22Z CMD: :put "=== STEP1 add ct-enable rule ==="; /ip firewall filter add chain=forward action=accept connection-bytes=0-1000000 comment=tst-ct-enable; :put "=== STEP2 filter print ==="; /ip firewall filter print detail where comment=tst-ct-enable; :put "=== STEP3 service-port after enable ==="; /ip firewall service-port print
+=== STEP1 add ct-enable rule ===
+=== STEP2 filter print ===
+0  ;;; tst-ct-enable
+   chain=forward action=accept connection-bytes=0-1000000
+
+=== STEP3 service-port after enable ===
+Flags: X - DISABLED, I - INVALID
+Columns: NAME, PORTS
+#   NAME     PORTS
+0 I ftp         21
+1 I tftp        69
+2 X irc       6667
+3 I h323          
+4 I sip       5060
+              5061
+5 I pptp          
+6 X rtsp       554
+7   udplite       
+8   dccp          
+9   sctp          
+
+### rc=0
+### 2026-12-10T11:39:23Z DBGSH: echo CT_STAT; cat /proc/net/stat/nf_conntrack | head -2; echo COUNT=$(cat /proc/sys/net/netfilter/nf_conntrack_count)
+CT_STAT
+entries  clashres found new invalid ignore delete chainlength insert insert_failed drop early_drop icmp_error  expect_new expect_create expect_delete search_restart
+00000003  00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000  00000000 00000000 00000000 00000000
+COUNT=3
+### dbgsh-rc=0
+### 2026-12-10T11:39:30Z DBGSH: echo SAMPLE1; cat /proc/net/nf_conntrack 2>/dev/null | grep -E "dport=21 |sport=21 " || echo NO_CT
+SAMPLE1
+ipv4     2 tcp      6 86394 ESTABLISHED src=192.168.50.112 dst=192.168.50.136 sport=36120 dport=21 packets=8 bytes=455 src=192.168.50.136 dst=192.168.50.112 sport=21 dport=36120 packets=7 bytes=564 [ASSURED] mark=0 zone=0 use=2
+### dbgsh-rc=0
+### 2026-12-10T11:39:31Z DBGSH: echo SAMPLE1; cat /proc/net/nf_conntrack_expect 2>/dev/null; echo EXPECT_LINES=$(wc -l < /proc/net/nf_conntrack_expect 2>/dev/null)
+SAMPLE1
+292 l3proto = 2 proto=6 src=192.168.50.112 dst=192.168.50.136 sport=0 dport=42765 ftp
+EXPECT_LINES=1
+### dbgsh-rc=0
+### 2026-12-10T11:39:32Z CMD: :put "=== connection print detail during flow ==="; /ip firewall connection print detail
+=== connection print detail during flow ===
+### rc=255
+### 2026-12-10T11:43:39Z DBGSH: echo SAMPLE2; cat /proc/net/nf_conntrack_expect 2>/dev/null; echo EXPECT_LINES=$(wc -l < /proc/net/nf_conntrack_expect 2>/dev/null)
+SAMPLE2
+EXPECT_LINES=0
+### dbgsh-rc=0
+### client log:
+WELCOME: 220 ax3-lab FTP server (MikroTik 7.26beta7) ready
+LOGIN: 230 User admin logged in
+PWD: 257 "/" is current directory
+PASV: 227 Entering Passive Mode (192,168,50,136,167,13).
+HOLD
+QUIT: 221 Closing
+### 2026-12-10T11:43:46Z DBGSH: echo AFTER_CLOSE; cat /proc/net/nf_conntrack_expect 2>/dev/null; echo EXPECT_LINES=$(wc -l < /proc/net/nf_conntrack_expect 2>/dev/null)
+AFTER_CLOSE
+EXPECT_LINES=0
+### dbgsh-rc=0
+### 2026-12-10T11:43:48Z DBGSH: echo AFTER_CLOSE; cat /proc/net/nf_conntrack 2>/dev/null | grep -E "dport=21 |sport=21 " || echo NO_CT
+AFTER_CLOSE
+NO_CT
+### dbgsh-rc=0
+### 2026-12-10T11:43:49Z CMD: :put "=== STEP4 remove ct-enable rule ==="; /ip firewall filter remove [find comment=tst-ct-enable]; :put "=== STEP5 filter after ==="; /ip firewall filter print where comment=tst-ct-enable; :put "=== STEP6 service-port final ==="; /ip firewall service-port print; :put "=== STEP7 resource ==="; /system resource print
+=== STEP4 remove ct-enable rule ===
+=== STEP5 filter after ===
+
+=== STEP6 service-port final ===
+Flags: X - DISABLED, I - INVALID
+Columns: NAME, PORTS
+#   NAME     PORTS
+0 I ftp         21
+1 I tftp        69
+2 X irc       6667
+3 I h323          
+4 I sip       5060
+              5061
+5 I pptp          
+6 X rtsp       554
+7 I udplite       
+8 I dccp          
+9 I sctp          
+
+=== STEP7 resource ===
+                   uptime: 1h1m10s            
+                  version: 7.26beta7          
+               build-time: 2026-11-19 12:13:35
+              free-memory: 39.5MiB            
+             total-memory: 512.0MiB           
+                      cpu: ARM64              
+                cpu-count: 4                  
+                 cpu-load: 0%                 
+           free-hdd-space: 18.8MiB            
+          total-hdd-space: 153.6MiB           
+  write-sect-since-reboot: 0                  
+         write-sect-total: 0                  
+        architecture-name: arm64              
+               board-name: xg-040g-md         
+                 platform: MikroTik           
+
+### rc=0

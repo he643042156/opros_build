@@ -1,0 +1,72 @@
+### 2026-12-10T11:47:43Z CMD: :put "=== STEP1 NAT redirect ==="; /ip firewall nat add chain=dstnat action=redirect protocol=tcp dst-port=8080 to-ports=80 comment=tst-redirect; :put "=== STEP2 NAT netmap ==="; /ip firewall nat add chain=dstnat action=netmap protocol=tcp dst-port=8081 to-addresses=192.0.2.10 comment=tst-netmap; :put "=== STEP3 NAT same ==="; /ip firewall nat add chain=dstnat action=same protocol=tcp dst-port=8082 to-addresses=192.0.2.11 comment=tst-same; :put "=== STEP4 filter tarpit ==="; /ip firewall filter add chain=forward action=tarpit protocol=tcp comment=tst-tarpit; :put "=== STEP5 filter connbytes ==="; /ip firewall filter add chain=forward action=accept connection-bytes=0-1000000 comment=tst-connbytes; :put "=== STEP6 filter random ==="; /ip firewall filter add chain=forward action=accept random=50 comment=tst-random; :put "=== STEP7 filter content ==="; /ip firewall filter add chain=forward action=accept content=abc comment=tst-content; :put "=== STEP8 filter tls-host ==="; /ip firewall filter add chain=forward action=accept tls-host=*.example.com protocol=tcp comment=tst-tls; :put "=== STEP9 print nat ==="; /ip firewall nat print detail where comment~"tst-"; :put "=== STEP10 print filter ==="; /ip firewall filter print detail where comment~"tst-"; :put "=== STEP11 remove ==="; /ip firewall nat remove [find comment~"tst-"]; /ip firewall filter remove [find comment~"tst-"]; :put "=== STEP12 after ==="; /ip firewall nat print where comment~"tst-"; /ip firewall filter print where comment~"tst-"; :put "=== STEP13 resource ==="; /system resource print
+=== STEP1 NAT redirect ===
+=== STEP2 NAT netmap ===
+=== STEP3 NAT same ===
+=== STEP4 filter tarpit ===
+=== STEP5 filter connbytes ===
+=== STEP6 filter random ===
+=== STEP7 filter content ===
+=== STEP8 filter tls-host ===
+=== STEP9 print nat ===
+Flags: I - INVALID
+3    ;;; tst-redirect
+     chain=dstnat action=redirect to-ports=80 protocol=tcp dst-port=8080
+ 
+4  I ;;; tst-netmap
+     chain=dstnat action=netmap to-addresses=192.0.2.10 protocol=tcp
+     dst-port=8081
+ 
+5  I ;;; tst-same
+     chain=dstnat action=same to-addresses=192.0.2.11 protocol=tcp
+     dst-port=8082
+
+=== STEP10 print filter ===
+Flags: I - INVALID
+10  I ;;; tst-tarpit
+      chain=forward action=tarpit protocol=tcp
+ 
+11  I ;;; tst-connbytes
+      chain=forward action=accept connection-bytes=0-1000000
+ 
+12  I ;;; tst-random
+      chain=forward action=accept random=50
+ 
+13  I ;;; tst-content
+      chain=forward action=accept content=abc
+ 
+14  I ;;; tst-tls
+      chain=forward action=accept protocol=tcp tls-host=*.example.com
+
+=== STEP11 remove ===
+=== STEP12 after ===
+
+
+=== STEP13 resource ===
+                   uptime: 1h5m2s             
+                  version: 7.26beta7          
+               build-time: 2026-11-19 12:13:35
+              free-memory: 36.2MiB            
+             total-memory: 512.0MiB           
+                      cpu: ARM64              
+                cpu-count: 4                  
+                 cpu-load: 0%                 
+           free-hdd-space: 18.8MiB            
+          total-hdd-space: 153.6MiB           
+  write-sect-since-reboot: 0                  
+         write-sect-total: 0                  
+        architecture-name: arm64              
+               board-name: xg-040g-md         
+                 platform: MikroTik           
+
+### rc=0
+### 2026-12-10T11:47:44Z DBGSH: grep -E "REDIRECT|NETMAP|SAME|TARPIT" /proc/net/ip_tables_targets; echo ---; grep -E "connbytes|statistic|string|tls|layer7|appmark" /proc/net/ip_tables_matches
+TARPIT
+SAME
+---
+appmark
+tls
+connbytes
+statistic
+string
+layer7
+### dbgsh-rc=0

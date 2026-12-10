@@ -1,0 +1,22 @@
+=== meminfo t1 ===
+MemTotal:         446152 kB
+MemFree:           44248 kB
+MemAvailable:      43304 kB
+Buffers:               0 kB
+Cached:           138204 kB
+SwapCached:            0 kB
+Active:           156340 kB
+Inactive:              0 kB
+=== meminfo t2 ===
+MemTotal:         446152 kB
+MemFree:           44200 kB
+MemAvailable:      43260 kB
+Buffers:               0 kB
+Cached:           138208 kB
+SwapCached:            0 kB
+Active:           155860 kB
+Inactive:              0 kB
+=== slab top ===
+~ # D_END
+=== dmesg oom ===
+~ # D_END

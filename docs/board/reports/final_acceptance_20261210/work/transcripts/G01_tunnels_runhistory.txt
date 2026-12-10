@@ -1,0 +1,131 @@
+### 2026-12-10T11:31:43Z DBGSH: cat /proc/net/dev | grep -E "^ *(eoip|greip4|ip4ip4)" || echo NONE
+NONE
+### dbgsh-rc=0
+### 2026-12-10T11:31:44Z CMD: /interface eoip add name=tst-eoip remote-address=192.0.2.1 tunnel-id=1
+
+### rc=0
+### 2026-12-10T11:31:45Z CMD: /interface gre add name=tst-gre remote-address=192.0.2.2
+
+### rc=0
+### 2026-12-10T11:31:47Z CMD: /interface ipip add name=tst-ipip remote-address=192.0.2.3
+
+### rc=0
+### 2026-12-10T11:31:48Z CMD: /interface print detail where name~"tst-"
+11  name="tst-eoip" type="eoip" mtu=auto actual-mtu=1458 l2mtu=1500 vrf=main
+    mac-address=FE:D0:E2:ED:10:E7 status="--LE-U---------p---------"
+    caps=" ARP DHCP USERARP BRIDGE VLAN BOND" ifname="eoip13" ifindex=48
+    flags=" UP BROADCAST MULTICAST (0x1003)" id=13 link-downs=0
+ 
+12  name="tst-gre" type="gre-tunnel" mtu=auto actual-mtu=1476 vrf=main
+    status="--L--U-------------------" caps="" ifname="greip4-14" ifindex=49
+    flags=" UP POINTOPOINT NOARP (0x91)" id=14 link-downs=0
+ 
+13  name="tst-ipip" type="ipip-tunnel" mtu=auto actual-mtu=1480 vrf=main
+    status="--L--U-------------------" caps="" ifname="ip4ip4-15" ifindex=50
+    flags=" UP POINTOPOINT NOARP (0x91)" id=15 link-downs=0
+
+### rc=0
+### 2026-12-10T11:31:49Z CMD: /interface gre set [find name=tst-gre] mtu=1400
+
+### rc=0
+### 2026-12-10T11:31:53Z CMD: /interface print detail where name=tst-gre
+12  name="tst-gre" type="gre-tunnel" mtu=1400 actual-mtu=1400 vrf=main
+    status="--L--U-------------------" caps="" ifname="greip4-14" ifindex=49
+    flags=" UP POINTOPOINT NOARP (0x91)" id=14 link-downs=0
+
+### rc=0
+### 2026-12-10T11:31:54Z DBGSH: for d in /sys/class/net/greip4-* /sys/class/net/eoip* /sys/class/net/ip4ip4-*; do [ -e "$d/mtu" ] && echo "$d mtu=$(cat $d/mtu)"; done
+/sys/class/net/greip4-14 mtu=1400
+/sys/class/net/eoip13 mtu=1458
+/sys/class/net/ip4ip4-15 mtu=1480
+### dbgsh-rc=0
+### 2026-12-10T11:31:55Z DBGSH: dmesg | grep -icE "Oops|WARNING|BUG:" || true
+2
+### dbgsh-rc=0
+### 2026-12-10T11:31:57Z CMD: /interface eoip remove [find name=tst-eoip]
+
+### rc=0
+### 2026-12-10T11:31:58Z CMD: /interface gre remove [find name=tst-gre]
+
+### rc=0
+### 2026-12-10T11:31:59Z CMD: /interface ipip remove [find name=tst-ipip]
+
+### rc=0
+### 2026-12-10T11:32:00Z CMD: /interface print where name~"tst-"
+Permission denied, please try again.
+### rc=5
+### auth-retry 1
+### 2026-12-10T11:32:03Z CMD: /interface print where name~"tst-"
+Permission denied, please try again.
+### rc=5
+### auth-retry 2
+### 2026-12-10T11:32:05Z CMD: /interface print where name~"tst-"
+Permission denied, please try again.
+### rc=5
+### auth-retry 3
+### 2026-12-10T11:32:08Z DBGSH: cat /proc/net/dev | grep -E "^ *(eoip|greip4|ip4ip4)" || echo NONE
+NONE
+### dbgsh-rc=0
+### 2026-12-10T11:32:09Z CMD: /system resource print
+Permission denied, please try again.
+### rc=5
+### auth-retry 1
+### 2026-12-10T11:32:11Z CMD: /system resource print
+Permission denied, please try again.
+### rc=5
+### auth-retry 2
+### 2026-12-10T11:32:14Z CMD: /system resource print
+Permission denied, please try again.
+### rc=5
+### auth-retry 3
+### 2026-12-10T11:33:33Z DBGSH: cat /proc/net/dev | grep -E "^ *(eoip|greip4|ip4ip4)" || echo NONE
+NONE
+### dbgsh-rc=0
+### 2026-12-10T11:33:34Z CMD: :put "=== STEP1 add eoip/gre/ipip ==="; /interface eoip add name=tst-eoip remote-address=192.0.2.1 tunnel-id=1; /interface gre add name=tst-gre remote-address=192.0.2.2; /interface ipip add name=tst-ipip remote-address=192.0.2.3; :put "=== STEP2 print detail ==="; /interface print detail where name~"tst-"; :put "=== STEP3 set gre mtu=1400 ==="; /interface gre set [find name=tst-gre] mtu=1400; :delay 3s; /interface print detail where name=tst-gre; :put "=== STEP4 remove all ==="; /interface eoip remove [find name=tst-eoip]; /interface gre remove [find name=tst-gre]; /interface ipip remove [find name=tst-ipip]; :put "=== STEP5 print after remove ==="; /interface print where name~"tst-"; :put "=== STEP6 resource ==="; /system resource print
+=== STEP1 add eoip/gre/ipip ===
+=== STEP2 print detail ===
+14  name="tst-eoip" type="eoip" mtu=auto actual-mtu=1458 l2mtu=1500 vrf=main
+    mac-address=FE:6D:DB:23:89:E4 status="--LE-U---------p---------"
+    caps=" ARP DHCP USERARP BRIDGE VLAN BOND" ifname="eoip16" ifindex=51
+    flags=" UP BROADCAST MULTICAST (0x1003)" id=16 link-downs=0
+ 
+15  name="tst-gre" type="gre-tunnel" mtu=auto actual-mtu=1476 vrf=main
+    status="--L--U-------------------" caps="" ifname="greip4-17" ifindex=52
+    flags=" UP POINTOPOINT RUNNING NOARP (0xd1)" id=17 link-downs=0
+ 
+16  name="tst-ipip" type="ipip-tunnel" mtu=auto actual-mtu=1480 vrf=main
+    status="--L--U-------------------" caps="" ifname="ip4ip4-18" ifindex=53
+    flags=" UP POINTOPOINT RUNNING NOARP (0xd1)" id=18 link-downs=0
+
+=== STEP3 set gre mtu=1400 ===
+15  name="tst-gre" type="gre-tunnel" mtu=1400 actual-mtu=1400 vrf=main
+    status="--L--U-------------------" caps="" ifname="greip4-17" ifindex=52
+    flags=" UP POINTOPOINT NOARP (0x91)" id=17 link-downs=0
+
+=== STEP4 remove all ===
+=== STEP5 print after remove ===
+
+=== STEP6 resource ===
+                   uptime: 50m56s             
+                  version: 7.26beta7          
+               build-time: 2026-11-19 12:13:35
+              free-memory: 46.5MiB            
+             total-memory: 512.0MiB           
+                      cpu: ARM64              
+                cpu-count: 4                  
+                 cpu-load: 0%                 
+           free-hdd-space: 18.8MiB            
+          total-hdd-space: 153.6MiB           
+  write-sect-since-reboot: 0                  
+         write-sect-total: 0                  
+        architecture-name: arm64              
+               board-name: xg-040g-md         
+                 platform: MikroTik           
+
+### rc=0
+### 2026-12-10T11:33:38Z DBGSH: for d in /sys/class/net/greip4-* /sys/class/net/eoip* /sys/class/net/ip4ip4-*; do [ -e "$d" ] && echo "$d present"; done; echo AFTER_DONE
+AFTER_DONE
+### dbgsh-rc=0
+### 2026-12-10T11:33:39Z DBGSH: cat /proc/net/dev | grep -E "^ *(eoip|greip4|ip4ip4)" || echo NONE
+NONE
+### dbgsh-rc=0

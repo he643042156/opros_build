@@ -1,0 +1,73 @@
+### 2026-12-10T11:30:04Z DBGSH: cat /proc/net/dev | grep -E "tunnel|eoip|gre|ipip" || true
+  gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+gretap0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+tunnel:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+### dbgsh-rc=0
+### 2026-12-10T11:30:04Z DBGSH: dmesg | grep -icE "Oops|WARNING|BUG:" || true
+2
+### dbgsh-rc=0
+### 2026-12-10T11:30:04Z CMD: /interface eoip add name=tst-eoip remote-address=192.0.2.1 tunnel-id=1
+### rc=0
+### 2026-12-10T11:30:04Z CMD: /interface gre add name=tst-gre remote-address=192.0.2.2
+### rc=0
+### 2026-12-10T11:30:04Z CMD: /interface ipip add name=tst-ipip remote-address=192.0.2.3
+### rc=0
+### 2026-12-10T11:30:05Z CMD: /interface print detail where name~"tst-"
+7  name="tst-eoip" type="eoip" mtu=auto actual-mtu=1458 l2mtu=1500 vrf=main
+   mac-address=FE:DC:35:6B:0E:AE status="--LE-U---------p---------"
+   caps=" ARP DHCP USERARP BRIDGE VLAN BOND" ifname="eoip9" ifindex=44
+   flags=" UP BROADCAST MULTICAST (0x1003)" id=9 link-downs=0
+ 
+8  name="tst-gre" type="gre-tunnel" mtu=auto actual-mtu=1476 vrf=main
+   status="--L--U-------------------" caps="" ifname="greip4-10" ifindex=45
+   flags=" UP POINTOPOINT RUNNING NOARP (0xd1)" id=10 link-downs=0
+ 
+9  name="tst-ipip" type="ipip-tunnel" mtu=auto actual-mtu=1480 vrf=main
+   status="--L--U-------------------" caps="" ifname="ip4ip4-11" ifindex=46
+   flags=" UP POINTOPOINT RUNNING NOARP (0xd1)" id=11 link-downs=0
+
+### rc=0
+### 2026-12-10T11:30:05Z CMD: /interface gre set [find name=tst-gre] mtu=1400
+### rc=0
+### 2026-12-10T11:30:05Z CMD: /interface print detail where name~"tst-"
+7  name="tst-eoip" type="eoip" mtu=auto actual-mtu=1458 l2mtu=1500 vrf=main
+   mac-address=FE:DC:35:6B:0E:AE status="--LE-U---------p---------"
+   caps=" ARP DHCP USERARP BRIDGE VLAN BOND" ifname="eoip9" ifindex=44
+   flags=" UP BROADCAST MULTICAST (0x1003)" id=9 link-downs=0
+ 
+8  name="tst-gre" type="gre-tunnel" mtu=1400 actual-mtu=1476 vrf=main
+   status="--L--U-------------------" caps="" ifname="greip4-10" ifindex=45
+   flags=" UP POINTOPOINT NOARP (0x91)" id=10 link-downs=0
+ 
+9  name="tst-ipip" type="ipip-tunnel" mtu=auto actual-mtu=1480 vrf=main
+   status="--L--U-------------------" caps="" ifname="ip4ip4-11" ifindex=46
+   flags=" UP POINTOPOINT NOARP (0x91)" id=11 link-downs=0
+
+### rc=0
+### 2026-12-10T11:30:06Z DBGSH: cat /proc/net/dev | grep -E "tunnel|eoip|gre|ipip" || true
+  gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+gretap0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+tunnel:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ eoip9:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+greip4-10:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+### dbgsh-rc=0
+### 2026-12-10T11:30:06Z CMD: /interface eoip remove [find name=tst-eoip]
+### rc=0
+### 2026-12-10T11:30:06Z CMD: /interface gre remove [find name=tst-gre]
+### rc=0
+### 2026-12-10T11:30:06Z CMD: /interface ipip remove [find name=tst-ipip]
+### rc=0
+### 2026-12-10T11:30:07Z CMD: /interface print where name~"tst-"
+
+### rc=0
+### 2026-12-10T11:30:07Z DBGSH: cat /proc/net/dev | grep -E "tunnel|eoip|gre|ipip" || true
+  gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+gretap0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+tunnel:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+### dbgsh-rc=0
+### 2026-12-10T11:30:07Z CMD: /system resource print
+Permission denied, please try again.
+### rc=5

@@ -1,0 +1,30 @@
+### CMD: add lan3 test address
+=== add addr ===
+=== print ===
+1  ;;; tst-conn
+   address=192.168.50.210/24 network=192.168.50.0 interface=lan3
+   actual-interface=lan3 vrf=main
+
+=== arp ===
+Flags: D - DYNAMIC; C - COMPLETE
+Columns: ADDRESS, MAC-ADDRESS, INTERFACE, VRF, STATUS
+#    ADDRESS         MAC-ADDRESS        INTERFACE  VRF   STATUS   
+0 DC 192.168.50.112  12:83:18:64:A3:50  lan4       main  reachable
+1 DC 192.168.50.181  04:E8:B9:81:8B:70  lan4       main  reachable
+
+### rc=0
+### PING from server
+PING 192.168.50.210 (192.168.50.210) 56(84) bytes of data.
+64 bytes from 192.168.50.210: icmp_seq=1 ttl=64 time=1.02 ms
+64 bytes from 192.168.50.210: icmp_seq=2 ttl=64 time=0.528 ms
+64 bytes from 192.168.50.210: icmp_seq=3 ttl=64 time=0.650 ms
+
+--- 192.168.50.210 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 0.528/0.732/1.018/0.208 ms
+### ping-rc=0
+192.168.50.210 dev ens18 lladdr 02:dd:57:d4:b6:a4 REACHABLE 
+### CMD: remove lan3 test address
+=== remove ===
+
+### rc=0

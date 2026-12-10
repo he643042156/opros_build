@@ -1,0 +1,40 @@
+### 2026-12-10T11:34:45Z CMD: :put "=== G15 service-port print detail ==="; /ip firewall service-port print detail; :put "=== service-port print ==="; /ip firewall service-port print
+=== G15 service-port print detail ===
+Flags: X - DISABLED, I - INVALID
+0  I name="ftp" ports=21
+ 
+1  I name="tftp" ports=69
+ 
+2  X name="irc" ports=6667
+ 
+3  I name="h323"
+ 
+4  I name="sip" ports=5060,5061 sip-direct-media=yes sip-timeout=1h
+ 
+5  I name="pptp"
+ 
+6  X name="rtsp" ports=554
+ 
+7  I name="udplite"
+ 
+8  I name="dccp"
+ 
+9  I name="sctp"
+
+=== service-port print ===
+Flags: X - DISABLED, I - INVALID
+Columns: NAME, PORTS
+#   NAME     PORTS
+0 I ftp         21
+1 I tftp        69
+2 X irc       6667
+3 I h323          
+4 I sip       5060
+              5061
+5 I pptp          
+6 X rtsp       554
+7 I udplite       
+8 I dccp          
+9 I sctp          
+
+### rc=0

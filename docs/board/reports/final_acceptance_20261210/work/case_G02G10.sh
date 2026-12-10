@@ -1,0 +1,5 @@
+#!/bin/bash
+W=/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/final_acceptance_20261210_work
+. "$W/lib.sh" G02_G10_l7_appmark.txt
+R ':put "=== G10 STEP1 add l7 protocol ==="; /ip firewall layer7-protocol add name=tst-l7 regexp="abc"; :put "=== STEP2 add l7 filter rule ==="; /ip firewall filter add chain=forward action=accept layer7-protocol=tst-l7 comment=tst-l7rule; :put "=== STEP3 add application-mark rule ==="; /ip firewall filter add chain=forward action=accept application-mark=7 comment=tst-apprule; :put "=== STEP4 print l7 protocol ==="; /ip firewall layer7-protocol print detail where name=tst-l7; :put "=== STEP5 print filter ==="; /ip firewall filter print detail where comment~"tst-"; :put "=== STEP6 remove ==="; /ip firewall filter remove [find comment~"tst-"]; /ip firewall layer7-protocol remove [find name=tst-l7]; :put "=== STEP7 after ==="; /ip firewall filter print where comment~"tst-"; /ip firewall layer7-protocol print where name=tst-l7; :put "=== STEP8 resource ==="; /system resource print'
+D 'ls -l /dev/appmark; grep -E "layer7|appmark" /proc/net/ip_tables_matches'

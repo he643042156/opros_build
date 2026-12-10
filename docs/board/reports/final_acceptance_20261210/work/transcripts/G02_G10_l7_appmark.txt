@@ -1,0 +1,42 @@
+### 2026-12-10T11:45:21Z CMD: :put "=== G10 STEP1 add l7 protocol ==="; /ip firewall layer7-protocol add name=tst-l7 regexp="abc"; :put "=== STEP2 add l7 filter rule ==="; /ip firewall filter add chain=forward action=accept layer7-protocol=tst-l7 comment=tst-l7rule; :put "=== STEP3 add application-mark rule ==="; /ip firewall filter add chain=forward action=accept application-mark=7 comment=tst-apprule; :put "=== STEP4 print l7 protocol ==="; /ip firewall layer7-protocol print detail where name=tst-l7; :put "=== STEP5 print filter ==="; /ip firewall filter print detail where comment~"tst-"; :put "=== STEP6 remove ==="; /ip firewall filter remove [find comment~"tst-"]; /ip firewall layer7-protocol remove [find name=tst-l7]; :put "=== STEP7 after ==="; /ip firewall filter print where comment~"tst-"; /ip firewall layer7-protocol print where name=tst-l7; :put "=== STEP8 resource ==="; /system resource print
+=== G10 STEP1 add l7 protocol ===
+=== STEP2 add l7 filter rule ===
+=== STEP3 add application-mark rule ===
+=== STEP4 print l7 protocol ===
+0  name="tst-l7" regexp="abc"
+
+=== STEP5 print filter ===
+Flags: I - INVALID
+1    ;;; tst-l7rule
+     chain=forward action=accept layer7-protocol=tst-l7
+ 
+2  I ;;; tst-apprule
+     chain=forward action=accept application-mark=7
+
+=== STEP6 remove ===
+=== STEP7 after ===
+
+
+=== STEP8 resource ===
+                   uptime: 1h2m40s            
+                  version: 7.26beta7          
+               build-time: 2026-11-19 12:13:35
+              free-memory: 37.8MiB            
+             total-memory: 512.0MiB           
+                      cpu: ARM64              
+                cpu-count: 4                  
+                 cpu-load: 1%                 
+           free-hdd-space: 18.8MiB            
+          total-hdd-space: 153.6MiB           
+  write-sect-since-reboot: 0                  
+         write-sect-total: 0                  
+        architecture-name: arm64              
+               board-name: xg-040g-md         
+                 platform: MikroTik           
+
+### rc=0
+### 2026-12-10T11:45:22Z DBGSH: ls -l /dev/appmark; grep -E "layer7|appmark" /proc/net/ip_tables_matches
+crw-------    1 root     root       10, 265 Nov 18 13:15 /dev/appmark
+appmark
+layer7
+### dbgsh-rc=0

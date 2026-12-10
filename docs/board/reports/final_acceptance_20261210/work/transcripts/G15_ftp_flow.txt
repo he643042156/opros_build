@@ -1,0 +1,50 @@
+### 2026-12-10T11:36:47Z DBGSH: echo SAMPLE1; cat /proc/net/nf_conntrack 2>/dev/null | grep -E "dport=21 |sport=21 " || echo NO_CT
+SAMPLE1
+NO_CT
+### dbgsh-rc=0
+### 2026-12-10T11:36:48Z DBGSH: echo SAMPLE1; cat /proc/net/nf_conntrack_expect 2>/dev/null; echo EXPECT_LINES=$(wc -l < /proc/net/nf_conntrack_expect 2>/dev/null)
+SAMPLE1
+EXPECT_LINES=0
+### dbgsh-rc=0
+### 2026-12-10T11:36:49Z CMD: :put "=== connection print detail ==="; /ip firewall connection print detail
+=== connection print detail ===
+
+### rc=0
+### 2026-12-10T11:36:53Z DBGSH: echo SAMPLE2; cat /proc/net/nf_conntrack_expect 2>/dev/null; echo EXPECT_LINES=$(wc -l < /proc/net/nf_conntrack_expect 2>/dev/null)
+SAMPLE2
+EXPECT_LINES=0
+### dbgsh-rc=0
+### client log:
+WELCOME: 220 ax3-lab FTP server (MikroTik 7.26beta7) ready
+LOGIN: 230 User admin logged in
+PWD: 257 "/" is current directory
+PASV: 227 Entering Passive Mode (192,168,50,136,203,163).
+HOLD
+QUIT: 221 Closing
+### 2026-12-10T11:37:22Z DBGSH: echo AFTER_CLOSE; cat /proc/net/nf_conntrack_expect 2>/dev/null; echo EXPECT_LINES=$(wc -l < /proc/net/nf_conntrack_expect 2>/dev/null)
+AFTER_CLOSE
+EXPECT_LINES=0
+### dbgsh-rc=0
+### 2026-12-10T11:37:23Z DBGSH: echo AFTER_CLOSE; cat /proc/net/nf_conntrack 2>/dev/null | grep -E "dport=21 |sport=21 " || echo NO_CT
+AFTER_CLOSE
+NO_CT
+### dbgsh-rc=0
+### 2026-12-10T11:37:24Z CMD: :put "=== resource ==="; /system resource print
+=== resource ===
+                   uptime: 54m43s             
+                  version: 7.26beta7          
+               build-time: 2026-11-19 12:13:35
+              free-memory: 43.8MiB            
+             total-memory: 512.0MiB           
+                      cpu: ARM64              
+                cpu-count: 4                  
+                 cpu-load: 0%                 
+           free-hdd-space: 18.8MiB            
+          total-hdd-space: 153.6MiB           
+  write-sect-since-reboot: 0                  
+         write-sect-total: 0                  
+        architecture-name: arm64              
+               board-name: xg-040g-md         
+                 platform: MikroTik           
+
+### rc=0

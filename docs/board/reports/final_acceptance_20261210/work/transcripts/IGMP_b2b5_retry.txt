@@ -1,0 +1,249 @@
+### 2026-12-10T11:59:44Z CMD: :put "=== querier on ==="; /interface bridge set br-igmp multicast-querier=yes; :delay 2s; /interface bridge print detail; :put "=== lan3 stats before ==="; /interface ethernet print stats where name=lan3
+=== querier on ===
+Flags: R - RUNNING
+0 R name="br-igmp" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled
+    arp-timeout=auto mac-address=02:DD:57:D4:B6:A3 protocol-mode=none
+    fast-forward=yes igmp-snooping=yes multicast-router=temporary-query
+    multicast-querier=yes querier-uses-bridge-address=yes startup-query-count=2
+    last-member-query-count=2 last-member-query-interval=1s
+    membership-interval=4m20s querier-interval=4m15s query-interval=2m5s
+    query-response-interval=10s startup-query-interval=31s250ms igmp-version=3
+    mld-version=1 auto-mac=yes ageing-time=5m vlan-filtering=no
+    dhcp-snooping=no dhcpv6-snooping=no ra-guard=no port-cost-mode=long
+    forward-reserved-addresses=no max-learned-entries=auto mlag-peer-port=none
+    mlag-priority=128 mlag-heartbeat=5s mlag-init-delay=1m
+    mlag-lacp-fallback=yes current-mac=02:DD:57:D4:B6:A3 current-mac-src=2
+
+=== lan3 stats before ===
+                    name:    lan3
+          driver-rx-byte:       0
+        driver-rx-packet:       0
+          driver-tx-byte: 102 565
+        driver-tx-packet:     650
+                rx-bytes: 209 248
+               rx-packet:   1 252
+            rx-too-short:       0
+                   rx-64:       0
+               rx-65-127:     319
+              rx-128-255:     933
+              rx-256-511:       0
+             rx-512-1023:       0
+            rx-1024-1518:       0
+             rx-too-long:       0
+              rx-unicast:       0
+            rx-broadcast:     310
+                rx-pause:       0
+            rx-multicast:     942
+            rx-fcs-error:       0
+          rx-align-error:       0
+             rx-fragment:       0
+              rx-control:       0
+         rx-length-error:     308
+               rx-jabber:       0
+                 rx-drop:       0
+               tx-packet:   1 273
+                   tx-64:      19
+               tx-65-127:     323
+              tx-128-255:     931
+              tx-256-511:       0
+             tx-512-1023:       0
+            tx-1024-1518:       0
+              tx-unicast:       0
+            tx-broadcast:     310
+                tx-pause:       0
+            tx-multicast:     963
+            tx-collision:       0
+  tx-excessive-collision:       0
+   tx-multiple-collision:       0
+     tx-single-collision:       0
+             tx-deferred:       0
+       tx-late-collision:       0
+                 tx-drop:       0
+            tx-fcs-error:       0
+      policy-drop-packet:       0
+      custom-drop-packet:       0
+
+### rc=0
+### 2026-12-10T11:59:47Z DBGSH: echo DEV_BEFORE; cat /proc/net/dev | grep -E "eth[0-5]:"
+DEV_BEFORE
+  eth0:       0       0    0    0    0     0          0         0   103091     629    0    0    0     0       0          0
+  eth1:       0       0    0    0    0     0          0         0        0       0    0    1    0     0       0          0
+  eth2:  210232    1273    0    0    0     0          0         0   101751    1883    0    0    0     0       0          0
+  eth3:  209338    1253    0    0    0     0          0         0   102565    1923    0    0    0     0       0          0
+  eth4: 6499330   58961    0 5473    0     0          0         0 42090313   97994    0    0    0     0       0          0
+  eth5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+### dbgsh-rc=0
+### 2026-12-10T11:59:48Z DBGSH: mount -t tracefs nodev /sys/kernel/tracing 2>/dev/null; echo 0 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/kprobe_events; echo "p:igmpn br_igmp_notify" >> /sys/kernel/tracing/kprobe_events; echo "p:igmpa br_igmp_add" >> /sys/kernel/tracing/kprobe_events; echo "r:igmpar br_igmp_add ret=\$retval" >> /sys/kernel/tracing/kprobe_events 2>/dev/null; echo 1 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/trace; echo SETUP_DONE
+SETUP_DONE
+### dbgsh-rc=0
+### 2026-12-10T11:59:54Z DBGSH: echo DEV_DURING; cat /proc/net/dev | grep -E "eth[0-5]:"; echo COUNTS; echo N=$(grep -c "igmpn:" /sys/kernel/tracing/trace); echo A=$(grep -c "igmpa:" /sys/kernel/tracing/trace); echo R=$(grep -c "igmpar:" /sys/kernel/tracing/trace)
+DEV_DURING
+  eth0:       0       0    0    0    0     0          0         0   103091     629    0    0    0     0       0          0
+  eth1:       0       0    0    0    0     0          0         0        0       0    0    1    0     0       0          0
+  eth2:  210476    1276    0    0    0     0          0         0   102009    1889    0    0    0     0       0          0
+  eth3:  209608    1256    0    0    0     0          0         0   102797    1929    0    0    0     0       0          0
+  eth4: 6510625   59068    0 5483    0     0          0         0 42162903   98165    0    0    0     0       0          0
+  eth5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+COUNTS
+N=0
+A=0
+R=0
+### dbgsh-rc=0
+### 2026-12-10T11:59:55Z CMD: :put "=== MDB during ==="; /interface bridge mdb print; :put "=== lan3 stats during ==="; /interface ethernet print stats where name=lan3
+=== MDB during ===
+Flags: D - DYNAMIC
+Columns: GROUP, ON-INTERFACE, BRIDGE
+#   GROUP              ON-INTERFACE  BRIDGE 
+0 D ff02::2            br-igmp       br-igmp
+                       lan3                 
+1 D ff02::6a           br-igmp       br-igmp
+2 D ff02::1:ff00:0     br-igmp       br-igmp
+                       lan3                 
+3 D ff02::1:ffd4:b6a2  lan3          br-igmp
+4 D ff02::1:ffd4:b6a3  br-igmp       br-igmp
+5 D ff05::2            lan3          br-igmp
+
+=== lan3 stats during ===
+                    name:    lan3
+          driver-rx-byte:       0
+        driver-rx-packet:       0
+          driver-tx-byte: 102 797
+        driver-tx-packet:     653
+                rx-bytes: 209 608
+               rx-packet:   1 256
+            rx-too-short:       0
+                   rx-64:       0
+               rx-65-127:     323
+              rx-128-255:     933
+              rx-256-511:       0
+             rx-512-1023:       0
+            rx-1024-1518:       0
+             rx-too-long:       0
+              rx-unicast:       0
+            rx-broadcast:     310
+                rx-pause:       0
+            rx-multicast:     946
+            rx-fcs-error:       0
+          rx-align-error:       0
+             rx-fragment:       0
+              rx-control:       0
+         rx-length-error:     308
+               rx-jabber:       0
+                 rx-drop:       0
+               tx-packet:   1 276
+                   tx-64:      20
+               tx-65-127:     325
+              tx-128-255:     931
+              tx-256-511:       0
+             tx-512-1023:       0
+            tx-1024-1518:       0
+              tx-unicast:       0
+            tx-broadcast:     310
+                tx-pause:       0
+            tx-multicast:     966
+            tx-collision:       0
+  tx-excessive-collision:       0
+   tx-multiple-collision:       0
+     tx-single-collision:       0
+             tx-deferred:       0
+       tx-late-collision:       0
+                 tx-drop:       0
+            tx-fcs-error:       0
+      policy-drop-packet:       0
+      custom-drop-packet:       0
+
+### rc=0
+### 2026-12-10T11:59:59Z DBGSH: echo DEV_DURING2; cat /proc/net/dev | grep -E "eth[0-5]:"; echo COUNTS2; echo N=$(grep -c "igmpn:" /sys/kernel/tracing/trace); echo A=$(grep -c "igmpa:" /sys/kernel/tracing/trace); echo R=$(grep -c "igmpar:" /sys/kernel/tracing/trace)
+DEV_DURING2
+  eth0:       0       0    0    0    0     0          0         0   103751     633    0    0    0     0       0          0
+  eth1:       0       0    0    0    0     0          0         0        0       0    0    1    0     0       0          0
+  eth2:  211628    1283    0    0    0     0          0         0   102659    1901    0    0    0     0       0          0
+  eth3:  210950    1264    0    0    0     0          0         0   103261    1939    0    0    0     0       0          0
+  eth4: 6521879   59154    0 5488    0     0          0         0 42222828   98344    0    0    0     0       0          0
+  eth5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+COUNTS2
+N=0
+A=0
+R=0
+### dbgsh-rc=0
+### tool log:
+JOINED 239.50.13.1 hold=22s
+LEFT 239.50.13.1
+### 2026-12-10T12:00:15Z DBGSH: echo DEV_AFTER; cat /proc/net/dev | grep -E "eth[0-5]:"; echo COUNTS_FINAL; echo N=$(grep -c "igmpn:" /sys/kernel/tracing/trace); echo A=$(grep -c "igmpa:" /sys/kernel/tracing/trace); echo R=$(grep -c "igmpar:" /sys/kernel/tracing/trace); echo 0 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/kprobe_events; umount /sys/kernel/tracing 2>&1; echo CLEAN_DONE
+DEV_AFTER
+  eth0:       0       0    0    0    0     0          0         0   103751     633    0    0    0     0       0          0
+  eth1:       0       0    0    0    0     0          0         0        0       0    0    1    0     0       0          0
+  eth2:  211628    1283    0    0    0     0          0         0   102659    1901    0    0    0     0       0          0
+  eth3:  210950    1264    0    0    0     0          0         0   103261    1939    0    0    0     0       0          0
+  eth4: 6542872   59353    0 5508    0     0          0         0 42384068   98661    0    0    0     0       0          0
+  eth5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+COUNTS_FINAL
+N=0
+A=0
+R=0
+CLEAN_DONE
+### dbgsh-rc=0
+### 2026-12-10T12:00:16Z CMD: :put "=== MDB after leave ==="; /interface bridge mdb print; :put "=== lan3 stats after ==="; /interface ethernet print stats where name=lan3
+=== MDB after leave ===
+Flags: D - DYNAMIC
+Columns: GROUP, ON-INTERFACE, BRIDGE
+#   GROUP              ON-INTERFACE  BRIDGE 
+0 D ff02::2            br-igmp       br-igmp
+                       lan3                 
+1 D ff02::6a           br-igmp       br-igmp
+2 D ff02::1:ff00:0     br-igmp       br-igmp
+                       lan3                 
+3 D ff02::1:ffd4:b6a2  lan3          br-igmp
+4 D ff02::1:ffd4:b6a3  br-igmp       br-igmp
+5 D ff05::2            lan3          br-igmp
+
+=== lan3 stats after ===
+                    name:    lan3
+          driver-rx-byte:       0
+        driver-rx-packet:       0
+          driver-tx-byte: 103 407
+        driver-tx-packet:     658
+                rx-bytes: 210 950
+               rx-packet:   1 264
+            rx-too-short:       0
+                   rx-64:       0
+               rx-65-127:     325
+              rx-128-255:     939
+              rx-256-511:       0
+             rx-512-1023:       0
+            rx-1024-1518:       0
+             rx-too-long:       0
+              rx-unicast:       0
+            rx-broadcast:     312
+                rx-pause:       0
+            rx-multicast:     952
+            rx-fcs-error:       0
+          rx-align-error:       0
+             rx-fragment:       0
+              rx-control:       0
+         rx-length-error:     310
+               rx-jabber:       0
+                 rx-drop:       0
+               tx-packet:   1 285
+                   tx-64:      21
+               tx-65-127:     328
+              tx-128-255:     936
+              tx-256-511:       0
+             tx-512-1023:       0
+            tx-1024-1518:       0
+              tx-unicast:       0
+            tx-broadcast:     312
+                tx-pause:       0
+            tx-multicast:     973
+            tx-collision:       0
+  tx-excessive-collision:       0
+   tx-multiple-collision:       0
+     tx-single-collision:       0
+             tx-deferred:       0
+       tx-late-collision:       0
+                 tx-drop:       0
+            tx-fcs-error:       0
+      policy-drop-packet:       0
+      custom-drop-packet:       0
+
+### rc=0

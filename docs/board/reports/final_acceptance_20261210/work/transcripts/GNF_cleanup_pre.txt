@@ -1,0 +1,24 @@
+### CMD: pre-clean tst- rules
+=== nat before ===
+0  ;;; tst-redirect
+   chain=dstnat action=redirect to-ports=80 protocol=tcp dst-port=8080
+ 
+1  ;;; tst-netmap
+   chain=dstnat action=netmap to-addresses=192.0.2.10 protocol=tcp
+   dst-port=8081
+ 
+2  ;;; tst-same
+   chain=dstnat action=same to-addresses=192.0.2.11 protocol=tcp dst-port=8082
+
+=== filter before ===
+8  ;;; tst-tarpit
+   chain=forward action=tarpit protocol=tcp
+ 
+9  ;;; tst-connbytes
+   chain=forward action=accept connection-bytes=0-1000000
+
+=== nat after ===
+
+=== filter after ===
+
+### rc=0

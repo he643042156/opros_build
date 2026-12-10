@@ -1,0 +1,324 @@
+### CMD: active users + recent log
+=== user active ===
+0  when=2026-11-18 13:04:08 name="admin" address=192.168.50.181 via=winbox
+   group=full
+ 
+1  when=2026-11-18 13:04:08 name="admin" address=192.168.50.181 via=winbox
+   group=full
+ 
+2  when=2026-11-18 13:04:08 name="admin" address=192.168.50.181 via=winbox
+   group=full
+ 
+3  when=2026-11-18 13:04:08 name="admin" address=192.168.50.181 via=winbox
+   group=full
+ 
+4  when=2026-11-18 13:04:08 name="admin" address=192.168.50.181 via=winbox
+   group=full
+ 
+5  when=2026-11-18 13:06:08 name="admin" address=192.168.50.181 via=ssh
+   group=full
+ 
+6  when=2026-11-18 13:22:40 name="admin" address=192.168.50.112 via=ssh
+   group=full
+
+=== log tail ===
+ 2026-11-18 12:13:35 interface,info lo link up
+ 2026-11-18 12:13:35 system,error,critical router was rebooted without proper shutdown
+ 2026-11-18 12:13:36 system,error,critical open /dev/panics failed
+ 2026-11-18 12:13:36 interface,info ether3 link up
+ 2026-11-18 12:13:37 system,info,account user admin logged in from 192.168.50.181 via winbox
+ 2026-11-18 12:13:37 system,info,account user admin logged in from 192.168.50.181 via winbox
+ 2026-11-18 12:13:37 system,info,account user admin logged in from 192.168.50.181 via winbox
+ 2026-11-18 12:13:37 system,info,account user admin logged in from 192.168.50.181 via winbox
+ 2026-11-18 12:13:37 system,info,account user admin logged in from 192.168.50.181 via winbox
+ 2026-11-18 12:56:07 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 12:56:07 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 12:56:07 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 12:56:07 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 12:56:13 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 12:56:16 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 12:56:16 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 12:56:16 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 12:56:30 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 12:56:30 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 12:56:42 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 12:56:42 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 12:58:40 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 12:58:40 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:00:41 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:00:41 system,info device added by ssh-cmd:admin@192.168.50.112 (*9 = /interface eoip add name=tst-eoip remote-address=192.0.2.1 tunnel-id=1)
+ 2026-11-18 13:00:41 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:00:41 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:00:41 system,info device added by ssh-cmd:admin@192.168.50.112 (*A = /interface gre add name=tst-gre remote-address=192.0.2.2)
+ 2026-11-18 13:00:41 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:00:42 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:00:42 system,info device added by ssh-cmd:admin@192.168.50.112 (*B = /interface ipip add name=tst-ipip remote-address=192.0.2.3)
+ 2026-11-18 13:00:42 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:00:42 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:00:42 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:00:42 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:00:42 system,info device changed by ssh-cmd:admin@192.168.50.112/action:0 (/interface set tst-gre mtu=1400)
+ 2026-11-18 13:00:42 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:00:42 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:00:43 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:00:43 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:00:43 system,info device removed by ssh-cmd:admin@192.168.50.112/action:1 (/interface eoip remove *9)
+ 2026-11-18 13:00:43 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:00:43 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:00:43 system,info device removed by ssh-cmd:admin@192.168.50.112/action:2 (/interface gre remove *A)
+ 2026-11-18 13:00:43 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:00:43 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:00:44 system,info device removed by ssh-cmd:admin@192.168.50.112/action:3 (/interface ipip remove *B)
+ 2026-11-18 13:00:44 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:00:44 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:00:44 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:01:03 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:01:04 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:01:06 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:01:06 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:01:08 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:01:08 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:01:32 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:01:32 system,info device added by ssh-cmd:admin@192.168.50.112 (*C = /interface gre add name=tst-gre2 remote-address=192.0.2.2)
+ 2026-11-18 13:01:32 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:01:32 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:01:32 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:01:33 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:01:33 system,info device changed by ssh-cmd:admin@192.168.50.112/action:4 (/interface set tst-gre2 mtu=1400)
+ 2026-11-18 13:01:33 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:01:33 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:01:33 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:01:33 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:01:33 system,info device changed by ssh-cmd:admin@192.168.50.112/action:5 (/interface set tst-gre2 mtu=1300)
+ 2026-11-18 13:01:33 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:01:33 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:01:34 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:01:56 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:01:56 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:02:10 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:02:11 system,info device removed by ssh-cmd:admin@192.168.50.112/action:6 (/interface gre remove *C)
+ 2026-11-18 13:02:11 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:02:11 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:02:11 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:02:21 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:02:21 system,info device added by ssh-cmd:admin@192.168.50.112 (*D = /interface eoip add name=tst-eoip remote-address=192.0.2.1 tunnel-id=1)
+ 2026-11-18 13:02:21 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:02:22 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:02:22 system,info device added by ssh-cmd:admin@192.168.50.112 (*E = /interface gre add name=tst-gre remote-address=192.0.2.2)
+ 2026-11-18 13:02:23 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:02:24 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:02:24 system,info device added by ssh-cmd:admin@192.168.50.112 (*F = /interface ipip add name=tst-ipip remote-address=192.0.2.3)
+ 2026-11-18 13:02:24 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:02:25 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:02:25 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:02:26 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:02:26 system,info device changed by ssh-cmd:admin@192.168.50.112/action:7 (/interface set tst-gre mtu=1400)
+ 2026-11-18 13:02:26 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:02:30 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:02:30 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:02:34 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:02:34 system,info device removed by ssh-cmd:admin@192.168.50.112/action:8 (/interface eoip remove *D)
+ 2026-11-18 13:02:34 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:02:35 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:02:35 system,info device removed by ssh-cmd:admin@192.168.50.112/action:9 (/interface gre remove *E)
+ 2026-11-18 13:02:35 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:02:36 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:02:36 system,info device removed by ssh-cmd:admin@192.168.50.112/action:10 (/interface ipip remove *F)
+ 2026-11-18 13:02:36 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:03:30 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:03:30 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:03:58 system,info,account user admin logged out from 192.168.50.181 via winbox
+ 2026-11-18 13:03:58 system,info,account user admin logged out from 192.168.50.181 via winbox
+ 2026-11-18 13:03:58 system,info,account user admin logged out from 192.168.50.181 via winbox
+ 2026-11-18 13:03:58 system,info,account user admin logged out from 192.168.50.181 via winbox
+ 2026-11-18 13:03:58 system,info,account user admin logged out from 192.168.50.181 via winbox
+ 2026-11-18 13:04:08 system,info,account user admin logged in from 192.168.50.181 via winbox
+ 2026-11-18 13:04:08 system,info,account user admin logged in from 192.168.50.181 via winbox
+ 2026-11-18 13:04:08 system,info,account user admin logged in from 192.168.50.181 via winbox
+ 2026-11-18 13:04:08 system,info,account user admin logged in from 192.168.50.181 via winbox
+ 2026-11-18 13:04:08 system,info,account user admin logged in from 192.168.50.181 via winbox
+ 2026-11-18 13:04:11 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:04:11 system,info device added by ssh-cmd:admin@192.168.50.112 (*10 = /interface eoip add name=tst-eoip remote-address=192.0.2.1 tunnel-id=1)
+ 2026-11-18 13:04:11 system,info device added by ssh-cmd:admin@192.168.50.112 (*11 = /interface gre add name=tst-gre remote-address=192.0.2.2)
+ 2026-11-18 13:04:11 system,info device added by ssh-cmd:admin@192.168.50.112 (*12 = /interface ipip add name=tst-ipip remote-address=192.0.2.3)
+ 2026-11-18 13:04:11 system,info device changed by ssh-cmd:admin@192.168.50.112/action:11 (/interface set tst-gre mtu=1400)
+ 2026-11-18 13:04:14 system,info device removed by ssh-cmd:admin@192.168.50.112/action:12 (/interface eoip remove *10)
+ 2026-11-18 13:04:14 system,info device removed by ssh-cmd:admin@192.168.50.112/action:13 (/interface gre remove *11)
+ 2026-11-18 13:04:14 system,info device removed by ssh-cmd:admin@192.168.50.112/action:14 (/interface ipip remove *12)
+ 2026-11-18 13:04:14 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:04:33 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:04:33 system,info device added by ssh-cmd:admin@192.168.50.112 (*13 = /interface eoip add name=tst-eoip remote-address=192.0.2.1 tunnel-id=1)
+ 2026-11-18 13:04:33 system,info device added by ssh-cmd:admin@192.168.50.112 (*14 = /interface gre add name=tst-gre remote-address=192.0.2.2)
+ 2026-11-18 13:04:33 system,info device added by ssh-cmd:admin@192.168.50.112 (*15 = /interface ipip add name=tst-ipip remote-address=192.0.2.3)
+ 2026-11-18 13:04:33 system,info device changed by ssh-cmd:admin@192.168.50.112/action:15 (/interface set tst-gre mtu=1400)
+ 2026-11-18 13:04:36 system,info device removed by ssh-cmd:admin@192.168.50.112/action:16 (/interface eoip remove *13)
+ 2026-11-18 13:04:36 system,info device removed by ssh-cmd:admin@192.168.50.112/action:17 (/interface gre remove *14)
+ 2026-11-18 13:04:36 system,info device removed by ssh-cmd:admin@192.168.50.112/action:18 (/interface ipip remove *15)
+ 2026-11-18 13:04:36 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:04:58 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:04:58 system,info queue type added by ssh-cmd:admin@192.168.50.112 (*6 = /queue type add kind=pcq name=tst-pcq pcq-limit=50KiB pcq-rate=1M)
+ 2026-11-18 13:04:58 system,info queue type added by ssh-cmd:admin@192.168.50.112 (*7 = /queue type add kind=sfq name=tst-sfq sfq-perturb=5)
+ 2026-11-18 13:04:58 system,info queue type added by ssh-cmd:admin@192.168.50.112 (*8 = /queue type add kind=red name=tst-red red-avg-packet=1000 red-burst=20 red-limit=60 red-max-threshold=50 red-min-threshold=10)
+ 2026-11-18 13:04:58 system,info queue type removed by ssh-cmd:admin@192.168.50.112/action:19 (/queue type remove *6)
+ 2026-11-18 13:04:58 system,info queue type removed by ssh-cmd:admin@192.168.50.112/action:20 (/queue type remove *7)
+ 2026-11-18 13:04:58 system,info queue type removed by ssh-cmd:admin@192.168.50.112/action:21 (/queue type remove *8)
+ 2026-11-18 13:04:58 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:05:22 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:05:22 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:06:06 system,error,critical login failure for user admin from 192.168.50.181 via ssh
+ 2026-11-18 13:06:08 system,info,account user admin logged in from 192.168.50.181 via ssh
+ 2026-11-18 13:07:18 system,info,account user admin logged in from 192.168.50.112 via ftp
+ 2026-11-18 13:07:26 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:07:27 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:07:53 system,info,account user admin logged out from 192.168.50.112 via ftp
+ 2026-11-18 13:08:02 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:08:02 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:09:59 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:09:59 system,info filter rule added by ssh-cmd:admin@192.168.50.112 (*1 = /ip firewall filter add action=accept chain=forward comment=tst-ct-enable connection-bytes=0-1000000)
+ 2026-11-18 13:09:59 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:10:01 system,info,account user admin logged in from 192.168.50.112 via ftp
+ 2026-11-18 13:10:09 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:10:36 system,info,account user admin logged out from 192.168.50.112 via ftp
+ 2026-11-18 13:14:13 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:14:26 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:14:28 system,info filter rule removed by ssh-cmd:admin@192.168.50.112/action:22 (/ip firewall filter remove *1)
+ 2026-11-18 13:14:28 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:15:35 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:15:35 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:15:58 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:15:58 system,info layer 7 protocol added by ssh-cmd:admin@192.168.50.112 (*1 = /ip firewall layer7-protocol add name=tst-l7 regexp=abc)
+ 2026-11-18 13:15:58 system,info filter rule added by ssh-cmd:admin@192.168.50.112 (*2 = /ip firewall filter add action=accept chain=forward comment=tst-l7rule layer7-protocol=tst-l7)
+ 2026-11-18 13:15:58 system,info filter rule added by ssh-cmd:admin@192.168.50.112 (*3 = /ip firewall filter add action=accept application-mark=7 chain=forward comment=tst-apprule)
+ 2026-11-18 13:15:58 system,info filter rule removed by ssh-cmd:admin@192.168.50.112/action:23 (/ip firewall filter remove *2)
+ 2026-11-18 13:15:58 system,info filter rule removed by ssh-cmd:admin@192.168.50.112/action:23 (/ip firewall filter remove *3)
+ 2026-11-18 13:15:58 system,info layer 7 protocol removed by ssh-cmd:admin@192.168.50.112/action:24 (/ip firewall layer7-protocol remove *1)
+ 2026-11-18 13:15:58 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:16:19 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:16:19 system,info filter rule added by ssh-cmd:admin@192.168.50.112 (*4 = /ip firewall filter add action=accept chain=forward comment=tst-ct-enable connection-bytes=0-1000000)
+ 2026-11-18 13:16:19 system,info filter rule added by ssh-cmd:admin@192.168.50.112 (*5 = /ip firewall filter add action=accept application-mark=7 chain=forward comment=tst-apprule)
+ 2026-11-18 13:16:19 system,info filter rule removed by ssh-cmd:admin@192.168.50.112/action:25 (/ip firewall filter remove *4)
+ 2026-11-18 13:16:19 system,info filter rule removed by ssh-cmd:admin@192.168.50.112/action:25 (/ip firewall filter remove *5)
+ 2026-11-18 13:16:19 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:16:42 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:16:42 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:17:28 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:17:28 system,info filter rule added by ssh-cmd:admin@192.168.50.112 (*6 = /ip firewall filter add action=accept application-mark=0 chain=forward comment=tst-app0)
+ 2026-11-18 13:17:28 system,info filter rule added by ssh-cmd:admin@192.168.50.112 (*7 = /ip firewall filter add action=accept application-mark=32767 chain=forward comment=tst-app32767)
+ 2026-11-18 13:17:28 system,info filter rule added by ssh-cmd:admin@192.168.50.112 (*8 = /ip firewall filter add action=accept application-mark=4294967295 chain=forward comment=tst-appmax)
+ 2026-11-18 13:17:28 system,info filter rule removed by ssh-cmd:admin@192.168.50.112/action:26 (/ip firewall filter remove *6)
+ 2026-11-18 13:17:28 system,info filter rule removed by ssh-cmd:admin@192.168.50.112/action:26 (/ip firewall filter remove *7)
+ 2026-11-18 13:17:28 system,info filter rule removed by ssh-cmd:admin@192.168.50.112/action:26 (/ip firewall filter remove *8)
+ 2026-11-18 13:17:28 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:17:45 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:17:45 system,info nat rule added by ssh-cmd:admin@192.168.50.112 (*1 = /ip firewall nat add action=redirect chain=dstnat comment=tst-redirect dst-port=8080 protocol=tcp to-ports=80)
+ 2026-11-18 13:17:45 system,info nat rule added by ssh-cmd:admin@192.168.50.112 (*2 = /ip firewall nat add action=netmap chain=dstnat comment=tst-netmap dst-port=8081 protocol=tcp to-addresses=192.0.2.10)
+ 2026-11-18 13:17:45 system,info nat rule added by ssh-cmd:admin@192.168.50.112 (*3 = /ip firewall nat add action=same chain=dstnat comment=tst-same dst-port=8082 protocol=tcp to-addresses=192.0.2.11)
+ 2026-11-18 13:17:45 system,info filter rule added by ssh-cmd:admin@192.168.50.112 (*9 = /ip firewall filter add action=tarpit chain=forward comment=tst-tarpit protocol=tcp)
+ 2026-11-18 13:17:45 script,error executing script from sshd failed, please check it manually
+ 2026-11-18 13:17:45 script,error,debug (ssh-cmd:admin@192.168.50.112) invalid value 50% for percent, an integer required (/ip/firewall/filter/add (percent); line 1)
+ 2026-11-18 13:17:45 system,info filter rule added by ssh-cmd:admin@192.168.50.112 (*A = /ip firewall filter add action=accept chain=forward comment=tst-connbytes connection-bytes=0-1000000)
+ 2026-11-18 13:17:45 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:18:01 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:18:01 system,info nat rule removed by ssh-cmd:admin@192.168.50.112/action:27 (/ip firewall nat remove *1)
+ 2026-11-18 13:18:01 system,info nat rule removed by ssh-cmd:admin@192.168.50.112/action:28 (/ip firewall nat remove *2)
+ 2026-11-18 13:18:01 system,info nat rule removed by ssh-cmd:admin@192.168.50.112/action:29 (/ip firewall nat remove *3)
+ 2026-11-18 13:18:01 system,info filter rule removed by ssh-cmd:admin@192.168.50.112/action:30 (/ip firewall filter remove *9)
+ 2026-11-18 13:18:01 system,info filter rule removed by ssh-cmd:admin@192.168.50.112/action:31 (/ip firewall filter remove *A)
+ 2026-11-18 13:18:01 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:18:06 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:18:07 system,info nat rule added by ssh-cmd:admin@192.168.50.112 (*4 = /ip firewall nat add action=redirect chain=dstnat comment=tst-redirect dst-port=8080 protocol=tcp to-ports=80)
+ 2026-11-18 13:18:07 system,info nat rule added by ssh-cmd:admin@192.168.50.112 (*5 = /ip firewall nat add action=netmap chain=dstnat comment=tst-netmap dst-port=8081 protocol=tcp to-addresses=192.0.2.10)
+ 2026-11-18 13:18:07 system,info nat rule added by ssh-cmd:admin@192.168.50.112 (*6 = /ip firewall nat add action=same chain=dstnat comment=tst-same dst-port=8082 protocol=tcp to-addresses=192.0.2.11)
+ 2026-11-18 13:18:07 system,info filter rule added by ssh-cmd:admin@192.168.50.112 (*B = /ip firewall filter add action=tarpit chain=forward comment=tst-tarpit protocol=tcp)
+ 2026-11-18 13:18:07 system,info filter rule added by ssh-cmd:admin@192.168.50.112 (*C = /ip firewall filter add action=accept chain=forward comment=tst-connbytes connection-bytes=0-1000000)
+ 2026-11-18 13:18:07 system,info filter rule added by ssh-cmd:admin@192.168.50.112 (*D = /ip firewall filter add action=accept chain=forward comment=tst-random random=50)
+ 2026-11-18 13:18:07 system,info filter rule added by ssh-cmd:admin@192.168.50.112 (*E = /ip firewall filter add action=accept chain=forward comment=tst-content content=abc)
+ 2026-11-18 13:18:07 script,error executing script from sshd failed, please check it manually
+ 2026-11-18 13:18:07 script,error,debug (ssh-cmd:admin@192.168.50.112) failure: tls host matcher valid only for tcp (/ip/firewall/filter/add; line 1)
+ 2026-11-18 13:18:07 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:18:16 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:18:16 system,info nat rule removed by ssh-cmd:admin@192.168.50.112/action:32 (/ip firewall nat remove *4)
+ 2026-11-18 13:18:16 system,info nat rule removed by ssh-cmd:admin@192.168.50.112/action:33 (/ip firewall nat remove *5)
+ 2026-11-18 13:18:16 system,info nat rule removed by ssh-cmd:admin@192.168.50.112/action:34 (/ip firewall nat remove *6)
+ 2026-11-18 13:18:16 system,info filter rule removed by ssh-cmd:admin@192.168.50.112/action:35 (/ip firewall filter remove *B)
+ 2026-11-18 13:18:16 system,info filter rule removed by ssh-cmd:admin@192.168.50.112/action:36 (/ip firewall filter remove *C)
+ 2026-11-18 13:18:16 system,info filter rule removed by ssh-cmd:admin@192.168.50.112/action:37 (/ip firewall filter remove *D)
+ 2026-11-18 13:18:16 system,info filter rule removed by ssh-cmd:admin@192.168.50.112/action:38 (/ip firewall filter remove *E)
+ 2026-11-18 13:18:16 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:18:20 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:18:20 system,info nat rule added by ssh-cmd:admin@192.168.50.112 (*7 = /ip firewall nat add action=redirect chain=dstnat comment=tst-redirect dst-port=8080 protocol=tcp to-ports=80)
+ 2026-11-18 13:18:20 system,info nat rule added by ssh-cmd:admin@192.168.50.112 (*8 = /ip firewall nat add action=netmap chain=dstnat comment=tst-netmap dst-port=8081 protocol=tcp to-addresses=192.0.2.10)
+ 2026-11-18 13:18:20 system,info nat rule added by ssh-cmd:admin@192.168.50.112 (*9 = /ip firewall nat add action=same chain=dstnat comment=tst-same dst-port=8082 protocol=tcp to-addresses=192.0.2.11)
+ 2026-11-18 13:18:20 system,info filter rule added by ssh-cmd:admin@192.168.50.112 (*10 = /ip firewall filter add action=tarpit chain=forward comment=tst-tarpit protocol=tcp)
+ 2026-11-18 13:18:20 system,info filter rule added by ssh-cmd:admin@192.168.50.112 (*11 = /ip firewall filter add action=accept chain=forward comment=tst-connbytes connection-bytes=0-1000000)
+ 2026-11-18 13:18:20 system,info filter rule added by ssh-cmd:admin@192.168.50.112 (*12 = /ip firewall filter add action=accept chain=forward comment=tst-random random=50)
+ 2026-11-18 13:18:20 system,info filter rule added by ssh-cmd:admin@192.168.50.112 (*13 = /ip firewall filter add action=accept chain=forward comment=tst-content content=abc)
+ 2026-11-18 13:18:20 system,info filter rule added by ssh-cmd:admin@192.168.50.112 (*14 = /ip firewall filter add action=accept chain=forward comment=tst-tls protocol=tcp tls-host=*.example.com)
+ 2026-11-18 13:18:20 system,info nat rule removed by ssh-cmd:admin@192.168.50.112/action:39 (/ip firewall nat remove *7)
+ 2026-11-18 13:18:20 system,info nat rule removed by ssh-cmd:admin@192.168.50.112/action:39 (/ip firewall nat remove *8)
+ 2026-11-18 13:18:20 system,info nat rule removed by ssh-cmd:admin@192.168.50.112/action:39 (/ip firewall nat remove *9)
+ 2026-11-18 13:18:20 system,info filter rule removed by ssh-cmd:admin@192.168.50.112/action:40 (/ip firewall filter remove *10)
+ 2026-11-18 13:18:20 system,info filter rule removed by ssh-cmd:admin@192.168.50.112/action:40 (/ip firewall filter remove *11)
+ 2026-11-18 13:18:20 system,info filter rule removed by ssh-cmd:admin@192.168.50.112/action:40 (/ip firewall filter remove *12)
+ 2026-11-18 13:18:20 system,info filter rule removed by ssh-cmd:admin@192.168.50.112/action:40 (/ip firewall filter remove *13)
+ 2026-11-18 13:18:20 system,info filter rule removed by ssh-cmd:admin@192.168.50.112/action:40 (/ip firewall filter remove *14)
+ 2026-11-18 13:18:20 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:19:11 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:19:11 system,info filter rule added by ssh-cmd:admin@192.168.50.112 (*15 = /ip firewall filter add action=tarpit chain=forward comment=tst-one protocol=tcp)
+ 2026-11-18 13:19:11 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:19:12 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:19:12 system,info filter rule removed by ssh-cmd:admin@192.168.50.112/action:41 (/ip firewall filter remove *15)
+ 2026-11-18 13:19:12 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:19:42 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:19:42 system,info nat rule added by ssh-cmd:admin@192.168.50.112 (*A = /ip firewall nat add action=redirect chain=dstnat comment=tst-na dst-port=8080 protocol=tcp to-ports=80)
+ 2026-11-18 13:19:42 system,info filter rule added by ssh-cmd:admin@192.168.50.112 (*16 = /ip firewall filter add action=tarpit chain=forward comment=tst-ta protocol=tcp)
+ 2026-11-18 13:19:42 system,info nat rule removed by ssh-cmd:admin@192.168.50.112/action:42 (/ip firewall nat remove *A)
+ 2026-11-18 13:19:42 system,info filter rule removed by ssh-cmd:admin@192.168.50.112/action:43 (/ip firewall filter remove *16)
+ 2026-11-18 13:19:42 system,info filter rule added by ssh-cmd:admin@192.168.50.112 (*17 = /ip firewall filter add action=accept chain=forward comment=tst-cb connection-bytes=0-1000000)
+ 2026-11-18 13:19:42 system,info filter rule added by ssh-cmd:admin@192.168.50.112 (*18 = /ip firewall filter add action=tarpit chain=forward comment=tst-tb protocol=tcp)
+ 2026-11-18 13:19:42 system,info filter rule removed by ssh-cmd:admin@192.168.50.112/action:44 (/ip firewall filter remove *17)
+ 2026-11-18 13:19:42 system,info filter rule removed by ssh-cmd:admin@192.168.50.112/action:44 (/ip firewall filter remove *18)
+ 2026-11-18 13:19:42 system,info nat rule added by ssh-cmd:admin@192.168.50.112 (*B = /ip firewall nat add action=netmap chain=dstnat comment=tst-nm dst-port=8081 protocol=tcp to-addresses=192.0.2.10)
+ 2026-11-18 13:19:42 system,info nat rule removed by ssh-cmd:admin@192.168.50.112/action:45 (/ip firewall nat remove *B)
+ 2026-11-18 13:19:42 system,info nat rule added by ssh-cmd:admin@192.168.50.112 (*C = /ip firewall nat add action=same chain=dstnat comment=tst-sm dst-port=8082 protocol=tcp to-addresses=192.0.2.11)
+ 2026-11-18 13:19:42 system,info nat rule removed by ssh-cmd:admin@192.168.50.112/action:46 (/ip firewall nat remove *C)
+ 2026-11-18 13:19:42 system,info filter rule added by ssh-cmd:admin@192.168.50.112 (*19 = /ip firewall filter add action=accept chain=forward comment=tst-rd random=50)
+ 2026-11-18 13:19:42 system,info filter rule removed by ssh-cmd:admin@192.168.50.112/action:47 (/ip firewall filter remove *19)
+ 2026-11-18 13:19:42 system,info filter rule added by ssh-cmd:admin@192.168.50.112 (*1A = /ip firewall filter add action=accept chain=forward comment=tst-ct content=abc)
+ 2026-11-18 13:19:42 system,info filter rule removed by ssh-cmd:admin@192.168.50.112/action:48 (/ip firewall filter remove *1A)
+ 2026-11-18 13:19:42 system,info filter rule added by ssh-cmd:admin@192.168.50.112 (*1B = /ip firewall filter add action=accept chain=forward comment=tst-tl protocol=tcp tls-host=*.example.com)
+ 2026-11-18 13:19:42 system,info filter rule removed by ssh-cmd:admin@192.168.50.112/action:49 (/ip firewall filter remove *1B)
+ 2026-11-18 13:19:42 system,info filter rule added by ssh-cmd:admin@192.168.50.112 (*1C = /ip firewall filter add action=tarpit chain=forward comment=tst-tc protocol=tcp)
+ 2026-11-18 13:19:42 system,info filter rule removed by ssh-cmd:admin@192.168.50.112/action:50 (/ip firewall filter remove *1C)
+ 2026-11-18 13:19:42 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:20:09 script,error script error: action timed out - try again, if error continues contact MikroTik support and send a supout file (13)
+ 2026-11-18 13:20:22 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:20:23 system,info nat rule added by ssh-cmd:admin@192.168.50.112 (*D = /ip firewall nat add action=redirect chain=dstnat comment=tst-na dst-port=8080 protocol=tcp to-ports=80)
+ 2026-11-18 13:20:23 system,info filter rule added by ssh-cmd:admin@192.168.50.112 (*1D = /ip firewall filter add action=tarpit chain=forward comment=tst-ta protocol=tcp)
+ 2026-11-18 13:20:23 system,info nat rule removed by ssh-cmd:admin@192.168.50.112/action:51 (/ip firewall nat remove *D)
+ 2026-11-18 13:20:23 system,info filter rule removed by ssh-cmd:admin@192.168.50.112/action:52 (/ip firewall filter remove *1D)
+ 2026-11-18 13:20:23 system,info filter rule added by ssh-cmd:admin@192.168.50.112 (*1E = /ip firewall filter add action=accept chain=forward comment=tst-cb connection-bytes=0-1000000)
+ 2026-11-18 13:20:23 system,info filter rule added by ssh-cmd:admin@192.168.50.112 (*1F = /ip firewall filter add action=tarpit chain=forward comment=tst-tb protocol=tcp)
+ 2026-11-18 13:20:23 system,info filter rule added by ssh-cmd:admin@192.168.50.112 (*20 = /ip firewall filter add action=accept chain=forward comment=tst-ct content=abc)
+ 2026-11-18 13:20:23 system,info filter rule removed by ssh-cmd:admin@192.168.50.112/action:53 (/ip firewall filter remove *1E)
+ 2026-11-18 13:20:23 system,info filter rule removed by ssh-cmd:admin@192.168.50.112/action:53 (/ip firewall filter remove *1F)
+ 2026-11-18 13:20:23 system,info filter rule removed by ssh-cmd:admin@192.168.50.112/action:53 (/ip firewall filter remove *20)
+ 2026-11-18 13:20:23 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:21:10 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:21:10 system,info device added by ssh-cmd:admin@192.168.50.112 (*16 = /interface pptp-client add connect-to=192.0.2.20 disabled=yes name=tst-pptp user=tstuser)
+ 2026-11-18 13:21:10 system,info device removed by ssh-cmd:admin@192.168.50.112/action:54 (/interface pptp-client remove *16)
+ 2026-11-18 13:21:10 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:21:34 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:21:34 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:21:35 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:21:35 script,error executing script from sshd failed, please check it manually
+ 2026-11-18 13:21:35 script,error,debug (ssh-cmd:admin@192.168.50.112) bad command name config (line 1 column 85)
+ 2026-11-18 13:21:35 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:21:36 system,info,account user admin logged in from 192.168.50.112 via ssh
+ 2026-11-18 13:21:36 script,error executing script from sshd failed, please check it manually
+ 2026-11-18 13:21:36 script,error,debug (ssh-cmd:admin@192.168.50.112) bad command name config (line 1 column 58)
+ 2026-11-18 13:21:36 system,info,account user admin logged out from 192.168.50.112 via ssh
+ 2026-11-18 13:22:40 system,info,account user admin logged in from 192.168.50.112 via ssh
+
+=== pon provider info ===
+### rc=0

@@ -1,0 +1,55 @@
+=== pon.conf ===
+config xpon 'line0'
+	option device 'eth5'
+	option mode "xgpon"
+	# 16 raw hex digits, or VEND followed by 8 hex digits.  This is the
+	# user-approved lab-only identity (Q5 default), not a vendor clone.
+	option serial_number '4C41420000000001'
+	# text:VALUE or hex: followed by 72 hex digits; empty keeps the
+	# G.987.3 default 36 zero bytes.
+	option registration_id ''
+config omci 'line0_omci'
+	option line 'line0'
+	option device 'omci0'
+	option omcc_version '0xb0'
+	option disable_enhanced_security "0"
+	option vendor_id ''
+	option equipment_id ''
+	option hardware_version ''
+	option software_version ''
+	option operator_id ""
+	option loid ''
+	option loid_password ''
+	option alloc_id_timeout "30"
+config oam 'line0_oam'
+	option line 'line0'
+	option device 'oam0'
+	# ieee selects 802.3ah; ctc enables CTC extensions.
+	option operator "ctc"
+	option ctc_oui '111111'
+	option ctc_versions '21 30'
+	option vendor_id ''
+	option model ""
+	option equipment_id ''
+	option hardware_version ''
+	option software_version ''
+	option firmware_version ""
+	# 8-byte wire-order value encoded as 16 hex digits.
+	option chipset_id ""
+	option loid ''
+	option loid_password ''
+	option ge_ports "1"
+=== pon-set.bin ===
+-rw-r--r--    1 root     root           161 Nov 18 12:43 /ros/ram/pon-set.bin
+161 /ros/ram/pon-set.bin
+=== netfilter sysctl ===
+1
+1
+=== expect ===
+0 /proc/net/nf_conntrack_expect
+=== modules ===
+nf_nat_ftp 12288 0 - Live 0xffffffc07a9a9000
+nf_conntrack_ftp 16384 1 nf_nat_ftp, Live 0xffffffc07a938000
+bridge2_netfilter 24576 0 - Live 0xffffffc07a92c000 (O)
+bridge2 262144 1 bridge2_netfilter, Live 0xffffffc07a8d4000 (O)
+packet_hook 126976 19 traffic_gen,en7581_fp,xt_misc,switch, Live 0xffffffc07a869000 (O)

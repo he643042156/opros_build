@@ -1,0 +1,32 @@
+### CMD: connection tracking print + connection print (timeout 30)
+=== connection tracking settings ===
+                   enabled: auto 
+               active-ipv4: no   
+               active-ipv6: no   
+      tcp-syn-sent-timeout: 5s   
+  tcp-syn-received-timeout: 5s   
+   tcp-established-timeout: 1d   
+      tcp-fin-wait-timeout: 10s  
+    tcp-close-wait-timeout: 10s  
+      tcp-last-ack-timeout: 10s  
+     tcp-time-wait-timeout: 10s  
+         tcp-close-timeout: 10s  
+   tcp-max-retrans-timeout: 5m   
+       tcp-unacked-timeout: 5m   
+        loose-tcp-tracking: yes  
+      liberal-tcp-tracking: no   
+               udp-timeout: 30s  
+        udp-stream-timeout: 3m   
+              icmp-timeout: 10s  
+           generic-timeout: 10m  
+               max-entries: 26624
+             total-entries: 7    
+         total-ip4-entries: 7    
+         total-ip6-entries: 0    
+
+=== connection print ===
+
+=== connection print detail ===
+
+=== DONE ===
+### rc=0

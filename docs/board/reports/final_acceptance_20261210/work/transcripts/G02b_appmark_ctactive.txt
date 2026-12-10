@@ -1,0 +1,76 @@
+### 2026-12-10T11:45:41Z CMD: :put "=== STEP1 add ct-enable rule ==="; /ip firewall filter add chain=forward action=accept connection-bytes=0-1000000 comment=tst-ct-enable; :put "=== STEP2 add application-mark rule ==="; /ip firewall filter add chain=forward action=accept application-mark=7 comment=tst-apprule; :put "=== STEP3 filter print ==="; /ip firewall filter print detail where comment~"tst-"; :put "=== STEP4 service-port print ==="; /ip firewall service-port print; :put "=== STEP5 connection tracking ==="; /ip firewall connection tracking print; :put "=== STEP6 remove ==="; /ip firewall filter remove [find comment~"tst-"]; :put "=== STEP7 after ==="; /ip firewall filter print where comment~"tst-"; :put "=== STEP8 resource ==="; /system resource print
+=== STEP1 add ct-enable rule ===
+=== STEP2 add application-mark rule ===
+=== STEP3 filter print ===
+Flags: I - INVALID
+3    ;;; tst-ct-enable
+     chain=forward action=accept connection-bytes=0-1000000
+ 
+4  I ;;; tst-apprule
+     chain=forward action=accept application-mark=7
+
+=== STEP4 service-port print ===
+Flags: X - DISABLED, I - INVALID
+Columns: NAME, PORTS
+#   NAME     PORTS
+0   ftp         21
+1   tftp        69
+2 X irc       6667
+3   h323          
+4   sip       5060
+              5061
+5   pptp          
+6 X rtsp       554
+7   udplite       
+8   dccp          
+9   sctp          
+
+=== STEP5 connection tracking ===
+                   enabled: auto 
+               active-ipv4: yes  
+               active-ipv6: no   
+      tcp-syn-sent-timeout: 5s   
+  tcp-syn-received-timeout: 5s   
+   tcp-established-timeout: 1d   
+      tcp-fin-wait-timeout: 10s  
+    tcp-close-wait-timeout: 10s  
+      tcp-last-ack-timeout: 10s  
+     tcp-time-wait-timeout: 10s  
+         tcp-close-timeout: 10s  
+   tcp-max-retrans-timeout: 5m   
+       tcp-unacked-timeout: 5m   
+        loose-tcp-tracking: yes  
+      liberal-tcp-tracking: no   
+               udp-timeout: 30s  
+        udp-stream-timeout: 3m   
+              icmp-timeout: 10s  
+           generic-timeout: 10m  
+               max-entries: 26624
+             total-entries: 3    
+         total-ip4-entries: 3    
+         total-ip6-entries: 0    
+
+=== STEP6 remove ===
+=== STEP7 after ===
+
+=== STEP8 resource ===
+                   uptime: 1h3m               
+                  version: 7.26beta7          
+               build-time: 2026-11-19 12:13:35
+              free-memory: 37.5MiB            
+             total-memory: 512.0MiB           
+                      cpu: ARM64              
+                cpu-count: 4                  
+                 cpu-load: 0%                 
+           free-hdd-space: 18.8MiB            
+          total-hdd-space: 153.6MiB           
+  write-sect-since-reboot: 0                  
+         write-sect-total: 0                  
+        architecture-name: arm64              
+               board-name: xg-040g-md         
+                 platform: MikroTik           
+
+### rc=0
+### 2026-12-10T11:45:43Z DBGSH: echo -n CT_COUNT=; cat /proc/sys/net/netfilter/nf_conntrack_count
+CT_COUNT=5
+### dbgsh-rc=0

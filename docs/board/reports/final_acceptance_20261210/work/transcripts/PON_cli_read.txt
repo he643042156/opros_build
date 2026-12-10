@@ -1,0 +1,142 @@
+### 2026-12-10T11:50:56Z DBGSH: echo PON_CONF_BEFORE; cat /ros/ram/pon.conf; echo PON_PROVIDER_LOG; tail -5 /ros/ram/pon-provider.log 2>/dev/null
+PON_CONF_BEFORE
+config xpon 'line0'
+	option device 'eth5'
+	option mode "xgpon"
+	# 16 raw hex digits, or VEND followed by 8 hex digits.  This is the
+	# user-approved lab-only identity (Q5 default), not a vendor clone.
+	option serial_number '4C41420000000001'
+	# text:VALUE or hex: followed by 72 hex digits; empty keeps the
+	# G.987.3 default 36 zero bytes.
+	option registration_id ''
+config omci 'line0_omci'
+	option line 'line0'
+	option device 'omci0'
+	option omcc_version '0xb0'
+	option disable_enhanced_security "1"
+	option vendor_id ''
+	option equipment_id ''
+	option hardware_version ''
+	option software_version ''
+	option operator_id "123"
+	option loid ''
+	option loid_password ''
+	option alloc_id_timeout "30"
+config oam 'line0_oam'
+	option line 'line0'
+	option device 'oam0'
+	# ieee selects 802.3ah; ctc enables CTC extensions.
+	option operator "ctc"
+	option ctc_oui '111111'
+	option ctc_versions '21 30'
+	option vendor_id ''
+	option model ""
+	option equipment_id ''
+	option hardware_version ''
+	option software_version ''
+	option firmware_version ""
+	# 8-byte wire-order value encoded as 16 hex digits.
+	option chipset_id ""
+	option loid ''
+	option loid_password ''
+	option ge_ports "1"
+PON_PROVIDER_LOG
+pon-provider: fromv0=0x1ef00f0
+pon-provider: fromv1=0x1ef0100
+pon-provider: fromv2=0x0
+pon-provider: sendret=0x1
+pon-provider: reply sent
+### dbgsh-rc=0
+### 2026-12-10T11:50:57Z CMD: :put "=== PON official pon print detail ==="; /interface ethernet pon print detail; :put "=== PON mode print detail ==="; /interface ethernet pon mode print detail; :put "=== PON omci print detail ==="; /interface ethernet pon omci print detail; :put "=== PON oam print detail ==="; /interface ethernet pon oam print detail; :put "=== PON status print ==="; /interface ethernet pon status print; :put "=== PON status print detail ==="; /interface ethernet pon status print detail; :put "=== PON mode value-list ==="; /interface ethernet pon mode print value-list
+=== PON official pon print detail ===
+0  name="pon1" loid="" vendor-id="QCOM" serial-number="57D4B6F7"
+   equipment-id="" registration-id="57D4B6F7" sw-version="v7.99"
+   hw-version="v1.1" omcc-version=v1.1-ext
+
+=== PON mode print detail ===
+0  ;;; PON line
+   mode="xgpon"
+
+=== PON omci print detail ===
+0  ;;; PON line
+   operator-id="123" disable-enhanced-security="1" alloc-id-timeout="30"
+
+=== PON oam print detail ===
+0  ;;; PON line
+   oam-operator="ctc" oam-model="" oam-firmware-version="" oam-chipset-id=""
+   oam-ge-ports="1"
+
+=== PON status print ===
+Columns: LINE-STATE, OPTICAL-SIGNAL, RX-POWER, ONU-STATE, SERVICE-READY, 
+         XGTC-RX
+# LINE-STATE           OP  RX-POWER  ONU-STATE  SERVICE-READY  XGTC-RX
+;;; PON line
+0 wait-optical-signal  no  -40       O1         no                   1
+
+=== PON status print detail ===
+0  ;;; PON line
+   line-state="wait-optical-signal" optical-signal="no" rx-power="-40"
+   phy-status="yes" xgtc-state="" onu-state="O1" onu-id="1023"
+   upstream-tx-armed="no" data-path-configured="no" service-ready="no"
+   xgtc-rx="1" ploamd-rx="0" xgem-rx="0" upstream-bursts-tx="0" ploamu-tx="0"
+   xgem-tx="0" omci-channel-online="" loid-auth="" omci-rx-messages=""
+   omci-tx-messages="" omci-parse-errors="" tcont-count="" gem-port-count=""
+   gem-iwtp-count="" vlan-rule-count="" vlan-ids="" data-path-state=""
+   active-alloc-id="" active-gem-id="" data-path-errors=""
+
+=== PON mode value-list ===
+    ;;; PON line
+  mode: xgpon   
+
+### rc=0
+### 2026-12-10T11:50:58Z CMD: :put "=== NEG config (expect bad command name config) ==="; /interface ethernet pon config
+=== NEG config (expect bad command name config) ===
+bad command name config (line 1 column 85)
+### rc=1
+### 2026-12-10T11:50:59Z CMD: :put "=== NEG config print ==="; /interface ethernet pon config print
+=== NEG config print ===
+bad command name config (line 1 column 58)
+### rc=1
+### 2026-12-10T11:51:00Z DBGSH: echo PON_CONF_AFTER_READ; cat /ros/ram/pon.conf
+PON_CONF_AFTER_READ
+config xpon 'line0'
+	option device 'eth5'
+	option mode "xgpon"
+	# 16 raw hex digits, or VEND followed by 8 hex digits.  This is the
+	# user-approved lab-only identity (Q5 default), not a vendor clone.
+	option serial_number '4C41420000000001'
+	# text:VALUE or hex: followed by 72 hex digits; empty keeps the
+	# G.987.3 default 36 zero bytes.
+	option registration_id ''
+config omci 'line0_omci'
+	option line 'line0'
+	option device 'omci0'
+	option omcc_version '0xb0'
+	option disable_enhanced_security "1"
+	option vendor_id ''
+	option equipment_id ''
+	option hardware_version ''
+	option software_version ''
+	option operator_id "123"
+	option loid ''
+	option loid_password ''
+	option alloc_id_timeout "30"
+config oam 'line0_oam'
+	option line 'line0'
+	option device 'oam0'
+	# ieee selects 802.3ah; ctc enables CTC extensions.
+	option operator "ctc"
+	option ctc_oui '111111'
+	option ctc_versions '21 30'
+	option vendor_id ''
+	option model ""
+	option equipment_id ''
+	option hardware_version ''
+	option software_version ''
+	option firmware_version ""
+	# 8-byte wire-order value encoded as 16 hex digits.
+	option chipset_id ""
+	option loid ''
+	option loid_password ''
+	option ge_ports "1"
+### dbgsh-rc=0

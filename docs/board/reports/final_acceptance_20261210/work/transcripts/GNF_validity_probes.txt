@@ -1,0 +1,50 @@
+### 2026-12-10T11:49:05Z CMD: :put "=== P-A redirect+tarpit ==="; /ip firewall nat add chain=dstnat action=redirect protocol=tcp dst-port=8080 to-ports=80 comment=tst-na; /ip firewall filter add chain=forward action=tarpit protocol=tcp comment=tst-ta; /ip firewall nat print detail where comment=tst-na; /ip firewall filter print detail where comment=tst-ta; /ip firewall nat remove [find comment=tst-na]; /ip firewall filter remove [find comment=tst-ta]; :put "=== P-B connbytes+tarpit ==="; /ip firewall filter add chain=forward action=accept connection-bytes=0-1000000 comment=tst-cb; /ip firewall filter add chain=forward action=tarpit protocol=tcp comment=tst-tb; /ip firewall filter print detail where comment~"tst-cb|tst-tb"; /ip firewall filter remove [find comment~"tst-cb|tst-tb"]; :put "=== P-C netmap alone ==="; /ip firewall nat add chain=dstnat action=netmap protocol=tcp dst-port=8081 to-addresses=192.0.2.10 comment=tst-nm; /ip firewall nat print detail where comment=tst-nm; /ip firewall nat remove [find comment=tst-nm]; :put "=== P-D same alone ==="; /ip firewall nat add chain=dstnat action=same protocol=tcp dst-port=8082 to-addresses=192.0.2.11 comment=tst-sm; /ip firewall nat print detail where comment=tst-sm; /ip firewall nat remove [find comment=tst-sm]; :put "=== P-E random alone ==="; /ip firewall filter add chain=forward action=accept random=50 comment=tst-rd; /ip firewall filter print detail where comment=tst-rd; /ip firewall filter remove [find comment=tst-rd]; :put "=== P-F content alone ==="; /ip firewall filter add chain=forward action=accept content=abc comment=tst-ct; /ip firewall filter print detail where comment=tst-ct; /ip firewall filter remove [find comment=tst-ct]; :put "=== P-G tls alone ==="; /ip firewall filter add chain=forward action=accept protocol=tcp tls-host=*.example.com comment=tst-tl; /ip firewall filter print detail where comment=tst-tl; /ip firewall filter remove [find comment=tst-tl]; :put "=== P-H tarpit alone again ==="; /ip firewall filter add chain=forward action=tarpit protocol=tcp comment=tst-tc; /ip firewall filter print detail where comment=tst-tc; /ip firewall filter remove [find comment=tst-tc]; :put "=== DONE ==="
+=== P-A redirect+tarpit ===
+6  ;;; tst-na
+   chain=dstnat action=redirect to-ports=80 protocol=tcp dst-port=8080
+
+16  ;;; tst-ta
+    chain=forward action=tarpit protocol=tcp
+
+=== P-B connbytes+tarpit ===
+Flags: I - INVALID
+17  I ;;; tst-cb
+      chain=forward action=accept connection-bytes=0-1000000
+ 
+18  I ;;; tst-tb
+      chain=forward action=tarpit protocol=tcp
+
+=== P-C netmap alone ===
+Flags: I - INVALID
+7  I ;;; tst-nm
+     chain=dstnat action=netmap to-addresses=192.0.2.10 protocol=tcp
+     dst-port=8081
+
+=== P-D same alone ===
+Flags: I - INVALID
+8  I ;;; tst-sm
+     chain=dstnat action=same to-addresses=192.0.2.11 protocol=tcp
+     dst-port=8082
+
+=== P-E random alone ===
+Flags: I - INVALID
+19  I ;;; tst-rd
+      chain=forward action=accept random=50
+
+=== P-F content alone ===
+Flags: I - INVALID
+20  I ;;; tst-ct
+      chain=forward action=accept content=abc
+
+=== P-G tls alone ===
+Flags: I - INVALID
+21  I ;;; tst-tl
+      chain=forward action=accept protocol=tcp tls-host=*.example.com
+
+=== P-H tarpit alone again ===
+Flags: I - INVALID
+22  I ;;; tst-tc
+      chain=forward action=tarpit protocol=tcp
+
+=== DONE ===
+### rc=0

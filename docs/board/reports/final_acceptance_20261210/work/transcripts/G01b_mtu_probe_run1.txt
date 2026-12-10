@@ -1,0 +1,45 @@
+### 2026-12-10T11:30:55Z CMD: /interface gre add name=tst-gre2 remote-address=192.0.2.2
+### rc=0
+### 2026-12-10T11:30:55Z CMD: /interface print detail where name=tst-gre2
+10  name="tst-gre2" type="gre-tunnel" mtu=auto actual-mtu=1476 vrf=main
+    status="--L--U-------------------" caps="" ifname="greip4-12" ifindex=47
+    flags=" UP POINTOPOINT NOARP (0x91)" id=12 link-downs=0
+
+### rc=0
+### 2026-12-10T11:30:55Z DBGSH: ls /sys/class/net | grep greip; for d in /sys/class/net/greip4-*; do echo "$d mtu=$(cat $d/mtu)"; done
+greip4-12
+/sys/class/net/greip4-12 mtu=1476
+### dbgsh-rc=0
+### 2026-12-10T11:30:56Z CMD: /interface gre set [find name=tst-gre2] mtu=1400
+### rc=0
+### 2026-12-10T11:30:56Z CMD: /interface print detail where name=tst-gre2
+10  name="tst-gre2" type="gre-tunnel" mtu=1400 actual-mtu=1476 vrf=main
+    status="--L--U-------------------" caps="" ifname="greip4-12" ifindex=47
+    flags=" UP POINTOPOINT NOARP (0x91)" id=12 link-downs=0
+
+### rc=0
+### 2026-12-10T11:30:56Z DBGSH: for d in /sys/class/net/greip4-*; do echo "$d mtu=$(cat $d/mtu)"; done; dmesg | tail -5
+/sys/class/net/greip4-12 mtu=1400
+[ 2576.260424] skb_bin: max frame length 65920
+[ 2576.264804] traffic_gen: loaded (4 CPUs)
+[ 2844.926753] traffic_gen: unregister device: eoip9
+[ 2845.273344] traffic_gen: unregister device: greip4-10
+[ 2845.682864] traffic_gen: unregister device: ip4ip4-11
+### dbgsh-rc=0
+### 2026-12-10T11:30:56Z CMD: /interface gre set [find name=tst-gre2] mtu=1300
+### rc=0
+### 2026-12-10T11:30:56Z CMD: /interface print detail where name=tst-gre2
+10  name="tst-gre2" type="gre-tunnel" mtu=1300 actual-mtu=1400 vrf=main
+    status="--L--U-------------------" caps="" ifname="greip4-12" ifindex=47
+    flags=" UP POINTOPOINT NOARP (0x91)" id=12 link-downs=0
+
+### rc=0
+### 2026-12-10T11:30:57Z DBGSH: for d in /sys/class/net/greip4-*; do echo "$d mtu=$(cat $d/mtu)"; done
+/sys/class/net/greip4-12 mtu=1300
+### dbgsh-rc=0
+### 2026-12-10T11:30:57Z CMD: /interface gre remove [find name=tst-gre2]
+Permission denied, please try again.
+### rc=5
+### 2026-12-10T11:30:57Z CMD: /interface print where name=tst-gre2
+Permission denied, please try again.
+### rc=5

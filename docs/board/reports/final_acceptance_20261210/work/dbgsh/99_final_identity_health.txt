@@ -1,0 +1,20 @@
+VERSION:
+Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-15f71509c9) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #150 SMP Thu Dec 10 18:27:02 CST 2026
+MODCOUNT:
+45
+PS_OFFICIAL:
+ 1009 root      1584 S    /nova/bin/loader
+ 1014 root      3996 S    /nova/bin/net
+ 1022 root      3612 S    /nova/bin/pon-provider
+ 1071 root      1988 S    /nova/bin/resolver
+CT:
+1
+1
+CONNTRACK_ACTIVE:
+0
+PONCONF_SHA:
+0083f4f2464ac392babcd5c1ae2118eddc353ff2cc78ad2cd2b0329575273d4a  /ros/ram/pon.conf
+MEM:
+MemTotal:         446152 kB
+MemFree:           17900 kB
+MemAvailable:      17072 kB

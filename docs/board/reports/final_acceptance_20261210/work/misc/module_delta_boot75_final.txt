@@ -1,0 +1,5 @@
+== module delta boot75 -> final ==
+boot75_count=64 final_count=45
+unloaded_since_boot(20): nf_conntrack_{ftp,h323,pptp,sip,tftp} nf_nat_{ftp,h323,pptp,sip,tftp} ts_kmp xt_NETMAP xt_REDIRECT xt_connbytes xt_layer7 xt_misc xt_physdev xt_statistic xt_string xt_tls
+newly_loaded(1): traffic_gen
+cause: official net dynamic module lifecycle (load on rule/service-port use, unload when unused); restored by next boot insmod list

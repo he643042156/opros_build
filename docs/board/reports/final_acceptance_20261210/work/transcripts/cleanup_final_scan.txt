@@ -1,0 +1,40 @@
+### CMD: residue scan
+=== iface tst ===
+
+=== bridge ===
+
+=== bridge port ===
+
+=== addr tst ===
+
+=== filter tst ===
+
+=== nat tst ===
+
+=== l7 tst ===
+
+=== qtype tst ===
+
+=== pptp tst ===
+
+=== mdb ===
+
+=== resource ===
+                   uptime: 1h21m32s           
+                  version: 7.26beta7          
+               build-time: 2026-11-19 12:13:35
+              free-memory: 23.9MiB            
+             total-memory: 512.0MiB           
+                      cpu: ARM64              
+                cpu-count: 4                  
+                 cpu-load: 0%                 
+           free-hdd-space: 18.8MiB            
+          total-hdd-space: 153.6MiB           
+  write-sect-since-reboot: 0                  
+         write-sect-total: 0                  
+        architecture-name: arm64              
+               board-name: xg-040g-md         
+                 platform: MikroTik           
+
+### rc=0
+### export after

@@ -1,0 +1,132 @@
+### CMD: create br-igmp + port lan3
+=== add bridge ===
+=== add port ===
+=== bridge print ===
+Flags: R - RUNNING
+0 R name="br-igmp" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled
+    arp-timeout=auto mac-address=02:DD:57:D4:B6:A3 protocol-mode=rstp
+    fast-forward=yes igmp-snooping=yes multicast-router=temporary-query
+    multicast-querier=no querier-uses-bridge-address=yes startup-query-count=2
+    last-member-query-count=2 last-member-query-interval=1s
+    membership-interval=4m20s querier-interval=4m15s query-interval=2m5s
+    query-response-interval=10s startup-query-interval=31s250ms igmp-version=2
+    mld-version=1 auto-mac=yes ageing-time=5m priority=0x8000
+    max-message-age=20s forward-delay=15s transmit-hold-count=6
+    vlan-filtering=no dhcp-snooping=no dhcpv6-snooping=no ra-guard=no
+    port-cost-mode=long max-learned-entries=auto mlag-peer-port=none
+    mlag-priority=128 mlag-heartbeat=5s mlag-init-delay=1m
+    mlag-lacp-fallback=yes current-mac=02:DD:57:D4:B6:A3 current-mac-src=2
+
+=== port print ===
+0  ;;; blocked by stp
+   interface=lan3 bridge=br-igmp priority=0x80 edge=auto point-to-point=auto
+   learn=auto horizon=none hw=yes auto-isolate=no restricted-role=no
+   restricted-tcn=no pvid=1 frame-types=admit-all ingress-filtering=yes
+   unknown-unicast-flood=yes unknown-multicast-flood=yes broadcast-flood=yes
+   tag-stacking=no bpdu-guard=no trusted=no trusted-ra=no trusted-dhcpv6=no
+   trusted-arp=no trusted-ipsg=no mvrp-registrar-state=normal
+   mvrp-applicant-state=normal-participant multicast-router=temporary-query
+   fast-leave=no neigh-suppress=no
+
+=== mdb print ===
+
+### rc=0
+### DBGSH bridge/daemon
+BRIDGES:
+br0
+PS:
+ 1009 root      1584 S    /nova/bin/loader
+ 1014 root      3996 S    /nova/bin/net
+ 2228 root      2088 S    /nova/bin/bridge2
+IGMP_SYS:
+MDB_SYS:
+### dbgsh-rc=0
+### CMD: protocol-mode=none + state
+=== set none ===
+=== port print ===
+0  interface=lan3 bridge=br-igmp priority=0x80 edge=auto point-to-point=auto
+   learn=auto horizon=none hw=yes auto-isolate=no restricted-role=no
+   restricted-tcn=no pvid=1 frame-types=admit-all ingress-filtering=yes
+   unknown-unicast-flood=yes unknown-multicast-flood=yes broadcast-flood=yes
+   tag-stacking=no bpdu-guard=no trusted=no trusted-ra=no trusted-dhcpv6=no
+   trusted-arp=no trusted-ipsg=no mvrp-registrar-state=normal
+   mvrp-applicant-state=normal-participant multicast-router=temporary-query
+   fast-leave=no neigh-suppress=no
+
+=== bridge print ===
+Flags: R - RUNNING
+0 R name="br-igmp" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled
+    arp-timeout=auto mac-address=02:DD:57:D4:B6:A3 protocol-mode=none
+    fast-forward=yes igmp-snooping=yes multicast-router=temporary-query
+    multicast-querier=no querier-uses-bridge-address=yes startup-query-count=2
+    last-member-query-count=2 last-member-query-interval=1s
+    membership-interval=4m20s querier-interval=4m15s query-interval=2m5s
+    query-response-interval=10s startup-query-interval=31s250ms igmp-version=3
+    mld-version=1 auto-mac=yes ageing-time=5m vlan-filtering=no
+    dhcp-snooping=no dhcpv6-snooping=no ra-guard=no port-cost-mode=long
+    forward-reserved-addresses=no max-learned-entries=auto mlag-peer-port=none
+    mlag-priority=128 mlag-heartbeat=5s mlag-init-delay=1m
+    mlag-lacp-fallback=yes current-mac=02:DD:57:D4:B6:A3 current-mac-src=2
+
+=== mdb ===
+Flags: D - DYNAMIC
+Columns: GROUP, ON-INTERFACE, BRIDGE
+#   GROUP              ON-INTERFACE  BRIDGE 
+0 D ff02::2            br-igmp       br-igmp
+1 D ff02::6a           br-igmp       br-igmp
+2 D ff02::1:ff00:0     br-igmp       br-igmp
+3 D ff02::1:ffd4:b6a3  br-igmp       br-igmp
+
+### rc=0
+### DBGSH netdevs
+NETDEVS:
+br0
+erspan0
+eth0
+eth1
+eth2
+eth3
+eth4
+eth5
+fp_rps
+gre0
+gretap0
+imq0
+imq1
+imq10
+imq11
+imq12
+imq13
+imq14
+imq15
+imq16
+imq17
+imq18
+imq19
+imq2
+imq20
+imq21
+imq22
+imq23
+imq3
+imq4
+imq5
+imq6
+imq7
+imq8
+imq9
+ip6gre0
+ip6tnl0
+lo
+oam0
+omci0
+sit0
+switch0
+tunl0
+tunnel
+DEVDELTA:
+  eth3:  198418    1188    0    0    0     0          0         0    99171    1845    0    0    0     0       0          0
+   br0:       0       0    0    0    0     0          0         0      996      10    0    0    0     0       0          0
+BRDIRS:
+/sys/class/net/br0
+### dbgsh-rc=0

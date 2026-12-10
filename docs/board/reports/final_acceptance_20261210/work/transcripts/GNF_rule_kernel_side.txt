@@ -1,0 +1,22 @@
+### CMD: add isolated tarpit rule
+=== add tarpit one ===
+=== print ===
+15  ;;; tst-one
+    chain=forward action=tarpit protocol=tcp
+
+### rc=0
+### DBGSH kernel-side
+IPT_NAMES:
+nat
+filter
+WHICH:
+IPT_L:
+sh: iptables: not found
+IPT_SAVE:
+sh: iptables-save: not found
+### dbgsh-rc=0
+### CMD: remove isolated rule
+=== remove ===
+=== after ===
+
+### rc=0

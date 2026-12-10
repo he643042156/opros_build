@@ -1,0 +1,17 @@
+Flags: I - INVALID
+Columns: ADDRESS, NETWORK, INTERFACE, VRF
+#   ADDRESS       NETWORK   INTERFACE  VRF 
+;;; lab
+0 I 10.0.2.15/24  10.0.2.0  *2         main
+
+Flags: I - INACTIVE; s - STATIC
+Columns: DST-ADDRESS, GATEWAY, ROUTING-TABLE, DISTANCE
+#    DST-ADDRESS  GATEWAY   ROUTING-TABLE  DISTANCE
+;;; lab
+0 Is 0.0.0.0/0    10.0.2.2  main                  1
+
+
+Columns: INTERFACE, ADDRESS4, ADDRESS6
+#  INTERFACE  ADDRESS4      ADDRESS6                              
+0  lan4       192.168.50.1  2408:8266:e3a:c852:f61e:57ff:fe6b:f539
+

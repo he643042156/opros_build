@@ -1,0 +1,83 @@
+### 2026-12-10T12:01:09Z DBGSH: mount -t tracefs nodev /sys/kernel/tracing 2>/dev/null; echo 0 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/kprobe_events; echo "p:mrcv br_multicast_rcv" >> /sys/kernel/tracing/kprobe_events; echo "p:m4rcv br_multicast_ipv4_rcv" >> /sys/kernel/tracing/kprobe_events; echo "p:igmpn br_igmp_notify" >> /sys/kernel/tracing/kprobe_events; echo "p:igmpa br_igmp_add" >> /sys/kernel/tracing/kprobe_events; echo "r:igmpar br_igmp_add ret=\$retval" >> /sys/kernel/tracing/kprobe_events 2>/dev/null; echo 1 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/trace; echo SETUP; cat /sys/kernel/tracing/kprobe_events
+sh: write error: Invalid argument
+SETUP
+p:kprobes/mrcv br_multicast_rcv
+p:kprobes/igmpn br_igmp_notify
+p:kprobes/igmpa br_igmp_add
+r10:kprobes/igmpar br_igmp_add ret=$retval
+### dbgsh-rc=0
+### 2026-12-10T12:01:10Z DBGSH: echo ETH3_T0; grep "eth3:" /proc/net/dev; echo ETH4_T0; grep "eth4:" /proc/net/dev
+ETH3_T0
+  eth3:  213994    1284    0    0    0     0          0         0   104395    1965    0    0    0     0       0          0
+ETH4_T0
+  eth4: 6621496   60076    0 5570    0     0          0         0 42937668   99824    0    0    0     0       0          0
+### dbgsh-rc=0
+### 2026-12-10T12:01:13Z DBGSH: echo ETH3_T2; grep "eth3:" /proc/net/dev; echo C2; echo M=$(grep -c "mrcv:" /sys/kernel/tracing/trace); echo M4=$(grep -c "m4rcv:" /sys/kernel/tracing/trace); echo N=$(grep -c "igmpn:" /sys/kernel/tracing/trace); echo A=$(grep -c "igmpa:" /sys/kernel/tracing/trace)
+ETH3_T2
+  eth3:  213994    1284    0    0    0     0          0         0   104395    1965    0    0    0     0       0          0
+C2
+M=0
+M4=0
+N=0
+A=0
+### dbgsh-rc=0
+### 2026-12-10T12:01:17Z DBGSH: echo ETH3_T5; grep "eth3:" /proc/net/dev; echo C5; echo M=$(grep -c "mrcv:" /sys/kernel/tracing/trace); echo M4=$(grep -c "m4rcv:" /sys/kernel/tracing/trace); echo N=$(grep -c "igmpn:" /sys/kernel/tracing/trace); echo A=$(grep -c "igmpa:" /sys/kernel/tracing/trace)
+ETH3_T5
+  eth3:  213994    1284    0    0    0     0          0         0   104395    1965    0    0    0     0       0          0
+C5
+M=0
+M4=0
+N=0
+A=0
+### dbgsh-rc=0
+### 2026-12-10T12:01:18Z CMD: :put "=== MDB detail during ==="; /interface bridge mdb print detail; :put "=== igmp sys ==="; /interface bridge print detail
+=== MDB detail during ===
+Flags: D - DYNAMIC
+0 D group=ff02::2 interface="" bridge=br-igmp on-interface=br-igmp,lan3
+ 
+1 D group=ff02::6a interface="" bridge=br-igmp on-interface=br-igmp
+ 
+2 D group=ff02::1:ff00:0 interface="" bridge=br-igmp on-interface=br-igmp,lan3
+ 
+3 D group=ff02::1:ffd4:b6a2 interface="" bridge=br-igmp on-interface=lan3
+ 
+4 D group=ff02::1:ffd4:b6a3 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+5 D group=ff05::2 interface="" bridge=br-igmp on-interface=lan3
+
+=== igmp sys ===
+Flags: R - RUNNING
+0 R name="br-igmp" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled
+    arp-timeout=auto mac-address=02:DD:57:D4:B6:A3 protocol-mode=none
+    fast-forward=yes igmp-snooping=yes multicast-router=temporary-query
+    multicast-querier=yes querier-uses-bridge-address=yes startup-query-count=2
+    last-member-query-count=2 last-member-query-interval=1s
+    membership-interval=4m20s querier-interval=4m15s query-interval=2m5s
+    query-response-interval=10s startup-query-interval=31s250ms igmp-version=3
+    mld-version=1 auto-mac=yes ageing-time=5m vlan-filtering=no
+    dhcp-snooping=no dhcpv6-snooping=no ra-guard=no port-cost-mode=long
+    forward-reserved-addresses=no max-learned-entries=auto mlag-peer-port=none
+    mlag-priority=128 mlag-heartbeat=5s mlag-init-delay=1m
+    mlag-lacp-fallback=yes current-mac=02:DD:57:D4:B6:A3 current-mac-src=2
+
+### rc=0
+### 2026-12-10T12:01:23Z DBGSH: echo TRACE_TAIL; grep -E "mrcv:|m4rcv:|igmpn:|igmpa:|igmpar:" /sys/kernel/tracing/trace | tail -15; echo COUNTS; echo M=$(grep -c "mrcv:" /sys/kernel/tracing/trace); echo N=$(grep -c "igmpn:" /sys/kernel/tracing/trace)
+TRACE_TAIL
+COUNTS
+M=0
+N=0
+### dbgsh-rc=0
+JOINED 239.50.13.1 hold=18s
+LEFT 239.50.13.1
+### 2026-12-10T12:01:32Z DBGSH: echo ETH3_AFTER; grep "eth3:" /proc/net/dev; echo CF; echo M=$(grep -c "mrcv:" /sys/kernel/tracing/trace); echo M4=$(grep -c "m4rcv:" /sys/kernel/tracing/trace); echo N=$(grep -c "igmpn:" /sys/kernel/tracing/trace); echo A=$(grep -c "igmpa:" /sys/kernel/tracing/trace); echo R=$(grep -c "igmpar:" /sys/kernel/tracing/trace); echo TRACE_LAST; grep -E "igmpar:" /sys/kernel/tracing/trace | tail -4; echo 0 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/kprobe_events; umount /sys/kernel/tracing 2>&1; echo CLEAN_DONE
+ETH3_AFTER
+  eth3:  215336    1292    0    0    0     0          0         0   104859    1975    0    0    0     0       0          0
+CF
+M=0
+M4=0
+N=0
+A=0
+R=0
+TRACE_LAST
+CLEAN_DONE
+### dbgsh-rc=0

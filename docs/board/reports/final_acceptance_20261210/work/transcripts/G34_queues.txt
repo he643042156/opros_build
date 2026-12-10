@@ -1,0 +1,46 @@
+### 2026-12-10T11:34:20Z DBGSH: grep -E "sch_pcq|sch_sfq|sch_red" /proc/modules
+sch_red 16384 0 - Live 0xffffffc07aad2000
+sch_sfq 20480 0 - Live 0xffffffc07aac5000
+sch_pcq 16384 0 - Live 0xffffffc07aaba000 (O)
+### dbgsh-rc=0
+### 2026-12-10T11:34:21Z CMD: :put "=== G34 STEP1 pcq add ==="; /queue type add name=tst-pcq kind=pcq pcq-rate=1M pcq-limit=50; :put "=== STEP2 sfq add ==="; /queue type add name=tst-sfq kind=sfq sfq-perturb=5; :put "=== STEP3 red add ==="; /queue type add name=tst-red kind=red red-avg-packet=1000 red-burst=20 red-limit=60 red-max-threshold=50 red-min-threshold=10; :put "=== STEP4 print detail ==="; /queue type print detail where name~"tst-"; :put "=== STEP5 remove ==="; /queue type remove [find name=tst-pcq]; /queue type remove [find name=tst-sfq]; /queue type remove [find name=tst-red]; :put "=== STEP6 print after ==="; /queue type print where name~"tst-"; :put "=== STEP7 resource ==="; /system resource print
+=== G34 STEP1 pcq add ===
+=== STEP2 sfq add ===
+=== STEP3 red add ===
+=== STEP4 print detail ===
+0  name="tst-pcq" kind=pcq pcq-rate=1M pcq-limit=50KiB pcq-classifier=""
+   pcq-total-limit=2000KiB pcq-burst-rate=0 pcq-burst-threshold=0
+   pcq-burst-time=10s pcq-src-address-mask=32 pcq-dst-address-mask=32
+   pcq-src-address6-mask=128 pcq-dst-address6-mask=128
+ 
+1  name="tst-sfq" kind=sfq sfq-perturb=5 sfq-allot=1514
+ 
+2  name="tst-red" kind=red red-limit=60 red-min-threshold=10
+   red-max-threshold=50 red-burst=20 red-avg-packet=1000
+
+=== STEP5 remove ===
+=== STEP6 print after ===
+
+=== STEP7 resource ===
+                   uptime: 51m40s             
+                  version: 7.26beta7          
+               build-time: 2026-11-19 12:13:35
+              free-memory: 46.5MiB            
+             total-memory: 512.0MiB           
+                      cpu: ARM64              
+                cpu-count: 4                  
+                 cpu-load: 0%                 
+           free-hdd-space: 18.8MiB            
+          total-hdd-space: 153.6MiB           
+  write-sect-since-reboot: 0                  
+         write-sect-total: 0                  
+        architecture-name: arm64              
+               board-name: xg-040g-md         
+                 platform: MikroTik           
+
+### rc=0
+### 2026-12-10T11:34:22Z DBGSH: grep -E "sch_pcq|sch_sfq|sch_red" /proc/modules
+sch_red 16384 0 - Live 0xffffffc07aad2000
+sch_sfq 20480 0 - Live 0xffffffc07aac5000
+sch_pcq 16384 0 - Live 0xffffffc07aaba000 (O)
+### dbgsh-rc=0

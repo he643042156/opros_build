@@ -1,0 +1,19 @@
+### CMD: appmark value probes
+=== add 0 ===
+=== add 32767 ===
+=== add 4294967295 ===
+=== print ===
+Flags: I - INVALID
+5    ;;; tst-app0
+     chain=forward action=accept application-mark=0
+ 
+6  I ;;; tst-app32767
+     chain=forward action=accept application-mark=32767
+ 
+7  I ;;; tst-appmax
+     chain=forward action=accept application-mark=4294967295
+
+=== remove ===
+=== after ===
+
+### rc=0
