@@ -1,0 +1,17 @@
+{
+ "unique": "roteros-5240d145393cac4c.jg",
+ "size": 953011,
+ "sha256": "5240d145393cac4c326b84d15cefa1736af388ee66bce4ca25f838950e6188f0",
+ "gz": "roteros-5240d145393cac4c.jg.gz",
+ "gz_sha256": "3944e1ff078a8d299fcb4079ba296295401c17fd1d2afc0ac408f47f20855a73",
+ "entries": [
+  "{name:'W16C-A-PLAIN',type:'contextmenu',autostart:1,link:[],open:'Interfaces',tab:'AIROHA-POND'}",
+  "{name:'W16C-B-GATE',type:'contextmenu',autostart:1,link:[],on:'pon',open:'Interfaces',tab:'AIROHA-POND'}",
+  "{name:'W16C-C-LINK',type:'contextmenu',autostart:1,link:[{dst:'Interface'}],on:'pon',open:'Interfaces',tab:'AIROHA-POND'}",
+  "{name:'W16C-D-CABLE',type:'contextmenu',autostart:1,link:[{dst:'Interface'}],on:'pon',open:'Interfaces',tab:'Cable Test'}",
+  "{name:'W16C-E-GROUP',type:'contextmenu',autostart:1,group:'Tools',link:[],on:'pon',open:'Interfaces',tab:'AIROHA-POND'}",
+  "{name:'W16C-F-NOON',type:'contextmenu',autostart:1,link:[{dst:'Interface'}],open:'Interfaces',tab:'AIROHA-POND'}",
+  "{name:'W16C-G-DINT',type:'contextmenu',autostart:1,link:[],open:'Interfaces',tab:'Detect Internet'}",
+  "{name:'W16C-H-DSTATE',type:'contextmenu',autostart:1,link:[],open:'Interfaces',tab:'Detect Internet State'}"
+ ]
+}

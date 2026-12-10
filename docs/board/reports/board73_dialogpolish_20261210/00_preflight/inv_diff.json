@@ -1,0 +1,33 @@
+{
+ "a": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/winbox_impl_20261210_work/fit71/initrd-boot71-w16b.cpio",
+ "a_count": 1334,
+ "a_sha": "4c0038239743830f5c31ca5167511465aa91810bfe7f095f8ce8b818afb81c0e",
+ "b": "initrd-boot73-w16c.cpio",
+ "b_count": 1335,
+ "b_sha": "7ac069c1fc8858fa53d04c79ff42e6f50707f0d8fa4e18280e2d665c13747c3e",
+ "only_a": [],
+ "only_b": [
+  "ros/home/web/webfig/roteros-24a20104eea427ea.jg.gz"
+ ],
+ "changed": [
+  {
+   "name": "ros/home/web/webfig/roteros.info",
+   "mode_a": "0o100755",
+   "mode_b": "0o100755",
+   "size_a": 116,
+   "size_b": 116,
+   "sha_a": "4378f090860236a7270819716865a8a3c6a48865931bfc8ef24117c87799fcae",
+   "sha_b": "18f9ac9739be90dc485bb4267f03fae727329eb704e4944938946d52b993f29e"
+  },
+  {
+   "name": "ros/home/web/webfig/roteros.jg.gz",
+   "mode_a": "0o120777",
+   "mode_b": "0o120777",
+   "size_a": 30,
+   "size_b": 30,
+   "sha_a": "7110557fe49fcd62699540bccea411ec3e0b0489d3d6390a71f92073bb1b3602",
+   "sha_b": "5ec162c4f994073a486ccdfd0c043bedb0b38b68e50e1a73daccbff88587fac4"
+  }
+ ],
+ "changed_count": 2
+}

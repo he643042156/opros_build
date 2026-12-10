@@ -1,0 +1,50 @@
+{
+ "label": "W16C-M-FDB",
+ "launcher_poll": null,
+ "pids_after": [
+  18800,
+  25392,
+  20732
+ ],
+ "windows_after": [
+  {
+   "pid": 20732,
+   "hwnd": 2755430,
+   "title": "admin@127.0.0.1:18998 (ax3-lab) xg-040g-md WinBox",
+   "class": "Qt688QWindowIcon",
+   "rect": [
+    9,
+    9,
+    1927,
+    1039
+   ],
+   "visible": true
+  },
+  {
+   "pid": 25392,
+   "hwnd": 133430,
+   "title": "free@192.168.50.1 (MikroTik) Chateau Pro ax WinBox",
+   "class": "Qt688QWindowIcon",
+   "rect": [
+    -8,
+    -8,
+    1928,
+    1040
+   ],
+   "visible": true
+  },
+  {
+   "pid": 18800,
+   "hwnd": 4001120,
+   "title": "admin@192.168.50.136 (ax3-lab) xg-040g-md WinBox",
+   "class": "Qt688QWindowIcon",
+   "rect": [
+    12,
+    416,
+    1930,
+    1446
+   ],
+   "visible": true
+  }
+ ]
+}

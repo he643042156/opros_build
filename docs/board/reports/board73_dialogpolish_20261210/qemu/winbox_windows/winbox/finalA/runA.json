@@ -1,0 +1,1877 @@
+{
+ "host": "127.0.0.1:18998",
+ "steps": {
+  "item": {
+   "png": "E:/project/ipq_router/XG-040G-MD/fwdfast/.agent_tmp/rc16\\shots\\item.png",
+   "lines": [
+    [
+     46,
+     466,
+     "Log"
+    ],
+    [
+     21,
+     486,
+     "�� �� �� ew TerminaI"
+    ],
+    [
+     22,
+     516,
+     "rc:f RADIUS"
+    ],
+    [
+     46,
+     538,
+     "T001s"
+    ],
+    [
+     21,
+     558,
+     "C) Partition"
+    ],
+    [
+     23,
+     582,
+     "2 Make Supout.rif"
+    ],
+    [
+     256,
+     740,
+     "> Live"
+    ],
+    [
+     1206,
+     523,
+     "b Reset"
+    ],
+    [
+     1220,
+     581,
+     "OK"
+    ],
+    [
+     803,
+     460,
+     "0"
+    ],
+    [
+     826,
+     464,
+     "AIROHA-POND"
+    ],
+    [
+     814,
+     496,
+     "Mode OMCI PON Status"
+    ],
+    [
+     944,
+     531,
+     "Mode"
+    ],
+    [
+     993,
+     533,
+     "xgspon"
+    ],
+    [
+     1067,
+     581,
+     "Cancel"
+    ],
+    [
+     1141,
+     582,
+     "Apply"
+    ],
+    [
+     218,
+     739,
+     "2"
+    ]
+   ]
+  },
+  "item_status": {
+   "png": "E:/project/ipq_router/XG-040G-MD/fwdfast/.agent_tmp/rc16\\shots\\item_status.png",
+   "lines": [
+    [
+     46,
+     466,
+     "Log"
+    ],
+    [
+     21,
+     486,
+     "�� �� �� ew TerminaI"
+    ],
+    [
+     22,
+     516,
+     "rc:f RADIUS"
+    ],
+    [
+     46,
+     538,
+     "T001s"
+    ],
+    [
+     21,
+     558,
+     "C) Partition"
+    ],
+    [
+     23,
+     582,
+     "2 Make Supout.rif"
+    ],
+    [
+     1206,
+     523,
+     "b Reset"
+    ],
+    [
+     218,
+     739,
+     "2"
+    ],
+    [
+     256,
+     740,
+     "> Live"
+    ],
+    [
+     803,
+     460,
+     "0"
+    ],
+    [
+     826,
+     464,
+     "AIROHA-POND"
+    ],
+    [
+     814,
+     495,
+     "Mode OMCI �� PON Status"
+    ],
+    [
+     919,
+     531,
+     "Line State"
+    ],
+    [
+     897,
+     556,
+     "OpticaI SignaI"
+    ],
+    [
+     921,
+     581,
+     "RX Power"
+    ],
+    [
+     911,
+     606,
+     "PHY Status"
+    ],
+    [
+     910,
+     631,
+     "XGTC State"
+    ],
+    [
+     916,
+     656,
+     "ONU State"
+    ],
+    [
+     934,
+     681,
+     "ONU ID"
+    ],
+    [
+     859,
+     706,
+     "Upstream TX Armed"
+    ],
+    [
+     853,
+     731,
+     "Data Path Configured"
+    ],
+    [
+     893,
+     756,
+     "Service Ready"
+    ],
+    [
+     924,
+     781,
+     "XGTC RX"
+    ],
+    [
+     907,
+     806,
+     "PLOAMd RX"
+    ],
+    [
+     922,
+     831,
+     "XGEM RX"
+    ],
+    [
+     860,
+     856,
+     "Upstream Bursts TX"
+    ],
+    [
+     907,
+     881,
+     "PLOAMu TX"
+    ],
+    [
+     993,
+     806,
+     "0"
+    ],
+    [
+     993,
+     831,
+     "0"
+    ],
+    [
+     993,
+     856,
+     "0"
+    ],
+    [
+     993,
+     881,
+     "0"
+    ]
+   ]
+  },
+  "item_omci": {
+   "png": "E:/project/ipq_router/XG-040G-MD/fwdfast/.agent_tmp/rc16\\shots\\item_omci.png",
+   "lines": [
+    [
+     46,
+     466,
+     "Log"
+    ],
+    [
+     21,
+     486,
+     "�� �� �� ew TerminaI"
+    ],
+    [
+     22,
+     516,
+     "rc:f RADIUS"
+    ],
+    [
+     46,
+     538,
+     "T001s"
+    ],
+    [
+     21,
+     558,
+     "C) Partition"
+    ],
+    [
+     23,
+     582,
+     "2 Make Supout.rif"
+    ],
+    [
+     256,
+     740,
+     "> Live"
+    ],
+    [
+     1206,
+     523,
+     "b Reset"
+    ],
+    [
+     1220,
+     619,
+     "OK"
+    ],
+    [
+     803,
+     460,
+     "0"
+    ],
+    [
+     826,
+     464,
+     "AIROHA-POND"
+    ],
+    [
+     814,
+     495,
+     "Mode OMCI �� PON Status"
+    ],
+    [
+     910,
+     531,
+     "Operator ID"
+    ],
+    [
+     822,
+     556,
+     "DisabIe Enhanced Security"
+    ],
+    [
+     882,
+     581,
+     "Alloc ID Timeout"
+    ],
+    [
+     993,
+     581,
+     "60"
+    ],
+    [
+     1067,
+     619,
+     "Cancel"
+    ],
+    [
+     1141,
+     620,
+     "Apply"
+    ],
+    [
+     218,
+     739,
+     "2"
+    ]
+   ]
+  },
+  "item_filled": {
+   "png": "E:/project/ipq_router/XG-040G-MD/fwdfast/.agent_tmp/rc16\\shots\\item_filled.png",
+   "lines": [
+    [
+     46,
+     466,
+     "Log"
+    ],
+    [
+     21,
+     486,
+     "�� �� �� ew TerminaI"
+    ],
+    [
+     22,
+     516,
+     "rc:f RADIUS"
+    ],
+    [
+     46,
+     538,
+     "T001s"
+    ],
+    [
+     21,
+     558,
+     "C) Partition"
+    ],
+    [
+     23,
+     582,
+     "2 Make Supout.rif"
+    ],
+    [
+     218,
+     739,
+     "2"
+    ],
+    [
+     256,
+     740,
+     "> Live"
+    ],
+    [
+     803,
+     460,
+     "0"
+    ],
+    [
+     826,
+     464,
+     "AIROHA-POND"
+    ],
+    [
+     814,
+     495,
+     "Mode OMCI �� PON Status"
+    ],
+    [
+     910,
+     532,
+     "Operator ID"
+    ],
+    [
+     823,
+     557,
+     "DisabIe Enhanced Security"
+    ],
+    [
+     882,
+     582,
+     "AIIOC ID Timeout"
+    ],
+    [
+     993,
+     531,
+     "AB"
+    ],
+    [
+     985,
+     554,
+     "0"
+    ],
+    [
+     993,
+     581,
+     "60"
+    ],
+    [
+     1141,
+     620,
+     "Apply"
+    ],
+    [
+     1206,
+     523,
+     "b Reset"
+    ],
+    [
+     1220,
+     620,
+     "OK"
+    ],
+    [
+     1067,
+     619,
+     "Cancel"
+    ]
+   ]
+  },
+  "item_applied": {
+   "png": "E:/project/ipq_router/XG-040G-MD/fwdfast/.agent_tmp/rc16\\shots\\item_applied.png",
+   "lines": [
+    [
+     46,
+     466,
+     "Log"
+    ],
+    [
+     21,
+     486,
+     "�� �� �� ew TerminaI"
+    ],
+    [
+     22,
+     516,
+     "rc:f RADIUS"
+    ],
+    [
+     46,
+     538,
+     "T001s"
+    ],
+    [
+     21,
+     558,
+     "C) Partition"
+    ],
+    [
+     23,
+     582,
+     "2 Make Supout.rif"
+    ],
+    [
+     256,
+     740,
+     "> Live"
+    ],
+    [
+     803,
+     460,
+     "0"
+    ],
+    [
+     826,
+     464,
+     "AIROHA-POND"
+    ],
+    [
+     814,
+     495,
+     "Mode OMCI �� PON Status"
+    ],
+    [
+     910,
+     531,
+     "Operator ID"
+    ],
+    [
+     822,
+     556,
+     "DisabIe Enhanced Security"
+    ],
+    [
+     882,
+     581,
+     "Alloc ID Timeout"
+    ],
+    [
+     993,
+     531,
+     "AB"
+    ],
+    [
+     985,
+     554,
+     "0"
+    ],
+    [
+     993,
+     581,
+     "60"
+    ],
+    [
+     1141,
+     620,
+     "Apply"
+    ],
+    [
+     1206,
+     523,
+     "b Reset"
+    ],
+    [
+     1220,
+     619,
+     "OK"
+    ],
+    [
+     218,
+     739,
+     "2"
+    ],
+    [
+     1067,
+     619,
+     "Cancel"
+    ]
+   ]
+  },
+  "item_reopen": {
+   "png": "E:/project/ipq_router/XG-040G-MD/fwdfast/.agent_tmp/rc16\\shots\\item_reopen.png",
+   "lines": [
+    [
+     46,
+     466,
+     "Log"
+    ],
+    [
+     21,
+     486,
+     "�� �� �� ew TerminaI"
+    ],
+    [
+     22,
+     516,
+     "rc:f RADIUS"
+    ],
+    [
+     46,
+     538,
+     "T001s"
+    ],
+    [
+     21,
+     558,
+     "C) Partition"
+    ],
+    [
+     23,
+     582,
+     "2 Make Supout.rif"
+    ],
+    [
+     256,
+     740,
+     "> Live"
+    ],
+    [
+     1206,
+     504,
+     "b Reset"
+    ],
+    [
+     803,
+     441,
+     "0"
+    ],
+    [
+     826,
+     445,
+     "AIROHA-POND"
+    ],
+    [
+     814,
+     476,
+     "Mode OMCI �� PON Status"
+    ],
+    [
+     910,
+     512,
+     "Operator ID"
+    ],
+    [
+     822,
+     537,
+     "Disable Enhanced Security"
+    ],
+    [
+     882,
+     563,
+     "Alloc ID Timeout"
+    ],
+    [
+     993,
+     512,
+     "AB"
+    ],
+    [
+     993,
+     562,
+     "60"
+    ],
+    [
+     1141,
+     601,
+     "Apply"
+    ],
+    [
+     1220,
+     600,
+     "OK"
+    ],
+    [
+     218,
+     739,
+     "2"
+    ],
+    [
+     1067,
+     600,
+     "Cancel"
+    ]
+   ]
+  },
+  "item_reopen_omci": {
+   "png": "E:/project/ipq_router/XG-040G-MD/fwdfast/.agent_tmp/rc16\\shots\\item_reopen_omci.png",
+   "lines": [
+    [
+     46,
+     466,
+     "Log"
+    ],
+    [
+     21,
+     486,
+     "�� �� �� ew TerminaI"
+    ],
+    [
+     22,
+     516,
+     "rc:f RADIUS"
+    ],
+    [
+     46,
+     538,
+     "T001s"
+    ],
+    [
+     21,
+     558,
+     "C) Partition"
+    ],
+    [
+     23,
+     582,
+     "2 Make Supout.rif"
+    ],
+    [
+     1206,
+     504,
+     "b Reset"
+    ],
+    [
+     218,
+     739,
+     "2"
+    ],
+    [
+     256,
+     740,
+     "> Live"
+    ],
+    [
+     803,
+     441,
+     "0"
+    ],
+    [
+     826,
+     445,
+     "AIROHA-POND"
+    ],
+    [
+     814,
+     476,
+     "Mode OMCI �� PON Status"
+    ],
+    [
+     910,
+     512,
+     "Operator ID"
+    ],
+    [
+     822,
+     537,
+     "Disable Enhanced Security"
+    ],
+    [
+     882,
+     563,
+     "Alloc ID Timeout"
+    ],
+    [
+     993,
+     562,
+     "60"
+    ],
+    [
+     1141,
+     601,
+     "Apply"
+    ],
+    [
+     1220,
+     600,
+     "OK"
+    ],
+    [
+     1067,
+     600,
+     "Cancel"
+    ]
+   ]
+  },
+  "dialog": {
+   "png": "E:/project/ipq_router/XG-040G-MD/fwdfast/.agent_tmp/rc16\\shots\\dialog.png",
+   "lines": [
+    [
+     21,
+     255,
+     "�� ' Mesh"
+    ],
+    [
+     24,
+     295,
+     "v6"
+    ],
+    [
+     23,
+     318,
+     "0 MPLS"
+    ],
+    [
+     21,
+     343,
+     "�� Routing"
+    ],
+    [
+     27,
+     372,
+     "�� System"
+    ],
+    [
+     21,
+     391,
+     "(7) Queues"
+    ],
+    [
+     20,
+     416,
+     "4 Dot 1 ��"
+    ],
+    [
+     21,
+     439,
+     "0 Files"
+    ],
+    [
+     46,
+     466,
+     "Log"
+    ],
+    [
+     21,
+     486,
+     "�� �� �� ew TerminaI"
+    ],
+    [
+     22,
+     516,
+     "rc:f RADIUS"
+    ],
+    [
+     46,
+     538,
+     "T001s"
+    ],
+    [
+     21,
+     558,
+     "C) Partition"
+    ],
+    [
+     23,
+     582,
+     "2 Make Supout.rif"
+    ],
+    [
+     209,
+     306,
+     "0 lnterfaces"
+    ],
+    [
+     329,
+     310,
+     "lnterface lnterface List"
+    ],
+    [
+     210,
+     336,
+     "�� New 0 Enable 0 Disable"
+    ],
+    [
+     410,
+     338,
+     "�� Remove"
+    ],
+    [
+     490,
+     311,
+     "Ethernet EOIP Tunnel"
+    ],
+    [
+     484,
+     337,
+     "P Comment"
+    ],
+    [
+     550,
+     364,
+     "Actual MTU"
+    ],
+    [
+     584,
+     386,
+     "65536"
+    ],
+    [
+     592,
+     407,
+     "1500"
+    ],
+    [
+     681,
+     295,
+     "0 lnterface > sfpl"
+    ],
+    [
+     641,
+     310,
+     "IP Tun"
+    ],
+    [
+     692,
+     330,
+     "General PON PON Status Ethernet"
+    ],
+    [
+     946,
+     330,
+     "LOOP Protect"
+    ],
+    [
+     1037,
+     330,
+     "Overall Stats"
+    ],
+    [
+     1127,
+     330,
+     "Rx Stats"
+    ],
+    [
+     1191,
+     330,
+     "Tx Stats Status Traffic"
+    ],
+    [
+     1252,
+     358,
+     "b Reset"
+    ],
+    [
+     1265,
+     390,
+     "Actions"
+    ],
+    [
+     1251,
+     417,
+     "Torch"
+    ],
+    [
+     1251,
+     439,
+     "Reset Traffic Counters"
+    ],
+    [
+     1251,
+     461,
+     "Cable Test"
+    ],
+    [
+     1251,
+     483,
+     "Blink"
+    ],
+    [
+     1251,
+     505,
+     "Reset MAC Address"
+    ],
+    [
+     1251,
+     527,
+     "Reset Counters"
+    ],
+    [
+     1486,
+     363,
+     "FP Tx Packet (p/s)"
+    ],
+    [
+     1583,
+     386,
+     "0"
+    ],
+    [
+     1583,
+     407,
+     "0"
+    ],
+    [
+     1815,
+     310,
+     "�� ��"
+    ],
+    [
+     1617,
+     337,
+     "Find Y Filter ��"
+    ],
+    [
+     1762,
+     347,
+     "Configuration"
+    ],
+    [
+     1603,
+     363,
+     "FP Rx Packet (p/s)"
+    ],
+    [
+     1748,
+     374,
+     "Detect lnternet"
+    ],
+    [
+     1700,
+     386,
+     "0"
+    ],
+    [
+     1748,
+     396,
+     "AIROHA-POND"
+    ],
+    [
+     1700,
+     407,
+     "0"
+    ],
+    [
+     635,
+     363,
+     "L2 MT"
+    ],
+    [
+     649,
+     407,
+     "655"
+    ],
+    [
+     688,
+     747,
+     "RUNNING"
+    ],
+    [
+     670,
+     755,
+     "1"
+    ],
+    [
+     839,
+     366,
+     "Enabled"
+    ],
+    [
+     830,
+     391,
+     "Comment"
+    ],
+    [
+     852,
+     435,
+     "Name"
+    ],
+    [
+     807,
+     460,
+     "Default Name"
+    ],
+    [
+     857,
+     485,
+     "Type"
+    ],
+    [
+     858,
+     511,
+     "MTU"
+    ],
+    [
+     818,
+     536,
+     "Actual MTU"
+    ],
+    [
+     840,
+     560,
+     "L2 MTU"
+    ],
+    [
+     862,
+     585,
+     "VRF"
+    ],
+    [
+     806,
+     610,
+     "MAC Address"
+    ],
+    [
+     861,
+     635,
+     "ARP"
+    ],
+    [
+     811,
+     660,
+     "ARP Timeout"
+    ],
+    [
+     817,
+     685,
+     "ARP Accept"
+    ],
+    [
+     218,
+     739,
+     "2"
+    ],
+    [
+     241,
+     741,
+     "�R 1"
+    ],
+    [
+     295,
+     363,
+     "Name"
+    ],
+    [
+     311,
+     387,
+     "ح 0"
+    ],
+    [
+     311,
+     407,
+     "sfpl"
+    ],
+    [
+     288,
+     740,
+     "> Live"
+    ],
+    [
+     412,
+     363,
+     "Type"
+    ],
+    [
+     412,
+     387,
+     "LOOPback"
+    ],
+    [
+     412,
+     407,
+     "Ethernet"
+    ],
+    [
+     1442,
+     386,
+     "0 bps"
+    ],
+    [
+     1442,
+     407,
+     "0 bPS"
+    ],
+    [
+     902,
+     435,
+     "sfpl"
+    ],
+    [
+     902,
+     460,
+     "sfpl"
+    ],
+    [
+     902,
+     485,
+     "Ethernet"
+    ],
+    [
+     903,
+     510,
+     "1500"
+    ],
+    [
+     903,
+     535,
+     "1500"
+    ],
+    [
+     902,
+     560,
+     "65535"
+    ],
+    [
+     902,
+     585,
+     "main"
+    ],
+    [
+     903,
+     610,
+     "52 �� 54 �� 00 �� 12 �� 34 �� 7B"
+    ],
+    [
+     902,
+     638,
+     "ena bled"
+    ],
+    [
+     1015,
+     719,
+     "link ok"
+    ],
+    [
+     1189,
+     747,
+     "Cancel"
+    ],
+    [
+     1263,
+     747,
+     "Apply"
+    ],
+    [
+     1342,
+     746,
+     "OK"
+    ]
+   ]
+  },
+  "dialog_pon": {
+   "png": "E:/project/ipq_router/XG-040G-MD/fwdfast/.agent_tmp/rc16\\shots\\dialog_pon.png",
+   "lines": [
+    [
+     21,
+     391,
+     "(7) Queues"
+    ],
+    [
+     20,
+     416,
+     "4 Dot 1 ��"
+    ],
+    [
+     21,
+     439,
+     "0 Files"
+    ],
+    [
+     46,
+     466,
+     "Log"
+    ],
+    [
+     21,
+     486,
+     "�� �� �� ew TerminaI"
+    ],
+    [
+     22,
+     516,
+     "rc:f RADIUS"
+    ],
+    [
+     46,
+     538,
+     "T001s"
+    ],
+    [
+     21,
+     558,
+     "C) Partition"
+    ],
+    [
+     23,
+     582,
+     "2 Make Supout.rif"
+    ],
+    [
+     584,
+     386,
+     "65536"
+    ],
+    [
+     592,
+     407,
+     "1500"
+    ],
+    [
+     649,
+     407,
+     "655"
+    ],
+    [
+     1265,
+     390,
+     "Actions"
+    ],
+    [
+     1251,
+     417,
+     "Torch"
+    ],
+    [
+     1251,
+     439,
+     "Reset Traffic Counters"
+    ],
+    [
+     1251,
+     461,
+     "Cable Test"
+    ],
+    [
+     1251,
+     483,
+     "Blink"
+    ],
+    [
+     1251,
+     505,
+     "Reset MAC Address"
+    ],
+    [
+     1251,
+     527,
+     "Reset Counters"
+    ],
+    [
+     1583,
+     386,
+     "0"
+    ],
+    [
+     1583,
+     407,
+     "0"
+    ],
+    [
+     1700,
+     386,
+     "0"
+    ],
+    [
+     1748,
+     396,
+     "AIROHA-POND"
+    ],
+    [
+     1700,
+     407,
+     "0"
+    ],
+    [
+     804,
+     391,
+     "OLT Max MTU"
+    ],
+    [
+     783,
+     435,
+     "PLOAM Password"
+    ],
+    [
+     858,
+     460,
+     "LOID"
+    ],
+    [
+     798,
+     485,
+     "LOID Password"
+    ],
+    [
+     829,
+     529,
+     "Vendor ID"
+    ],
+    [
+     803,
+     554,
+     "Serial Number"
+    ],
+    [
+     809,
+     579,
+     "Equipment ID"
+    ],
+    [
+     801,
+     604,
+     "Registration ID"
+    ],
+    [
+     819,
+     629,
+     "SW Version"
+    ],
+    [
+     817,
+     655,
+     "HW Version"
+    ],
+    [
+     801,
+     679,
+     "OMCC Version"
+    ],
+    [
+     902,
+     529,
+     "QCOM"
+    ],
+    [
+     902,
+     554,
+     "0012347B"
+    ],
+    [
+     902,
+     604,
+     "0012347B"
+    ],
+    [
+     902,
+     629,
+     "v7 �� 99"
+    ],
+    [
+     902,
+     654,
+     "vl.l"
+    ],
+    [
+     903,
+     679,
+     "177 �� vl �� 1 �� ext)"
+    ],
+    [
+     218,
+     739,
+     "2"
+    ],
+    [
+     241,
+     741,
+     "�R 1"
+    ],
+    [
+     311,
+     387,
+     "ح 0"
+    ],
+    [
+     311,
+     407,
+     "sfpl"
+    ],
+    [
+     288,
+     740,
+     "> Live"
+    ],
+    [
+     412,
+     387,
+     "LOOPback"
+    ],
+    [
+     412,
+     407,
+     "Ethernet"
+    ],
+    [
+     1442,
+     386,
+     "0 bps"
+    ],
+    [
+     1442,
+     407,
+     "0 bPS"
+    ],
+    [
+     688,
+     742,
+     "RUNNING"
+    ],
+    [
+     1014,
+     713,
+     "link ok"
+    ],
+    [
+     1189,
+     740,
+     "Cancel"
+    ],
+    [
+     1263,
+     741,
+     "Apply"
+    ],
+    [
+     1342,
+     740,
+     "OK"
+    ]
+   ]
+  },
+  "dialog_status": {
+   "png": "E:/project/ipq_router/XG-040G-MD/fwdfast/.agent_tmp/rc16\\shots\\dst_110.png",
+   "lines": [
+    [
+     21,
+     391,
+     "0"
+    ],
+    [
+     46,
+     394,
+     "Queues"
+    ],
+    [
+     20,
+     416,
+     "4 Dot 1 ��"
+    ],
+    [
+     21,
+     439,
+     "0 Files"
+    ],
+    [
+     46,
+     466,
+     "Log"
+    ],
+    [
+     21,
+     486,
+     "�� �� �� ew TerminaI"
+    ],
+    [
+     22,
+     516,
+     "rc:f RADIUS"
+    ],
+    [
+     46,
+     538,
+     "T001s"
+    ],
+    [
+     21,
+     558,
+     "C) Partition"
+    ],
+    [
+     23,
+     582,
+     "2 Make Supout.rif"
+    ],
+    [
+     584,
+     386,
+     "65536"
+    ],
+    [
+     592,
+     407,
+     "1500"
+    ],
+    [
+     649,
+     407,
+     "655"
+    ],
+    [
+     1265,
+     390,
+     "Actions"
+    ],
+    [
+     1251,
+     417,
+     "Torch"
+    ],
+    [
+     1251,
+     439,
+     "Reset Traffic Counters"
+    ],
+    [
+     1251,
+     461,
+     "Cable Test"
+    ],
+    [
+     1251,
+     483,
+     "Blink"
+    ],
+    [
+     1251,
+     505,
+     "Reset MAC Address"
+    ],
+    [
+     1251,
+     527,
+     "Reset Counters"
+    ],
+    [
+     1583,
+     386,
+     "0"
+    ],
+    [
+     1583,
+     407,
+     "0"
+    ],
+    [
+     1700,
+     386,
+     "0"
+    ],
+    [
+     1748,
+     396,
+     "AIROHA-POND"
+    ],
+    [
+     1700,
+     407,
+     "0"
+    ],
+    [
+     218,
+     739,
+     "2"
+    ],
+    [
+     241,
+     741,
+     "�R 1"
+    ],
+    [
+     311,
+     387,
+     "ح 0"
+    ],
+    [
+     311,
+     407,
+     "sfpl"
+    ],
+    [
+     288,
+     740,
+     "> Live"
+    ],
+    [
+     412,
+     387,
+     "LOOPback"
+    ],
+    [
+     412,
+     407,
+     "Ethernet"
+    ],
+    [
+     806,
+     391,
+     "Optical Signal"
+    ],
+    [
+     830,
+     416,
+     "RX Power"
+    ],
+    [
+     820,
+     441,
+     "PHY Status"
+    ],
+    [
+     819,
+     466,
+     "XGTC State"
+    ],
+    [
+     825,
+     491,
+     "ONU State"
+    ],
+    [
+     843,
+     516,
+     "ONU ID"
+    ],
+    [
+     768,
+     541,
+     "Upstream TX Armed"
+    ],
+    [
+     762,
+     566,
+     "Data Path Configured"
+    ],
+    [
+     802,
+     591,
+     "Service Ready"
+    ],
+    [
+     833,
+     616,
+     "XGTC ��"
+    ],
+    [
+     816,
+     641,
+     "PLOAMd ��"
+    ],
+    [
+     831,
+     666,
+     "XGEM RX"
+    ],
+    [
+     769,
+     691,
+     "Upstream Bursts TX"
+    ],
+    [
+     816,
+     716,
+     "PLOAMu TX"
+    ],
+    [
+     831,
+     741,
+     "XGEM TX"
+    ],
+    [
+     802,
+     767,
+     "OMCI Channel"
+    ],
+    [
+     827,
+     791,
+     "LOID Auth"
+    ],
+    [
+     771,
+     816,
+     "OMCI RX Messages"
+    ],
+    [
+     771,
+     841,
+     "OMCI TX Messages"
+    ],
+    [
+     779,
+     867,
+     "OMCI Parse Errors"
+    ],
+    [
+     797,
+     891,
+     "T-CONT Cou nt"
+    ],
+    [
+     1442,
+     386,
+     "0 bps"
+    ],
+    [
+     1442,
+     407,
+     "0 bPS"
+    ],
+    [
+     902,
+     641,
+     "0"
+    ],
+    [
+     902,
+     666,
+     "0"
+    ],
+    [
+     902,
+     691,
+     "0"
+    ],
+    [
+     902,
+     716,
+     "0"
+    ],
+    [
+     902,
+     741,
+     "0"
+    ]
+   ]
+  }
+ },
+ "item_tabs": "Mode OMCI PON Status",
+ "item_status_rows": true,
+ "lifecycle_operator": true,
+ "dialog_tab_strip": "General PON PON Status Ethernet",
+ "dialog_has_sfp": false,
+ "pon_official_rows": true,
+ "pon_config_block_absent": true,
+ "dialog_status_dx": 110,
+ "dialog_status_rows": true,
+ "actions": [
+  [
+   1265,
+   390,
+   "Actions"
+  ],
+  [
+   1251,
+   417,
+   "Torch"
+  ],
+  [
+   1251,
+   439,
+   "Reset Traffic Counters"
+  ],
+  [
+   1251,
+   461,
+   "Cable Test"
+  ],
+  [
+   1251,
+   483,
+   "Blink"
+  ],
+  [
+   1251,
+   505,
+   "Reset MAC Address"
+  ],
+  [
+   1251,
+   527,
+   "Reset Counters"
+  ],
+  [
+   1442,
+   386,
+   "0 bps"
+  ],
+  [
+   1442,
+   407,
+   "0 bPS"
+  ]
+ ],
+ "action_airoha_present": false
+}

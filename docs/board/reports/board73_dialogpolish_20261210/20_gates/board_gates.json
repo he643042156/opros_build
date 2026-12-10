@@ -1,0 +1,45 @@
+{
+ "roteros.info": {
+  "http": 200,
+  "size": 116,
+  "sha256": "18f9ac9739be90dc485bb4267f03fae727329eb704e4944938946d52b993f29e",
+  "expected": "18f9ac9739be90dc485bb4267f03fae727329eb704e4944938946d52b993f29e",
+  "match": true
+ },
+ "roteros.jg.gz": {
+  "http": 200,
+  "size": 115257,
+  "sha256": "cdb790d962a237da9960f5a728b42f9439144e117f87e21698caa3f52ae73e0e",
+  "expected": "cdb790d962a237da9960f5a728b42f9439144e117f87e21698caa3f52ae73e0e",
+  "match": true
+ },
+ "roteros-24a20104eea427ea.jg.gz": {
+  "http": 200,
+  "size": 115257,
+  "sha256": "cdb790d962a237da9960f5a728b42f9439144e117f87e21698caa3f52ae73e0e",
+  "expected": "cdb790d962a237da9960f5a728b42f9439144e117f87e21698caa3f52ae73e0e",
+  "match": true
+ },
+ "jg_decompressed": {
+  "size": 952019,
+  "sha256": "24a20104eea427ea35fbd827258f8fe16848eff9f8442194cbcd40721b212ec4",
+  "expected": "24a20104eea427ea35fbd827258f8fe16848eff9f8442194cbcd40721b212ec4",
+  "match": true
+ },
+ "jg_structure": {
+  "sfp_tab_sfprate": 1,
+  "sfp_tab_official": 0,
+  "pon_status_tab": 2,
+  "dialog_status_elem": 1,
+  "status_row_line_state": 2,
+  "status_row_data_path_errors": 2,
+  "airoha_item_title": 1,
+  "airoha_action_entry": 0,
+  "pon_config_page": 0,
+  "pon_tab": 1,
+  "official_status_s1389": 1,
+  "official_omcc_u13f5": 1
+ },
+ "jg_structure_pass": true,
+ "trace_live_table": "loader_pid=962 libumsg_base=0xf7a3e000\nPRinf[126] va=0xf7ac51a4 name='pon-provider' len=12 pid=0x6c\nHDinf[ 70] va=0xf7ac6228 prinf=0xf7ac51a4 name='pon-provider' path='/interface/ethernet/pon/mode' pathlen=28 id=6d01000000000000\nHDinf[279] va=0xf7ac8fe0 prinf=0xf7ac51a4 name='pon-provider' path='/interface/ethernet/pon/oam' pathlen=27 id=6d01000000000000\nHDinf[280] va=0xf7ac9018 prinf=0xf7ac51a4 name='pon-provider' path='/interface/ethernet/pon/omci' pathlen=28 id=6d01000000000000\nHDinf[282] va=0xf7ac9088 prinf=0xf7ac51a4 name='pon-provider' path='/interface/ethernet/pon/status' pathlen=30 id=6d01000000000000\n"
+}

@@ -1,0 +1,29 @@
+{
+ "variant": "v17",
+ "kind": "v16 + PON-Status-dialog-tab + SFP-sfprate-gate (action entry not shipped: WinBox item-page action crash)",
+ "baseline_v16": "3e6f6c9a (950093 B)",
+ "unique": "roteros-24a20104eea427ea.jg",
+ "unique_stem": "roteros-24a20104eea427ea",
+ "insert_offset_item": 213042,
+ "sfp_gate_edit_offset_in_v16": 220713,
+ "status_insert_offset_v17": 226672,
+ "status_elem_len": 1922,
+ "decompressed_sha256": "24a20104eea427ea35fbd827258f8fe16848eff9f8442194cbcd40721b212ec4",
+ "decompressed_size": 952019,
+ "gz_sha256": "cdb790d962a237da9960f5a728b42f9439144e117f87e21698caa3f52ae73e0e",
+ "gz_size": 115257,
+ "info_sha256": "18f9ac9739be90dc485bb4267f03fae727329eb704e4944938946d52b993f29e",
+ "inverse_edits_equal_v16": true,
+ "inverse_item_removal_equals_official": true,
+ "structure_checks": {
+  "size": 952019,
+  "v16_size_delta": 1926,
+  "sfp_tab_official_gate_count": 0,
+  "sfp_tab_sfprate_gate_count": 1,
+  "pon_status_tab_count": 2,
+  "status_rows_occurrences": 2,
+  "dialog_status_element_count": 1,
+  "airoha_title_count": 1,
+  "item_page_count": 1
+ }
+}

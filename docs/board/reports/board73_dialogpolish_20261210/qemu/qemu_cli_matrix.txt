@@ -1,0 +1,193 @@
+# W16-C QEMU CLI matrix (2026-12-10T09:11:58Z)
+# instance qemu pid 579672, SSH 127.0.0.1:37084, provider fix13, trace-4hd, four-menu package, JG v17 final
+
+$ ssh admin@guest:'/interface ethernet pon print'
+Warning: Permanently added '[127.0.0.1]:37084' (RSA) to the list of known hosts.
+Columns: NAME, VENDOR-ID, SERIAL-NUMBER, REGISTRATION-ID, SW-VERSION, 
+         HW-VERSION, OMCC-VERSION
+# NAME  VENDOR-ID  SERIAL-NUMBER  REGISTRA  SW-VERSION  HW-V  OMCC-VERSION
+0 sfp1  QCOM       0012347B       0012347B  v7.99       v1.1  v1.1-ext    
+
+[rc=0]
+
+$ ssh admin@guest:'/interface ethernet pon print detail'
+0  name="sfp1" loid="" vendor-id="QCOM" serial-number="0012347B"
+   equipment-id="" registration-id="0012347B" sw-version="v7.99"
+   hw-version="v1.1" omcc-version=v1.1-ext
+
+[rc=0]
+
+$ ssh admin@guest:'/interface ethernet pon print value-list'
+             name: sfp1    
+             loid:         
+        vendor-id: QCOM    
+    serial-number: 0012347B
+     equipment-id:         
+  registration-id: 0012347B
+       sw-version: v7.99   
+       hw-version: v1.1    
+     omcc-version: v1.1-ext
+
+[rc=0]
+
+$ ssh admin@guest:'/interface ethernet pon print terse'
+0 name=sfp1 loid= vendor-id=QCOM serial-number=0012347B equipment-id= registration-id=0012347B sw-version=v7.99 hw-version=v1.1 omcc-version=v1.1-ext
+
+[rc=0]
+
+$ ssh admin@guest:'/interface ethernet pon mode print'
+Columns: MODE
+# MODE  
+;;; PON line
+0 xgspon
+
+[rc=0]
+
+$ ssh admin@guest:'/interface ethernet pon mode print detail'
+0  ;;; PON line
+   mode="xgspon"
+
+[rc=0]
+
+$ ssh admin@guest:'/interface ethernet pon mode print value-list'
+    ;;; PON line
+  mode: xgspon  
+
+[rc=0]
+
+$ ssh admin@guest:'/interface ethernet pon mode print terse'
+0 comment=PON line mode=xgspon
+
+[rc=0]
+
+$ ssh admin@guest:'/interface ethernet pon omci print'
+Columns: OPERATOR-ID, DISABLE-ENHANCED-SECURITY, ALLOC-ID-TIMEOUT
+# OPERATOR-ID  DISABLE-ENHANCED-SECURITY  ALLOC-ID-TIMEOUT
+;;; PON line
+0 AB                                   1                60
+
+[rc=0]
+
+$ ssh admin@guest:'/interface ethernet pon omci print detail'
+0  ;;; PON line
+   operator-id="AB" disable-enhanced-security="1" alloc-id-timeout="60"
+
+[rc=0]
+
+$ ssh admin@guest:'/interface ethernet pon omci print value-list'
+                         ;;; PON line
+                operator-id: AB      
+  disable-enhanced-security: 1       
+           alloc-id-timeout: 60      
+
+[rc=0]
+
+$ ssh admin@guest:'/interface ethernet pon oam print'
+Columns: OAM-OPERATOR, OAM-MODEL, OAM-GE-PORTS
+# OAM-OPERATOR  OAM-MODEL  OAM-GE-PORTS
+;;; PON line
+0 ieee          MODL                  8
+
+[rc=0]
+
+$ ssh admin@guest:'/interface ethernet pon oam print detail'
+0  ;;; PON line
+   oam-operator="ieee" oam-model="MODL" oam-firmware-version="FW1"
+   oam-chipset-id="0011223344556677" oam-ge-ports="8"
+
+[rc=0]
+
+$ ssh admin@guest:'/interface ethernet pon status print'
+#
+;;; PON line
+0
+
+[rc=0]
+
+$ ssh admin@guest:'/interface ethernet pon status print detail'
+0  ;;; PON line
+   line-state="" optical-signal="" rx-power="" phy-status="" xgtc-state=""
+   onu-state="" onu-id="" upstream-tx-armed="" data-path-configured=""
+   service-ready="" xgtc-rx="" ploamd-rx="0" xgem-rx="0" upstream-bursts-tx="0"
+   ploamu-tx="0" xgem-tx="0" omci-channel-online="" loid-auth=""
+   omci-rx-messages="" omci-tx-messages="" omci-parse-errors="" tcont-count=""
+   gem-port-count="" gem-iwtp-count="" vlan-rule-count="" vlan-ids=""
+   data-path-state="" active-alloc-id="" active-gem-id="" data-path-errors=""
+
+[rc=0]
+
+$ ssh admin@guest:'/interface ethernet pon status print value-list'
+                    ;;; PON line
+            line-state:         
+        optical-signal:         
+              rx-power:         
+            phy-status:         
+            xgtc-state:         
+             onu-state:         
+                onu-id:         
+     upstream-tx-armed:         
+  data-path-configured:         
+         service-ready:         
+               xgtc-rx:         
+             ploamd-rx: 0       
+               xgem-rx: 0       
+    upstream-bursts-tx: 0       
+             ploamu-tx: 0       
+               xgem-tx: 0       
+   omci-channel-online:         
+             loid-auth:         
+      omci-rx-messages:         
+      omci-tx-messages:         
+     omci-parse-errors:         
+           tcont-count:         
+        gem-port-count:         
+        gem-iwtp-count:         
+       vlan-rule-count:         
+              vlan-ids:         
+       data-path-state:         
+       active-alloc-id:         
+         active-gem-id:         
+      data-path-errors:         
+
+[rc=0]
+
+$ ssh admin@guest:'/interface ethernet pon status print terse'
+0 comment=PON line line-state= optical-signal= rx-power= phy-status= xgtc-state= onu-state= onu-id= upstream-tx-armed= data-path-configured= service-ready= xgtc-rx= ploamd-rx=0 xgem-rx=0 upstream-bursts-tx=0 ploamu-tx=0 xgem-tx=0 omci-channel-online= loid-auth= omci-rx-messages= omci-tx-messages= omci-parse-errors= tcont-count= gem-port-count= gem-iwtp-count= vlan-rule-count= vlan-ids= data-path-state= active-alloc-id= active-gem-id= data-path-errors=
+
+[rc=0]
+
+$ ssh admin@guest:'/interface ethernet pon status set 0 line-state=x'
+bad command name set (line 1 column 32)
+[rc=1]
+
+$ ssh admin@guest:'/interface ethernet pon config print'
+bad command name config (line 1 column 25)
+[rc=1]
+
+$ ssh admin@guest:'/interface ethernet pon config set 0 mode=xgpon'
+bad command name config (line 1 column 25)
+[rc=1]
+
+$ ssh admin@guest:'/interface ethernet pon mode set 0 mode=gpon'
+failure: invalid value (/interface/ethernet/pon/mode/set; line 1)
+[rc=1]
+
+$ ssh admin@guest:'/interface ethernet pon mode print detail'
+0  ;;; PON line
+   mode="xgspon"
+
+[rc=0]
+
+$ ssh admin@guest:'/interface ethernet pon omci set 0 alloc-id-timeout=999999'
+failure: invalid value (/interface/ethernet/pon/omci/set; line 1)
+[rc=1]
+
+$ ssh admin@guest:'/interface ethernet pon omci set 0 operator-id=ABCDE'
+failure: invalid value (/interface/ethernet/pon/omci/set; line 1)
+[rc=1]
+
+$ ssh admin@guest:'/interface ethernet pon set 0 vendor-id=TOOLONG'
+value of vendor-id should not be longer than 4 (/interface/ethernet/pon/set (vendor-id); line 1)
+[rc=1]
+
+# end

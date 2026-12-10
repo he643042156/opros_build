@@ -1,0 +1,6 @@
+{
+ "strip": "Mode OAM PON Status",
+ "oam_dx": 55,
+ "oam_found": true,
+ "applied_png": "E:/project/ipq_router/XG-040G-MD/fwdfast/.agent_tmp/rc16\\shots\\applied.png"
+}
