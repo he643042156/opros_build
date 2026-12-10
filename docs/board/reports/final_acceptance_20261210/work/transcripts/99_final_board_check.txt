@@ -1,0 +1,29 @@
+### 2026-12-10T12:13:01Z final board check
+                   uptime: 1h30m19s           
+                  version: 7.26beta7          
+               build-time: 2026-11-19 12:13:35
+              free-memory: 18.0MiB            
+             total-memory: 512.0MiB           
+                      cpu: ARM64              
+                cpu-count: 4                  
+                 cpu-load: 1%                 
+           free-hdd-space: 18.8MiB            
+          total-hdd-space: 153.6MiB           
+  write-sect-since-reboot: 0                  
+         write-sect-total: 0                  
+        architecture-name: arm64              
+               board-name: xg-040g-md         
+                 platform: MikroTik           
+
+  name: ax3-lab
+
+
+### rc=0
+PING 192.168.50.136 (192.168.50.136) 56(84) bytes of data.
+64 bytes from 192.168.50.136: icmp_seq=1 ttl=64 time=0.375 ms
+64 bytes from 192.168.50.136: icmp_seq=2 ttl=64 time=0.492 ms
+
+--- 192.168.50.136 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1011ms
+rtt min/avg/max/mdev = 0.375/0.433/0.492/0.058 ms
+### ping-rc=0
