@@ -22,7 +22,7 @@
 | P0-2 根因 | **已定位（REA+差分+因果复核）**：我方 `traffic_gen` 端口在 `tg_init` 无条件 `skb_bin_request(65536)`，把全局 skb_bin 从 0x800 抬到 0x10180（128 KB 类）；QDMA RX ring 随报文逐槽换新为 128 KB 缓冲，ring0 1024 槽 ≈ +129 MB 不可回收 slab | 官方 `init_module 0x1024f8` **无** `skb_bin_request`；官方仅在 set_stream 增大帧长时 `rtnl_lock + skb_bin_release + skb_bin_request(len+0xe)`（0x101430）；板上 dmesg `[260.769924] skb_bin: max frame length 65920` + `traffic_gen: loaded`；SUnreclaim 41,736→174,420 kB ≈ 1024×126 KB |
 | P0-2 操作族差分 | **PASS（5 族均无不可逆增长）** | Boot #79：空闲漂移 9.5 KB/s；5 族扣除漂移后净 Δ 全部 ≤ 0.4 MB；traffic_gen 全程未加载（dmesg 仅启动 `skb_bin 2112`） |
 | P0-2 修复建议 | **提案（S-1，未实施）**：删除 tg_init 无条件请求；按官方语义在配置路径按需 grow/release；补充内存门 | 见 §7 |
-| 清理/终态 | **（TBD）** | export diff / write-sect / 残留 / 管理面 |
+| 清理/终态 | **PASS** | Boot #79：export 配置体 diff 0、残留扫描空、write-sect 0/0、ping 3/3；Boot #80 清空重启终态 MemAvailable 219,820 kB / SUnreclaim 41,388 kB / 64 模块 / 0 crash |
 
 **总判**：P0-1 的验收前提（“官方 5.6.3 conntrack 恒开”）被官方 vmlinux REA 修正为“官方默认关闭、consumer 驱动”；按验收要求在 bootargs 中启用官方自带参数，零内核改动达成“开机即用 conntrack 数据面”，并以零规则 FTP helper 实流证明。P0-2 的“traffic_gen per-netdev 未释放”假设被差分与 REA 修正为**我方移植版 traffic_gen 在模块加载时无条件放大共享 skb_bin 尺寸**，经 QDMA RX ring 逐槽换新造成 ~129 MB 级不可回收 slab 占用（全部 RX ring 最坏 ~300 MB，512 MB 板卡有 OOM 风险）；修复提案已给出。
 
@@ -172,7 +172,7 @@
 
 ### 4.5 排除项
 
-- 操作族（bridge/隧道/队列/pptp/firewall）本身：见 §5 差分表（**（TBD-BOOT79）**）。
+- 操作族（bridge/隧道/队列/pptp/firewall）本身：见 §5.3 差分表（5 族扣除空闲漂移后净 Δ ≤ 0.4 MB）。
 - conntrack 数据面本身（FTP/PASV/helper）：Boot #78 的爆增发生在 traffic_gen 加载之后，且 100 ping / 10 SSH 会话仅 +0.24/+0.56 MB。Boot #77 的爆增窗口同样始于其首个 `/export` 之后（case_00 的 D 采样 13:12:33Z 时 TG=0、SUnreclaim 41.5 MB；`/export` 于其后、FTP 之前执行）；但 Boot #77 串口驱动只捕获前 240 s，未包含后续 traffic_gen dmesg，故以 Boot #78（§4.2）与 Boot #79（§5.4）的受控复现为准。
 - netlink 队列：`/proc/net/netlink` 全部 Rmem=0；Percpu/VmallocUsed 不变。
 - `/proc/net/nf_conntrack` seq_file 读：200 次读仅 +72 kB（噪声）。
@@ -278,7 +278,12 @@ BASE0 41,164 kB → BASE90 42,016 kB（90 s，**+852 kB ≈ 9.5 KB/s**）——�
 
 ## 8. 台账与提交
 
-**（TBD-COMMIT）**
+- `results.jsonl` 新增 3 行（工作副本与 `opros_build` 台账同步）：
+  - `work/cli_test_726/results.jsonl`：1525 → 1528 行，sha256 `8581664f28581a3557aeabf25423568deb66673ae42853ab5705b7b5b341d83a`
+  - `git/opros_build/docs/campaign/ledger/results.jsonl`：1526 → 1529 行，sha256 `3aba17cbaca55fbc660a86533711642e5b04215696c4bdabc98f8ef3ec67edd7`
+  - 新增 id：`XG040G-BOOT77-P01`（P0-1 PASS）、`XG040G-BOOT77-P02`（P0-2 PASS）、`XG040G-BOOT77-GATES`（清理/终态 PASS）
+- `opros_build` 提交 **`fea5fd5`**：本报告初稿 + 全量证据（`docs/board/reports/boot77_conntrack_slab_20261210/`，41 files, +2,433）+ 板账 Boot #77–#80 + 台账 3 行；**未 push**（R-09）。
+- 本终稿（含 §8 与附录 B 哈希）为后续一个报告修订提交；最终提交哈希以 `git log` 为准（主 agent 没收时读取），仍不 push。
 
 ---
 
