@@ -53,6 +53,30 @@
 
 ---
 
+## 2.0 关闭清单（results.jsonl PENDING 行 → 逐行判定）
+
+> 来源：`work/cli_test_726/results.jsonl`（1513 行，15 行 note 含 PENDING-CREDENTIALS/PENDING-USER 标记）。逐行判定如下；本波新增行 `XG040G-FINALACC-*` 见 §5.3。
+
+| 台账行 id | 缺口内容 | 本波判定 | 依据/说明 |
+|---|---|---|---|
+| XG040G-PON-PHASEB-001 | PON Phase A/B 数据路径；note 的 CLI/LED 两处环境限制 | **CLI 部分 PASS；LED 物理绑定仍 PENDING-USER** | §2.7 四层 CLI/status 已验；LED 无 CLI 替代证据，保持用户目视项 |
+| XG040G-PON-MENU-001/002/003 | PON 菜单/provider/官方 CLI 路径 | **CLOSED（CLI PASS + 用户 WinBox）** | §2.7 四层菜单可读可写；§2.9 用户判定 |
+| XG040G-PON-WINBOX-001 | WinBox PON tab | **CLOSED-BY-USER** | 用户“winbox验收Ok”（§2.9） |
+| XG040G-PON-EXTRAS-001 | 9 config + 30 status 字段 | **CLOSED（CLI）** | 9 字段经 mode(1)+omci(3)+oam(5) print 全读；status 30 字段全读；4 字段 SET 经 pon.conf 验证并还原 |
+| XG040G-PON-WINBOXEX-001 | WinBox 增补 tab | **CLOSED-BY-USER** | §2.9 |
+| XG040G-PON-WINBOXAPPLY-001 | 固定值下拉 + Apply 真 SET（provider） | **CLOSED（用户 + CLI 复现）** | 用户 Apply 值经 CLI 读回；CLI SET 回合走同一 provider 写路径并逐字节还原（§2.7） |
+| XG040G-PON-PAGEFIX-001 | 页条目类型 + provider fix11 | **CLOSED-BY-USER（视觉）；provider fix13 在线** | 用户判定；`provider hasHandler0=1`（Boot #75 健康门） |
+| XG040G-PON-WINBOXCLI-001 | 四层 CLI + `pon config` 删除 + 官方页 parity | **CLOSED（CLI PASS + 用户）** | §2.7 四层/负例；§2.9 |
+| XG040G-BR-IGMP-001 | IGMP 0x73 B2–B5 | **未关闭：BLOCKED-BY-ENVIRONMENT** | §2.8：B1 PASS、B5 负向 PASS；B2–B4 因空闲口不在 ax3lab L2 无法产生真实 IGMP（lan4 禁入桥） |
+| XG040G-GAPFIX-QEMU74 | QEMU 实例官方 CLI 隧道门 | **仍 PENDING（仅 QEMU 实例）** | 需 `QEMU_ROS_PASSWORD`；板级等价门已由 G01 关闭 |
+| XG040G-GAPFIX-BOOT74 | write-sect 业务门 | **CLOSED（campaign 级）** | Boot #75 同 FIT、RAM-only，实测 write-sect 0/0 传递证明 |
+| XG040G-GAPFIX-BOOT75 | write-sect + 全部官方 CLI/WinBox 业务门 | **CLOSED** | 本波全部执行（§2、§3） |
+| XG040G-GAPFIX-CAMPAIGN | G01–G20 业务级收尾 | **CLOSED（IGMP 例外另列）** | 本报告 §2；IGMP 单列 BR-IGMP-001 |
+
+**仍未闭环（如实声明）**：① XG040G-BR-IGMP-001 的 B2–B4（接线前提）；② XG040G-GAPFIX-QEMU74 的 QEMU 实例 CLI 门（凭据/QEMU）；③ XG040G-PON-PHASEB-001 的 LED 物理绑定（用户目视）；④ Boot #76 的 conntrack 启动参数修复与数据面复验（§4.1/4.2）。
+
+---
+
 ## 2. 验收矩阵（逐门）
 
 ### 2.1 G01 隧道管理器（官方 CLI）
@@ -249,7 +273,10 @@
 
 ### 5.4 提交
 
-本报告与证据目录复制到 `git/opros_build/docs/board/reports/final_acceptance_20261210/` 并提交（**不 push**，R-09）。commit 以 `git log -1 -- docs/board/reports/final_acceptance_20261210/` 为准。
+- `opros_build` 主提交 `a49d778`：报告 + 全量证据 + 10 条台账行（81 files, +4272）；
+- `opros_build` 终检追加 `90b68df`：最终板卡检查 transcript + SHA256SUMS 刷新；
+- 本版报告（含 §2.0 关闭清单与提交哈希）为随后的独立追加提交。
+- 全部**未 push**（R-09）；分支 `main` 领先 `github/main`，工作树干净。
 
 ### 5.5 凭据纪律证明
 
