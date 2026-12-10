@@ -26,8 +26,9 @@
 | IGMP | B5 | **PASS（负向）** | 桥存在期间无虚假 `br_igmp_notify`/`br_igmp_add`；CPU/内存正常；无 crash |
 | WinBox | PENDING-USER 可视行 | **CLOSED-BY-USER** | 用户 2026-12-10 判定“winbox验收Ok”；本波 CLI 独立复现其 Applied 值（des=1/operator-id=123） |
 | 终态 | export / write-sect / 清理 / 管理面 / 凭据 | **PASS** | export 配置体 diff=0（仅 RouterOS 时间戳头不同）；write-sect 0/0；残留扫描全空；ping 3/3、管理 SSH 存活；凭据结构扫描 0 泄漏 |
+| 内存 | 内核 slab 泄漏（验收期间发现） | **P0 发现 → 已 RAM-only Boot #76 清除** | SUnreclaim ~249 MB、MemAvailable ~6.5 MB 且空闲仍增长；同 FIT 重启恢复基线；根因待复现（§4.6/§5.6） |
 
-**总判**：业务级 PENDING-CREDENTIALS 门在 Boot #75 上全部执行并给出判定；新增平台发现 1 项（conntrack 挂钩启动参数缺口，影响官方 conntrack 数据面默认可用性），需在下一个 FIT（Boot #76）修复后复验；IGMP B2–B5 因实验室接线前提不成立而阻塞，已给出可复跑的判据与所需接线。
+**总判**：业务级 PENDING-CREDENTIALS 门在 Boot #75 上全部执行并给出判定；新增平台发现 2 项：① conntrack 挂钩启动参数缺口（影响官方 conntrack 数据面默认可用性，需下一 FIT 修复后复验）；② 验收期间内核 slab（SUnreclaim）泄漏（P0，已按 S-6 以同 FIT 的 RAM-only **Boot #76** 清除，板卡终态 RUNNING Boot #76、MemAvailable ~219 MB，根因待复现）。IGMP B2–B5 因实验室接线前提不成立而阻塞，已给出可复跑的判据与所需接线。
 
 ---
 
@@ -44,6 +45,7 @@
 | 管理地址 | lan4 `192.168.50.136`（内核 compat 侧配置；RouterOS 侧不可见于 /ip address） | `00_baseline_detail.txt`、`/proc/cmdline` `ros.ip=192.168.50.136 ros.netif=eth4` |
 | 接口 | ether2/ether3/lan2/lan3/lan4/pon1/lo；lan4 为管理口 | `00_baseline_interface.txt` |
 | export 基线 | sha256 见 `exports/export_body_diff_proof.txt`；含 `/ip settings`、`/ip ssh`、`/ip route`、`/system identity` 等既有配置 | `exports/export_before.rsc` |
+| 终态 | **RUNNING Boot #76**（同一 FIT，RAM-only；因 §4.6 slab 泄漏按 S-6 重启清除） | 板账 Boot #76；`transcripts/BOOT76_verify.txt` |
 
 ### 1.2 并发/环境状态（如实记录）
 
@@ -199,7 +201,7 @@
 | 管理面 | ax3lab→板卡 ping 3/3；SSH 全程可用；lan4 从未加入任何桥（全程无桥残留） | §1、`cleanup_final_scan.txt` |
 | crash | 0 Oops/BUG/Kernel panic/Call trace（`grep -i "BUG:"` 的唯一命中是启动行 `printk: debug:` 假阳性） | `dbgsh/99_final_identity_health.txt` |
 | PON 配置 | 与 SET 前快照逐字节一致，sha256 `0083f4f2…` | `misc/pon_conf_*` |
-| 内存 | `MemAvailable` 17–19 MiB 稳定（10 s 两采样不降），无活跃泄漏迹象；ponder 重启与用户态缓存占用 | `dbgsh/00_memcheck.txt`、`99_final_identity_health.txt` |
+| 内存 | **发现内核 slab 泄漏（P0，§4.6）**：验收期间 `SUnreclaim` 增长至 ~248.9 MB、`MemAvailable` 降至 ~6.5 MB 且空闲仍以 ~10 KB/s 增长；已按 S-6 执行 RAM-only **Boot #76（同 FIT）** 清除，见 §5.6 | `misc/kernel_slab_leak_evidence.txt`、§4.6、§5.6 |
 | 模块表 | 启动 64 → 结束 45：官方 net 动态装载/卸载（xt 扩展按规则生命周期、helper 按 conntrack 状态）。未加载 ≠ 缺陷；重启 boot insmod 表恢复 64 | `misc/module_delta_boot75_final.txt` |
 
 > 说明：任务书“export diff = 0”按**配置体**判定为 0；RouterOS `/export` 首行时间戳必然随导出时刻变化，已在证据中显式注明，未做任何配置残留。
@@ -240,6 +242,15 @@
 - 模块表 64→45：官方 net 动态生命周期；`traffic_gen` 因隧道测试加载；重启恢复。
 - 用户 WinBox 会话（5 个，.181）为验收连接，非本波残留；本波未干扰其会话。
 
+### 4.6 【P0 发现】内核 slab（SUnreclaim）泄漏与 Boot #76 清除
+
+- **现象**：Boot #75 验收期间内核不可回收 slab 持续增长，`MemAvailable` 从 11:31Z 的 ~43 MB 降至 12:24Z 的 6.5 MB；**空闲 60 s（无任何板卡交互）仍增长 628 KB（~10.5 KB/s）**。12:24Z `Slab=250,708 kB`、`SUnreclaim=248,944 kB`。
+- **归因限制**：本内核未提供 `/proc/slabinfo`，`/sys/kernel/slab/*/objects` 也不存在（无 SLUB sysfs 统计），无法按 cache 定量归因；dmesg 无 OOM/分配失败、无 crash。
+- **时间线**（`misc/kernel_slab_leak_evidence.txt`）：11:24 195.6 MiB free → 11:31 44 MB → 11:53 32 MB → 12:04 23.9 MB → 12:16 MemAvailable 10.0 MB / SUnreclaim 244.2 MB → 12:24 6.5 MB / 248.9 MB。
+- **相关性**：`traffic_gen` 在 uptime 2576 s（约 11:25Z，首次 `/export`/隧道活动）动态加载（dmesg `skb_bin: max frame length 65920`、`traffic_gen: loaded (4 CPUs)`）；本波创建/销毁约 10–12 个临时隧道设备，dmesg 有逐设备 register/unregister；IGMP 桥创建/删除亦触发 `traffic_gen: unregister device: br0`。**最强假设**为 vendor `traffic_gen` 的 per-netdev/per-CPU 分配在 unregister 后未释放；pond 13 次重启为次因候选。**未确认**，需下一波 REA + 新 boot 下单设备差分复现（S-10）。
+- **处置**：验收完成后按 S-6 执行 **RAM-only Boot #76（同一 FIT `0d564a52…`）** 清除泄漏、恢复管理面与内存基线；不写 flash。结果见 §5.6。
+- **建议**：① 下一波在修复 conntrack 启动参数的新 FIT 启动后，先做单隧道 create/destroy 差分（MemAvailable/SUnreclaim 采样），确认 `traffic_gen` 泄漏路径；② 板级重复隧道/桥测试前设内存门（SUnreclaim 超阈值即停并留证）；③ 同类多设备循环优先 QEMU（S-5）。
+
 ---
 
 ## 5. 证据、哈希与提交
@@ -276,7 +287,8 @@
 - `opros_build` 主提交 `a49d778`：报告 + 全量证据 + 10 条台账行（81 files, +4272）；
 - `opros_build` 终检追加 `90b68df`：最终板卡检查 transcript + SHA256SUMS 刷新；
 - `opros_build` 报告修订 `445aad2`：§2.0 关闭清单 + 提交哈希；
-- 本版报告（全端口 L2 复核证据 + §1.2/§2.8 更新）为再一独立追加提交。
+- `opros_build` 报告修订 `e9b1e42`：全端口 L2 复核证据 + §1.2/§2.8 更新；
+- 本版报告（§4.6 slab 泄漏 + §5.6 Boot #76 证据）为终态独立追加提交。
 - 全部**未 push**（R-09）；分支 `main` 领先 `github/main`，工作树干净。
 
 ### 5.5 凭据纪律证明
@@ -286,13 +298,21 @@
 - 值扫描在进程内执行；因实验室口令为低熵单字节值，字节级扫描结果不具判别力（几乎所有文件都会命中），故以结构扫描为准；详见 `misc/credential_scan_result.txt`（不含任何口令值）。
 - 提交前将对 opros_build 新增文件重做同一结构扫描。
 
+### 5.6 内存泄漏处置：Boot #76（同一 FIT，RAM-only）
+
+- **触发**：Boot #75 验收结束后 `SUnreclaim=248,944 kB`、`MemAvailable=6,512 kB`，且无交互空闲 60 s 仍 +628 kB（~10.5 KB/s），OOM 风险迫近（§4.6）。
+- **执行**：`xg_boot.sh boot --fit xg-md-boot74-gapfix.itb --purpose "emergency RAM-only reboot: clear kernel SUnreclaim slab leak (~249MB, MemAvailable ~6.5MB, active ~10KB/s) after FINAL-ACC wave; same FIT; conntrack enable_hooks fix deferred to next FIT" --expect-modules 64`（S-6 授权；单飞锁；relay C0 01 行为级身份验证；断电 32 s；瞬态 setenv，未 saveenv；未写 flash）。
+- **结果**：**Boot #76 PASS**（脚本判定）：串口 78,734 B sha256 `06bf1325abf92247b1b5b1b763194178cc1071537f7b6d6a974821a1f35a7661`；banner `#150`；guest **64 模块**；串口/dmesg 0 crash；PON provider/bound/pond/OMCI 标记全 1；ping 3/3、TCP 8291 OPEN；板账 after sha256 `5583cf781bebc5ef5c427da3f28e3f2eb8017011751cce645ddb54e805880162`。
+- **启动后复验**（`transcripts/BOOT76_verify.txt`）：`free-memory 219.5 MiB`、`MemAvailable=219,524 kB`、`Slab=45,356 kB`、`SUnreclaim=41,552 kB`（**泄漏已清除**）；`write-sect 0/0`；模块 64；无桥/无 `tst-` 残留；管理 ping 3/3；`/proc/cmdline` 仍缺 `nf_conntrack.enable_hooks=1`（§4.1 修复留给下一 FIT）；`/ros/ram/pon.conf` 为新 boot 的 initrd 种子（sha256 `a91755bb…`；Boot #75 运行期用户 WinBox 值已被重启按设计丢弃）。
+- **结论**：板卡恢复健康基线，**RUNNING Boot #76**；泄漏根因（traffic_gen 假设）待下一波按 §4.6 建议复现与定性。
+
 ---
 
 ## 6. 规则符合性
 
 - R-01/S-10：conntrack 挂钩缺口、INVALID 时序、appmark 值域均由内核源码/官方二进制证据/受控实验定性；未知项明确列为待 Boot #76/REA，未猜测实现。
 - R-05：全程官方 CLI（SSH）+ dbgsh 只读观测；REST/API 未用作验收；未用 `ip/bridge/tc/ethtool -s` 配置；每次用例清理并留 transcript；write-sect=0；官方资产零改动；管理口 lan4 未入桥。
-- R-06：板卡单飞（用户 WinBox 会话为环境观察，未并发写配置）；未重启、未断电、未写 flash。
+- R-06：验收期间板卡单飞（用户 WinBox 会话为环境观察，未并发写配置）；验收后因 §4.6 内存泄漏按 S-6 执行 **一次 RAM-only Boot #76**（relay 身份验证、断电 32 s、瞬态 setenv、未 saveenv、无 flash 写），已入板账并复验。
 - R-09：仅 commit 不 push。
 - R-10：失败/负结果全部保留（G15 首次无 conntrack、IGMP 0 命中、INVALID 探针、语法错误历史、connection print 挂起）。
 - S-2：本报告中文；Agent 简报英文。

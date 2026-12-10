@@ -1,0 +1,56 @@
+### 2026-12-10T12:29:47Z CMD: :put "=== BOOT76 resource ==="; /system resource print; /system identity print; :put "=== bridges ==="; /interface bridge print; :put "=== tst ifc ==="; /interface print where name~"tst-"
+=== BOOT76 resource ===
+                   uptime: 4m50s              
+                  version: 7.26beta7          
+               build-time: 2026-11-19 12:13:35
+              free-memory: 219.5MiB           
+             total-memory: 512.0MiB           
+                      cpu: ARM64              
+                cpu-count: 4                  
+                 cpu-load: 0%                 
+           free-hdd-space: 18.8MiB            
+          total-hdd-space: 153.6MiB           
+  write-sect-since-reboot: 0                  
+         write-sect-total: 0                  
+        architecture-name: arm64              
+               board-name: xg-040g-md         
+                 platform: MikroTik           
+
+  name: ax3-lab
+
+=== bridges ===
+
+=== tst ifc ===
+
+### rc=0
+### 2026-12-10T12:29:49Z DBGSH: echo VERSION:; cat /proc/version; echo MEM:; grep -E "MemFree|MemAvailable|Slab|SUnreclaim" /proc/meminfo; echo MOD:; wc -l < /proc/modules; echo CT:; cat /proc/sys/net/netfilter/nf_conntrack_helper /proc/sys/net/netfilter/nf_conntrack_acct; echo CMDLINE_HOOKS:; grep -o "nf_conntrack.enable_hooks=1" /proc/cmdline || echo HOOKS_ARG_ABSENT; echo PONCONF:; sha256sum /ros/ram/pon.conf; echo CRASH:; dmesg | grep -icE "Oops|BUG:|Kernel panic|Call trace"; echo EXPECT:; wc -l < /proc/net/nf_conntrack_expect
+VERSION:
+Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-15f71509c9) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #150 SMP Thu Dec 10 18:27:02 CST 2026
+MEM:
+MemFree:          220980 kB
+MemAvailable:     219524 kB
+Slab:              45356 kB
+SUnreclaim:        41552 kB
+MOD:
+64
+CT:
+1
+1
+CMDLINE_HOOKS:
+HOOKS_ARG_ABSENT
+PONCONF:
+a91755bba467ae7a99bfd3640e5701491987a09f4d5245e62436d675316a10de  /ros/ram/pon.conf
+CRASH:
+1
+EXPECT:
+0
+### dbgsh-rc=0
+PING 192.168.50.136 (192.168.50.136) 56(84) bytes of data.
+64 bytes from 192.168.50.136: icmp_seq=1 ttl=64 time=0.362 ms
+64 bytes from 192.168.50.136: icmp_seq=2 ttl=64 time=0.386 ms
+64 bytes from 192.168.50.136: icmp_seq=3 ttl=64 time=0.405 ms
+
+--- 192.168.50.136 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2071ms
+rtt min/avg/max/mdev = 0.362/0.384/0.405/0.017 ms
+### ping-rc=0

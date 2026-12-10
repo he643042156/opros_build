@@ -1,0 +1,22 @@
+== kernel slab leak timeline (Boot #75, 2026-12-10) ==
+11:24Z /system resource print: free-memory 195.6MiB (00_baseline_resource.txt)
+11:31Z dbgsh: MemFree=44248 kB MemAvailable=43304 kB Cached=138204 kB (00_memcheck.txt)
+11:53Z PON SET resource: free-memory 32.0MiB (PON_cli_set.txt)
+12:04Z IGMP bridge remove resource: free-memory 23.9MiB (IGMP_bridge_remove.txt)
+12:16Z dbgsh: MemFree=10868 MemAvailable=10040 Slab=249220 SUnreclaim=244160
+12:17Z dbgsh: MemFree=11712 MemAvailable=10164 SUnreclaim=244720
+12:21Z dbgsh: MemFree=9024 MemAvailable=7620 SUnreclaim=247476
+12:23Z idle60 t0: MemFree=8428 MemAvailable=7112 SUnreclaim=248316
+12:24Z idle60 t1: MemFree=7828 MemAvailable=6512 SUnreclaim=248944  (idle delta +628 kB / 60 s ~ 10.5 kB/s)
+
+== attribution limits ==
+/proc/slabinfo: absent (kernel config)
+/sys/kernel/slab/*/objects: absent (no SLUB sysfs stats)
+dmesg: no OOM/alloc-failure lines; no Oops/BUG
+
+== correlated events ==
+traffic_gen loaded at uptime 2576s: dmesg [2576.260424] skb_bin: max frame length 65920; [2576.264804] traffic_gen: loaded (4 CPUs)
+traffic_gen register/unregister per temporary tunnel: eoip9/greip4-10/ip4ip4-11 ... eoip19/greip4-20/ip4ip4-21 (dmesg)
+traffic_gen unregister device: br0 at 4416s and 4823s (IGMP bridge add/remove)
+pond restarts: 13 (provider log) during PON SET round
+hypothesis: vendor traffic_gen per-netdev/per-CPU allocations retained after device unregister; per-cache attribution unavailable; to be confirmed next wave (REA + fresh-boot single-device differential in QEMU/board with headroom)

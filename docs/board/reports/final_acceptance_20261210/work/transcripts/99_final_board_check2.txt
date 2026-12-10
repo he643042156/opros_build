@@ -1,0 +1,56 @@
+### 2026-12-10T12:15:57Z post-commit final check
+=== resource ===
+                   uptime: 1h33m15s           
+                  version: 7.26beta7          
+               build-time: 2026-11-19 12:13:35
+              free-memory: 15.8MiB            
+             total-memory: 512.0MiB           
+                      cpu: ARM64              
+                cpu-count: 4                  
+                 cpu-load: 1%                 
+           free-hdd-space: 18.8MiB            
+          total-hdd-space: 153.6MiB           
+  write-sect-since-reboot: 0                  
+         write-sect-total: 0                  
+        architecture-name: arm64              
+               board-name: xg-040g-md         
+                 platform: MikroTik           
+
+=== bridges ===
+
+=== bridge ports ===
+
+=== tst filter ===
+
+=== tst nat ===
+
+=== tst ifc ===
+
+=== tst qtype ===
+
+=== active users ===
+7
+### rc=0
+PONCONF_SHA:
+0083f4f2464ac392babcd5c1ae2118eddc353ff2cc78ad2cd2b0329575273d4a  /ros/ram/pon.conf
+CT_EXPECT:
+0
+MODCOUNT:
+45
+CRASH:
+1
+WARNREAL:
+0
+MEM:
+MemTotal:         446152 kB
+MemFree:           10552 kB
+MemAvailable:       9724 kB
+### dbgsh-rc=0
+PING 192.168.50.136 (192.168.50.136) 56(84) bytes of data.
+64 bytes from 192.168.50.136: icmp_seq=1 ttl=64 time=0.341 ms
+64 bytes from 192.168.50.136: icmp_seq=2 ttl=64 time=0.492 ms
+
+--- 192.168.50.136 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1011ms
+rtt min/avg/max/mdev = 0.341/0.416/0.492/0.075 ms
+### ping-rc=0
