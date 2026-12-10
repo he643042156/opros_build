@@ -1,0 +1,40 @@
+make: Entering directory '/home/free/xg-040g-md/fwdfast_rea/work/kernel149/linux-6.18.60-150-src'
+make[1]: Entering directory '/home/free/xg-040g-md/fwdfast_rea/work/kernel149/build150'
+  GEN     Makefile
+  CALL    /home/free/xg-040g-md/fwdfast_rea/work/kernel149/linux-6.18.60-150-src/scripts/checksyscalls.sh
+  UPD     init/utsversion-tmp.h
+  CC      init/version.o
+  AR      init/built-in.a
+  CC      net/netfilter/nf_conntrack_acct.o
+  AR      net/netfilter/built-in.a
+  AR      net/built-in.a
+  AR      built-in.a
+  AR      vmlinux.a
+  LD      vmlinux.o
+  MODPOST vmlinux.symvers
+  GEN     modules.builtin.modinfo
+  GEN     modules.builtin
+  UPD     include/generated/utsversion.h
+  CC      init/version-timestamp.o
+  KSYMS   .tmp_vmlinux0.kallsyms.S
+  AS      .tmp_vmlinux0.kallsyms.o
+  LD      .tmp_vmlinux1
+  NM      .tmp_vmlinux1.syms
+  KSYMS   .tmp_vmlinux1.kallsyms.S
+  AS      .tmp_vmlinux1.kallsyms.o
+  LD      .tmp_vmlinux2
+  NM      .tmp_vmlinux2.syms
+  KSYMS   .tmp_vmlinux2.kallsyms.S
+  AS      .tmp_vmlinux2.kallsyms.o
+  LD      vmlinux.unstripped
+  NM      System.map
+  SORTTAB vmlinux.unstripped
+  OBJCOPY vmlinux
+  OBJCOPY arch/arm64/boot/Image
+  GZIP    arch/arm64/boot/Image.gz
+make[1]: Leaving directory '/home/free/xg-040g-md/fwdfast_rea/work/kernel149/build150'
+make: Leaving directory '/home/free/xg-040g-md/fwdfast_rea/work/kernel149/linux-6.18.60-150-src'
+
+real	0m17.762s
+user	0m22.188s
+sys	0m6.523s

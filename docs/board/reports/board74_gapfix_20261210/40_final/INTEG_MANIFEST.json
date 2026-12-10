@@ -1,0 +1,732 @@
+{
+ "board": {
+  "boot74": {
+   "gates": {
+    "path": "/home/free/xg-040g-md/fwdfast_rea/git/opros_build/docs/board/reports/board74_gapfix_20261210/20_gates/gates_boot74.txt",
+    "sha256": "5a7eb9f522f9592fd678f0ba7fd75f5b2904ee71ba5d46b412a68a4981fc28d6",
+    "size": 5780
+   },
+   "serial": {
+    "path": "/home/free/xg-040g-md/logs/board/boot74_20261210_183750.log",
+    "sha256": "4dc63da9ad604907c0f2b2ac56dd83baee66df52d0ae2868ef39cb1799dae7d7",
+    "size": 78707
+   },
+   "verdict": "functional/machine gates PASS; scripted FAIL due to hardcoded 26-module baseline"
+  },
+  "boot75": {
+   "gates": {
+    "path": "/home/free/xg-040g-md/fwdfast_rea/git/opros_build/docs/board/reports/board74_gapfix_20261210/20_gates/gates_boot75.txt",
+    "sha256": "b4a2d4198cacda1cabac4be5b396f50d3948f8d503e9af2a87be0731e4a00efd",
+    "size": 5780
+   },
+   "serial": {
+    "path": "/home/free/xg-040g-md/logs/board/boot75_20261210_184646.log",
+    "sha256": "cb765236478f3e9c8a925ba8c742fcb7cb59e9831d52e5fb47425373d39082a2",
+    "size": 78734
+   },
+   "verdict": "PASS (--expect-modules 64)"
+  },
+  "fit": "xg-md-boot74-gapfix.itb",
+  "write_sect": "PENDING-CREDENTIALS"
+ },
+ "boot_script": {
+  "path": "/home/free/xg-040g-md/bin/xg_boot.sh",
+  "sha256": "74f0e7dd996830c1eff8acfc52fbbd551782dc06cb7976f900485f61ec671652",
+  "size": 29717
+ },
+ "bootargs_boot74": {
+  "path": "/home/free/xg-040g-md/bin/bootargs_boot74.txt",
+  "sha256": "3c0c6d2724241403e65f2fea8a099204e486714d3b6de3785cb123320de6fd4a",
+  "size": 893
+ },
+ "commits": {
+  "opros_build": "see git log (docs/board/reports/board74_gapfix_20261210)",
+  "opros_dev": "6767a13",
+  "opros_fwdfast": "0ae7bb7"
+ },
+ "fit": {
+  "dtb": {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/gapfix_integ_20261210_work/fit/leds-fix-nvmem.dtb",
+   "sha256": "cd34284b5cb124adbef380bf435de08e5f9b21a445096fd618c9c59273cb1244",
+   "size": 24213
+  },
+  "itb": {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/gapfix_integ_20261210_work/fit/xg-md-boot74-gapfix.itb",
+   "sha256": "0d564a52846f4f5debd4aa7165ada90462d47b7c3f083ba79e95e7a733df683e",
+   "size": 124890055
+  },
+  "its": {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/gapfix_integ_20261210_work/fit/boot74.its",
+   "sha256": "770942d2bc4d0b7f1584fae57afc4e9750d38bd17ef5f50984e8b99c20e27cec",
+   "size": 1062
+  }
+ },
+ "initrd": {
+  "base_boot73": {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/gapfix_integ_20261210_work/initrd/initrd-boot73-base.cpio",
+   "sha256": "7ac069c1fc8858fa53d04c79ff42e6f50707f0d8fa4e18280e2d665c13747c3e",
+   "size": 105170316
+  },
+  "production": {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/gapfix_integ_20261210_work/initrd/initrd-boot74-gapfix.cpio",
+   "sha256": "3f422bfbf375d037281ca29f2ae1e51d47b133ec7296f1a6c7cf7b7ee0ae30d4",
+   "size": 107775488
+  },
+  "test": {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/gapfix_integ_20261210_work/initrd/initrd-boot74-gapfix-test.cpio",
+   "sha256": "503d75f4d6d89162ea1a3d94732ecade21c1f8adcdd0ad8bb48289a95756f1e4",
+   "size": 110227620
+  }
+ },
+ "initrd_assembly": {
+  "added": [
+   "appmark",
+   "ipt_same",
+   "mainline:crypto/sha1.ko",
+   "mainline:lib/ts_bm.ko",
+   "mainline:lib/ts_fsm.ko",
+   "mainline:lib/ts_kmp.ko",
+   "mainline:net/ipv4/netfilter/nf_nat_h323.ko",
+   "mainline:net/ipv4/netfilter/nf_nat_pptp.ko",
+   "mainline:net/netfilter/nf_conntrack_ftp.ko",
+   "mainline:net/netfilter/nf_conntrack_h323.ko",
+   "mainline:net/netfilter/nf_conntrack_irc.ko",
+   "mainline:net/netfilter/nf_conntrack_pptp.ko",
+   "mainline:net/netfilter/nf_conntrack_sip.ko",
+   "mainline:net/netfilter/nf_conntrack_tftp.ko",
+   "mainline:net/netfilter/nf_nat_ftp.ko",
+   "mainline:net/netfilter/nf_nat_irc.ko",
+   "mainline:net/netfilter/nf_nat_sip.ko",
+   "mainline:net/netfilter/nf_nat_tftp.ko",
+   "mainline:net/netfilter/xt_NETMAP.ko",
+   "mainline:net/netfilter/xt_REDIRECT.ko",
+   "mainline:net/netfilter/xt_connbytes.ko",
+   "mainline:net/netfilter/xt_statistic.ko",
+   "mainline:net/netfilter/xt_string.ko",
+   "mainline:net/sched/sch_red.ko",
+   "mainline:net/sched/sch_sfq.ko",
+   "nf_conntrack_rtsp",
+   "nf_nat_rtsp",
+   "pptp",
+   "proto_agr",
+   "ros_prov",
+   "sch_agr",
+   "sch_pcq",
+   "sstp",
+   "xt_layer7",
+   "xt_tarpit",
+   "xt_tls"
+  ],
+  "in_tree_replaced": 66,
+  "load_early_len": 118,
+  "load_late_len": 111,
+  "special_replaced": 45,
+  "webfig": {
+   "info_sha256": "c14510dd4ef774795011a056dc411a6bf8d47c68b4918f8154c88f0bab82b579",
+   "jg": "roteros-a9871cdfe5e966c3.jg.gz",
+   "sha256": "f0e115b49b074da2878eef5c69f8e3eb24e2dd9c77b6e2e2744c84bf26831083"
+  }
+ },
+ "kernel": {
+  "acct_default_rea": {
+   "acct_pernet_init": "0x66dec0: ldrb w1,[x1,#3092] (0xa0ec14); str w1,[x0,#3272] (net+0xcc8)",
+   "acct_pernet_init_decompile_evidence": "ev_d4d56ea6ede3ee1eced211103b09f0eabaf32f2486a76798c35a623bab0c69bd (0x668d00 = expect init)",
+   "caller_decompile_evidence": "ev_5b926e72945d81b0b84c1ca5d1d730e947a10686ad03ea4b9867429cd6923113 (0x666b28 -> FUN_00666a68)",
+   "read_bytes_evidence": "ev_5b579813de30bc63d63ecf5969d750061511aedfa2a5cf43ae868979c7aaccdf (0xa0ec14 = 01 00 ... , complete=true)",
+   "verdict": "official nf_ct_acct default = 1 (byte 0xa0ec14 = 0x01)"
+  },
+  "config": {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/kernel149/build150/.config",
+   "sha256": "ebc22197ec9d3fd758ae716f1cdf6891e3db7d5b366e6c28d8d7af78daaacd66",
+   "size": 134072
+  },
+  "image": {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/kernel149/build150/arch/arm64/boot/Image",
+   "sha256": "eee8c020a5d9aa096f816a8cc9304d413c59ec7082d2a34f62c3c5c90d9301e8",
+   "size": 41879560
+  },
+  "image_gz": {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/kernel149/build150/arch/arm64/boot/Image.gz",
+   "sha256": "d1c0de6a76169e263e39bed5274f6f51be3a19871992af4b5c14b2c79d61e8cf",
+   "size": 17088567
+  },
+  "module_symvers": {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/kernel149/build150/Module.symvers",
+   "sha256": "d2af9a22e33ced2d2ba1e5b3e7fd20851feff35819e6df5268ed16b4cd196530",
+   "size": 566522
+  },
+  "patches": {
+   "0007_roscompat_arpn_pneigh": {
+    "path": "/home/free/xg-040g-md/fwdfast_rea/git/opros_dev/kernel/patches/0007-roscompat-arpn-pneigh.patch",
+    "sha256": "9721af8b8a160c06673c78cca2a0f8c95032264974301faecaee7bddded0c122",
+    "size": 1377
+   },
+   "0008_rhlp_auto_helper": {
+    "path": "/home/free/xg-040g-md/fwdfast_rea/git/opros_dev/kernel/patches/0008-rhlp-auto-helper-assign.patch",
+    "sha256": "2c4f39167b38d2dfb38ab716e6b4bf9ddd188aba548f4a835bb962466f052b01",
+    "size": 10617
+   },
+   "0009_appmark_hook": {
+    "path": "/home/free/xg-040g-md/fwdfast_rea/git/opros_dev/kernel/patches/0009-appmark-destroy-conntrack-hook.patch",
+    "sha256": "93d2445a0a46fa33bb50051de886a5ba643b04f18334d3b65d9fa4b47cc4803d",
+    "size": 1581
+   },
+   "0010_acct_default": {
+    "path": "/home/free/xg-040g-md/fwdfast_rea/git/opros_dev/kernel/patches/0010-acct-default-official-parity.patch",
+    "sha256": "1d057b644b9ef5847294208a5cd2dc4ef1d123b4a160a23811fc5e1f68b8a6db",
+    "size": 696
+   }
+  },
+  "source_tree": "linux-6.18.60-150-src",
+  "system_map": {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/kernel149/build150/System.map",
+   "sha256": "da7f6ac4b791efc4d8339ca5ee625094ad7eaf5bd70e4c672a3f4f3d0eca2fd8",
+   "size": 2971148
+  },
+  "utsversion": "#define UTS_VERSION \"#150 SMP Thu Dec 10 18:27:02 CST 2026\"",
+  "vmlinux": {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/kernel149/build150/vmlinux",
+   "sha256": "45e452510eb390582361a34f8532122ea3b7745e07273ffca06c7e540fe45c32",
+   "size": 114950448
+  }
+ },
+ "modules_oot": {
+  "count": 34,
+  "modules": [
+   {
+    "ko": "packet_hook.ko",
+    "name": "packet_hook",
+    "sha256": "2d6febbb0283a587e9c41cdc847d81ab7aba5473e0dceca22b92b09771f220b4",
+    "size": 1381048,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/packet_hook"
+   },
+   {
+    "ko": "phy_helper.ko",
+    "name": "phy_helper",
+    "sha256": "b602f4f475c370624a759df344ed4443fa33a6e7d00000af27168b8b3008d340",
+    "size": 744912,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/phy_helper"
+   },
+   {
+    "ko": "switch.ko",
+    "name": "switch",
+    "sha256": "4cc46e2a05891db883dfb232ece8d3774091be6af2e3a2fcd139ad0cecfbc94f",
+    "size": 549856,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/switch_work_c6"
+   },
+   {
+    "ko": "bridge2.ko",
+    "name": "bridge2",
+    "sha256": "eeddd25c859276c392d7fc66849ae6e4bf91b272e3111418ef0c6d12f4b65f6f",
+    "size": 3297744,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/bridge2"
+   },
+   {
+    "ko": "bridge2_netfilter.ko",
+    "name": "bridge2_netfilter",
+    "sha256": "e817d37fdb357f303ff6c0aa02a0c52d827a53c96feb00b662834cf7b0d228f8",
+    "size": 250688,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/bridge2_netfilter"
+   },
+   {
+    "ko": "xt_misc.ko",
+    "name": "xt_misc",
+    "sha256": "1bffd282c25a84af272ff421bc3d314fec18a8de3290c5be26097149274de421",
+    "size": 147144,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/xt_misc"
+   },
+   {
+    "ko": "cls_linear.ko",
+    "name": "cls_linear",
+    "sha256": "026d131e55687fd87476da78bfdc652f745b43c24ebb6fc4d4dfaf11b6a82804",
+    "size": 132664,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/cls_linear"
+   },
+   {
+    "ko": "cls_fw.ko",
+    "name": "cls_fw",
+    "sha256": "cdc493db868e3d1358833023bdbe2599b1f0abfcdadb503153496cc6e71da642",
+    "size": 117672,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/cls_fw"
+   },
+   {
+    "ko": "imq.ko",
+    "name": "imq",
+    "sha256": "1974aff9036f2aeeb249ba9bac1c4c0f4714c63e1cbc8eca01d8f67ae06942e0",
+    "size": 104280,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/imq"
+   },
+   {
+    "ko": "mesh.ko",
+    "name": "mesh",
+    "sha256": "e86a6b19b70337cc214559b163c8d233508ad390d511c4714e4018ff58179a6c",
+    "size": 321184,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/mesh"
+   },
+   {
+    "ko": "ovpn.ko",
+    "name": "ovpn",
+    "sha256": "9030316542a18d8da94a2889244fbaade523318fda3f1515904a5c1c59e55857",
+    "size": 511776,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/ovpn"
+   },
+   {
+    "ko": "mpls_fp.ko",
+    "name": "mpls_fp",
+    "sha256": "cd88bedcf9c22120b826203a8c9a08e4bd4a1264988000e58a818a706103d03a",
+    "size": 78840,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/mpls_fp"
+   },
+   {
+    "ko": "pppoefp.ko",
+    "name": "pppoefp",
+    "sha256": "b2cd5fad6c0d9102a317a4833533cac1d11cd1ed774f9992705c8b96a670abb8",
+    "size": 84488,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/pppoefp"
+   },
+   {
+    "ko": "l2tp.ko",
+    "name": "l2tp",
+    "sha256": "0f7d4c13c6cb5d15aa530d79c14c522e92399c02db89babfa6945bad1bbb75e0",
+    "size": 376864,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/l2tp"
+   },
+   {
+    "ko": "vxlan2.ko",
+    "name": "vxlan2",
+    "sha256": "2584f17cb4d82efcd612f5e09a48d72cbc95f2e9cfe1c8e2e59a7fcbfa131551",
+    "size": 626840,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/vxlan2"
+   },
+   {
+    "ko": "unicl.ko",
+    "name": "unicl",
+    "sha256": "a53ddc850c4ac988b6228eaa03b3e19f09490dada8e0034e6364efe77aa3844b",
+    "size": 553832,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/unicl"
+   },
+   {
+    "ko": "traffic_gen.ko",
+    "name": "traffic_gen",
+    "sha256": "f40c04473fd3e7ea9e26e9481dc528c58289361ebd86f9f989b3b7e34f144887",
+    "size": 217328,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/traffic_gen"
+   },
+   {
+    "ko": "dot1x.ko",
+    "name": "dot1x",
+    "sha256": "1721b7bb8d6cf98de33df293163b2291d50e163dbaf95350153e9a6adb4e882c",
+    "size": 95424,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/dot1x"
+   },
+   {
+    "ko": "romon.ko",
+    "name": "romon",
+    "sha256": "1f6848433d6ad2e3650d2b040cf1fdb03c94fa4a0d7bae12c6d46389cc9a8c0d",
+    "size": 73928,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/romon"
+   },
+   {
+    "ko": "en7581_fp.ko",
+    "name": "en7581_fp",
+    "sha256": "2cafd1470d30b21cd5cd4fc5cb10dd83afd5fa85eb18fe3dcd487e61e0f3537a",
+    "size": 1544504,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/en7581_fp_work_lag"
+   },
+   {
+    "ko": "portinfo_eth5.ko",
+    "name": "portinfo",
+    "sha256": "44c159e65bbe76f19eac14477b9e6b2a0d9745ec95ec200c307f1f93bca40307",
+    "size": 102520,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/winbox_extras_20261208_work/portinfo-build/portinfo-board"
+   },
+   {
+    "ko": "appmark.ko",
+    "name": "appmark",
+    "sha256": "0237a87928bf790a2513ec9c88f153d9b5193566b05e10466de33467e38d42d5",
+    "size": 163232,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/appmark"
+   },
+   {
+    "ko": "sch_pcq.ko",
+    "name": "sch_pcq",
+    "sha256": "9c58a3f7aa674b9cfbce997e4ca53ed91be6d8965a09a1f8b4c6285adbb95f9d",
+    "size": 151000,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/sch_pcq"
+   },
+   {
+    "ko": "proto_agr.ko",
+    "name": "proto_agr",
+    "sha256": "8d31580b54d6bbc78654ebe9f1c2d06fc33edb31fdffccc2794e815bbb259402",
+    "size": 131168,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/proto_agr"
+   },
+   {
+    "ko": "sch_agr.ko",
+    "name": "sch_agr",
+    "sha256": "b8f8351b47c218dc468bb62605ccec3376b79f453f56e2ebd2b9851bf746772c",
+    "size": 177288,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/sch_agr"
+   },
+   {
+    "ko": "ipt_same.ko",
+    "name": "ipt_same",
+    "sha256": "38881014e53e8c6a07c512ece259a059995635fac51399921f6ad7b2a0d9f8a7",
+    "size": 55816,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/ipt_same"
+   },
+   {
+    "ko": "xt_tarpit.ko",
+    "name": "xt_tarpit",
+    "sha256": "9c612e60979123784c75bd031d7416d0817c67a3185ecda67edaf18908882d4b",
+    "size": 102376,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/xt_tarpit"
+   },
+   {
+    "ko": "xt_tls.ko",
+    "name": "xt_tls",
+    "sha256": "a560e38908fe38d2b39bd4824c9370bf1d1a2231be953cff4c2a35ad5152a7c0",
+    "size": 68416,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/xt_tls"
+   },
+   {
+    "ko": "xt_layer7.ko",
+    "name": "xt_layer7",
+    "sha256": "535ff9c9984e09235a8a6984ebe66b982a07720bb87530ee70535e6e38a7d896",
+    "size": 143936,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/xt_layer7"
+   },
+   {
+    "ko": "pptp.ko",
+    "name": "pptp",
+    "sha256": "9ba391f6e8306f50af4d34cee3250d0548df50abac8bd5664849002cee3bc33d",
+    "size": 158432,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/pptp"
+   },
+   {
+    "ko": "sstp.ko",
+    "name": "sstp",
+    "sha256": "0f032a804f58dde8f9adf6b40f827f8502dca93e50d65cf16f8e42a664701741",
+    "size": 348160,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/sstp"
+   },
+   {
+    "ko": "nf_conntrack_rtsp.ko",
+    "name": "nf_conntrack_rtsp",
+    "sha256": "2730d5fc0ecb54ede6257a0721f8541e503e5b80485b98242eb91e14367c09d5",
+    "size": 90512,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/nf_conntrack_rtsp"
+   },
+   {
+    "ko": "nf_nat_rtsp.ko",
+    "name": "nf_nat_rtsp",
+    "sha256": "8702fddd389982dc04fe23ad696b4057608e3a0c6a1c892e5fd28d281b7d28d4",
+    "size": 81568,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/nf_nat_rtsp"
+   },
+   {
+    "ko": "ros_prov.ko",
+    "name": "ros_prov",
+    "sha256": "658c3b4bbbd7041f1de0e89f4a9bd4e6004de36990a0da894e22e6396d5920d9",
+    "size": 101384,
+    "src": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/gap_fix_20261210_work/PROV/src"
+   }
+  ]
+ },
+ "modules_special": {
+  "ebtables": {
+   "ebt_802_3": {
+    "path": "/home/free/xg-040g-md/fwdfast_rea/work/kernel149/ebtbuild150/net/bridge/netfilter/ebt_802_3.ko",
+    "sha256": "339ead387d91687636bf2875d39529e0a0610e8bf166b4df0795e26af7db3283",
+    "size": 45232
+   },
+   "ebt_arp": {
+    "path": "/home/free/xg-040g-md/fwdfast_rea/work/kernel149/ebtbuild150/net/bridge/netfilter/ebt_arp.ko",
+    "sha256": "2453772ea697279e241a92131f1f45a14e49ec149ff627f3c149b8dad108677b",
+    "size": 50280
+   },
+   "ebt_arpreply": {
+    "path": "/home/free/xg-040g-md/fwdfast_rea/work/kernel149/ebtbuild150/net/bridge/netfilter/ebt_arpreply.ko",
+    "sha256": "eef60663c99aef2ce0ee3182cdff343a7eac01d4b3b4e3b43d7c3ee83cbfb856",
+    "size": 47544
+   },
+   "ebt_dnat": {
+    "path": "/home/free/xg-040g-md/fwdfast_rea/work/kernel149/ebtbuild150/net/bridge/netfilter/ebt_dnat.ko",
+    "sha256": "3476fabeb43438e0f8272f9237011607aee749233867462fb3a91db6d3a8227a",
+    "size": 46560
+   },
+   "ebt_ip": {
+    "path": "/home/free/xg-040g-md/fwdfast_rea/work/kernel149/ebtbuild150/net/bridge/netfilter/ebt_ip.ko",
+    "sha256": "89d63458a7aff1f2a0f95151b225e27d6db4e20aba0486be8a6c421aedcf8561",
+    "size": 47376
+   },
+   "ebt_ip6": {
+    "path": "/home/free/xg-040g-md/fwdfast_rea/work/kernel149/ebtbuild150/net/bridge/netfilter/ebt_ip6.ko",
+    "sha256": "b1f7a5f179a17dc38f3ee74bd91f333ffe46f574bc329406a145b4946b579108",
+    "size": 48848
+   },
+   "ebt_limit": {
+    "path": "/home/free/xg-040g-md/fwdfast_rea/work/kernel149/ebtbuild150/net/bridge/netfilter/ebt_limit.ko",
+    "sha256": "6a214513b5d3fa8f5de248d5af8daec8892ae87efb8d72b262d78922713d862c",
+    "size": 56088
+   },
+   "ebt_mark": {
+    "path": "/home/free/xg-040g-md/fwdfast_rea/work/kernel149/ebtbuild150/net/bridge/netfilter/ebt_mark.ko",
+    "sha256": "b7b45babc51be6f1c38dd8d290aa322a8a7cb286885ae4da41edd1193c0eac34",
+    "size": 63776
+   },
+   "ebt_mark_m": {
+    "path": "/home/free/xg-040g-md/fwdfast_rea/work/kernel149/ebtbuild150/net/bridge/netfilter/ebt_mark_m.ko",
+    "sha256": "0f157dce6339da32eb77915ecb51c6681a9db1a524783b4ae867fb64c851adc0",
+    "size": 74920
+   },
+   "ebt_pkttype": {
+    "path": "/home/free/xg-040g-md/fwdfast_rea/work/kernel149/ebtbuild150/net/bridge/netfilter/ebt_pkttype.ko",
+    "sha256": "260b9195db2499752fba44afc2d0314e0fcd8f998ce954dc9571b7bbb2d3750c",
+    "size": 43512
+   },
+   "ebt_redirect": {
+    "path": "/home/free/xg-040g-md/fwdfast_rea/work/kernel149/ebtbuild150/net/bridge/netfilter/ebt_redirect.ko",
+    "sha256": "901f7b4c990f202d8e301b4f5199e8009c8c0974add2097cf9590efa0b2500d0",
+    "size": 45880
+   },
+   "ebt_snat": {
+    "path": "/home/free/xg-040g-md/fwdfast_rea/work/kernel149/ebtbuild150/net/bridge/netfilter/ebt_snat.ko",
+    "sha256": "a592dde5eb4ac0d908d16b0fcb95abf8aca466463f2f3d544b3f3fbe561fcba7",
+    "size": 44328
+   },
+   "ebt_stp": {
+    "path": "/home/free/xg-040g-md/fwdfast_rea/work/kernel149/ebtbuild150/net/bridge/netfilter/ebt_stp.ko",
+    "sha256": "b4f9212d4aaa81a0309fa1c5984e77d2919bcdedab4bca371375cba49fb0a6d4",
+    "size": 56960
+   },
+   "ebt_vlan": {
+    "path": "/home/free/xg-040g-md/fwdfast_rea/work/kernel149/ebtbuild150/net/bridge/netfilter/ebt_vlan.ko",
+    "sha256": "5e1d2437be182f8e604d60a2b9b110be0745b0b84ad584e7f88ebde07f3794bb",
+    "size": 46872
+   },
+   "ebtable_filter": {
+    "path": "/home/free/xg-040g-md/fwdfast_rea/work/kernel149/ebtbuild150/net/bridge/netfilter/ebtable_filter.ko",
+    "sha256": "3777364a69d22d36ac6b28c29b30b180797139caa233c1b8f3a2dec2f5cdd7f1",
+    "size": 47704
+   },
+   "ebtable_nat": {
+    "path": "/home/free/xg-040g-md/fwdfast_rea/work/kernel149/ebtbuild150/net/bridge/netfilter/ebtable_nat.ko",
+    "sha256": "fe3f851ba7e7d3a46475b942f295deb264aca3f7050e8502c4cf75080580de5e",
+    "size": 47608
+   },
+   "ebtables": {
+    "path": "/home/free/xg-040g-md/fwdfast_rea/work/kernel149/ebtbuild150/net/bridge/netfilter/ebtables.ko",
+    "sha256": "bb177dc2b2ef7c0aa3f3101c39174d754d2319e2b80544ba7d70231649c8585c",
+    "size": 326776
+   }
+  },
+  "pon_frontend": {
+   "airoha-en7572": {
+    "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/baseline/frontend_src/airoha-en7572.ko",
+    "sha256": "d786fd1c425f242604ec9cbe3a9bf61cd6a12971c63b54df275d5a3f3f25e4cc",
+    "size": 147720
+   },
+   "airoha-paged-bosa": {
+    "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/baseline/frontend_src/airoha-paged-bosa.ko",
+    "sha256": "8b357bf73beb1b95bc668700f4766eaebdafb6e5cd5362c9ea0d8cbfa510fe0b",
+    "size": 114056
+   },
+   "airoha-pon-frontend-core": {
+    "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/phaseb_20261207/baseline/frontend_src/airoha-pon-frontend-core.ko",
+    "sha256": "920f812e5b206476ffb189360438bebd3b78be88c2fc27cc693d48804d51c992",
+    "size": 59896
+   }
+  },
+  "pon_xpon": {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/pon_xpon_src/airoha-xpon.ko",
+   "sha256": "d866244f9f5d7b9b198a67ab725dcd5a6f2e8f0a1449279d4e428f9381e65562",
+   "size": 902360
+  }
+ },
+ "qemu": {
+  "agr_packing": {
+   "cmd": "/ros/qtest/agr_smoke; echo AGR_RC=$?",
+   "output": "AGR_SMOKE START\nAGR_SMOKE INFO tap=agrsmoke0 ifindex=36\nAGR_SMOKE INFO qdisc agr attached\nAGR_SMOKE INFO phase1 (simple) udp sent\nAGR_SMOKE PASS simple packed frame len=74 ethertype=0x9000\nAGR_SMOKE PASS simple de-aggregated IPv4 frame (proto_agr)\nAGR_SMOKE INFO phase2 (compr) udp sent\nAGR_SMOKE PASS compressed packed frame len=119 ethertype=0x9001 lzw=1\nAGR_SMOKE PASS compressed de-aggregated IPv4 frame (proto_agr LZW)\nAGR_SMOKE PASS\nAGR_RC=0",
+   "pass": true,
+   "rc": 0
+  },
+  "appmark_selftest": {
+   "cmd": "/ros/qtest/appmark_test selftest; echo SELFTEST_RC=$?; /ros/qtest/appmark_test stats; echo STATS_RC=$?",
+   "output": "PASS reset                            rc=0\nPASS rule_add id=9 port=65000         rc=0\nPASS rule_count                       rc=0\nINFO rule_count=1\nPASS addr_add id=7 10.0.2.2           rc=0\nPASS addr_add again                   rc=0\nPASS row_count                        rc=0\nINFO row_count=3\nPASS row_count                        rc=0\nINFO row_count=3\nPASS stats                            rc=0\nROW 0 id=9 bytes0=0 bytes1=0\nROW 1 id=7 bytes0=9327 bytes1=11923\nROW 2 id=0 bytes0=0 bytes1=432\nRESULT selftest failures=0\nSELFTEST_RC=0\nPASS row_count                        rc=0\nINFO row_count=3\nPASS stats                            rc=0\nROW 0 id=9 bytes0=0 bytes1=0\nROW 1 id=7 bytes0=9447 bytes1=12576\nROW 2 id=0 bytes0=0 bytes1=432\nRESULT stats failures=0\nSTATS_RC=0",
+   "pass": true,
+   "rc": 0
+  },
+  "cli_tunnel_add": {
+   "output": "QEMU_ROS_PASSWORD unset; official CLI tunnel gate not run",
+   "pass": null,
+   "pending": "PENDING-CREDENTIALS"
+  },
+  "dbgsh_up": {
+   "output": "debug shell reachable",
+   "pass": true
+  },
+  "dev_nodes": {
+   "cmd": "ls -l /dev/appmark /dev/pptp /dev/sstp /dev/ppp 2>&1",
+   "output": "crw-------    1 root     root       10, 265 Jan  1  1970 /dev/appmark\ncrw-------    1 root     root      108,   0 Jan  1  1970 /dev/ppp\ncrw-------    1 root     root       10, 263 Jan  1  1970 /dev/pptp\ncrw-------    1 root     root       10, 264 Jan  1  1970 /dev/sstp",
+   "pass": true,
+   "rc": 0
+  },
+  "dmesg_no_crash": {
+   "cmd": "dmesg | grep -E 'Unknown symbol|BUG:|Oops|Call trace|Kernel panic' | tail -40",
+   "output": "~ # D_END",
+   "pass": true,
+   "rc": 0
+  },
+  "finit_failure_report": {
+   "cmd": "dmesg | grep -E 'finit_module\\(.*\\) failed' | tail -20",
+   "output": "~ # D_END",
+   "pass": true,
+   "rc": 0
+  },
+  "g16_pptp_sstp": {
+   "cmd": "/ros/qtest/g16_smoke; echo G16_RC=$?",
+   "output": "G16_SMOKE_START\n=== PPTP ===\nG16_PPTP_OPEN=PASS\nG16_PPTP_LINK=PASS\nG16_PPTP_CHAN=PASS\nG16_PPTP_GW=PASS\nG16_PPTP_UNKNOWN_IOCTL_ZERO=PASS\nG16_PPTP_PPP_ATTACH=PASS\nG16_PPTP_PPP=ppp0 chan=1\nG16_PPTP_PPP_WRITE=PASS\nG16_PPTP_RX before=0 after=172\nG16_PPTP_GRE_LOOP_RX=PASS\n=== SSTP CBC12 ===\nG16_SSTP_OPEN=PASS\nG16_SSTP_CBC12_ADD rc=0 chan=2 flags=0x0\nG16_SSTP_ADD=PASS\nG16_SSTP_FLAGS=PASS\nG16_SSTP_PPP_ATTACH=PASS\nG16_SSTP_CBC12_PPP=ppp0\nG16_SSTP_PPP_WRITE=PASS\nG16_SSTP_CBC12_RECORD len=85 hdr=17 03 03\nG16_SSTP_TLS_RECORD=PASS\nG16_SSTP_REPLAY_WRITE=PASS\nG16_SSTP_CBC12_RX before=0 after=20\nG16_SSTP_REPLAY_RX=PASS\nG16_SSTP_GIDLE=PASS\nG16_SSTP_GW=PASS\nG16_SSTP_DEL=PASS\n=== SSTP GCM12 ===\nG16_SSTP_OPEN=PASS\nG16_SSTP_GCM12_ADD rc=0 chan=3 flags=0x2\nG16_SSTP_ADD=PASS\nG16_SSTP_FLAGS=PASS\nG16_SSTP_PPP_ATTACH=PASS\nG16_SSTP_GCM12_PPP=ppp0\nG16_SSTP_PPP_WRITE=PASS\nG16_SSTP_GCM12_RECORD len=57 hdr=17 03 03\nG16_SSTP_TLS_RECORD=PASS\nG16_SSTP_REPLAY_WRITE=PASS\nG16_SSTP_GCM12_RX before=0 after=20\nG16_SSTP_REPLAY_RX=PASS\nG16_SSTP_GIDLE=PASS\nG16_SSTP_GW=PASS\nG16_SSTP_DEL=PASS\n=== SSTP GCM13 ===\nG16_SSTP_OPEN=PASS\nG16_SSTP_GCM13_ADD rc=0 chan=4 flags=0x2\nG16_SSTP_ADD=PASS\nG16_SSTP_FLAGS=PASS\nG16_SSTP_PPP_ATTACH=PASS\nG16_SSTP_GCM13_PPP=ppp0\nG16_SSTP_PPP_WRITE=PASS\nG16_SSTP_GCM13_RECORD len=50 hdr=17 03 03\nG16_SSTP_TLS_RECORD=PASS\nG16_SSTP_REPLAY_WRITE=PASS\nG16_SSTP_GCM13_RX before=0 after=20\nG16_SSTP_REPLAY_RX=PASS\nG16_SSTP_GIDLE=PASS\nG16_SSTP_GW=PASS\nG16_SSTP_DEL=PASS\nG16_SMOKE_DONE failures=0\nG16_RC=0",
+   "pass": true,
+   "rc": 0
+  },
+  "insmod_log": {
+   "output": "console insmod lines=59",
+   "pass": true
+  },
+  "ipt_tables_matches": {
+   "cmd": "cat /proc/net/ip_tables_matches",
+   "output": "appmark\ntls\nstring\nstatistic\nconnbytes\nconnlimit\nebt_devlist\ndevlist\nlimit\nconnrate\npriority\ningress_priority\nper_connection_classifier\ntime\nstate\nquota\nconntrack\nconntrack\nconntrack\ncomment\nconnmark\nmark\nlayer7\naddrlist\niprange\nipv4options\nphysdev\nrecent\nrecent\npolicy\nmultiport\nlength\nttl\nhashlimit\nhashlimit\nhashlimit\necn\ntos\ndscp\naddrtype\naddrtype\nicmp\nudplite\nudp\ntcp",
+   "pass": true,
+   "rc": 0
+  },
+  "ipt_tables_targets": {
+   "cmd": "cat /proc/net/ip_tables_targets",
+   "output": "PASSTHR\nDNAT\nSNAT\nDNAT\nSNAT\nTARPIT\nSAME\nNETMAP\nREDIRECT\nADDRLIST\nSETPRIO\nCLEARDF\nIPV4OPTSSTRIP\nFASTPATHCONN\nROUTE\nREJECT\nERROR\nTCPMSS\nMASQUERADE\nTTL\nTOS\nDSCP\nCT\nCT\nCT\nNOTRACK\nDNAT\nSNAT\nCONNMARK\nCONNMARK\nCONNMARK\nMARK\nMARK",
+   "pass": true,
+   "rc": 0
+  },
+  "kernel_version_150": {
+   "cmd": "cat /proc/version",
+   "output": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-15f71509c9) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #150 SMP Thu Dec 10 18:27:02 CST 2026",
+   "pass": true,
+   "rc": 0
+  },
+  "layer7_match": {
+   "cmd": "(insmod /ros/qtest/l7test.ko 2>/dev/null || true); sleep 1; dmesg | grep 'l7test:' | tail -3",
+   "output": "[   15.811250] l7test: CASE 15 PASS (duplicate pattern checkentry)\n[   15.811275] l7test: CASE 16 PASS (pattern cache dedup/refcount)\n[   15.811611] l7test: end passed=16 failed=0",
+   "pass": true,
+   "rc": 0
+  },
+  "module_count": {
+   "cmd": "cat /proc/modules | wc -l",
+   "output": "61",
+   "pass": true,
+   "rc": 0
+  },
+  "module_list": {
+   "cmd": "cat /proc/modules",
+   "output": "ros_prov 16384 0 - Live 0xffffffda708dc000 (O)\nsch_agr 20480 0 - Live 0xffffffda70802000 (O)\nproto_agr 16384 0 - Live 0xffffffda70952000 (O)\nappmark 53248 0 - Live 0xffffffda7093d000 (O)\nxt_layer7 28672 0 - Live 0xffffffda7092f000 (O)\nxt_tls 12288 0 - Live 0xffffffda70925000 (O)\nxt_tarpit 16384 0 - Live 0xffffffda7091a000 (O)\nipt_same 12288 0 - Live 0xffffffda70910000 (O)\nxt_string 12288 0 - Live 0xffffffda708ce000\nxt_statistic 12288 0 - Live 0xffffffda708b0000\nxt_connbytes 12288 0 - Live 0xffffffda708fe000\nxt_NETMAP 12288 0 - Live 0xffffffda708f4000\nxt_REDIRECT 12288 0 - Live 0xffffffda708ea000\nts_fsm 12288 0 - Live 0xffffffda708e0000\nts_bm 12288 0 - Live 0xffffffda708d6000\nts_kmp 12288 0 - Live 0xffffffda7089a000\nsch_red 16384 0 - Live 0xffffffda7083f000\nsch_sfq 20480 0 - Live 0xffffffda707b8000\nsch_pcq 16384 0 - Live 0xffffffda708c5000 (O)\nsstp 28672 0 - Live 0xffffffda708b5000 (O)\npptp 81920 0 - Live 0xffffffda7077b000 (O)\nimq 12288 1 - Live 0xffffffda70888000 (O)\ncls_fw 20480 1 imq, Live 0xffffffda70849000 (O)\ncls_linear 16384 1 imq, Live 0xffffffda70824000 (O)\nsch_htb 28672 0 - Live 0xffffffda70892000\nip6_gre 32768 0 - Live 0xffffffda70871000\nip6_tunnel 36864 1 ip6_gre, Live 0xffffffda70816000\nsit 32768 0 - Live 0xffffffda707d4000\nnf_nat_rtsp 12288 0 - Live 0xffffffda7088c000 (O)\nnf_conntrack_rtsp 12288 1 nf_nat_rtsp, Live 0xffffffda70882000 (O)\nnf_nat_h323 12288 0 - Live 0xffffffda70878000\nnf_conntrack_h323 53248 1 nf_nat_h323, Live 0xffffffda70861000\nnf_nat_pptp 12288 0 - Live 0xffffffda70857000\nnf_conntrack_pptp 12288 1 nf_nat_pptp, Live 0xffffffda7084d000\nnf_nat_tftp 12288 0 - Live 0xffffffda70843000\nnf_conntrack_tftp 12288 1 nf_nat_tftp, Live 0xffffffda70839000\nnf_nat_sip 20480 0 - Live 0xffffffda7082d000\nnf_conntrack_sip 28672 1 nf_nat_sip, Live 0xffffffda70828000\nnf_nat_irc 12288 0 - Live 0xffffffda70785000\nnf_conntrack_irc 12288 1 nf_nat_irc, Live 0xffffffda70775000\nnf_nat_ftp 12288 0 - Live 0xffffffda706a7000\nnf_conntrack_ftp 16384 1 nf_nat_ftp, Live 0xffffffda7081d000\nppp_generic 49152 2 sstp,pptp, Live 0xffffffda70806000\nslhc 16384 1 ppp_generic, Live 0xffffffda707fb000\nsha1 12288 0 - Live 0xffffffda707f1000\nipip 12288 0 - Live 0xffffffda707e6000\nportinfo_eth5 16384 0 - Live 0xffffffda7073a000 (O)\nen7581_fp 131072 0 - Live 0xffffffda707bf000 (O)\nair_en8811h 16384 0 - Live 0xffffffda707bc000\nebtable_nat 12288 0 - Live 0xffffffda707b2000 (O)\nebtable_filter 12288 0 - Live 0xffffffda707a8000 (O)\nebtables 36864 2 ebtable_nat,ebtable_filter, Live 0xffffffda70796000 (O)\nxt_misc 20480 0 - Live 0xffffffda70789000 (O)\nxt_physdev 12288 0 - Live 0xffffffda7077f000\nnf_tables 221184 0 - Live 0xffffffda7073d000\nbridge2_netfilter 24576 0 - Live 0xffffffda7069d000 (O)\nbridge2 262144 1 bridge2_netfilter, Live 0xffffffda706e5000 (O)\nswitch 65536 1 en7581_fp, Live 0xffffffda706cd000 (O)\nphy_helper 86016 2 en7581_fp,switch, Live 0xffffffda706aa000 (O)\npacket_hook 131072 15 en7581_fp,xt_misc,switch, Live 0xffffffda70679000 (O)\nroscompat 61440 49 - Live 0xffffffda70660000",
+   "pass": true,
+   "rc": 0
+  },
+  "pcq_qdisc": {
+   "cmd": "/ros/qtest/pcqtest add lo 0 50 2000 0 0 10; echo ADD_RC=$?; /ros/qtest/pcqtest show lo; echo SHOW_RC=$?; /ros/qtest/pcqtest del lo; echo DEL_RC=$?",
+   "output": "add lo: OK kind=pcq rate=0 limit=50KiB total=2000KiB burst_rate=0 burst_thr=0 burst_time=10\nADD_RC=0\nqdisc if=1 handle=0x10000 parent=0xffffffff kind=pcq opts_len=72\n  opts: rate=0 limit=50000 total_limit=2000000 burst_rate=0 burst_thr=0 burst_time=10 srcmask=ffffffff dstmask=ffffffff\n  basic: bytes=0 packets=0\n  queue: qlen=0 backlog=0 drops=0 requeues=0 overlimits=0\nqdisc if=2 handle=0x10000 parent=0xffffffff kind=noqueue opts_len=0\n  basic: bytes=0 packets=0\n  queue: qlen=0 backlog=0 drops=0 requeues=0 overlimits=0\nqdisc if=3 handle=0x0 parent=0xffffffff kind=noqueue opts_len=0\n  basic: bytes=0 packets=0\n  queue: qlen=0 backlog=0 drops=0 requeues=0 overlimits=0\nSHOW_RC=0\ndel lo: OK\nDEL_RC=0",
+   "pass": true,
+   "rc": 0
+  },
+  "qemu_banner_150": {
+   "output": "console contains Linux version 6.18.60",
+   "pass": true
+  },
+  "rhlp_helper_positive": {
+   "cmd": "insmod /ros/qtest/rhlp_test.ko mode=0; echo RHLP0_RC=$?; sleep 1; dmesg | grep 'RHLP' | tail -6; cat /proc/net/nf_conntrack_expect | tail -3; rmmod rhlp_test",
+   "output": "RHLP0_RC=0\n[   24.138668] RHLP probe unloaded\n[   24.242556] RHLP PASS pos attach helper=ftp proto=6\n[   24.242707] RHLP INFO ftp help#1 ret=1\n[   24.244078] RHLP INFO ftp help#2 ret=1\n[   24.244128] RHLP PASS pos ftp expectation created\n[   24.244147] RHLP INFO holding skb/ct for expect inspection\n298 l3proto = 2 proto=6 src=10.0.2.2 dst=10.0.2.15 sport=0 dport=1025 ftp",
+   "pass": true,
+   "rc": 0
+  },
+  "rhlp_helper_real_tcp": {
+   "cmd": "D=/ros/lib/modules/6.18.60/kernel/net/netfilter; rmmod nf_nat_ftp 2>/dev/null; rmmod nf_conntrack_ftp 2>/dev/null; insmod $D/nf_conntrack_ftp.ko ports=21,2121; echo CT_RC=$?; insmod $D/nf_nat_ftp.ko; echo NAT_RC=$?; insmod /ros/qtest/rhlp_test.ko mode=3; echo RHLP3_RC=$?; sleep 2; dmesg | grep 'RHLP' | tail -5; rmmod rhlp_test",
+   "output": "CT_RC=0\nNAT_RC=0\nRHLP3_RC=0\n[   21.759486] RHLP PASS real helper=ftp-2121 lport=53948",
+   "pass": true,
+   "rc": 0
+  },
+  "ros_prbs_absent": {
+   "cmd": "ls /sys/class/net/*/ros_prbs 2>&1",
+   "output": "ls: /sys/class/net/*/ros_prbs: No such file or directory",
+   "pass": true,
+   "rc": 0
+  },
+  "ros_prov_arpn": {
+   "cmd": "cat /proc/net/arpn | head -5; echo ARPN_RC=$?",
+   "output": "IP address       HW type     State       HW address            Mask     Device\n10.0.2.2         0x1         0x2         52:55:0a:00:02:02     *        eth0\nARPN_RC=0",
+   "pass": true,
+   "rc": 0
+  },
+  "ros_prov_boot_part_size": {
+   "cmd": "cat /sys/kernel/boot_part_size; echo; echo BPS_RC=$?",
+   "output": "0\nBPS_RC=0",
+   "pass": true,
+   "rc": 0
+  },
+  "ros_prov_written_sectors": {
+   "cmd": "cat /sys/class/mtd/mtd0/written_sectors 2>&1; echo WS_RC=$?",
+   "output": "0\nWS_RC=0",
+   "pass": true,
+   "rc": 0
+  },
+  "sysctl_helper_acct": {
+   "cmd": "cat /proc/sys/net/netfilter/nf_conntrack_helper; cat /proc/sys/net/netfilter/nf_conntrack_acct",
+   "output": "1\n1",
+   "pass": true,
+   "rc": 0
+  },
+  "tun_for_qemu_tests": {
+   "cmd": "insmod /ros/tun.ko; echo TUN_RC=$?; ls -l /dev/net/tun 2>&1",
+   "output": "TUN_RC=0\ncrw-------    1 root     root       10, 200 Nov 18 12:13 /dev/net/tun",
+   "pass": true,
+   "rc": 0
+  }
+ },
+ "reports": {
+  "campaign_doc": {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/gap_fix_campaign_20261210.md",
+   "sha256": "ebe0ee05bb7b0cb779b9babdc0eea19f54afc10f52a067d390e9591c8da71cd5",
+   "size": 7210
+  },
+  "closure": {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/gapfix_integ_20261210.md",
+   "sha256": "82487d4aada24dad1d07dc8fb9d96131a3054fa09d21e09eace75fc848715663",
+   "size": 26202
+  }
+ },
+ "userspace_expected": {
+  "libumsg": "e8182610977e056e1328df4811cf35da2a3ad6e4b841c82069103cd919de5394",
+  "loader": "50089c18cb8b32bf9ba8dcf43bf0cdfa319197e2a886321ad2a2a56944b81660",
+  "mproxy": "e4cf19cdba48ac663a0de4e26bca4c06314e23d83e2790c14231cf9df8771751",
+  "net": "fc7ab1e5a2ac23ad363a9239bd15ca71440932f12adda264653d894be9029c95",
+  "parser": "7d5843e05fd384c5847a5d16e69bc2ba6a136a5f46f206bd193a0a4fd05df9bd",
+  "pkg_1073741824_mem": "77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2",
+  "pkg_1342177280_mem": "c2bbbbc142c857e747d35ac4761d76030b693619fcaaed80a82567add1d98e0e",
+  "provider_fix13": "0442f0641b7c770a5f4c11d8a4271a9c263dd387f5388e397aa01cb0b7812004",
+  "trace_so": "ba405fa79641687cd1ed69abe7906e681e15996538948ee114f78860464b721d"
+ },
+ "webfig_v18": {
+  "roteros-a9871cdfe5e966c3.jg": {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/gapfix_integ_20261210_work/../jg_v18/roteros-a9871cdfe5e966c3.jg",
+   "sha256": "a9871cdfe5e966c3b3005ba4296cdc920c8d6c3395894715e00e5e1fed5f454f",
+   "size": 950106
+  },
+  "roteros-a9871cdfe5e966c3.jg.gz": {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/gapfix_integ_20261210_work/../jg_v18/roteros-a9871cdfe5e966c3.jg.gz",
+   "sha256": "f0e115b49b074da2878eef5c69f8e3eb24e2dd9c77b6e2e2744c84bf26831083",
+   "size": 115193
+  },
+  "roteros.info": {
+   "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/gapfix_integ_20261210_work/../jg_v18/roteros.info",
+   "sha256": "c14510dd4ef774795011a056dc411a6bf8d47c68b4918f8154c88f0bab82b579",
+   "size": 116
+  }
+ }
+}

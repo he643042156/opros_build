@@ -1,0 +1,36 @@
+FIT description: xg-md-boot74-gapfix
+Created:         Thu Dec 10 18:27:22 2026
+ Image 0 (kernel)
+  Description:  k
+  Created:      Thu Dec 10 18:27:22 2026
+  Type:         Kernel Image
+  Compression:  gzip compressed
+  Data Size:    17088567 Bytes = 16688.05 KiB = 16.30 MiB
+  Architecture: AArch64
+  OS:           Linux
+  Load Address: 0x82000000
+  Entry Point:  0x82000000
+ Image 1 (fdt)
+  Description:  d
+  Created:      Thu Dec 10 18:27:22 2026
+  Type:         Flat Device Tree
+  Compression:  uncompressed
+  Data Size:    24213 Bytes = 23.65 KiB = 0.02 MiB
+  Architecture: AArch64
+  Load Address: 0x8fc00000
+ Image 2 (ramdisk)
+  Description:  r
+  Created:      Thu Dec 10 18:27:22 2026
+  Type:         RAMDisk Image
+  Compression:  uncompressed
+  Data Size:    107775524 Bytes = 105249.54 KiB = 102.78 MiB
+  Architecture: AArch64
+  OS:           Linux
+  Load Address: 0x90000000
+  Entry Point:  unavailable
+ Default Configuration: 'conf'
+ Configuration 0 (conf)
+  Description:  unavailable
+  Kernel:       kernel
+  Init Ramdisk: ramdisk
+  FDT:          fdt

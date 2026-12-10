@@ -1,0 +1,282 @@
+# W-INTEG gapfix74 QEMU gates 2026-12-10T10:31:07Z
+# console=/tmp/gapfix74/gapfix74-console.log dbgsh=127.0.0.1:37192
+[PASS] qemu_banner_150
+[PASS] dbgsh_up
+# settled module count=61
+[PASS] kernel_version_150 rc=0
+Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-15f71509c9) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #150 SMP Thu Dec 10 18:27:02 CST 2026
+[PASS] module_count rc=0
+61
+[PASS] module_list rc=0
+70857000
+nf_conntrack_pptp 12288 1 nf_nat_pptp, Live 0xffffffda7084d000
+nf_nat_tftp 12288 0 - Live 0xffffffda70843000
+nf_conntrack_tftp 12288 1 nf_nat_tftp, Live 0xffffffda70839000
+nf_nat_sip 20480 0 - Live 0xffffffda7082d000
+nf_conntrack_sip 28672 1 nf_nat_sip, Live 0xffffffda70828000
+nf_nat_irc 12288 0 - Live 0xffffffda70785000
+nf_conntrack_irc 12288 1 nf_nat_irc, Live 0xffffffda70775000
+nf_nat_ftp 12288 0 - Live 0xffffffda706a7000
+nf_conntrack_ftp 16384 1 nf_nat_ftp, Live 0xffffffda7081d000
+ppp_generic 49152 2 sstp,pptp, Live 0xffffffda70806000
+slhc 16384 1 ppp_generic, Live 0xffffffda707fb000
+sha1 12288 0 - Live 0xffffffda707f1000
+ipip 12288 0 - Live 0xffffffda707e6000
+portinfo_eth5 16384 0 - Live 0xffffffda7073a000 (O)
+en7581_fp 131072 0 - Live 0xffffffda707bf000 (O)
+air_en8811h 16384 0 - Live 0xffffffda707bc000
+ebtable_nat 12288 0 - Live 0xffffffda707b2000 (O)
+ebtable_filter 12288 0 - Live 0xffffffda707a8000 (O)
+ebtables 36864 2 ebtable_nat,ebtable_filter, Live 0xffffffda70796000 (O)
+xt_misc 20480 0 - Live 0xffffffda70789000 (O)
+xt_physdev 12288 0 - Live 0xffffffda7077f000
+nf_tables 221184 0 - Live 0xffffffda7073d000
+bridge2_netfilter 24576 0 - Live 0xffffffda7069d000 (O)
+bridge2 262144 1 bridge2_netfilter, Live 0xffffffda706e5000 (O)
+switch 65536 1 en7581_fp, Live 0xffffffda706cd000 (O)
+phy_helper 86016 2 en7581_fp,switch, Live 0xffffffda706aa000 (O)
+packet_hook 131072 15 en7581_fp,xt_misc,switch, Live 0xffffffda70679000 (O)
+roscompat 61440 49 - Live 0xffffffda70660000
+[PASS] dmesg_no_crash rc=0
+~ # D_END
+[PASS] insmod_log console lines=59
+[PASS] finit_failure_report rc=0
+~ # D_END
+[PASS] tun_for_qemu_tests rc=0
+TUN_RC=0
+crw-------    1 root     root       10, 200 Nov 18 12:13 /dev/net/tun
+[PASS] ipt_tables_targets rc=0
+PASSTHR
+DNAT
+SNAT
+DNAT
+SNAT
+TARPIT
+SAME
+NETMAP
+REDIRECT
+ADDRLIST
+SETPRIO
+CLEARDF
+IPV4OPTSSTRIP
+FASTPATHCONN
+ROUTE
+REJECT
+ERROR
+TCPMSS
+MASQUERADE
+TTL
+TOS
+DSCP
+CT
+CT
+CT
+NOTRACK
+DNAT
+SNAT
+CONNMARK
+CONNMARK
+CONNMARK
+MARK
+MARK
+[PASS] ipt_tables_matches rc=0
+appmark
+tls
+string
+statistic
+connbytes
+connlimit
+ebt_devlist
+devlist
+limit
+connrate
+priority
+ingress_priority
+per_connection_classifier
+time
+state
+quota
+conntrack
+conntrack
+conntrack
+comment
+connmark
+mark
+layer7
+addrlist
+iprange
+ipv4options
+physdev
+recent
+recent
+policy
+multiport
+length
+ttl
+hashlimit
+hashlimit
+hashlimit
+ecn
+tos
+dscp
+addrtype
+addrtype
+icmp
+udplite
+udp
+tcp
+[PASS] dev_nodes rc=0
+crw-------    1 root     root       10, 265 Jan  1  1970 /dev/appmark
+crw-------    1 root     root      108,   0 Jan  1  1970 /dev/ppp
+crw-------    1 root     root       10, 263 Jan  1  1970 /dev/pptp
+crw-------    1 root     root       10, 264 Jan  1  1970 /dev/sstp
+[PASS] sysctl_helper_acct rc=0
+1
+1
+[PASS] appmark_selftest rc=0
+PASS reset                            rc=0
+PASS rule_add id=9 port=65000         rc=0
+PASS rule_count                       rc=0
+INFO rule_count=1
+PASS addr_add id=7 10.0.2.2           rc=0
+PASS addr_add again                   rc=0
+PASS row_count                        rc=0
+INFO row_count=3
+PASS row_count                        rc=0
+INFO row_count=3
+PASS stats                            rc=0
+ROW 0 id=9 bytes0=0 bytes1=0
+ROW 1 id=7 bytes0=9327 bytes1=11923
+ROW 2 id=0 bytes0=0 bytes1=432
+RESULT selftest failures=0
+SELFTEST_RC=0
+PASS row_count                        rc=0
+INFO row_count=3
+PASS stats                            rc=0
+ROW 0 id=9 bytes0=0 bytes1=0
+ROW 1 id=7 bytes0=9447 bytes1=12576
+ROW 2 id=0 bytes0=0 bytes1=432
+RESULT stats failures=0
+STATS_RC=0
+[PASS] pcq_qdisc rc=0
+add lo: OK kind=pcq rate=0 limit=50KiB total=2000KiB burst_rate=0 burst_thr=0 burst_time=10
+ADD_RC=0
+qdisc if=1 handle=0x10000 parent=0xffffffff kind=pcq opts_len=72
+  opts: rate=0 limit=50000 total_limit=2000000 burst_rate=0 burst_thr=0 burst_time=10 srcmask=ffffffff dstmask=ffffffff
+  basic: bytes=0 packets=0
+  queue: qlen=0 backlog=0 drops=0 requeues=0 overlimits=0
+qdisc if=2 handle=0x10000 parent=0xffffffff kind=noqueue opts_len=0
+  basic: bytes=0 packets=0
+  queue: qlen=0 backlog=0 drops=0 requeues=0 overlimits=0
+qdisc if=3 handle=0x0 parent=0xffffffff kind=noqueue opts_len=0
+  basic: bytes=0 packets=0
+  queue: qlen=0 backlog=0 drops=0 requeues=0 overlimits=0
+SHOW_RC=0
+del lo: OK
+DEL_RC=0
+[PASS] layer7_match rc=0
+[   15.811250] l7test: CASE 15 PASS (duplicate pattern checkentry)
+[   15.811275] l7test: CASE 16 PASS (pattern cache dedup/refcount)
+[   15.811611] l7test: end passed=16 failed=0
+[PASS] agr_packing rc=0
+AGR_SMOKE START
+AGR_SMOKE INFO tap=agrsmoke0 ifindex=36
+AGR_SMOKE INFO qdisc agr attached
+AGR_SMOKE INFO phase1 (simple) udp sent
+AGR_SMOKE PASS simple packed frame len=74 ethertype=0x9000
+AGR_SMOKE PASS simple de-aggregated IPv4 frame (proto_agr)
+AGR_SMOKE INFO phase2 (compr) udp sent
+AGR_SMOKE PASS compressed packed frame len=119 ethertype=0x9001 lzw=1
+AGR_SMOKE PASS compressed de-aggregated IPv4 frame (proto_agr LZW)
+AGR_SMOKE PASS
+AGR_RC=0
+[PASS] g16_pptp_sstp rc=0
+G16_SMOKE_START
+=== PPTP ===
+G16_PPTP_OPEN=PASS
+G16_PPTP_LINK=PASS
+G16_PPTP_CHAN=PASS
+G16_PPTP_GW=PASS
+G16_PPTP_UNKNOWN_IOCTL_ZERO=PASS
+G16_PPTP_PPP_ATTACH=PASS
+G16_PPTP_PPP=ppp0 chan=1
+G16_PPTP_PPP_WRITE=PASS
+G16_PPTP_RX before=0 after=172
+G16_PPTP_GRE_LOOP_RX=PASS
+=== SSTP CBC12 ===
+G16_SSTP_OPEN=PASS
+G16_SSTP_CBC12_ADD rc=0 chan=2 flags=0x0
+G16_SSTP_ADD=PASS
+G16_SSTP_FLAGS=PASS
+G16_SSTP_PPP_ATTACH=PASS
+G16_SSTP_CBC12_PPP=ppp0
+G16_SSTP_PPP_WRITE=PASS
+G16_SSTP_CBC12_RECORD len=85 hdr=17 03 03
+G16_SSTP_TLS_RECORD=PASS
+G16_SSTP_REPLAY_WRITE=PASS
+G16_SSTP_CBC12_RX before=0 after=20
+G16_SSTP_REPLAY_RX=PASS
+G16_SSTP_GIDLE=PASS
+G16_SSTP_GW=PASS
+G16_SSTP_DEL=PASS
+=== SSTP GCM12 ===
+G16_SSTP_OPEN=PASS
+G16_SSTP_GCM12_ADD rc=0 chan=3 flags=0x2
+G16_SSTP_ADD=PASS
+G16_SSTP_FLAGS=PASS
+G16_SSTP_PPP_ATTACH=PASS
+G16_SSTP_GCM12_PPP=ppp0
+G16_SSTP_PPP_WRITE=PASS
+G16_SSTP_GCM12_RECORD len=57 hdr=17 03 03
+G16_SSTP_TLS_RECORD=PASS
+G16_SSTP_REPLAY_WRITE=PASS
+G16_SSTP_GCM12_RX before=0 after=20
+G16_SSTP_REPLAY_RX=PASS
+G16_SSTP_GIDLE=PASS
+G16_SSTP_GW=PASS
+G16_SSTP_DEL=PASS
+=== SSTP GCM13 ===
+G16_SSTP_OPEN=PASS
+G16_SSTP_GCM13_ADD rc=0 chan=4 flags=0x2
+G16_SSTP_ADD=PASS
+G16_SSTP_FLAGS=PASS
+G16_SSTP_PPP_ATTACH=PASS
+G16_SSTP_GCM13_PPP=ppp0
+G16_SSTP_PPP_WRITE=PASS
+G16_SSTP_GCM13_RECORD len=50 hdr=17 03 03
+G16_SSTP_TLS_RECORD=PASS
+G16_SSTP_REPLAY_WRITE=PASS
+G16_SSTP_GCM13_RX before=0 after=20
+G16_SSTP_REPLAY_RX=PASS
+G16_SSTP_GIDLE=PASS
+G16_SSTP_GW=PASS
+G16_SSTP_DEL=PASS
+G16_SMOKE_DONE failures=0
+G16_RC=0
+[PASS] rhlp_helper_real_tcp rc=0
+CT_RC=0
+NAT_RC=0
+RHLP3_RC=0
+[   21.759486] RHLP PASS real helper=ftp-2121 lport=53948
+[PASS] rhlp_helper_positive rc=0
+RHLP0_RC=0
+[   24.138668] RHLP probe unloaded
+[   24.242556] RHLP PASS pos attach helper=ftp proto=6
+[   24.242707] RHLP INFO ftp help#1 ret=1
+[   24.244078] RHLP INFO ftp help#2 ret=1
+[   24.244128] RHLP PASS pos ftp expectation created
+[   24.244147] RHLP INFO holding skb/ct for expect inspection
+298 l3proto = 2 proto=6 src=10.0.2.2 dst=10.0.2.15 sport=0 dport=1025 ftp
+[PASS] ros_prov_arpn rc=0
+IP address       HW type     State       HW address            Mask     Device
+10.0.2.2         0x1         0x2         52:55:0a:00:02:02     *        eth0
+ARPN_RC=0
+[PASS] ros_prov_boot_part_size rc=0
+0
+BPS_RC=0
+[PASS] ros_prov_written_sectors rc=0
+0
+WS_RC=0
+[PASS] ros_prbs_absent rc=0
+ls: /sys/class/net/*/ros_prbs: No such file or directory
+# SUMMARY pass=24 fail=0 pending=1 verdict=/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/gapfix_integ_20261210_work/qemu/gapfix74_qemu_verdict.json

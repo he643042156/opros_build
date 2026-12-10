@@ -1,0 +1,145 @@
+{
+ "qemu_banner_150": {
+  "pass": true,
+  "output": "console contains Linux version 6.18.60"
+ },
+ "dbgsh_up": {
+  "pass": true,
+  "output": "debug shell reachable"
+ },
+ "kernel_version_150": {
+  "cmd": "cat /proc/version",
+  "rc": 0,
+  "pass": true,
+  "output": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-15f71509c9) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #150 SMP Thu Dec 10 18:27:02 CST 2026"
+ },
+ "module_count": {
+  "cmd": "cat /proc/modules | wc -l",
+  "rc": 0,
+  "pass": true,
+  "output": "61"
+ },
+ "module_list": {
+  "cmd": "cat /proc/modules",
+  "rc": 0,
+  "pass": true,
+  "output": "ros_prov 16384 0 - Live 0xffffffda708dc000 (O)\nsch_agr 20480 0 - Live 0xffffffda70802000 (O)\nproto_agr 16384 0 - Live 0xffffffda70952000 (O)\nappmark 53248 0 - Live 0xffffffda7093d000 (O)\nxt_layer7 28672 0 - Live 0xffffffda7092f000 (O)\nxt_tls 12288 0 - Live 0xffffffda70925000 (O)\nxt_tarpit 16384 0 - Live 0xffffffda7091a000 (O)\nipt_same 12288 0 - Live 0xffffffda70910000 (O)\nxt_string 12288 0 - Live 0xffffffda708ce000\nxt_statistic 12288 0 - Live 0xffffffda708b0000\nxt_connbytes 12288 0 - Live 0xffffffda708fe000\nxt_NETMAP 12288 0 - Live 0xffffffda708f4000\nxt_REDIRECT 12288 0 - Live 0xffffffda708ea000\nts_fsm 12288 0 - Live 0xffffffda708e0000\nts_bm 12288 0 - Live 0xffffffda708d6000\nts_kmp 12288 0 - Live 0xffffffda7089a000\nsch_red 16384 0 - Live 0xffffffda7083f000\nsch_sfq 20480 0 - Live 0xffffffda707b8000\nsch_pcq 16384 0 - Live 0xffffffda708c5000 (O)\nsstp 28672 0 - Live 0xffffffda708b5000 (O)\npptp 81920 0 - Live 0xffffffda7077b000 (O)\nimq 12288 1 - Live 0xffffffda70888000 (O)\ncls_fw 20480 1 imq, Live 0xffffffda70849000 (O)\ncls_linear 16384 1 imq, Live 0xffffffda70824000 (O)\nsch_htb 28672 0 - Live 0xffffffda70892000\nip6_gre 32768 0 - Live 0xffffffda70871000\nip6_tunnel 36864 1 ip6_gre, Live 0xffffffda70816000\nsit 32768 0 - Live 0xffffffda707d4000\nnf_nat_rtsp 12288 0 - Live 0xffffffda7088c000 (O)\nnf_conntrack_rtsp 12288 1 nf_nat_rtsp, Live 0xffffffda70882000 (O)\nnf_nat_h323 12288 0 - Live 0xffffffda70878000\nnf_conntrack_h323 53248 1 nf_nat_h323, Live 0xffffffda70861000\nnf_nat_pptp 12288 0 - Live 0xffffffda70857000\nnf_conntrack_pptp 12288 1 nf_nat_pptp, Live 0xffffffda7084d000\nnf_nat_tftp 12288 0 - Live 0xffffffda70843000\nnf_conntrack_tftp 12288 1 nf_nat_tftp, Live 0xffffffda70839000\nnf_nat_sip 20480 0 - Live 0xffffffda7082d000\nnf_conntrack_sip 28672 1 nf_nat_sip, Live 0xffffffda70828000\nnf_nat_irc 12288 0 - Live 0xffffffda70785000\nnf_conntrack_irc 12288 1 nf_nat_irc, Live 0xffffffda70775000\nnf_nat_ftp 12288 0 - Live 0xffffffda706a7000\nnf_conntrack_ftp 16384 1 nf_nat_ftp, Live 0xffffffda7081d000\nppp_generic 49152 2 sstp,pptp, Live 0xffffffda70806000\nslhc 16384 1 ppp_generic, Live 0xffffffda707fb000\nsha1 12288 0 - Live 0xffffffda707f1000\nipip 12288 0 - Live 0xffffffda707e6000\nportinfo_eth5 16384 0 - Live 0xffffffda7073a000 (O)\nen7581_fp 131072 0 - Live 0xffffffda707bf000 (O)\nair_en8811h 16384 0 - Live 0xffffffda707bc000\nebtable_nat 12288 0 - Live 0xffffffda707b2000 (O)\nebtable_filter 12288 0 - Live 0xffffffda707a8000 (O)\nebtables 36864 2 ebtable_nat,ebtable_filter, Live 0xffffffda70796000 (O)\nxt_misc 20480 0 - Live 0xffffffda70789000 (O)\nxt_physdev 12288 0 - Live 0xffffffda7077f000\nnf_tables 221184 0 - Live 0xffffffda7073d000\nbridge2_netfilter 24576 0 - Live 0xffffffda7069d000 (O)\nbridge2 262144 1 bridge2_netfilter, Live 0xffffffda706e5000 (O)\nswitch 65536 1 en7581_fp, Live 0xffffffda706cd000 (O)\nphy_helper 86016 2 en7581_fp,switch, Live 0xffffffda706aa000 (O)\npacket_hook 131072 15 en7581_fp,xt_misc,switch, Live 0xffffffda70679000 (O)\nroscompat 61440 49 - Live 0xffffffda70660000"
+ },
+ "dmesg_no_crash": {
+  "cmd": "dmesg | grep -E 'Unknown symbol|BUG:|Oops|Call trace|Kernel panic' | tail -40",
+  "rc": 0,
+  "pass": true,
+  "output": "~ # D_END"
+ },
+ "insmod_log": {
+  "pass": true,
+  "output": "console insmod lines=59"
+ },
+ "finit_failure_report": {
+  "cmd": "dmesg | grep -E 'finit_module\\(.*\\) failed' | tail -20",
+  "rc": 0,
+  "pass": true,
+  "output": "~ # D_END"
+ },
+ "tun_for_qemu_tests": {
+  "cmd": "insmod /ros/tun.ko; echo TUN_RC=$?; ls -l /dev/net/tun 2>&1",
+  "rc": 0,
+  "pass": true,
+  "output": "TUN_RC=0\ncrw-------    1 root     root       10, 200 Nov 18 12:13 /dev/net/tun"
+ },
+ "ipt_tables_targets": {
+  "cmd": "cat /proc/net/ip_tables_targets",
+  "rc": 0,
+  "pass": true,
+  "output": "PASSTHR\nDNAT\nSNAT\nDNAT\nSNAT\nTARPIT\nSAME\nNETMAP\nREDIRECT\nADDRLIST\nSETPRIO\nCLEARDF\nIPV4OPTSSTRIP\nFASTPATHCONN\nROUTE\nREJECT\nERROR\nTCPMSS\nMASQUERADE\nTTL\nTOS\nDSCP\nCT\nCT\nCT\nNOTRACK\nDNAT\nSNAT\nCONNMARK\nCONNMARK\nCONNMARK\nMARK\nMARK"
+ },
+ "ipt_tables_matches": {
+  "cmd": "cat /proc/net/ip_tables_matches",
+  "rc": 0,
+  "pass": true,
+  "output": "appmark\ntls\nstring\nstatistic\nconnbytes\nconnlimit\nebt_devlist\ndevlist\nlimit\nconnrate\npriority\ningress_priority\nper_connection_classifier\ntime\nstate\nquota\nconntrack\nconntrack\nconntrack\ncomment\nconnmark\nmark\nlayer7\naddrlist\niprange\nipv4options\nphysdev\nrecent\nrecent\npolicy\nmultiport\nlength\nttl\nhashlimit\nhashlimit\nhashlimit\necn\ntos\ndscp\naddrtype\naddrtype\nicmp\nudplite\nudp\ntcp"
+ },
+ "dev_nodes": {
+  "cmd": "ls -l /dev/appmark /dev/pptp /dev/sstp /dev/ppp 2>&1",
+  "rc": 0,
+  "pass": true,
+  "output": "crw-------    1 root     root       10, 265 Jan  1  1970 /dev/appmark\ncrw-------    1 root     root      108,   0 Jan  1  1970 /dev/ppp\ncrw-------    1 root     root       10, 263 Jan  1  1970 /dev/pptp\ncrw-------    1 root     root       10, 264 Jan  1  1970 /dev/sstp"
+ },
+ "sysctl_helper_acct": {
+  "cmd": "cat /proc/sys/net/netfilter/nf_conntrack_helper; cat /proc/sys/net/netfilter/nf_conntrack_acct",
+  "rc": 0,
+  "pass": true,
+  "output": "1\n1"
+ },
+ "appmark_selftest": {
+  "cmd": "/ros/qtest/appmark_test selftest; echo SELFTEST_RC=$?; /ros/qtest/appmark_test stats; echo STATS_RC=$?",
+  "rc": 0,
+  "pass": true,
+  "output": "PASS reset                            rc=0\nPASS rule_add id=9 port=65000         rc=0\nPASS rule_count                       rc=0\nINFO rule_count=1\nPASS addr_add id=7 10.0.2.2           rc=0\nPASS addr_add again                   rc=0\nPASS row_count                        rc=0\nINFO row_count=3\nPASS row_count                        rc=0\nINFO row_count=3\nPASS stats                            rc=0\nROW 0 id=9 bytes0=0 bytes1=0\nROW 1 id=7 bytes0=9327 bytes1=11923\nROW 2 id=0 bytes0=0 bytes1=432\nRESULT selftest failures=0\nSELFTEST_RC=0\nPASS row_count                        rc=0\nINFO row_count=3\nPASS stats                            rc=0\nROW 0 id=9 bytes0=0 bytes1=0\nROW 1 id=7 bytes0=9447 bytes1=12576\nROW 2 id=0 bytes0=0 bytes1=432\nRESULT stats failures=0\nSTATS_RC=0"
+ },
+ "pcq_qdisc": {
+  "cmd": "/ros/qtest/pcqtest add lo 0 50 2000 0 0 10; echo ADD_RC=$?; /ros/qtest/pcqtest show lo; echo SHOW_RC=$?; /ros/qtest/pcqtest del lo; echo DEL_RC=$?",
+  "rc": 0,
+  "pass": true,
+  "output": "add lo: OK kind=pcq rate=0 limit=50KiB total=2000KiB burst_rate=0 burst_thr=0 burst_time=10\nADD_RC=0\nqdisc if=1 handle=0x10000 parent=0xffffffff kind=pcq opts_len=72\n  opts: rate=0 limit=50000 total_limit=2000000 burst_rate=0 burst_thr=0 burst_time=10 srcmask=ffffffff dstmask=ffffffff\n  basic: bytes=0 packets=0\n  queue: qlen=0 backlog=0 drops=0 requeues=0 overlimits=0\nqdisc if=2 handle=0x10000 parent=0xffffffff kind=noqueue opts_len=0\n  basic: bytes=0 packets=0\n  queue: qlen=0 backlog=0 drops=0 requeues=0 overlimits=0\nqdisc if=3 handle=0x0 parent=0xffffffff kind=noqueue opts_len=0\n  basic: bytes=0 packets=0\n  queue: qlen=0 backlog=0 drops=0 requeues=0 overlimits=0\nSHOW_RC=0\ndel lo: OK\nDEL_RC=0"
+ },
+ "layer7_match": {
+  "cmd": "(insmod /ros/qtest/l7test.ko 2>/dev/null || true); sleep 1; dmesg | grep 'l7test:' | tail -3",
+  "rc": 0,
+  "pass": true,
+  "output": "[   15.811250] l7test: CASE 15 PASS (duplicate pattern checkentry)\n[   15.811275] l7test: CASE 16 PASS (pattern cache dedup/refcount)\n[   15.811611] l7test: end passed=16 failed=0"
+ },
+ "agr_packing": {
+  "cmd": "/ros/qtest/agr_smoke; echo AGR_RC=$?",
+  "rc": 0,
+  "pass": true,
+  "output": "AGR_SMOKE START\nAGR_SMOKE INFO tap=agrsmoke0 ifindex=36\nAGR_SMOKE INFO qdisc agr attached\nAGR_SMOKE INFO phase1 (simple) udp sent\nAGR_SMOKE PASS simple packed frame len=74 ethertype=0x9000\nAGR_SMOKE PASS simple de-aggregated IPv4 frame (proto_agr)\nAGR_SMOKE INFO phase2 (compr) udp sent\nAGR_SMOKE PASS compressed packed frame len=119 ethertype=0x9001 lzw=1\nAGR_SMOKE PASS compressed de-aggregated IPv4 frame (proto_agr LZW)\nAGR_SMOKE PASS\nAGR_RC=0"
+ },
+ "g16_pptp_sstp": {
+  "cmd": "/ros/qtest/g16_smoke; echo G16_RC=$?",
+  "rc": 0,
+  "pass": true,
+  "output": "G16_SMOKE_START\n=== PPTP ===\nG16_PPTP_OPEN=PASS\nG16_PPTP_LINK=PASS\nG16_PPTP_CHAN=PASS\nG16_PPTP_GW=PASS\nG16_PPTP_UNKNOWN_IOCTL_ZERO=PASS\nG16_PPTP_PPP_ATTACH=PASS\nG16_PPTP_PPP=ppp0 chan=1\nG16_PPTP_PPP_WRITE=PASS\nG16_PPTP_RX before=0 after=172\nG16_PPTP_GRE_LOOP_RX=PASS\n=== SSTP CBC12 ===\nG16_SSTP_OPEN=PASS\nG16_SSTP_CBC12_ADD rc=0 chan=2 flags=0x0\nG16_SSTP_ADD=PASS\nG16_SSTP_FLAGS=PASS\nG16_SSTP_PPP_ATTACH=PASS\nG16_SSTP_CBC12_PPP=ppp0\nG16_SSTP_PPP_WRITE=PASS\nG16_SSTP_CBC12_RECORD len=85 hdr=17 03 03\nG16_SSTP_TLS_RECORD=PASS\nG16_SSTP_REPLAY_WRITE=PASS\nG16_SSTP_CBC12_RX before=0 after=20\nG16_SSTP_REPLAY_RX=PASS\nG16_SSTP_GIDLE=PASS\nG16_SSTP_GW=PASS\nG16_SSTP_DEL=PASS\n=== SSTP GCM12 ===\nG16_SSTP_OPEN=PASS\nG16_SSTP_GCM12_ADD rc=0 chan=3 flags=0x2\nG16_SSTP_ADD=PASS\nG16_SSTP_FLAGS=PASS\nG16_SSTP_PPP_ATTACH=PASS\nG16_SSTP_GCM12_PPP=ppp0\nG16_SSTP_PPP_WRITE=PASS\nG16_SSTP_GCM12_RECORD len=57 hdr=17 03 03\nG16_SSTP_TLS_RECORD=PASS\nG16_SSTP_REPLAY_WRITE=PASS\nG16_SSTP_GCM12_RX before=0 after=20\nG16_SSTP_REPLAY_RX=PASS\nG16_SSTP_GIDLE=PASS\nG16_SSTP_GW=PASS\nG16_SSTP_DEL=PASS\n=== SSTP GCM13 ===\nG16_SSTP_OPEN=PASS\nG16_SSTP_GCM13_ADD rc=0 chan=4 flags=0x2\nG16_SSTP_ADD=PASS\nG16_SSTP_FLAGS=PASS\nG16_SSTP_PPP_ATTACH=PASS\nG16_SSTP_GCM13_PPP=ppp0\nG16_SSTP_PPP_WRITE=PASS\nG16_SSTP_GCM13_RECORD len=50 hdr=17 03 03\nG16_SSTP_TLS_RECORD=PASS\nG16_SSTP_REPLAY_WRITE=PASS\nG16_SSTP_GCM13_RX before=0 after=20\nG16_SSTP_REPLAY_RX=PASS\nG16_SSTP_GIDLE=PASS\nG16_SSTP_GW=PASS\nG16_SSTP_DEL=PASS\nG16_SMOKE_DONE failures=0\nG16_RC=0"
+ },
+ "rhlp_helper_real_tcp": {
+  "cmd": "D=/ros/lib/modules/6.18.60/kernel/net/netfilter; rmmod nf_nat_ftp 2>/dev/null; rmmod nf_conntrack_ftp 2>/dev/null; insmod $D/nf_conntrack_ftp.ko ports=21,2121; echo CT_RC=$?; insmod $D/nf_nat_ftp.ko; echo NAT_RC=$?; insmod /ros/qtest/rhlp_test.ko mode=3; echo RHLP3_RC=$?; sleep 2; dmesg | grep 'RHLP' | tail -5; rmmod rhlp_test",
+  "rc": 0,
+  "pass": true,
+  "output": "CT_RC=0\nNAT_RC=0\nRHLP3_RC=0\n[   21.759486] RHLP PASS real helper=ftp-2121 lport=53948"
+ },
+ "rhlp_helper_positive": {
+  "cmd": "insmod /ros/qtest/rhlp_test.ko mode=0; echo RHLP0_RC=$?; sleep 1; dmesg | grep 'RHLP' | tail -6; cat /proc/net/nf_conntrack_expect | tail -3; rmmod rhlp_test",
+  "rc": 0,
+  "pass": true,
+  "output": "RHLP0_RC=0\n[   24.138668] RHLP probe unloaded\n[   24.242556] RHLP PASS pos attach helper=ftp proto=6\n[   24.242707] RHLP INFO ftp help#1 ret=1\n[   24.244078] RHLP INFO ftp help#2 ret=1\n[   24.244128] RHLP PASS pos ftp expectation created\n[   24.244147] RHLP INFO holding skb/ct for expect inspection\n298 l3proto = 2 proto=6 src=10.0.2.2 dst=10.0.2.15 sport=0 dport=1025 ftp"
+ },
+ "ros_prov_arpn": {
+  "cmd": "cat /proc/net/arpn | head -5; echo ARPN_RC=$?",
+  "rc": 0,
+  "pass": true,
+  "output": "IP address       HW type     State       HW address            Mask     Device\n10.0.2.2         0x1         0x2         52:55:0a:00:02:02     *        eth0\nARPN_RC=0"
+ },
+ "ros_prov_boot_part_size": {
+  "cmd": "cat /sys/kernel/boot_part_size; echo; echo BPS_RC=$?",
+  "rc": 0,
+  "pass": true,
+  "output": "0\nBPS_RC=0"
+ },
+ "ros_prov_written_sectors": {
+  "cmd": "cat /sys/class/mtd/mtd0/written_sectors 2>&1; echo WS_RC=$?",
+  "rc": 0,
+  "pass": true,
+  "output": "0\nWS_RC=0"
+ },
+ "ros_prbs_absent": {
+  "cmd": "ls /sys/class/net/*/ros_prbs 2>&1",
+  "rc": 0,
+  "pass": true,
+  "output": "ls: /sys/class/net/*/ros_prbs: No such file or directory"
+ },
+ "cli_tunnel_add": {
+  "pass": null,
+  "pending": "PENDING-CREDENTIALS",
+  "output": "QEMU_ROS_PASSWORD unset; official CLI tunnel gate not run"
+ }
+}
