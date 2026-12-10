@@ -1,0 +1,53 @@
+### export-rc=0
+EXPORT_BODY_DIFF=NONZERO
+### 2026-12-10T14:51:06Z CMD: :put "=== residual scan ==="; /interface print where name~"tst-"; /interface bridge print; /queue type print where name~"tst-"; /ip firewall filter print where comment~"tst-"; /interface pptp-client print
+=== residual scan ===
+
+
+
+
+
+### rc=0
+### 2026-12-10T14:51:07Z CMD: :put "=== resource ==="; /system resource print
+=== resource ===
+                   uptime: 6m20s              
+                  version: 7.26beta7          
+               build-time: 2026-11-19 12:13:35
+              free-memory: 212.7MiB           
+             total-memory: 512.0MiB           
+                      cpu: ARM64              
+                cpu-count: 4                  
+                 cpu-load: 2%                 
+           free-hdd-space: 18.8MiB            
+          total-hdd-space: 153.5MiB           
+  write-sect-since-reboot: 0                  
+         write-sect-total: 0                  
+        architecture-name: arm64              
+               board-name: xg-040g-md         
+                 platform: MikroTik           
+
+### rc=0
+### 2026-12-10T14:51:09Z DBGSH: echo FINAL_MEM; grep -E "MemFree|MemAvailable|Slab|SUnreclaim" /proc/meminfo; echo FINAL_MODS; wc -l < /proc/modules; echo FINAL_SKB65920; dmesg | grep -c "skb_bin: max frame length 65920"; echo FINAL_SKBBIN; dmesg | grep -E "skb_bin"; echo FINAL_CRASH; dmesg | grep -icE "Oops|BUG:|Kernel panic|Call trace"
+FINAL_MEM
+MemFree:          212664 kB
+MemAvailable:     211824 kB
+Slab:              49696 kB
+SUnreclaim:        44656 kB
+FINAL_MODS
+65
+FINAL_SKB65920
+0
+FINAL_SKBBIN
+[   12.358383] skb_bin: max frame length 2112
+FINAL_CRASH
+1
+### dbgsh-rc=0
+PING 192.168.50.136 (192.168.50.136) 56(84) bytes of data.
+64 bytes from 192.168.50.136: icmp_seq=1 ttl=64 time=0.424 ms
+64 bytes from 192.168.50.136: icmp_seq=2 ttl=64 time=0.387 ms
+64 bytes from 192.168.50.136: icmp_seq=3 ttl=64 time=0.387 ms
+
+--- 192.168.50.136 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2041ms
+rtt min/avg/max/mdev = 0.387/0.399/0.424/0.017 ms
+### ping-rc=0

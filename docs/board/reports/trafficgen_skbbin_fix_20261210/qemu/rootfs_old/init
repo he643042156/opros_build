@@ -1,0 +1,20 @@
+#!/bin/busybox sh
+/bin/busybox mount -t devtmpfs devtmpfs /dev 2>/dev/null || true
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
+echo QEMU-SKB-BEGIN
+/bin/busybox insmod /packet_hook.ko
+echo PH_INSMOD_RC=$?
+/bin/busybox insmod /traffic_gen.ko
+echo TG_INSMOD_RC=$?
+echo PRE_TEST_65920_COUNT=$(/bin/busybox dmesg | /bin/busybox grep -c "skb_bin: max frame length 65920")
+/tg_test eth0
+echo TG_TEST_RC=$?
+echo AFTER_TEST_65920_COUNT=$(/bin/busybox dmesg | /bin/busybox grep -c "skb_bin: max frame length 65920")
+echo DMESG_SKBBIN_START
+/bin/busybox dmesg | /bin/busybox grep -E "skb_bin|traffic_gen" || true
+echo DMESG_SKBBIN_END
+/bin/busybox dmesg | /bin/busybox grep -cE "Call trace|BUG:|Oops|panic" > /tmp/crashcount || true
+echo CRASH_LINES=$(cat /tmp/crashcount)
+echo QEMU-SKB-END
+/bin/busybox poweroff -f

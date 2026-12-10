@@ -1,0 +1,13 @@
+### A export-rc=0 utc=2026-12-10T14:51:59Z
+
+
+### B export-rc=0 utc=2026-12-10T14:52:32Z
+
+
+STABLE_EXPORT_DIFF=0
+### ---- cleanup gate C/D (60 s settle) ----
+### C export-rc=0 utc=2026-12-10T14:54:01Z
+### D export-rc=0 utc=2026-12-10T14:55:04Z
+GATE_CD_DIFF=0
+7472327d8bc63d72f8bb7d6f15ff8b8e523d5e75dc52a69566009e94a1047d72  /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/trafficgen_skbbin_fix_20261210_work/board81/exports/gate_c.rsc
+7aa7139ce06f5b22b20a84e675ef2f403302e83be6f897d655885023b5517a58  /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/trafficgen_skbbin_fix_20261210_work/board81/exports/gate_d.rsc
