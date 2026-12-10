@@ -1,0 +1,1 @@
+lrwxrwxrwx    1 1000     1000            30 Jan  1  1970 /ros/home/web/webfig/roteros.jg.gz -> roteros-3e6f6c9a5e5e04c1.jg.gz

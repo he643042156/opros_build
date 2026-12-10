@@ -1,0 +1,40 @@
+--- /home/free/xg-040g-md/bin/xg_boot.sh.bak_w16b_pre_fix13_health	2026-12-09 14:06:47.561343077 +0800
++++ /home/free/xg-040g-md/bin/xg_boot.sh	2026-12-10 15:50:11.581933973 +0800
+@@ -390,7 +390,7 @@
+     done
+ 
+     local prov_cnt bound_cnt pond_cnt omci_cnt prov_static dmesg_crash modcount
+-    local prov_has prov_id prov_pub prov_repub provlog version
++    local prov_has prov_id prov_pub prov_repub provlog version prov_binsha
+     prov_cnt=0 bound_cnt=0 pond_cnt=0 omci_cnt=0 prov_static=0
+     prov_cnt=$(grep -ac 'PON data path uses the en7581_fp provider' "$slog" 2>/dev/null || true)
+     bound_cnt=$(grep -ac 'PON resources bound to eth5' "$slog" 2>/dev/null || true)
+@@ -417,6 +417,7 @@
+                 prov_id=$(printf '%s\n' "$provlog" | grep -c 'publish: explicit id inserted' || true)
+                 prov_pub=$(printf '%s\n' "$provlog" | grep -c 'AMap object publish sent' || true)
+                 prov_repub=$(printf '%s\n' "$provlog" | grep -c 'republish on first getall' || true)
++                prov_binsha=$(python3 "$DBGSH" --timeout 15 'busybox sha256sum /ros/nova/bin/pon-provider 2>/dev/null' 2>/dev/null | tail -1 | awk '{print $1}')
+             fi
+         fi
+     fi
+@@ -437,15 +438,17 @@
+         result=FAIL; reason="guest 模块数 $modcount != 26（Boot #67 基线）"
+     elif [ -n "$prov_has" ] && [ "$prov_has" -lt 1 ]; then
+         result=FAIL; reason="provider 日志缺 hasHandler0=0x1"
+-    elif [ -n "$prov_id" ] && [ "$prov_id" -lt 1 ]; then
+-        result=FAIL; reason="provider 日志缺 'publish: explicit id inserted' (fix11)"
++    elif [ -n "$prov_id" ] && [ "$prov_id" -lt 1 ] && \
++         [ "${prov_binsha:-}" != "919aceace1c61353681f836b3511b8c297094dd3859725ebaeb4237f414c893a" ] && \
++         [ "${prov_binsha:-}" != "0442f0641b7c770a5f4c11d8a4271a9c263dd387f5388e397aa01cb0b7812004" ]; then
++        result=FAIL; reason="provider 日志缺 'publish: explicit id inserted' 且 provider 非 fix12/fix13 (W15-B 无 AMap 发布)"
+     fi
+ 
+     if [ "$result" = PASS ]; then
+         local health
+         health="banner #149=$has_kernel; Starting kernel=$has_start; 串口 crash=$crash_serial; provider=$prov_cnt; bound=$bound_cnt; pond=$pond_cnt; OMCI=$omci_cnt; ping=3/3; tcp8291=OPEN"
+         local guest
+-        guest="modules=${modcount:-未取}; dmesg_crash=${dmesg_crash:-未取}; provider.hasHandler0=${prov_has:-未取}; explicit_id=${prov_id:-未取}; publish=${prov_pub:-未取}; republish=${prov_repub:-未取}; version=${version:-未取}"
++        guest="modules=${modcount:-未取}; dmesg_crash=${dmesg_crash:-未取}; provider.hasHandler0=${prov_has:-未取}; explicit_id=${prov_id:-未取}; publish=${prov_pub:-未取}; republish=${prov_repub:-未取}; provider_sha=${prov_binsha:-未取}; version=${version:-未取}"
+         say "健康检查 PASS: $health"
+         say "guest: $guest"
+         finish_ok "$bootnum" "$TAG" "$fit" "$fitsha" "$fitsize" "$slog" "$smark" "$dlog" \

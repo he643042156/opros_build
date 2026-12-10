@@ -1,0 +1,60 @@
+{
+ "a": "initrd-boot70-base.cpio",
+ "a_count": 1333,
+ "a_sha": "d98333de0fd6870ac1116bb3a5097ddf6fe3728521e2213ac931b2c39fdd792a",
+ "b": "initrd-boot71-w16b.cpio",
+ "b_count": 1334,
+ "b_sha": "4c0038239743830f5c31ca5167511465aa91810bfe7f095f8ce8b818afb81c0e",
+ "only_a": [],
+ "only_b": [
+  "ros/home/web/webfig/roteros-3e6f6c9a5e5e04c1.jg.gz"
+ ],
+ "changed": [
+  {
+   "name": "ros/home/web/webfig/roteros.info",
+   "mode_a": "0o100755",
+   "mode_b": "0o100755",
+   "size_a": 116,
+   "size_b": 116,
+   "sha_a": "91dd088c14d7e0d8979c6aa5bdb5e211ce57a41342517ff7457cd2954538a409",
+   "sha_b": "4378f090860236a7270819716865a8a3c6a48865931bfc8ef24117c87799fcae"
+  },
+  {
+   "name": "ros/home/web/webfig/roteros.jg.gz",
+   "mode_a": "0o120777",
+   "mode_b": "0o120777",
+   "size_a": 30,
+   "size_b": 30,
+   "sha_a": "13edff50c2fc824dcd0b5895685a2d6ec9c2ef5d19607fc4a9dee1b93841e7e5",
+   "sha_b": "7110557fe49fcd62699540bccea411ec3e0b0489d3d6390a71f92073bb1b3602"
+  },
+  {
+   "name": "ros/nova/bin/pon-provider",
+   "mode_a": "0o100755",
+   "mode_b": "0o100755",
+   "size_a": 47724,
+   "size_b": 57664,
+   "sha_a": "864b45f4e0bda854faced3044e7719ec294cb1bc0b6442599793d6c06f7fb33a",
+   "sha_b": "0442f0641b7c770a5f4c11d8a4271a9c263dd387f5388e397aa01cb0b7812004"
+  },
+  {
+   "name": "ros/nova/lib/console/1342177280.mem",
+   "mode_a": "0o100644",
+   "mode_b": "0o100644",
+   "size_a": 135027,
+   "size_b": 137924,
+   "sha_a": "fb97c4fbe4b18bc0057dfe956b9a2901705f1d9fb3a140e924b1061fee4aa4b5",
+   "sha_b": "c2bbbbc142c857e747d35ac4761d76030b693619fcaaed80a82567add1d98e0e"
+  },
+  {
+   "name": "ros/trace.so",
+   "mode_a": "0o100755",
+   "mode_b": "0o100755",
+   "size_a": 6084,
+   "size_b": 6256,
+   "sha_a": "fbd6e72bfe8c48d28c023ac411ba854c9dd98ecc2620e6d5f6157c230cceea88",
+   "sha_b": "ba405fa79641687cd1ed69abe7906e681e15996538948ee114f78860464b721d"
+  }
+ ],
+ "changed_count": 5
+}

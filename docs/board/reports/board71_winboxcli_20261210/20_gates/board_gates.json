@@ -1,0 +1,30 @@
+{
+ "roteros.info": {
+  "http": 200,
+  "size": 116,
+  "sha256": "4378f090860236a7270819716865a8a3c6a48865931bfc8ef24117c87799fcae"
+ },
+ "roteros.jg.gz": {
+  "http": 200,
+  "size": 115198,
+  "sha256": "cb30268bcb64689c61ad0cccbf02043a45c537fbc8690c8f0323352be9e5f9a4"
+ },
+ "roteros-3e6f6c9a5e5e04c1.jg.gz": {
+  "http": 200,
+  "size": 115198,
+  "sha256": "cb30268bcb64689c61ad0cccbf02043a45c537fbc8690c8f0323352be9e5f9a4"
+ },
+ "jg_decompressed": {
+  "size": 950093,
+  "sha256": "3e6f6c9a5e5e04c1284290e8a8e25ca6a97bc9500f1d210bf67bee0ac04486d6"
+ },
+ "jg_structure": {
+  "AIROHA-POND": 1,
+  "Disable Enhanced Security": 1,
+  "PON Status": 1,
+  "['','gpon','xgpon','xgspon','epon-1g','epon-10g-1g','epon-10g-10g']": 1,
+  "PON Config": 0,
+  "on:'sfp'": 46
+ },
+ "trace_live_table": "loader_pid=966 libumsg_base=0xf7cfe000\nPRinf[126] va=0xf7d851a4 name='pon-provider' len=12 pid=0x6c\nHDinf[ 70] va=0xf7d86228 prinf=0xf7d851a4 name='pon-provider' path='/interface/ethernet/pon/mode' pathlen=28 id=6d01000000000000\nHDinf[279] va=0xf7d88fe0 prinf=0xf7d851a4 name='pon-provider' path='/interface/ethernet/pon/oam' pathlen=27 id=6d01000000000000\nHDinf[280] va=0xf7d89018 prinf=0xf7d851a4 name='pon-provider' path='/interface/ethernet/pon/omci' pathlen=28 id=6d01000000000000\nHDinf[282] va=0xf7d89088 prinf=0xf7d851a4 name='pon-provider' path='/interface/ethernet/pon/status' pathlen=30 id=6d01000000000000\n"
+}

@@ -1,0 +1,2 @@
+614f8e7cc0794859c47e012958133d2c9f7d3fb6ba78a85b6c36c6a8123cfdba  /home/free/xg-040g-md/bin/xg_boot.sh
+dc3190d32adab865f61e1db2b83916e899df896007be6203d9f7908a6735d4da  /home/free/xg-040g-md/bin/xg_boot.sh.bak_w16b_pre_fix13_health

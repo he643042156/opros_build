@@ -1,0 +1,6 @@
+loader_pid=966 libumsg_base=0xf7cfe000
+PRinf[126] va=0xf7d851a4 name='pon-provider' len=12 pid=0x6c
+HDinf[ 70] va=0xf7d86228 prinf=0xf7d851a4 name='pon-provider' path='/interface/ethernet/pon/mode' pathlen=28 id=6d01000000000000
+HDinf[279] va=0xf7d88fe0 prinf=0xf7d851a4 name='pon-provider' path='/interface/ethernet/pon/oam' pathlen=27 id=6d01000000000000
+HDinf[280] va=0xf7d89018 prinf=0xf7d851a4 name='pon-provider' path='/interface/ethernet/pon/omci' pathlen=28 id=6d01000000000000
+HDinf[282] va=0xf7d89088 prinf=0xf7d851a4 name='pon-provider' path='/interface/ethernet/pon/status' pathlen=30 id=6d01000000000000

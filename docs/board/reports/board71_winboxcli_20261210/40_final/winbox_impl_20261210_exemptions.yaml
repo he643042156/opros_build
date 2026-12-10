@@ -1,0 +1,79 @@
+# W16-B exemptions / S-1 supplements (2026-12-10)
+# Deliverable language: Chinese per S-2; identifiers verbatim.
+
+- id: RUNTIME-PATCH-SCOPE-20261207-SUPP-W16B
+  status: APPROVED-BY-USER-RULING
+  user_ruling: |
+    用户 2026-12-10 指令（第 4 条）：trace.so = 同族扩展 ALLOWED；HDinf path entries
+    1→4（复用槽 70 + 3 个死槽），PRinf[126] UNCHANGED，同一个 trace.so（唯一 LD_PRELOAD
+    槽）；超出 RUNTIME-PATCH-SCOPE-20261207 字面范围须登记 S-1 增补（理由/影响面/验证）。
+  reason: |
+    四个 CLI 菜单 /interface/ethernet/pon/{mode,omci,oam,status} 共用 program 0x6c /
+    handler 0 / object 0（设计 D11）。删除 config 后原 HDinf[70]
+    /interface/ethernet/pon/config 路径失效；按用户裁定将 HDinf 路径项扩为四条，
+    使四个菜单在 loader/mproxy/parser 的 handler-info 表中各有一条 CLU 路径绑定。
+  scope:
+    prinf: "PRinf[126] 不变：name 'pon-provider' len 12 pid 0x6c + net/mproxy feature 复制"
+    hdinf_slots:
+      - slot: 70
+        original: "gasprofile (path=NULL, wireless PRinf)"
+        new_path: "/interface/ethernet/pon/mode"
+      - slot: 279
+        original: "wlccfgrule (path=NULL)"
+        new_path: "/interface/ethernet/pon/oam"
+      - slot: 280
+        original: "wlccfg (path=NULL)"
+        new_path: "/interface/ethernet/pon/omci"
+      - slot: 282
+        original: "wlcdpathcfg (path=NULL)"
+        new_path: "/interface/ethernet/pon/status"
+    handler_id: "hi=((0x6c+1)<<8|(0+1))<<16 = 0x6d010000, lo=0"
+  impact: |
+    仅改 loader/mproxy/parser 进程内 libumsg 表（RAM-only）；官方 ELF/库/主 DB 磁盘
+    零修改；四个被复用的槽原属本板不存在的 wireless/caps-man program 的死路径条目
+    （path=NULL，名字不在 PRinf），未被任何 CLI 路径引用。全镜像仍只有一个 LD_PRELOAD
+    对象 /trace.so。QEMU A/B 证明 CLI 派发依靠 .mem marker 0xffff006c，不依赖这些
+    HDinf 路径项；按用户裁定仍保留四条，作为同族路径绑定与官方编码一致。
+  validation:
+    qemu_ab:
+      - "0hd（仅 PRinf）：四菜单 print/set 全部可用；槽 70/279/280/282 为原 gasprofile/wlccfgrule/wlccfg/wlcdpathcfg（live /proc dump）"
+      - "1hd（仅槽 70）：四菜单全部可用；其余三槽保持原值（live dump）"
+      - "4hd（生产）：四路径 + id 0x6d010000（live dump / evidence/trace/live_table_4hd.txt）"
+      - "4hd-oldid（id 0x6d00）：四菜单仍可用 → CLI 派发对 HDinf id 不敏感"
+    board:
+      - "Boot #71/#72 live table dump：slot 70/279/280/282 name='pon-provider' path=mode/oam/omci/status id=0x6d010000"
+  rollback: |
+    删除 initrd 成员 /ros/trace.so 后重启（compat_init 不加 LD_PRELOAD）；或
+    -DHDINF_N=0 重建 trace.so。均只影响 RAM，不改任何磁盘官方文件。
+  evidence:
+    - "staging/wp12/pon_campaign/winbox_impl_20261210_work/trace/trace_fix13.c"
+    - "staging/wp12/pon_campaign/winbox_impl_20261210_work/evidence/trace/{live_table_4hd.txt,hdinf_full_table.txt,ab_0hd.txt,ab_1hd.txt,ab_oldid.txt}"
+    - "staging/wp12/pon_campaign/winbox_impl_20261210.md"
+
+- id: XG-BOOT-HEALTH-GATE-FIX13-20261210
+  status: IMPLEMENTED-WITH-BACKUP (script-only, safety gates unchanged)
+  files:
+    before: "/home/free/xg-040g-md/bin/xg_boot.sh sha256 dc3190d32adab865f61e1db2b83916e899df896007be6203d9f7908a6735d4da"
+    after: "/home/free/xg-040g-md/bin/xg_boot.sh sha256 614f8e7cc0794859c47e012958133d2c9f7d3fb6ba78a85b6c36c6a8123cfdba"
+    backup: "/home/free/xg-040g-md/bin/xg_boot.sh.bak_w16b_pre_fix13_health"
+    patch: "staging/wp12/pon_campaign/winbox_impl_20261210_work/fit71/xg_boot_health_gate_fix13.patch"
+  reason: |
+    Boot #71（FIT xg-md-boot71-w16b.itb）被 xg_boot.sh 判 FAIL，唯一原因：
+    'publish: explicit id inserted'（fix11 的启动 AMap 发布标记）。W15-B 已证 mproxy
+    拒绝所有远端 cmdAddObj；fix12/fix13 按用户裁定改为 item page（program 0x6c /
+    handler 0 / object 0，0xfe000d/0xfe000e），板级路径刻意不发 AMap 流量，故该标记
+    不应再作为 fix12/fix13 的健康门。所有真实健康门（26 模块、dmesg 0 crash、
+    hasHandler0=0x1、provider/bound/pond/OMCI 标记、0 串口 crash、TFTP 字节）均已通过。
+  change: |
+    - dbgsh 额外采集 /ros/nova/bin/pon-provider sha256（prov_binsha）；
+    - 仅当 prov_id<1 且 provider sha 既非 fix12（919aceac…）也非 fix13（0442f064…）时
+      才因缺 fix11 标记判 FAIL；hasHandler0>=1 仍是独立强制门；
+    - 账本 guest 行追加 provider_sha。
+    锁/继电器/断电 32 s/瞬态 setenv/FIT sha/写盘禁令等安全门零改动。
+  impact: |
+    只影响健康判定中的一处 provider 生命周期启发式；不改变任何板上操作或证据采集。
+  validation:
+    - "Boot #71 FAIL 行如实保留在板账（XG040G 板账 1512 行起）"
+    - "补丁后同一 FIT 重启：Boot #72 PASS（见 board71_winboxcli_20261210/40_final）"
+  rollback: |
+    恢复 /home/free/xg-040g-md/bin/xg_boot.sh.bak_w16b_pre_fix13_health。
