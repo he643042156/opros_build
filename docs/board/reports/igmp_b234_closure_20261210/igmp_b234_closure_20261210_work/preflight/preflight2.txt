@@ -1,0 +1,141 @@
+LOCK_HELD
+### 2026-12-10T14:36:57Z CMD: /interface ethernet monitor ether2 once
+    name: ether2 
+  status: link-ok
+
+### rc=0
+### 2026-12-10T14:36:57Z CMD: /interface ethernet monitor ether3 once
+       name: ether3 
+     status: link-ok
+  supported:        
+
+### rc=0
+### 2026-12-10T14:36:57Z CMD: /interface ethernet monitor lan2 once
+       name: lan2   
+     status: link-ok
+  supported:        
+
+### rc=0
+### 2026-12-10T14:36:58Z CMD: /interface ethernet monitor lan3 once
+       name: lan3   
+     status: link-ok
+  supported:        
+
+### rc=0
+### 2026-12-10T14:36:58Z CMD: /interface ethernet monitor lan4 once
+       name: lan4   
+     status: link-ok
+  supported:        
+
+### rc=0
+### 2026-12-10T14:36:58Z CMD: /ip neighbor print detail
+0  interface=lan4 address=192.168.50.1 address4=192.168.50.1
+   address6=2408:8266:e3a:c852:f61e:57ff:fe6b:f539
+   mac-address=F4:1E:57:6B:F5:39 identity="MikroTik" platform="MikroTik"
+   version="7.21.3 (stable) 2026-02-14 02:44:19" unpack=none age=13s
+   uptime=11w1d10h27m8s software-id="2DY8-MCA8" board="H53UiG-5HaxQ2HaxQ"
+   ipv6=yes interface-name="br-lan/ether2" system-caps=""
+   system-caps-enabled="" discovered-by=mndp
+
+### rc=0
+### 2026-12-10T14:36:58Z CMD: /ipv6 neighbor print detail
+Flags: D - DYNAMIC; R - ROUTER
+0  DR address=fe80::f61e:57ff:fe6b:f539 interface=lan4
+      mac-address=F4:1E:57:6B:F5:39 status="stale" vrf=main
+ 
+1  D  address=fe80::aa80:38ff:fe39:5436 interface=ether3
+      mac-address=A8:80:38:39:54:36 status="stale" vrf=main
+
+### rc=0
+### 2026-12-10T14:36:59Z CMD: /ipv6 address print detail
+Flags: D - DYNAMIC; L - LINK-LOCAL
+0 D  address=::1/128 from-pool="" interface=lo actual-interface=lo vrf=main
+     eui-64=no advertise=no no-dad=no auto-link-local=yes
+ 
+1 DL address=fe80::dd:57ff:fed4:b6f6/64 from-pool="" interface=ether2
+     actual-interface=ether2 vrf=main eui-64=no advertise=no no-dad=no
+     auto-link-local=yes
+ 
+2 DL address=fe80::dd:57ff:fed4:b6a2/64 from-pool="" interface=lan2
+     actual-interface=lan2 vrf=main eui-64=no advertise=no no-dad=no
+     auto-link-local=yes
+ 
+3 DL address=fe80::dd:57ff:fed4:b6a3/64 from-pool="" interface=lan3
+     actual-interface=lan3 vrf=main eui-64=no advertise=no no-dad=no
+     auto-link-local=yes
+ 
+4 DL address=fe80::dd:57ff:fed4:b6a4/64 from-pool="" interface=lan4
+     actual-interface=lan4 vrf=main eui-64=no advertise=no no-dad=no
+     auto-link-local=yes
+ 
+5 DL address=fe80::dd:57ff:fed4:b6f8/64 from-pool="" interface=ether3
+     actual-interface=ether3 vrf=main eui-64=no advertise=no no-dad=no
+     auto-link-local=yes
+
+### rc=0
+### 2026-12-10T14:36:59Z CMD: /interface print stats detail
+Flags: R - RUNNING
+Columns: NAME, RX-BYTE, TX-BYTE, RX-PACKET, TX-PACKET, RX-DROP, TX-DROP, 
+         TX-QUEUE-DROP, RX-ERROR, TX-ERROR
+#   NAME      RX-BYTE     TX-BYTE  RX-PACKET  TX-PACKET  RX-DROP  T  T  R  T
+0 R ether2          0      64 020          0        388        0  0  0  0  0
+1 R ether3          0           0          0          0        0  4  0  0  0
+2 R lan2      130 422      63 290        778      1 168              0      
+3 R lan3      130 422      63 290        778      1 168              0      
+4 R lan4    4 739 683  31 888 799     41 528     70 782              0      
+5   pon1            0           0          0          0        0  0  0  0  0
+6 R lo              0           0          0          0        0  0  0  0  0
+
+### rc=0
+### 2026-12-10T14:36:59Z CMD: /interface ethernet print stats
+                    name: ether2 ether3    lan2    lan3       lan4 pon1
+          driver-rx-byte:                     0       0          0     
+        driver-rx-packet:                     0       0          0     
+          driver-tx-byte:                64 506  64 506 31 926 218     
+        driver-tx-packet:                   400     400     35 347     
+                rx-bytes:               132 528 132 528  4 762 414     
+               rx-packet:                   794     794     41 662     
+            rx-too-short:                     0       0          0     
+                   rx-64:                     0       0     23 585     
+               rx-65-127:                   203     203      1 637     
+              rx-128-255:                   591     591     13 444     
+              rx-256-511:                     0       0      2 931     
+             rx-512-1023:                     0       0         34     
+            rx-1024-1518:                     0       0         31     
+             rx-too-long:                     0       0          0     
+              rx-unicast:                     0       0     35 290     
+            rx-broadcast:                   196     196      5 279     
+                rx-pause:                     0       0          0     
+            rx-multicast:                   598     598      1 093     
+            rx-fcs-error:                     0       0          0     
+          rx-align-error:                     0       0          0     
+             rx-fragment:                     0       0          0     
+              rx-control:                     0       0          0     
+         rx-length-error:                   194     194        102     
+               rx-jabber:                     0       0          0     
+                 rx-drop:                     0       0          0     
+               tx-packet:                   794     794     35 731     
+                   tx-64:                     0       0        243     
+               tx-65-127:                   203     203        894     
+              tx-128-255:                   591     591     11 276     
+              tx-256-511:                     0       0      4 510     
+             tx-512-1023:                     0       0         95     
+            tx-1024-1518:                     0       0     18 713     
+              tx-unicast:                     0       0     34 927     
+            tx-broadcast:                   196     196        199     
+                tx-pause:                     0       0          0     
+            tx-multicast:                   598     598        605     
+            tx-collision:                     0       0          0     
+  tx-excessive-collision:                     0       0          0     
+   tx-multiple-collision:                     0       0          0     
+     tx-single-collision:                     0       0          0     
+             tx-deferred:                     0       0          0     
+       tx-late-collision:                     0       0          0     
+                 tx-drop:                     0       0          0     
+            tx-fcs-error:                     0       0          0     
+      policy-drop-packet:                     0       0          0     
+      custom-drop-packet:                     0       0          0     
+
+### rc=0
+DONE
+LOCK_RELEASED

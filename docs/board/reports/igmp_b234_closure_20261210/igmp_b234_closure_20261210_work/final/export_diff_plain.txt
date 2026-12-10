@@ -1,0 +1,8 @@
+--- /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b234_closure_20261210_work/final/export_before_plain.rsc	2026-12-10 22:49:05.141118670 +0800
++++ /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b234_closure_20261210_work/final/export_after_plain.rsc	2026-12-10 22:50:14.575301845 +0800
+@@ -1,4 +1,4 @@
+-# 2026-11-18 12:17:33 by RouterOS 7.26beta7
++# 2026-11-18 12:18:42 by RouterOS 7.26beta7
+ # software id = IEMK-2YU4
+ #
+ # model = xg-040g-md
