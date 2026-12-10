@@ -1,0 +1,50 @@
+### S0_before_export 2026-12-10T13:42:56Z
+MemFree:          217604 kB
+MemAvailable:     216212 kB
+Slab:              48760 kB
+SUnreclaim:        44824 kB
+TG=0
+[   12.366968] skb_bin: max frame length 2112
+573.38 2268.73
+### EXPORT 2026-12-10T13:42:56Z
+export_rc=0 lines=26
+### S1_export_10s 2026-12-10T13:43:09Z
+MemFree:          195140 kB
+MemAvailable:     194128 kB
+Slab:              70212 kB
+SUnreclaim:        65516 kB
+TG=2
+[   12.366968] skb_bin: max frame length 2112
+[  574.569121] skb_bin: max frame length 65920
+[  574.573485] traffic_gen: loaded (4 CPUs)
+586.28 2319.18
+### S2_export_40s 2026-12-10T13:43:39Z
+MemFree:          147424 kB
+MemAvailable:     146396 kB
+Slab:             118656 kB
+SUnreclaim:       113992 kB
+TG=2
+[   12.366968] skb_bin: max frame length 2112
+[  574.569121] skb_bin: max frame length 65920
+[  574.573485] traffic_gen: loaded (4 CPUs)
+616.36 2438.97
+### S3_export_100s 2026-12-10T13:44:39Z
+MemFree:           82868 kB
+MemAvailable:      81840 kB
+Slab:             182872 kB
+SUnreclaim:       178208 kB
+TG=2
+[   12.366968] skb_bin: max frame length 2112
+[  574.569121] skb_bin: max frame length 65920
+[  574.573485] traffic_gen: loaded (4 CPUs)
+676.44 2678.26
+### S4_export_160s 2026-12-10T13:45:39Z
+MemFree:           79760 kB
+MemAvailable:      78732 kB
+Slab:             186036 kB
+SUnreclaim:       181372 kB
+TG=2
+[   12.366968] skb_bin: max frame length 2112
+[  574.569121] skb_bin: max frame length 65920
+[  574.573485] traffic_gen: loaded (4 CPUs)
+736.52 2917.55

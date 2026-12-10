@@ -1,0 +1,222 @@
+### SAMPLE BASE0 2026-12-10T13:37:51Z
+MemFree:          221128 kB
+MemAvailable:     219724 kB
+Slab:              45072 kB
+SUnreclaim:        41164 kB
+MODS=64
+CT=21
+### SAMPLE BASE90 2026-12-10T13:39:21Z
+MemFree:          220372 kB
+MemAvailable:     218968 kB
+Slab:              45924 kB
+SUnreclaim:        42016 kB
+MODS=64
+CT=21
+### 2026-12-10T13:39:21Z CMD: :put "=== A bridge add ==="; /interface bridge add name=tst-slab-br protocol-mode=none igmp-snooping=yes
+=== A bridge add ===
+### rc=0
+### 2026-12-10T13:39:23Z CMD: :put "=== A port add ==="; /interface bridge port add bridge=tst-slab-br interface=ether3
+=== A port add ===
+### rc=0
+### SAMPLE A_add 2026-12-10T13:39:32Z
+MemFree:          219736 kB
+MemAvailable:     218332 kB
+Slab:              46296 kB
+SUnreclaim:        42388 kB
+MODS=64
+CT=27
+### 2026-12-10T13:39:32Z DBGSH: echo A_DMESG; dmesg | grep -iE "traffic_gen|bridge2|br0" | tail -8
+A_DMESG
+[  360.755978] br0: port 1(eth1) entered disabled state
+[  360.774734] br0: port 1(eth1) entered blocking state
+[  360.779784] br0: port 1(eth1) entered forwarding state
+[  360.785382] br0: port 1(eth1) entered forwarding state
+[  360.790914] br0: port 1(eth1) entered disabled state
+[  360.796767] br0: port 1(eth1) entered blocking state
+[  360.801891] br0: port 1(eth1) entered forwarding state
+[  360.813693] br0: port 1(eth1) entered forwarding state
+### dbgsh-rc=0
+### 2026-12-10T13:39:33Z CMD: :put "=== A remove ==="; /interface bridge port remove [find interface=ether3]; /interface bridge remove [find name=tst-slab-br]
+=== A remove ===
+### rc=0
+### SAMPLE A_remove 2026-12-10T13:39:55Z
+MemFree:          219820 kB
+MemAvailable:     218416 kB
+Slab:              46580 kB
+SUnreclaim:        42672 kB
+MODS=64
+CT=34
+### 2026-12-10T13:39:55Z CMD: :put "=== B tunnels add ==="; /interface eoip add name=tst-slab-eoip remote-address=192.0.2.1 tunnel-id=101; /interface gre add name=tst-slab-gre remote-address=192.0.2.2; /interface ipip add name=tst-slab-ipip remote-address=192.0.2.3
+=== B tunnels add ===
+### rc=0
+### SAMPLE B_add 2026-12-10T13:40:04Z
+MemFree:          218956 kB
+MemAvailable:     217552 kB
+Slab:              46708 kB
+SUnreclaim:        42800 kB
+MODS=64
+CT=38
+### 2026-12-10T13:40:04Z CMD: :put "=== B set ==="; /interface gre set [find name=tst-slab-gre] mtu=1400
+=== B set ===
+### rc=0
+### SAMPLE B_set 2026-12-10T13:40:08Z
+MemFree:          218960 kB
+MemAvailable:     217556 kB
+Slab:              46792 kB
+SUnreclaim:        42884 kB
+MODS=64
+CT=24
+### 2026-12-10T13:40:09Z DBGSH: echo B_DMESG; dmesg | grep -iE "traffic_gen|eoip|gre|ipip" | tail -12
+B_DMESG
+[    2.255985] gre: GRE over IPv4 demultiplexer driver
+[    2.260865] ip_gre: GRE over IPv4 tunneling driver
+[    7.620093] ipip: IPv4 and MPLS over IPv4 tunneling driver
+[    8.664011] ip6_gre: GRE over IPv6 tunneling driver
+### dbgsh-rc=0
+### 2026-12-10T13:40:10Z CMD: :put "=== B remove ==="; /interface eoip remove [find name=tst-slab-eoip]; /interface gre remove [find name=tst-slab-gre]; /interface ipip remove [find name=tst-slab-ipip]
+=== B remove ===
+### rc=0
+### SAMPLE B_remove 2026-12-10T13:40:31Z
+MemFree:          218924 kB
+MemAvailable:     217520 kB
+Slab:              47124 kB
+SUnreclaim:        43216 kB
+MODS=64
+CT=32
+### 2026-12-10T13:40:31Z DBGSH: echo B_AFTER_DMESG; dmesg | grep -iE "traffic_gen" | tail -8
+B_AFTER_DMESG
+### dbgsh-rc=0
+### 2026-12-10T13:40:32Z CMD: :put "=== C queue types add ==="; /queue type add name=tst-slab-pcq kind=pcq pcq-rate=1M pcq-limit=50; /queue type add name=tst-slab-sfq kind=sfq sfq-perturb=5; /queue type add name=tst-slab-red kind=red red-avg-packet=1000 red-burst=20 red-limit=60 red-max-threshold=50 red-min-threshold=10
+=== C queue types add ===
+### rc=0
+### SAMPLE C_add 2026-12-10T13:40:38Z
+MemFree:          218268 kB
+MemAvailable:     216864 kB
+Slab:              47304 kB
+SUnreclaim:        43396 kB
+MODS=64
+CT=36
+### 2026-12-10T13:40:38Z CMD: :put "=== C remove ==="; /queue type remove [find name~"tst-slab-"]
+=== C remove ===
+### rc=0
+### SAMPLE C_remove 2026-12-10T13:40:50Z
+MemFree:          217976 kB
+MemAvailable:     216572 kB
+Slab:              47460 kB
+SUnreclaim:        43552 kB
+MODS=64
+CT=40
+### 2026-12-10T13:40:50Z CMD: :put "=== D pptp add ==="; /interface pptp-client add name=tst-slab-pptp user=tstuser password=tstpass connect-to=192.0.2.20 disabled=yes
+=== D pptp add ===
+### rc=0
+### SAMPLE D_add 2026-12-10T13:40:56Z
+MemFree:          217596 kB
+MemAvailable:     216192 kB
+Slab:              47532 kB
+SUnreclaim:        43624 kB
+MODS=64
+CT=44
+### 2026-12-10T13:40:56Z CMD: :put "=== D remove ==="; /interface pptp-client remove [find name=tst-slab-pptp]
+=== D remove ===
+### rc=0
+### SAMPLE D_remove 2026-12-10T13:41:07Z
+MemFree:          217180 kB
+MemAvailable:     215776 kB
+Slab:              47692 kB
+SUnreclaim:        43784 kB
+MODS=64
+CT=22
+### 2026-12-10T13:41:07Z CMD: :put "=== E fw add ==="; /ip firewall filter add chain=forward action=accept comment=tst-slab-1; /ip firewall filter add chain=forward action=accept connection-bytes=0-1000000 comment=tst-slab-2
+=== E fw add ===
+### rc=0
+### SAMPLE E_add 2026-12-10T13:41:14Z
+MemFree:          217348 kB
+MemAvailable:     215956 kB
+Slab:              47840 kB
+SUnreclaim:        43904 kB
+MODS=64
+CT=25
+### 2026-12-10T13:41:14Z CMD: :put "=== E ct tracking with rule ==="; /ip firewall connection tracking print
+=== E ct tracking with rule ===
+                   enabled: auto 
+               active-ipv4: yes  
+               active-ipv6: no   
+      tcp-syn-sent-timeout: 5s   
+  tcp-syn-received-timeout: 5s   
+   tcp-established-timeout: 1d   
+      tcp-fin-wait-timeout: 10s  
+    tcp-close-wait-timeout: 10s  
+      tcp-last-ack-timeout: 10s  
+     tcp-time-wait-timeout: 10s  
+         tcp-close-timeout: 10s  
+   tcp-max-retrans-timeout: 5m   
+       tcp-unacked-timeout: 5m   
+        loose-tcp-tracking: yes  
+      liberal-tcp-tracking: no   
+               udp-timeout: 30s  
+        udp-stream-timeout: 3m   
+              icmp-timeout: 10s  
+           generic-timeout: 10m  
+               max-entries: 26624
+             total-entries: 26   
+         total-ip4-entries: 26   
+         total-ip6-entries: 0    
+
+### rc=0
+### 2026-12-10T13:41:15Z CMD: :put "=== E remove ==="; /ip firewall filter remove [find comment~"tst-slab-"]
+=== E remove ===
+### rc=0
+### SAMPLE E_remove 2026-12-10T13:41:26Z
+MemFree:          218176 kB
+MemAvailable:     216784 kB
+Slab:              47844 kB
+SUnreclaim:        43908 kB
+MODS=45
+CT=31
+### 2026-12-10T13:41:26Z CMD: :put "=== E ct tracking after remove ==="; /ip firewall connection tracking print
+=== E ct tracking after remove ===
+                   enabled: auto 
+               active-ipv4: no   
+               active-ipv6: no   
+      tcp-syn-sent-timeout: 5s   
+  tcp-syn-received-timeout: 5s   
+   tcp-established-timeout: 1d   
+      tcp-fin-wait-timeout: 10s  
+    tcp-close-wait-timeout: 10s  
+      tcp-last-ack-timeout: 10s  
+     tcp-time-wait-timeout: 10s  
+         tcp-close-timeout: 10s  
+   tcp-max-retrans-timeout: 5m   
+       tcp-unacked-timeout: 5m   
+        loose-tcp-tracking: yes  
+      liberal-tcp-tracking: no   
+               udp-timeout: 30s  
+        udp-stream-timeout: 3m   
+              icmp-timeout: 10s  
+           generic-timeout: 10m  
+               max-entries: 26624
+             total-entries: 32   
+         total-ip4-entries: 32   
+         total-ip6-entries: 0    
+
+### rc=0
+### 2026-12-10T13:41:27Z DBGSH: echo FINAL_MEM; grep -E "MemFree|MemAvailable|Slab|SUnreclaim" /proc/meminfo; echo FINAL_CRASH; dmesg | grep -icE "Oops|BUG:|Kernel panic|Call trace"; echo FINAL_TG; dmesg | grep -iE "traffic_gen|skb_bin" | tail -6; echo FINAL_MODS; wc -l < /proc/modules
+FINAL_MEM
+MemFree:          217968 kB
+MemAvailable:     216576 kB
+Slab:              47888 kB
+SUnreclaim:        43952 kB
+FINAL_CRASH
+1
+FINAL_TG
+[   12.366968] skb_bin: max frame length 2112
+FINAL_MODS
+45
+### dbgsh-rc=0
+### SAMPLE FINAL 2026-12-10T13:41:28Z
+MemFree:          216892 kB
+MemAvailable:     215500 kB
+Slab:              47908 kB
+SUnreclaim:        43972 kB
+MODS=45
+CT=34

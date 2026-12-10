@@ -1,0 +1,18 @@
+== Boot #77 conntrack 激活后的 slab 爆增（时间线，UTC）==
+13:12:27Z /system resource: free-memory 220.0MiB, uptime 4m26s（无任何历史活动；SUnreclaim=41528 kB @13:12:33）
+13:12:33Z dbgsh: MemFree=220932 MemAvailable=219476 Slab=45332 SUnreclaim=41528; nf_conntrack_count=40; /proc/net/nf_conntrack=23 行; EXPECT=0
+13:13:08Z 起 FTP 控制流（case_01）：connect/login/PASV（PASV 于 ~13:13:10），hold 35 s
+13:13:15Z /proc/net/nf_conntrack_expect 出现 1 条 ftp 期望（dport=56699）
+13:13:17Z 官方 CLI /ip firewall connection print detail：空输出，rc=0（约 3 s）
+13:13:53Z /system resource: free-memory 90.9MiB, uptime 5m52s
+13:14:28Z dbgsh: MemAvailable=85420 Slab=179688 SUnreclaim=175052; CT=32
+13:14:48Z dbgsh: MemAvailable=84516 Slab=180788 SUnreclaim=176152（+1100 kB / 20 s ≈ 55 kB/s）
+13:15:4xZ dbgsh: MemAvailable=81892 Slab=183424 SUnreclaim=178788; expect_create=1（/proc/net/stat/nf_conntrack）
+13:16:xxZ dbgsh: MemAvailable≈80MB, SUnreclaim=180920（持续 ~30-55 kB/s）
+== 观测 ==
+- 挂钩已生效：cmdline 含 nf_conntrack.enable_hooks=1；CT count 40→53；/proc 有 23 条 conntrack（管理 SSH 等）
+- /proc/net/nf_conntrack_expect 在 FTP PASV 后出现 1 条 ftp 期望 → R-HLP 自动附着在“零规则”下成立
+- RouterOS CLI 仍显示 active-ipv4: no、service-port 全 I → active-ipv4 是官方 net 的配置侧状态，不反映内核挂钩状态
+- 爆增窗口 ≈ FTP 控制流 + ctnetlink 打印；SUnreclaim 41.5MB→178.8MB（约 +137MB / <4 min）
+- /proc/net/netlink 全部 Rmem=0（无 netlink 接收队列堆积）；Percpu=1072kB 不变；VmallocUsed=16556kB 不变 → 增长在 slab（kmalloc/vmalloc 均非）
+- dmesg 无 OOM/crash（CRASH=1 为 "printk: debug:" 的 BUG: 大小写误命中）

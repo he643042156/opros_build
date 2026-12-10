@@ -1,0 +1,38 @@
+### A_idle0 2026-12-10T13:26:09Z
+MemFree:          105052 kB
+MemAvailable:     104024 kB
+Slab:             160844 kB
+SUnreclaim:       156180 kB
+CT=27
+awk: cmd. line:1: Unexpected token
+NS=0
+333.53 1314.32
+### B_idle20 2026-12-10T13:26:29Z
+MemFree:           86624 kB
+MemAvailable:      85776 kB
+Slab:             179444 kB
+SUnreclaim:       174420 kB
+CT=19
+awk: cmd. line:1: Unexpected token
+NS=0
+353.61 1394.28
+### EXPORT RUN 2026-12-10T13:26:29Z
+export_rc=0
+### C_export5 2026-12-10T13:26:37Z
+MemFree:           82592 kB
+MemAvailable:      81756 kB
+Slab:             179808 kB
+SUnreclaim:       174760 kB
+CT=23
+awk: cmd. line:1: Unexpected token
+NS=0
+361.50 1424.84
+### D_export25 2026-12-10T13:26:57Z
+MemFree:           85956 kB
+MemAvailable:      85128 kB
+Slab:             180780 kB
+SUnreclaim:       175716 kB
+CT=29
+awk: cmd. line:1: Unexpected token
+NS=0
+381.58 1504.77

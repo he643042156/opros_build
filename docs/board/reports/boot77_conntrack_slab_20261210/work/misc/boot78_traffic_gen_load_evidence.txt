@@ -1,0 +1,10 @@
+[   12.357477] skb_bin: max frame length 2112
+[  260.769924] skb_bin: max frame length 65920
+[  260.774280] traffic_gen: loaded (4 CPUs)
+MEM
+MemFree:           71884 kB
+MemAvailable:      71060 kB
+Slab:             194288 kB
+SUnreclaim:       189216 kB
+UPTIME
+652.34 2582.49

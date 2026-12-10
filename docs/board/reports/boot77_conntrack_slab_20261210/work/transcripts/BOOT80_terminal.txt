@@ -1,0 +1,90 @@
+### 2026-12-10T13:52:22Z CMD: :put "=== BOOT80 resource ===="; /system resource print; :put "=== CT print ===="; /ip firewall connection tracking print; :put "=== filter ===="; /ip firewall filter print; :put "=== interfaces ===="; /interface print
+=== BOOT80 resource ====
+                   uptime: 4m20s              
+                  version: 7.26beta7          
+               build-time: 2026-11-19 12:13:35
+              free-memory: 219.9MiB           
+             total-memory: 512.0MiB           
+                      cpu: ARM64              
+                cpu-count: 4                  
+                 cpu-load: 2%                 
+           free-hdd-space: 18.8MiB            
+          total-hdd-space: 153.6MiB           
+  write-sect-since-reboot: 0                  
+         write-sect-total: 0                  
+        architecture-name: arm64              
+               board-name: xg-040g-md         
+                 platform: MikroTik           
+
+=== CT print ====
+                   enabled: auto 
+               active-ipv4: no   
+               active-ipv6: no   
+      tcp-syn-sent-timeout: 5s   
+  tcp-syn-received-timeout: 5s   
+   tcp-established-timeout: 1d   
+      tcp-fin-wait-timeout: 10s  
+    tcp-close-wait-timeout: 10s  
+      tcp-last-ack-timeout: 10s  
+     tcp-time-wait-timeout: 10s  
+         tcp-close-timeout: 10s  
+   tcp-max-retrans-timeout: 5m   
+       tcp-unacked-timeout: 5m   
+        loose-tcp-tracking: yes  
+      liberal-tcp-tracking: no   
+               udp-timeout: 30s  
+        udp-stream-timeout: 3m   
+              icmp-timeout: 10s  
+           generic-timeout: 10m  
+               max-entries: 26624
+             total-entries: 33   
+         total-ip4-entries: 33   
+         total-ip6-entries: 0    
+
+=== filter ====
+
+=== interfaces ====
+Flags: R - RUNNING
+Columns: NAME, TYPE, ACTUAL-MTU, L2MTU, MAX-L2MTU, MAC-ADDRESS
+#   NAME    TYPE      ACTUAL-MTU  L2MTU  MAX-L2MTU  MAC-ADDRESS      
+0 R ether2  ether           1500   1600             02:DD:57:D4:B6:F6
+1 R ether3  ether           1500   1600             02:DD:57:D4:B6:F8
+2 R lan2    ether           1500   1500       9198  02:DD:57:D4:B6:A2
+3 R lan3    ether           1500   1500       9198  02:DD:57:D4:B6:A3
+4 R lan4    ether           1500   1500       9198  02:DD:57:D4:B6:A4
+5   pon1    ether           1500   1600             02:DD:57:D4:B6:F7
+6 R lo      loopback       65536                    00:00:00:00:00:00
+
+### rc=0
+### 2026-12-10T13:52:24Z DBGSH: echo CMDLINE_HOOKS; grep -o nf_conntrack.enable_hooks=1 /proc/cmdline; echo MEM; grep -E "MemFree|MemAvailable|Slab|SUnreclaim" /proc/meminfo; echo MODS; wc -l < /proc/modules; echo TG; grep -c traffic_gen /proc/modules; echo CT; cat /proc/sys/net/netfilter/nf_conntrack_count; echo NFCT; wc -l < /proc/net/nf_conntrack; echo CRASH_REAL; dmesg | grep -E "Oops|BUG:|Kernel panic|Call trace" | grep -v "printk: debug:" | wc -l; echo DMESG_TG; dmesg | grep -iE "traffic_gen|skb_bin"; echo UPTIME; cat /proc/uptime
+CMDLINE_HOOKS
+nf_conntrack.enable_hooks=1
+MEM
+MemFree:          221244 kB
+MemAvailable:     219820 kB
+Slab:              45260 kB
+SUnreclaim:        41388 kB
+MODS
+64
+TG
+0
+CT
+35
+NFCT
+19
+CRASH_REAL
+0
+DMESG_TG
+[   12.348445] skb_bin: max frame length 2112
+UPTIME
+261.96 1030.42
+### dbgsh-rc=0
+PING 192.168.50.136 (192.168.50.136) 56(84) bytes of data.
+64 bytes from 192.168.50.136: icmp_seq=1 ttl=64 time=0.375 ms
+64 bytes from 192.168.50.136: icmp_seq=2 ttl=64 time=0.394 ms
+64 bytes from 192.168.50.136: icmp_seq=3 ttl=64 time=0.485 ms
+
+--- 192.168.50.136 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2004ms
+rtt min/avg/max/mdev = 0.375/0.418/0.485/0.048 ms
+### ping-rc=0

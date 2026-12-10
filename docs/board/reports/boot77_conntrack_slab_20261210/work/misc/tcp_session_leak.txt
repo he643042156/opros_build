@@ -1,0 +1,6 @@
+MemAvailable:      78088 kB
+SUnreclaim:       182276 kB
+M0
+MemAvailable:      77620 kB
+SUnreclaim:       182836 kB
+M1

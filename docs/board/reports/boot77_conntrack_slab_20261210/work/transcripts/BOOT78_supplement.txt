@@ -1,0 +1,16 @@
+HELPER_SYSCTL=
+ACCT_SYSCTL=0
+CT_MODULES
+BusyBox v1.38.0 (2026-05-13 02:19:59 UTC) multi-call binary.
+Usage: tr [-cds] STRING1 [STRING2]
+Translate, squeeze, or delete characters from stdin, writing to stdout
+	-c	Take complement of STRING1
+	-d	Delete input characters coded STRING1
+	-s	Squeeze multiple output characters of STRING2 into one character
+awk: cmd. line:1: Unexpected token
+STAT
+entries  clashres found new invalid ignore delete chainlength insert insert_failed drop early_drop icmp_error  expect_new expect_create expect_delete search_restart
+00000020  00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000  00000000 00000000 00000000 00000000
+MEM
+MemAvailable:     182104 kB
+SUnreclaim:        77584 kB

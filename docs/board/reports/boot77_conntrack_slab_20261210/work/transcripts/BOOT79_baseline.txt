@@ -1,0 +1,19 @@
+UPTIME
+262.83 1034.04
+HOOKS
+nf_conntrack.enable_hooks=1
+MEM
+MemFree:          221512 kB
+MemAvailable:     220108 kB
+Slab:              45000 kB
+SUnreclaim:        41092 kB
+MODS
+64
+TG
+0
+CT
+34
+NFCT
+18
+DMESG_TG
+[   12.366968] skb_bin: max frame length 2112

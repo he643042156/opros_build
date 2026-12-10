@@ -1,0 +1,82 @@
+### 2026-12-10T13:13:14Z DBGSH: echo SAMPLE1; cat /proc/net/nf_conntrack 2>/dev/null | grep -E "dport=21 |sport=21 " || echo NO_CT; echo CTCOUNT=$(cat /proc/sys/net/netfilter/nf_conntrack_count)
+SAMPLE1
+ipv4     2 tcp      6 86394 ESTABLISHED src=192.168.50.112 dst=192.168.50.136 sport=56586 dport=21 packets=8 bytes=455 src=192.168.50.136 dst=192.168.50.112 sport=21 dport=56586 packets=7 bytes=565 [ASSURED] mark=0 zone=0 use=2
+CTCOUNT=19
+### dbgsh-rc=0
+### 2026-12-10T13:13:15Z DBGSH: echo SAMPLE1; cat /proc/net/nf_conntrack_expect 2>/dev/null; echo EXPECT_LINES=$(wc -l < /proc/net/nf_conntrack_expect 2>/dev/null)
+SAMPLE1
+292 l3proto = 2 proto=6 src=192.168.50.112 dst=192.168.50.136 sport=0 dport=56699 ftp
+EXPECT_LINES=1
+### dbgsh-rc=0
+### 2026-12-10T13:13:17Z CMD: :put "=== connection print detail (during hold) ==="; /ip firewall connection print detail
+=== connection print detail (during hold) ===
+
+### rc=0
+### 2026-12-10T13:13:20Z DBGSH: echo SAMPLE2; cat /proc/net/nf_conntrack_expect 2>/dev/null; echo EXPECT_LINES=$(wc -l < /proc/net/nf_conntrack_expect 2>/dev/null)
+SAMPLE2
+288 l3proto = 2 proto=6 src=192.168.50.112 dst=192.168.50.136 sport=0 dport=56699 ftp
+EXPECT_LINES=1
+### dbgsh-rc=0
+### client log:
+WELCOME: 220 ax3-lab FTP server (MikroTik 7.26beta7) ready
+LOGIN: 230 User admin logged in
+PWD: 257 "/" is current directory
+PASV: 227 Entering Passive Mode (192,168,50,136,221,123).
+HOLD
+QUIT: 221 Closing
+### 2026-12-10T13:13:49Z DBGSH: echo AFTER_CLOSE; cat /proc/net/nf_conntrack_expect 2>/dev/null; echo EXPECT_LINES=$(wc -l < /proc/net/nf_conntrack_expect 2>/dev/null); echo CTCOUNT=$(cat /proc/sys/net/netfilter/nf_conntrack_count)
+AFTER_CLOSE
+258 l3proto = 2 proto=6 src=192.168.50.112 dst=192.168.50.136 sport=0 dport=56699 ftp
+EXPECT_LINES=1
+CTCOUNT=30
+### dbgsh-rc=0
+### 2026-12-10T13:13:51Z DBGSH: echo AFTER_CLOSE; cat /proc/net/nf_conntrack 2>/dev/null | grep -E "dport=21 |sport=21 " || echo NO_CT
+AFTER_CLOSE
+ipv4     2 tcp      6 2 TIME_WAIT src=192.168.50.112 dst=192.168.50.136 sport=56586 dport=21 packets=12 bytes=669 src=192.168.50.136 dst=192.168.50.112 sport=21 dport=56586 packets=10 bytes=734 [ASSURED] mark=0 zone=0 use=2
+### dbgsh-rc=0
+### 2026-12-10T13:13:52Z CMD: :put "=== tracking after close ==="; /ip firewall connection tracking print
+=== tracking after close ===
+                   enabled: auto 
+               active-ipv4: no   
+               active-ipv6: no   
+      tcp-syn-sent-timeout: 5s   
+  tcp-syn-received-timeout: 5s   
+   tcp-established-timeout: 1d   
+      tcp-fin-wait-timeout: 10s  
+    tcp-close-wait-timeout: 10s  
+      tcp-last-ack-timeout: 10s  
+     tcp-time-wait-timeout: 10s  
+         tcp-close-timeout: 10s  
+   tcp-max-retrans-timeout: 5m   
+       tcp-unacked-timeout: 5m   
+        loose-tcp-tracking: yes  
+      liberal-tcp-tracking: no   
+               udp-timeout: 30s  
+        udp-stream-timeout: 3m   
+              icmp-timeout: 10s  
+           generic-timeout: 10m  
+               max-entries: 26624
+             total-entries: 22   
+         total-ip4-entries: 22   
+         total-ip6-entries: 0    
+
+### rc=0
+### 2026-12-10T13:13:53Z CMD: :put "=== resource ==="; /system resource print
+=== resource ===
+                   uptime: 5m52s              
+                  version: 7.26beta7          
+               build-time: 2026-11-19 12:13:35
+              free-memory: 90.9MiB            
+             total-memory: 512.0MiB           
+                      cpu: ARM64              
+                cpu-count: 4                  
+                 cpu-load: 2%                 
+           free-hdd-space: 18.8MiB            
+          total-hdd-space: 153.6MiB           
+  write-sect-since-reboot: 0                  
+         write-sect-total: 0                  
+        architecture-name: arm64              
+               board-name: xg-040g-md         
+                 platform: MikroTik           
+
+### rc=0
