@@ -185,8 +185,11 @@
 
 ## 6. QEMU 全矩阵（S-5；自有实例，W16-C）
 
-- 实例：kernel #149 `Image.gz 5402b2ba…`、DTB `virt-qemu-2g2c.dtb 7c1859f6…`、initrd `initrd-boot73-w16c.cpio 2867bdf9…`
-  （FIT70 家族 ramdisk 基底 + QEMU portinfo + v17 三件套 + 四菜单包 + trace-4hd + provider fix13）；
+- 实例：kernel #149 `Image.gz 5402b2ba…`、DTB `virt-qemu-2g2c.dtb 7c1859f6…`、
+  initrd `initrd-boot73-w16c.cpio`（FIT70 家族 ramdisk 基底 + QEMU portinfo + v17 三件套 + 四菜单包 + trace-4hd + provider fix13）：
+  矩阵首次启动用构建 `2867bdf9…`；归档副本为该构建的等价重建 **`39d540b6…`**
+  （cpio inode/mtime 导致外层 sha 非确定；成员逐一核验相同：v17 gz `cdb790d9…`/info `18f9ac97…`、provider `0442f064…`、
+  trace `ba405fa7…`、包 `c2bbbbc1…`、QEMU portinfo `6281e27c…`）。
   端口 SSH 37084/dbgsh 37092/telnet 37083/http 37080/winbox 37081；WinBox 4.5 经 Windows 本地隧道 18998。
   （另建 v16 对照实例 37184/37181，用于 Apply 路径对照；结束后清理。）
 - 机检基线：guest HTTP `roteros.info`=`18f9ac97…`；`roteros.jg.gz`=`cdb790d9…`；解压=`24a20104…`/952,019 B；
@@ -274,6 +277,7 @@
 | Actions 栏 AIROHA-POND 条目 | **NEGATIVE（不交付）** | 官方机制存在但 WinBox 4.5 对话框 action → item 页会终止客户端（官方 item 页对照组同样复现）；保留 Configuration 栏入口 |
 | 无 OLT | **诚实空/0** | 30 状态字段空/计数 0；不伪造 online |
 | 真实 SFP 口回归 | **待证** | 本板/QEMU 无第二块 caps 含 0x20 的口；`sfprate` 门控能力语义保留 |
+| QEMU initrd 外层可复现性 | **已记录** | cpio inode/mtime 使外层 sha 非确定；成员哈希逐一核验一致（§6），功能等价 |
 
 ---
 
