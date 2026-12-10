@@ -1,0 +1,42 @@
+HOST_JOIN_SENT 2026-12-10T15:20:19Z
+HOST_LEAVE_SENT 2026-12-10T15:20:42Z
+=====PRE=====
+
+root@OpenWrt:/# =====CYCLE=====
+echo IGMP_B234_BEGIN_plain
+IGMP_B234_BEGIN_plain
+root@OpenWrt:/# kill $(pgrep -f "iperf -s -u -B 239.254.0.99") 2>/dev/null; ip r
+oute del 239.254.0.99/32 dev eth4 2>/dev/null; true
+root@OpenWrt:/# echo CARRIER=$(cat /sys/class/net/eth4/carrier) SPEED=$(cat /sys
+/class/net/eth4/speed)
+CARRIER=1 SPEED=1000
+root@OpenWrt:/# ip route add 239.254.0.99/32 dev eth4; ip route get 239.254.0.99
+multicast 239.254.0.99 dev eth4  src 192.168.50.50 
+    cache <mc> 
+root@OpenWrt:/# iperf -s -u -B 239.254.0.99 -i 1 >/tmp/igmp_join.log 2>&1 & P=$!
+; echo IGMP_PID=$P
+IGMP_PID=5311
+root@OpenWrt:/# echo MEMBERSHIP; cat /proc/net/igmp | grep -A2 eth4
+MEMBERSHIP
+7	eth4      :     2      V3
+				6300FEEF     1 0:00000000		0
+				010000E0     1 0:00000000		0
+root@OpenWrt:/# echo IPERFLOG; head -6 /tmp/igmp_join.log
+IPERFLOG
+------------------------------------------------------------
+Server listening on UDP port 5001
+Binding to local address 239.254.0.99
+Joining multicast group  239.254.0.99
+Receiving 1470 byte datagrams
+UDP buffer size:  160 KByte (default)
+root@OpenWrt:/# echo LEAVE; kill $P 2>/dev/null; sleep 1; cat /proc/net/igmp | g
+rep -A1 eth4
+LEAVE
+ip route del 239.254.0.99/32 dev eth4 2>/dev/null; rm -f /tmp/igmp_join.log; echo IGMP_B234_END_plain
+7	eth4      :     1      V3
+				010000E0     1 0:00000000		0
+[1]+  Done                       iperf -s -u -B 239.254.0.99 -i 1 1>/tmp/igmp_join.log 2>&1
+root@OpenWrt:/# ip route del 239.254.0.99/32 dev eth4 2>/dev/null; rm -f /tmp/ig
+mp_join.log; echo IGMP_B234_END_plain
+IGMP_B234_END_plain
+root@OpenWrt:/# 

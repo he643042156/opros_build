@@ -84,3 +84,7 @@ __pycache__/
 !docs/board/reports/board70_igmp_20261210/**/*.log
 !docs/board/reports/board74_gapfix_20261210/*.log
 !docs/board/reports/board74_gapfix_20261210/**/*.log
+
+# IGMP B2-B4 closure board evidence logs (2026-12-10)
+!docs/board/reports/igmp_b234_closure_20261210/*.log
+!docs/board/reports/igmp_b234_closure_20261210/**/*.log

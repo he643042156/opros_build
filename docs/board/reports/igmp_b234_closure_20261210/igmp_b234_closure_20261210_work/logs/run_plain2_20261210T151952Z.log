@@ -1,0 +1,431 @@
+LOCK_HELD 2026-12-10T15:19:52Z RUN=plain2 HOLD=20
+===== PREFLIGHT 2026-12-10T15:19:52Z =====
+3 packets transmitted, 3 received, 0% packet loss, time 2055ms
+rtt min/avg/max/mdev = 0.363/0.393/0.419/0.023 ms
+### 2026-12-10T15:19:54Z DBGSH: uname -r; echo -n MODULES=; grep -c . /proc/modules; sha256sum /ros/lib/modules/6.18.60/net/bridge/bridge2.ko /ros/nova/bin/bridge2; grep -E " br_igmp_notify| br_igmp_add" /proc/kallsyms
+6.18.60
+MODULES=68
+eeddd25c859276c392d7fc66849ae6e4bf91b272e3111418ef0c6d12f4b65f6f  /ros/lib/modules/6.18.60/net/bridge/bridge2.ko
+38870f2c054e1b476752a906e939d252795f7443a40af181091a6207a26d08a0  /ros/nova/bin/bridge2
+ffffffc07a8f4b6c t br_igmp_add	[bridge2]
+ffffffc07a8f7a40 t br_igmp_notify	[bridge2]
+### dbgsh-rc=0
+### 2026-12-10T15:19:54Z CMD: /interface bridge print
+
+### rc=0
+### 2026-12-10T15:19:55Z CMD: /ip address print
+Flags: I - INVALID
+Columns: ADDRESS, NETWORK, INTERFACE, VRF
+#   ADDRESS       NETWORK   INTERFACE  VRF 
+;;; lab
+0 I 10.0.2.15/24  10.0.2.0  *2         main
+
+### rc=0
+===== SERIAL ATTACH + CHECK 2026-12-10T15:19:57Z =====
+Device owrt-serial added to xgser
+CFG_HASH_PRE=0a8297567ed06bdae1582a000abe7e22c9a95f4da39183e4fafc9f1ab8009226
+Error: Forbidden
+Error: Forbidden
+OWRT_CHECK_RC=0
+===== BRIDGE CREATE 2026-12-10T15:20:04Z =====
+### 2026-12-10T15:20:04Z CMD: /interface bridge add name=br-igmp igmp-snooping=yes protocol-mode=none
+
+### rc=0
+### 2026-12-10T15:20:05Z CMD: /interface bridge port add bridge=br-igmp interface=ether3
+
+### rc=0
+### 2026-12-10T15:20:08Z CMD: /interface bridge print detail
+Flags: R - RUNNING
+0 R name="br-igmp" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled
+    arp-timeout=auto mac-address=02:DD:57:D4:B6:F8 protocol-mode=none
+    fast-forward=yes igmp-snooping=yes multicast-router=temporary-query
+    multicast-querier=no querier-uses-bridge-address=yes startup-query-count=2
+    last-member-query-count=2 last-member-query-interval=1s
+    membership-interval=4m20s querier-interval=4m15s query-interval=2m5s
+    query-response-interval=10s startup-query-interval=31s250ms igmp-version=2
+    mld-version=1 auto-mac=yes ageing-time=5m vlan-filtering=no
+    dhcp-snooping=no dhcpv6-snooping=no ra-guard=no port-cost-mode=long
+    forward-reserved-addresses=no max-learned-entries=auto mlag-peer-port=none
+    mlag-priority=128 mlag-heartbeat=5s mlag-init-delay=1m
+    mlag-lacp-fallback=yes current-mac=02:DD:57:D4:B6:F8 current-mac-src=2
+
+### rc=0
+### 2026-12-10T15:20:10Z CMD: /interface bridge port print detail
+0  interface=ether3 bridge=br-igmp priority=0x80 edge=auto point-to-point=auto
+   learn=auto horizon=none hw=yes auto-isolate=no restricted-role=no
+   restricted-tcn=no pvid=1 frame-types=admit-all ingress-filtering=yes
+   unknown-unicast-flood=yes unknown-multicast-flood=yes broadcast-flood=yes
+   tag-stacking=no bpdu-guard=no trusted=no trusted-ra=no trusted-dhcpv6=no
+   trusted-arp=no trusted-ipsg=no mvrp-registrar-state=normal
+   mvrp-applicant-state=normal-participant multicast-router=temporary-query
+   fast-leave=no neigh-suppress=no
+
+### rc=0
+### 2026-12-10T15:20:11Z CMD: /interface bridge host print detail
+Flags: D - DYNAMIC; L - LOCAL
+0 DL mac-address=02:DD:57:D4:B6:F8 interface=ether3 bridge=br-igmp
+     on-interface=ether3
+ 
+1 D  mac-address=A8:80:38:39:54:36 interface=ether3 bridge=br-igmp
+     on-interface=ether3
+ 
+2 DL mac-address=02:DD:57:D4:B6:F8 vid=1 interface=ether3 bridge=br-igmp
+     on-interface=ether3
+
+### rc=0
+### 2026-12-10T15:20:12Z DBGSH: ps w | grep -E "nova/bin/(bridge2|net)" | grep -v grep
+ 1018 root      3996 S    /nova/bin/net
+ 3597 root      2088 S    /nova/bin/bridge2
+### dbgsh-rc=0
+===== TRACE SETUP + SANITY 2026-12-10T15:20:12Z =====
+TRACE_PRE_MOUNTED=0
+### 2026-12-10T15:20:12Z DBGSH: mount -t tracefs nodev /sys/kernel/tracing 2>/dev/null; echo 0 > /sys/kernel/tracing/tracing_on; echo 0 > /sys/kernel/tracing/events/kprobes/enable 2>/dev/null; echo > /sys/kernel/tracing/kprobe_events 2>/dev/null; echo "p:ksan vfs_read" >> /sys/kernel/tracing/kprobe_events; echo ADD_Ksan=$?; echo 1 > /sys/kernel/tracing/events/kprobes/enable; echo -n EN_SANITY=; cat /sys/kernel/tracing/events/kprobes/enable; echo 1 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/trace; cat /proc/version >/dev/null; echo 0 > /sys/kernel/tracing/tracing_on; echo -n SANITY_HITS=; grep -c ksan: /sys/kernel/tracing/trace; echo 0 > /sys/kernel/tracing/events/kprobes/enable; echo > /sys/kernel/tracing/kprobe_events
+sh: can't create /sys/kernel/tracing/events/kprobes/enable: nonexistent directory
+ADD_Ksan=0
+EN_SANITY=1
+SANITY_HITS=1
+### dbgsh-rc=0
+### 2026-12-10T15:20:12Z DBGSH: echo 0 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/kprobe_events; for p in "p:bfr br_handle_frame" "p:bfin br_handle_frame_finish" "p:bupd br_fdb_update" "p:mrcv br_multicast_rcv" "p:igmpn br_igmp_notify" "p:igmpa br_igmp_add"; do echo "$p" >> /sys/kernel/tracing/kprobe_events 2>/dev/null; done; echo "r:igmpar br_igmp_add ret=\$retval" >> /sys/kernel/tracing/kprobe_events 2>/dev/null; echo 1 > /sys/kernel/tracing/events/kprobes/enable; echo -n EN_KPROBES=; cat /sys/kernel/tracing/events/kprobes/enable; echo 1 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/trace; echo TRACE_READY; cat /sys/kernel/tracing/kprobe_events
+EN_KPROBES=1
+TRACE_READY
+p:kprobes/bfr br_handle_frame
+p:kprobes/bfin br_handle_frame_finish
+p:kprobes/bupd br_fdb_update
+p:kprobes/mrcv br_multicast_rcv
+p:kprobes/igmpn br_igmp_notify
+p:kprobes/igmpa br_igmp_add
+r10:kprobes/igmpar br_igmp_add ret=$retval
+### dbgsh-rc=0
+### 2026-12-10T15:20:13Z DBGSH: echo COUNTS_BASE; echo BFR=$(grep -c 'bfr:' /sys/kernel/tracing/trace); echo BFI=$(grep -c 'bfin:' /sys/kernel/tracing/trace); echo BUP=$(grep -c 'bupd:' /sys/kernel/tracing/trace); echo N=$(grep -c 'igmpn:' /sys/kernel/tracing/trace); echo A=$(grep -c 'igmpa:' /sys/kernel/tracing/trace); echo R=$(grep -c 'igmpar:' /sys/kernel/tracing/trace); echo M=$(grep -c 'mrcv:' /sys/kernel/tracing/trace); echo TAIL_BASE; grep -E 'bfr:|bfin:|bupd:|igmpn:|igmpa:|igmpar:|mrcv:' /sys/kernel/tracing/trace | tail -20
+COUNTS_BASE
+BFR=0
+BFI=0
+BUP=0
+N=0
+A=0
+R=0
+M=0
+TAIL_BASE
+### dbgsh-rc=0
+### 2026-12-10T15:20:13Z CMD: /interface bridge mdb print detail
+Flags: D - DYNAMIC
+0 D group=ff02::2 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+1 D group=ff02::6a interface="" bridge=br-igmp on-interface=br-igmp
+ 
+2 D group=ff02::1:ff00:0 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+3 D group=ff02::1:ffd4:b6f8 interface="" bridge=br-igmp on-interface=br-igmp
+
+### rc=0
+### 2026-12-10T15:20:24Z DBGSH: echo COUNTS_C1A; echo BFR=$(grep -c 'bfr:' /sys/kernel/tracing/trace); echo BFI=$(grep -c 'bfin:' /sys/kernel/tracing/trace); echo BUP=$(grep -c 'bupd:' /sys/kernel/tracing/trace); echo N=$(grep -c 'igmpn:' /sys/kernel/tracing/trace); echo A=$(grep -c 'igmpa:' /sys/kernel/tracing/trace); echo R=$(grep -c 'igmpar:' /sys/kernel/tracing/trace); echo M=$(grep -c 'mrcv:' /sys/kernel/tracing/trace); echo TAIL_C1A; grep -E 'bfr:|bfin:|bupd:|igmpn:|igmpa:|igmpar:|mrcv:' /sys/kernel/tracing/trace | tail -20
+COUNTS_C1A
+BFR=6
+BFI=6
+BUP=6
+N=2
+A=0
+R=0
+M=2
+TAIL_C1A
+ napi/en7581_qdm-702     [002] D....  2126.435562: bupd: (br_fdb_update+0x0/0x394 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2129.495672: bfr: (br_handle_frame+0x0/0x4e0 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2129.495680: bfin: (br_handle_frame_finish+0x0/0x678 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2129.495684: bupd: (br_fdb_update+0x0/0x394 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2132.005620: bfr: (br_handle_frame+0x0/0x4e0 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2132.005629: bfin: (br_handle_frame_finish+0x0/0x678 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2132.005633: bupd: (br_fdb_update+0x0/0x394 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2132.005637: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2132.005682: igmpn: (br_igmp_notify+0x0/0x220 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2132.555622: bfr: (br_handle_frame+0x0/0x4e0 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2132.555631: bfin: (br_handle_frame_finish+0x0/0x678 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2132.555635: bupd: (br_fdb_update+0x0/0x394 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2132.995673: bfr: (br_handle_frame+0x0/0x4e0 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2132.995681: bfin: (br_handle_frame_finish+0x0/0x678 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2132.995685: bupd: (br_fdb_update+0x0/0x394 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2132.995690: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2132.995702: igmpn: (br_igmp_notify+0x0/0x220 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2135.615577: bfr: (br_handle_frame+0x0/0x4e0 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2135.615585: bfin: (br_handle_frame_finish+0x0/0x678 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2135.615589: bupd: (br_fdb_update+0x0/0x394 [bridge2])
+### dbgsh-rc=0
+### 2026-12-10T15:20:24Z CMD: /interface bridge mdb print detail; :put "=== bridge ==="; /interface bridge print detail; :put "=== host ==="; /interface bridge host print detail
+Flags: D - DYNAMIC
+0 D group=239.254.0.99 interface="" bridge=br-igmp on-interface=ether3
+ 
+1 D group=ff02::2 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+2 D group=ff02::6a interface="" bridge=br-igmp on-interface=br-igmp
+ 
+3 D group=ff02::1:ff00:0 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+4 D group=ff02::1:ffd4:b6f8 interface="" bridge=br-igmp on-interface=br-igmp
+
+=== bridge ===
+Flags: R - RUNNING
+0 R name="br-igmp" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled
+    arp-timeout=auto mac-address=02:DD:57:D4:B6:F8 protocol-mode=none
+    fast-forward=yes igmp-snooping=yes multicast-router=temporary-query
+    multicast-querier=no querier-uses-bridge-address=yes startup-query-count=2
+    last-member-query-count=2 last-member-query-interval=1s
+    membership-interval=4m20s querier-interval=4m15s query-interval=2m5s
+    query-response-interval=10s startup-query-interval=31s250ms igmp-version=2
+    mld-version=1 auto-mac=yes ageing-time=5m vlan-filtering=no
+    dhcp-snooping=no dhcpv6-snooping=no ra-guard=no port-cost-mode=long
+    forward-reserved-addresses=no max-learned-entries=auto mlag-peer-port=none
+    mlag-priority=128 mlag-heartbeat=5s mlag-init-delay=1m
+    mlag-lacp-fallback=yes current-mac=02:DD:57:D4:B6:F8 current-mac-src=2
+
+=== host ===
+Flags: D - DYNAMIC; L - LOCAL
+0 DL mac-address=02:DD:57:D4:B6:F8 interface=ether3 bridge=br-igmp
+     on-interface=ether3
+ 
+1 D  mac-address=A8:80:38:39:54:36 interface=ether3 bridge=br-igmp
+     on-interface=ether3
+ 
+2 DL mac-address=02:DD:57:D4:B6:F8 vid=1 interface=ether3 bridge=br-igmp
+     on-interface=ether3
+
+### rc=0
+### 2026-12-10T15:20:25Z DBGSH: B2=$(pidof bridge2); echo B2PID=$B2; if [ -n "$B2" ]; then ls -l /proc/$B2/fd 2>/dev/null | head -20; fi
+B2PID=3597
+lr-x------    1 root     root            64 Nov 18 12:48 0 -> /ros/dev/null
+l-wx------    1 root     root            64 Nov 18 12:48 1 -> /ros/dev/null
+lrwx------    1 root     root            64 Nov 18 12:48 10 -> socket:[1994]
+lrwx------    1 root     root            64 Nov 18 12:48 11 -> socket:[6704]
+l-wx------    1 root     root            64 Nov 18 12:48 2 -> /ros/dev/null
+lrwx------    1 root     root            64 Nov 18 12:48 3 -> socket:[7637]
+lrwx------    1 root     root            64 Nov 18 12:48 4 -> socket:[1986]
+lrwx------    1 root     root            64 Nov 18 12:48 6 -> socket:[1989]
+lrwx------    1 root     root            64 Nov 18 12:48 7 -> socket:[1990]
+lrwx------    1 root     root            64 Nov 18 12:48 8 -> socket:[1992]
+lrwx------    1 root     root            64 Nov 18 12:48 9 -> socket:[1993]
+### dbgsh-rc=0
+### 2026-12-10T15:20:31Z DBGSH: echo COUNTS_C1B; echo BFR=$(grep -c 'bfr:' /sys/kernel/tracing/trace); echo BFI=$(grep -c 'bfin:' /sys/kernel/tracing/trace); echo BUP=$(grep -c 'bupd:' /sys/kernel/tracing/trace); echo N=$(grep -c 'igmpn:' /sys/kernel/tracing/trace); echo A=$(grep -c 'igmpa:' /sys/kernel/tracing/trace); echo R=$(grep -c 'igmpar:' /sys/kernel/tracing/trace); echo M=$(grep -c 'mrcv:' /sys/kernel/tracing/trace); echo TAIL_C1B; grep -E 'bfr:|bfin:|bupd:|igmpn:|igmpa:|igmpar:|mrcv:' /sys/kernel/tracing/trace | tail -20
+COUNTS_C1B
+BFR=8
+BFI=8
+BUP=8
+N=2
+A=0
+R=0
+M=2
+TAIL_C1B
+ napi/en7581_qdm-698     [000] D....  2132.005633: bupd: (br_fdb_update+0x0/0x394 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2132.005637: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2132.005682: igmpn: (br_igmp_notify+0x0/0x220 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2132.555622: bfr: (br_handle_frame+0x0/0x4e0 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2132.555631: bfin: (br_handle_frame_finish+0x0/0x678 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2132.555635: bupd: (br_fdb_update+0x0/0x394 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2132.995673: bfr: (br_handle_frame+0x0/0x4e0 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2132.995681: bfin: (br_handle_frame_finish+0x0/0x678 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2132.995685: bupd: (br_fdb_update+0x0/0x394 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2132.995690: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2132.995702: igmpn: (br_igmp_notify+0x0/0x220 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2135.615577: bfr: (br_handle_frame+0x0/0x4e0 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2135.615585: bfin: (br_handle_frame_finish+0x0/0x678 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2135.615589: bupd: (br_fdb_update+0x0/0x394 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2138.675695: bfr: (br_handle_frame+0x0/0x4e0 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2138.675703: bfin: (br_handle_frame_finish+0x0/0x678 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2138.675707: bupd: (br_fdb_update+0x0/0x394 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2141.745624: bfr: (br_handle_frame+0x0/0x4e0 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2141.745632: bfin: (br_handle_frame_finish+0x0/0x678 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2141.745636: bupd: (br_fdb_update+0x0/0x394 [bridge2])
+### dbgsh-rc=0
+SERIAL_RC=0
+HOST_JOIN_SENT 2026-12-10T15:20:19Z
+HOST_LEAVE_SENT 2026-12-10T15:20:42Z
+=====PRE=====
+
+root@OpenWrt:/# =====CYCLE=====
+echo IGMP_B234_BEGIN_plain
+IGMP_B234_BEGIN_plain
+root@OpenWrt:/# kill $(pgrep -f "iperf -s -u -B 239.254.0.99") 2>/dev/null; ip r
+oute del 239.254.0.99/32 dev eth4 2>/dev/null; true
+root@OpenWrt:/# echo CARRIER=$(cat /sys/class/net/eth4/carrier) SPEED=$(cat /sys
+/class/net/eth4/speed)
+CARRIER=1 SPEED=1000
+root@OpenWrt:/# ip route add 239.254.0.99/32 dev eth4; ip route get 239.254.0.99
+multicast 239.254.0.99 dev eth4  src 192.168.50.50 
+    cache <mc> 
+root@OpenWrt:/# iperf -s -u -B 239.254.0.99 -i 1 >/tmp/igmp_join.log 2>&1 & P=$!
+; echo IGMP_PID=$P
+IGMP_PID=5311
+root@OpenWrt:/# echo MEMBERSHIP; cat /proc/net/igmp | grep -A2 eth4
+MEMBERSHIP
+7	eth4      :     2      V3
+				6300FEEF     1 0:00000000		0
+				010000E0     1 0:00000000		0
+root@OpenWrt:/# echo IPERFLOG; head -6 /tmp/igmp_join.log
+IPERFLOG
+------------------------------------------------------------
+Server listening on UDP port 5001
+Binding to local address 239.254.0.99
+Joining multicast group  239.254.0.99
+Receiving 1470 byte datagrams
+UDP buffer size:  160 KByte (default)
+root@OpenWrt:/# echo LEAVE; kill $P 2>/dev/null; sleep 1; cat /proc/net/igmp | g
+rep -A1 eth4
+LEAVE
+ip route del 239.254.0.99/32 dev eth4 2>/dev/null; rm -f /tmp/igmp_join.log; echo IGMP_B234_END_plain
+7	eth4      :     1      V3
+				010000E0     1 0:00000000		0
+[1]+  Done                       iperf -s -u -B 239.254.0.99 -i 1 1>/tmp/igmp_join.log 2>&1
+root@OpenWrt:/# ip route del 239.254.0.99/32 dev eth4 2>/dev/null; rm -f /tmp/ig
+mp_join.log; echo IGMP_B234_END_plain
+IGMP_B234_END_plain
+root@OpenWrt:/# ### 2026-12-10T15:20:48Z DBGSH: echo COUNTS_C1P1; echo BFR=$(grep -c 'bfr:' /sys/kernel/tracing/trace); echo BFI=$(grep -c 'bfin:' /sys/kernel/tracing/trace); echo BUP=$(grep -c 'bupd:' /sys/kernel/tracing/trace); echo N=$(grep -c 'igmpn:' /sys/kernel/tracing/trace); echo A=$(grep -c 'igmpa:' /sys/kernel/tracing/trace); echo R=$(grep -c 'igmpar:' /sys/kernel/tracing/trace); echo M=$(grep -c 'mrcv:' /sys/kernel/tracing/trace); echo TAIL_C1P1; grep -E 'bfr:|bfin:|bupd:|igmpn:|igmpa:|igmpar:|mrcv:' /sys/kernel/tracing/trace | tail -20
+COUNTS_C1P1
+BFR=16
+BFI=16
+BUP=16
+N=4
+A=0
+R=0
+M=4
+TAIL_C1P1
+ napi/en7581_qdm-702     [002] D....  2150.505739: bupd: (br_fdb_update+0x0/0x394 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2153.575818: bfr: (br_handle_frame+0x0/0x4e0 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2153.575827: bfin: (br_handle_frame_finish+0x0/0x678 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2153.575831: bupd: (br_fdb_update+0x0/0x394 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2154.255865: bfr: (br_handle_frame+0x0/0x4e0 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2154.255883: bfin: (br_handle_frame_finish+0x0/0x678 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2154.255888: bupd: (br_fdb_update+0x0/0x394 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2154.255892: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2154.255907: igmpn: (br_igmp_notify+0x0/0x220 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2155.235934: bfr: (br_handle_frame+0x0/0x4e0 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2155.235941: bfin: (br_handle_frame_finish+0x0/0x678 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2155.235945: bupd: (br_fdb_update+0x0/0x394 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2155.235950: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2155.235962: igmpn: (br_igmp_notify+0x0/0x220 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2156.645921: bfr: (br_handle_frame+0x0/0x4e0 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2156.645929: bfin: (br_handle_frame_finish+0x0/0x678 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2156.645933: bupd: (br_fdb_update+0x0/0x394 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2159.705869: bfr: (br_handle_frame+0x0/0x4e0 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2159.705878: bfin: (br_handle_frame_finish+0x0/0x678 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2159.705882: bupd: (br_fdb_update+0x0/0x394 [bridge2])
+### dbgsh-rc=0
+### 2026-12-10T15:20:48Z CMD: /interface bridge mdb print detail
+Flags: D - DYNAMIC
+0 D group=ff02::2 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+1 D group=ff02::6a interface="" bridge=br-igmp on-interface=br-igmp
+ 
+2 D group=ff02::1:ff00:0 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+3 D group=ff02::1:ffd4:b6f8 interface="" bridge=br-igmp on-interface=br-igmp
+
+### rc=0
+### 2026-12-10T15:20:55Z DBGSH: echo COUNTS_C1P2; echo BFR=$(grep -c 'bfr:' /sys/kernel/tracing/trace); echo BFI=$(grep -c 'bfin:' /sys/kernel/tracing/trace); echo BUP=$(grep -c 'bupd:' /sys/kernel/tracing/trace); echo N=$(grep -c 'igmpn:' /sys/kernel/tracing/trace); echo A=$(grep -c 'igmpa:' /sys/kernel/tracing/trace); echo R=$(grep -c 'igmpar:' /sys/kernel/tracing/trace); echo M=$(grep -c 'mrcv:' /sys/kernel/tracing/trace); echo TAIL_C1P2; grep -E 'bfr:|bfin:|bupd:|igmpn:|igmpa:|igmpar:|mrcv:' /sys/kernel/tracing/trace | tail -20
+COUNTS_C1P2
+BFR=18
+BFI=18
+BUP=18
+N=4
+A=0
+R=0
+M=4
+TAIL_C1P2
+ napi/en7581_qdm-698     [000] D....  2154.255888: bupd: (br_fdb_update+0x0/0x394 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2154.255892: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2154.255907: igmpn: (br_igmp_notify+0x0/0x220 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2155.235934: bfr: (br_handle_frame+0x0/0x4e0 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2155.235941: bfin: (br_handle_frame_finish+0x0/0x678 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2155.235945: bupd: (br_fdb_update+0x0/0x394 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2155.235950: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-698     [000] D....  2155.235962: igmpn: (br_igmp_notify+0x0/0x220 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2156.645921: bfr: (br_handle_frame+0x0/0x4e0 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2156.645929: bfin: (br_handle_frame_finish+0x0/0x678 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2156.645933: bupd: (br_fdb_update+0x0/0x394 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2159.705869: bfr: (br_handle_frame+0x0/0x4e0 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2159.705878: bfin: (br_handle_frame_finish+0x0/0x678 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2159.705882: bupd: (br_fdb_update+0x0/0x394 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2162.785951: bfr: (br_handle_frame+0x0/0x4e0 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2162.785959: bfin: (br_handle_frame_finish+0x0/0x678 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2162.785963: bupd: (br_fdb_update+0x0/0x394 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2165.845903: bfr: (br_handle_frame+0x0/0x4e0 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2165.845912: bfin: (br_handle_frame_finish+0x0/0x678 [bridge2])
+ napi/en7581_qdm-702     [002] D....  2165.845916: bupd: (br_fdb_update+0x0/0x394 [bridge2])
+### dbgsh-rc=0
+### 2026-12-10T15:20:55Z CMD: /interface bridge mdb print detail
+Flags: D - DYNAMIC
+0 D group=ff02::2 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+1 D group=ff02::6a interface="" bridge=br-igmp on-interface=br-igmp
+ 
+2 D group=ff02::1:ff00:0 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+3 D group=ff02::1:ffd4:b6f8 interface="" bridge=br-igmp on-interface=br-igmp
+
+### rc=0
+===== CLEANUP PHASE 2026-12-10T15:20:56Z =====
+===== CLEANUP 2026-12-10T15:20:56Z =====
+### 2026-12-10T15:20:56Z DBGSH: echo 0 > /sys/kernel/tracing/tracing_on 2>/dev/null; echo 0 > /sys/kernel/tracing/events/kprobes/enable 2>/dev/null; echo > /sys/kernel/tracing/kprobe_events 2>/dev/null; echo KPROBE_CLEARED
+KPROBE_CLEARED
+### dbgsh-rc=0
+### 2026-12-10T15:20:57Z DBGSH: umount /sys/kernel/tracing 2>/dev/null; echo UMOUNT_RC=$?; echo -n TRACEFS_MOUNTS_AFTER=; grep -c "/sys/kernel/tracing" /proc/mounts 2>/dev/null || echo 0
+UMOUNT_RC=0
+TRACEFS_MOUNTS_AFTER=0
+0
+### dbgsh-rc=0
+### 2026-12-10T15:20:57Z CMD: /interface bridge port remove [find bridge=br-igmp]
+
+### rc=0
+### 2026-12-10T15:20:58Z CMD: /interface bridge remove [find name=br-igmp]
+
+### rc=0
+CFG_HASH_AFTER=2dc7897d0a2ce0b66d69ddaf365fffe97419993630d08bb11f19662e61ab91f4
+### 2026-12-10T15:21:00Z DBGSH: echo POST_CLEANUP; ps w | grep -E "nova/bin/(bridge2|net)" | grep -v grep; ls -d /sys/class/net/br* 2>/dev/null; echo NONE
+POST_CLEANUP
+ 1018 root      3996 S    /nova/bin/net
+ 3597 root      2024 S    /nova/bin/bridge2
+NONE
+### dbgsh-rc=0
+### 2026-12-10T15:21:00Z CMD: /interface bridge print
+
+### rc=0
+### 2026-12-10T15:21:01Z CMD: /interface bridge port print
+
+### rc=0
+### 2026-12-10T15:21:02Z CMD: /interface bridge mdb print
+
+### rc=0
+### 2026-12-10T15:21:03Z CMD: /ip address print
+Flags: I - INVALID
+Columns: ADDRESS, NETWORK, INTERFACE, VRF
+#   ADDRESS       NETWORK   INTERFACE  VRF 
+;;; lab
+0 I 10.0.2.15/24  10.0.2.0  *2         main
+
+### rc=0
+### 2026-12-10T15:21:05Z RCAP: /export -> /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b234_closure_20261210_work/final/export_plain2_after.rsc
+### rc=0
+EXPORT_BODY_DIFF_RC=0
+### 2026-12-10T15:21:08Z CMD: /system resource print
+                   uptime: 36m21s             
+                  version: 7.26beta7          
+               build-time: 2026-11-19 12:13:35
+              free-memory: 179.4MiB           
+             total-memory: 512.0MiB           
+                      cpu: ARM64              
+                cpu-count: 4                  
+                 cpu-load: 1%                 
+           free-hdd-space: 18.8MiB            
+          total-hdd-space: 153.5MiB           
+  write-sect-since-reboot: 0                  
+         write-sect-total: 0                  
+        architecture-name: arm64              
+               board-name: xg-040g-md         
+                 platform: MikroTik           
+
+### rc=0
+3 packets transmitted, 3 received, 0% packet loss, time 2055ms
+rtt min/avg/max/mdev = 0.371/0.413/0.440/0.030 ms
+### 2026-12-10T15:21:12Z DBGSH: echo FINAL_GUEST; uname -r; grep -c . /proc/modules
+FINAL_GUEST
+6.18.60
+68
+### dbgsh-rc=0
+RESULT PLAIN2_DONE 2026-12-10T15:21:12Z
+LOCK_RELEASED

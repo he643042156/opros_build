@@ -1,0 +1,169 @@
+LOCK_HELD 2026-12-10T15:28:25Z RUN=b4sub
+===== PREFLIGHT 2026-12-10T15:28:25Z =====
+3 packets transmitted, 3 received, 0% packet loss, time 2051ms
+rtt min/avg/max/mdev = 0.359/0.396/0.426/0.027 ms
+### 2026-12-10T15:28:27Z CMD: /interface bridge print
+
+### rc=0
+===== TRACE SETUP 2026-12-10T15:28:28Z =====
+TRACE_PRE_MOUNTED=0
+### 2026-12-10T15:28:28Z DBGSH: mount -t tracefs nodev /sys/kernel/tracing 2>/dev/null; echo 0 > /sys/kernel/tracing/tracing_on; echo 0 > /sys/kernel/tracing/events/kprobes/enable 2>/dev/null; echo > /sys/kernel/tracing/kprobe_events 2>/dev/null; echo "p:ksan vfs_read" >> /sys/kernel/tracing/kprobe_events; echo 1 > /sys/kernel/tracing/events/kprobes/enable; echo 1 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/trace; cat /proc/version >/dev/null; echo 0 > /sys/kernel/tracing/tracing_on; echo -n SANITY_HITS=; grep -c ksan: /sys/kernel/tracing/trace; echo 0 > /sys/kernel/tracing/events/kprobes/enable; echo > /sys/kernel/tracing/kprobe_events; echo "p:nls netlink_setsockopt opt=%x2 val=+0(%x3):u32" >> /sys/kernel/tracing/kprobe_events 2>/dev/null; echo "r:nlsr netlink_setsockopt ret=\$retval" >> /sys/kernel/tracing/kprobe_events 2>/dev/null; echo 1 > /sys/kernel/tracing/events/kprobes/enable; echo -n EN=; cat /sys/kernel/tracing/events/kprobes/enable; echo 1 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/trace; echo TRACE_READY; cat /sys/kernel/tracing/kprobe_events
+~ # sh: can't create /sys/kernel/tracing/events/kprobes/enable: nonexistent directory
+SANITY_HITS=1
+EN=1
+TRACE_READY
+p:kprobes/nls netlink_setsockopt opt=%x2 val=+0(%x3):u32
+r10:kprobes/nlsr netlink_setsockopt ret=$retval
+### dbgsh-rc=0
+### 2026-12-10T15:28:30Z DBGSH: echo NLS_BEFORE; echo -n TOTAL_NLS=; grep -c 'nls:' /sys/kernel/tracing/trace; echo -n G34_HITS=; grep -c 'val=0x22' /sys/kernel/tracing/trace; echo LINES; grep -E 'nls:|nlsr:' /sys/kernel/tracing/trace | tail -30
+NLS_BEFORE
+TOTAL_NLS=0
+G34_HITS=0
+LINES
+### dbgsh-rc=0
+===== BRIDGE WITH SWITCH PORT lan3 2026-12-10T15:28:30Z =====
+### 2026-12-10T15:28:30Z CMD: /interface bridge add name=br-igmp igmp-snooping=yes protocol-mode=none
+
+### rc=0
+### 2026-12-10T15:28:31Z CMD: /interface bridge port add bridge=br-igmp interface=lan3
+
+### rc=0
+### 2026-12-10T15:28:38Z CMD: /interface bridge print detail
+Flags: R - RUNNING
+0 R name="br-igmp" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled
+    arp-timeout=auto mac-address=02:DD:57:D4:B6:A3 protocol-mode=none
+    fast-forward=yes igmp-snooping=yes multicast-router=temporary-query
+    multicast-querier=no querier-uses-bridge-address=yes startup-query-count=2
+    last-member-query-count=2 last-member-query-interval=1s
+    membership-interval=4m20s querier-interval=4m15s query-interval=2m5s
+    query-response-interval=10s startup-query-interval=31s250ms igmp-version=2
+    mld-version=1 auto-mac=yes ageing-time=5m vlan-filtering=no
+    dhcp-snooping=no dhcpv6-snooping=no ra-guard=no port-cost-mode=long
+    forward-reserved-addresses=no max-learned-entries=auto mlag-peer-port=none
+    mlag-priority=128 mlag-heartbeat=5s mlag-init-delay=1m
+    mlag-lacp-fallback=yes current-mac=02:DD:57:D4:B6:A3 current-mac-src=2
+
+### rc=0
+### 2026-12-10T15:28:39Z CMD: /interface bridge port print detail
+0  interface=lan3 bridge=br-igmp priority=0x80 edge=auto point-to-point=auto
+   learn=auto horizon=none hw=yes auto-isolate=no restricted-role=no
+   restricted-tcn=no pvid=1 frame-types=admit-all ingress-filtering=yes
+   unknown-unicast-flood=yes unknown-multicast-flood=yes broadcast-flood=yes
+   tag-stacking=no bpdu-guard=no trusted=no trusted-ra=no trusted-dhcpv6=no
+   trusted-arp=no trusted-ipsg=no mvrp-registrar-state=normal
+   mvrp-applicant-state=normal-participant multicast-router=temporary-query
+   fast-leave=no neigh-suppress=no
+
+### rc=0
+### 2026-12-10T15:28:41Z DBGSH: B2=$(pidof bridge2); echo B2PID=$B2
+B2PID=3971
+### dbgsh-rc=0
+### 2026-12-10T15:28:41Z DBGSH: echo NLS_AFTER_LAN3; echo -n TOTAL_NLS=; grep -c 'nls:' /sys/kernel/tracing/trace; echo -n G34_HITS=; grep -c 'val=0x22' /sys/kernel/tracing/trace; echo LINES; grep -E 'nls:|nlsr:' /sys/kernel/tracing/trace | tail -30
+NLS_AFTER_LAN3
+TOTAL_NLS=2
+G34_HITS=0
+LINES
+         bridge2-3971    [002] d....  2622.738658: nls: (netlink_setsockopt+0x0/0x408) opt=0xa val=1
+         bridge2-3971    [002] d....  2622.738671: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-3971    [002] d....  2622.738675: nls: (netlink_setsockopt+0x0/0x408) opt=0xb val=1
+         bridge2-3971    [002] d....  2622.738677: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+### dbgsh-rc=0
+===== BRIDGE WITH lan3+ether3 2026-12-10T15:28:41Z =====
+### 2026-12-10T15:28:41Z CMD: /interface bridge port add bridge=br-igmp interface=ether3
+
+### rc=0
+### 2026-12-10T15:28:47Z CMD: /interface bridge port print detail
+0  interface=lan3 bridge=br-igmp priority=0x80 edge=auto point-to-point=auto
+   learn=auto horizon=none hw=yes auto-isolate=no restricted-role=no
+   restricted-tcn=no pvid=1 frame-types=admit-all ingress-filtering=yes
+   unknown-unicast-flood=yes unknown-multicast-flood=yes broadcast-flood=yes
+   tag-stacking=no bpdu-guard=no trusted=no trusted-ra=no trusted-dhcpv6=no
+   trusted-arp=no trusted-ipsg=no mvrp-registrar-state=normal
+   mvrp-applicant-state=normal-participant multicast-router=temporary-query
+   fast-leave=no neigh-suppress=no
+ 
+1  interface=ether3 bridge=br-igmp priority=0x80 edge=auto point-to-point=auto
+   learn=auto horizon=none hw=yes auto-isolate=no restricted-role=no
+   restricted-tcn=no pvid=1 frame-types=admit-all ingress-filtering=yes
+   unknown-unicast-flood=yes unknown-multicast-flood=yes broadcast-flood=yes
+   tag-stacking=no bpdu-guard=no trusted=no trusted-ra=no trusted-dhcpv6=no
+   trusted-arp=no trusted-ipsg=no mvrp-registrar-state=normal
+   mvrp-applicant-state=normal-participant multicast-router=temporary-query
+   fast-leave=no neigh-suppress=no
+
+### rc=0
+### 2026-12-10T15:28:48Z DBGSH: echo NLS_AFTER_ETHER3; echo -n TOTAL_NLS=; grep -c 'nls:' /sys/kernel/tracing/trace; echo -n G34_HITS=; grep -c 'val=0x22' /sys/kernel/tracing/trace; echo LINES; grep -E 'nls:|nlsr:' /sys/kernel/tracing/trace | tail -30
+NLS_AFTER_ETHER3
+TOTAL_NLS=2
+G34_HITS=0
+LINES
+         bridge2-3971    [002] d....  2622.738658: nls: (netlink_setsockopt+0x0/0x408) opt=0xa val=1
+         bridge2-3971    [002] d....  2622.738671: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-3971    [002] d....  2622.738675: nls: (netlink_setsockopt+0x0/0x408) opt=0xb val=1
+         bridge2-3971    [002] d....  2622.738677: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+### dbgsh-rc=0
+### 2026-12-10T15:28:52Z DBGSH: echo NLS_FINAL; echo -n TOTAL_NLS=; grep -c 'nls:' /sys/kernel/tracing/trace; echo -n G34_HITS=; grep -c 'val=0x22' /sys/kernel/tracing/trace; echo LINES; grep -E 'nls:|nlsr:' /sys/kernel/tracing/trace | tail -30
+NLS_FINAL
+TOTAL_NLS=2
+G34_HITS=0
+LINES
+         bridge2-3971    [002] d....  2622.738658: nls: (netlink_setsockopt+0x0/0x408) opt=0xa val=1
+         bridge2-3971    [002] d....  2622.738671: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-3971    [002] d....  2622.738675: nls: (netlink_setsockopt+0x0/0x408) opt=0xb val=1
+         bridge2-3971    [002] d....  2622.738677: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+### dbgsh-rc=0
+===== CLEANUP PHASE 2026-12-10T15:28:52Z =====
+===== CLEANUP 2026-12-10T15:28:52Z =====
+### 2026-12-10T15:28:53Z DBGSH: echo 0 > /sys/kernel/tracing/tracing_on 2>/dev/null; echo 0 > /sys/kernel/tracing/events/kprobes/enable 2>/dev/null; echo > /sys/kernel/tracing/kprobe_events 2>/dev/null; echo KPROBE_CLEARED
+KPROBE_CLEARED
+### dbgsh-rc=0
+### 2026-12-10T15:28:53Z DBGSH: umount /sys/kernel/tracing 2>/dev/null; echo UMOUNT_RC=$?; echo -n TRACEFS_MOUNTS_AFTER=; grep -c "/sys/kernel/tracing" /proc/mounts 2>/dev/null || echo 0
+UMOUNT_RC=0
+TRACEFS_MOUNTS_AFTER=0
+0
+### dbgsh-rc=0
+### 2026-12-10T15:28:53Z CMD: /interface bridge port remove [find bridge=br-igmp]
+
+### rc=0
+### 2026-12-10T15:28:54Z CMD: /interface bridge remove [find name=br-igmp]
+
+### rc=0
+### 2026-12-10T15:28:56Z DBGSH: echo POST_CLEANUP; ps w | grep -E "nova/bin/(bridge2|net)" | grep -v grep; ls -d /sys/class/net/br* 2>/dev/null; echo NONE
+POST_CLEANUP
+ 1018 root      3996 S    /nova/bin/net
+ 3971 root      2024 S    /nova/bin/bridge2
+NONE
+### dbgsh-rc=0
+### 2026-12-10T15:28:56Z CMD: /interface bridge print
+
+### rc=0
+### 2026-12-10T15:28:57Z CMD: /ip address print
+Flags: I - INVALID
+Columns: ADDRESS, NETWORK, INTERFACE, VRF
+#   ADDRESS       NETWORK   INTERFACE  VRF 
+;;; lab
+0 I 10.0.2.15/24  10.0.2.0  *2         main
+
+### rc=0
+### 2026-12-10T15:28:58Z CMD: /system resource print
+                   uptime: 44m11s             
+                  version: 7.26beta7          
+               build-time: 2026-11-19 12:13:35
+              free-memory: 174.9MiB           
+             total-memory: 512.0MiB           
+                      cpu: ARM64              
+                cpu-count: 4                  
+                 cpu-load: 1%                 
+           free-hdd-space: 18.8MiB            
+          total-hdd-space: 153.5MiB           
+  write-sect-since-reboot: 0                  
+         write-sect-total: 0                  
+        architecture-name: arm64              
+               board-name: xg-040g-md         
+                 platform: MikroTik           
+
+### rc=0
+3 packets transmitted, 3 received, 0% packet loss, time 2078ms
+rtt min/avg/max/mdev = 0.329/0.364/0.427/0.044 ms
+RESULT B4SUB_DONE 2026-12-10T15:29:01Z
+LOCK_RELEASED

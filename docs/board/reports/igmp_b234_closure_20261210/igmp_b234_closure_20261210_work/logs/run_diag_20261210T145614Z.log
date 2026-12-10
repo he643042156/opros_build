@@ -1,0 +1,726 @@
+LOCK_HELD 2026-12-10T14:56:14Z RUN=diag HOLD=20
+===== PREFLIGHT 2026-12-10T14:56:14Z =====
+3 packets transmitted, 3 received, 0% packet loss, time 2035ms
+rtt min/avg/max/mdev = 0.356/0.435/0.492/0.057 ms
+### 2026-12-10T14:56:16Z DBGSH: uname -r; echo -n MODULES=; grep -c . /proc/modules; sha256sum /ros/lib/modules/6.18.60/net/bridge/bridge2.ko /ros/nova/bin/bridge2; echo KALLSYMS; grep -E " br_igmp_notify| br_igmp_add| br_igmp_rtnl_init| br_handle_frame$| br_handle_frame_finish| br_fdb_update" /proc/kallsyms | head
+6.18.60
+MODULES=65
+eeddd25c859276c392d7fc66849ae6e4bf91b272e3111418ef0c6d12f4b65f6f  /ros/lib/modules/6.18.60/net/bridge/bridge2.ko
+38870f2c054e1b476752a906e939d252795f7443a40af181091a6207a26d08a0  /ros/nova/bin/bridge2
+KALLSYMS
+ffffffc07a8f4b6c t br_igmp_add	[bridge2]
+ffffffc07a8f7c60 t br_igmp_rtnl_init	[bridge2]
+ffffffc07a8dca48 t br_handle_frame_finish	[bridge2]
+ffffffc07a8f7a40 t br_igmp_notify	[bridge2]
+ffffffc07a8d8690 t br_fdb_update	[bridge2]
+### dbgsh-rc=0
+
+BRIDGE_PRE_RC=0
+===== SERIAL ATTACH + CHECK 2026-12-10T14:56:17Z =====
+Device owrt-serial added to xgser
+CFG_HASH_PRE=0a8297567ed06bdae1582a000abe7e22c9a95f4da39183e4fafc9f1ab8009226
+WARN CFG_HASH_PRE_DIFFERS_FROM_PREP_BASELINE
+Error: Forbidden
+OWRT_CHECK_RC=0
+===== BRIDGE CREATE 2026-12-10T14:56:25Z =====
+### 2026-12-10T14:56:25Z CMD: /interface bridge add name=br-igmp igmp-snooping=yes protocol-mode=none
+
+### rc=0
+### 2026-12-10T14:56:25Z CMD: /interface bridge port add bridge=br-igmp interface=ether3
+
+### rc=0
+### 2026-12-10T14:56:27Z CMD: /interface bridge print detail
+Flags: R - RUNNING
+0 R name="br-igmp" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled
+    arp-timeout=auto mac-address=02:DD:57:D4:B6:F8 protocol-mode=none
+    fast-forward=yes igmp-snooping=yes multicast-router=temporary-query
+    multicast-querier=no querier-uses-bridge-address=yes startup-query-count=2
+    last-member-query-count=2 last-member-query-interval=1s
+    membership-interval=4m20s querier-interval=4m15s query-interval=2m5s
+    query-response-interval=10s startup-query-interval=31s250ms igmp-version=2
+    mld-version=1 auto-mac=yes ageing-time=5m vlan-filtering=no
+    dhcp-snooping=no dhcpv6-snooping=no ra-guard=no port-cost-mode=long
+    forward-reserved-addresses=no max-learned-entries=auto mlag-peer-port=none
+    mlag-priority=128 mlag-heartbeat=5s mlag-init-delay=1m
+    mlag-lacp-fallback=yes current-mac=02:DD:57:D4:B6:F8 current-mac-src=2
+
+### rc=0
+### 2026-12-10T14:56:27Z CMD: /interface bridge port print detail
+0  interface=ether3 bridge=br-igmp priority=0x80 edge=auto point-to-point=auto
+   learn=auto horizon=none hw=yes auto-isolate=no restricted-role=no
+   restricted-tcn=no pvid=1 frame-types=admit-all ingress-filtering=yes
+   unknown-unicast-flood=yes unknown-multicast-flood=yes broadcast-flood=yes
+   tag-stacking=no bpdu-guard=no trusted=no trusted-ra=no trusted-dhcpv6=no
+   trusted-arp=no trusted-ipsg=no mvrp-registrar-state=normal
+   mvrp-applicant-state=normal-participant multicast-router=temporary-query
+   fast-leave=no neigh-suppress=no
+
+### rc=0
+### 2026-12-10T14:56:28Z CMD: /interface bridge host print detail
+Flags: D - DYNAMIC; L - LOCAL
+0 DL mac-address=02:DD:57:D4:B6:F8 interface=ether3 bridge=br-igmp
+     on-interface=ether3
+ 
+1 D  mac-address=A8:80:38:39:54:36 interface=ether3 bridge=br-igmp
+     on-interface=ether3
+ 
+2 DL mac-address=02:DD:57:D4:B6:F8 vid=1 interface=ether3 bridge=br-igmp
+     on-interface=ether3
+
+### rc=0
+### 2026-12-10T14:56:28Z DBGSH: ps w | grep -E "nova/bin/(bridge2|net)" | grep -v grep; echo NETDEVS; ls -d /sys/class/net/br* 2>/dev/null
+ 1018 root      3996 S    /nova/bin/net
+ 2473 root      2088 S    /nova/bin/bridge2
+NETDEVS
+/sys/class/net/br0
+### dbgsh-rc=0
+===== TRACE SETUP 2026-12-10T14:56:28Z =====
+TRACE_PRE_MOUNTED=0
+### 2026-12-10T14:56:28Z DBGSH: PRE=$(grep -c "/sys/kernel/tracing" /proc/mounts); if [ "$PRE" -eq 0 ]; then mount -t tracefs nodev /sys/kernel/tracing 2>/dev/null; fi; echo 0 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/kprobe_events; for p in "p:bfr br_handle_frame" "p:bfin br_handle_frame_finish" "p:bupd br_fdb_update" "p:mrcv br_multicast_rcv" "p:igmpn br_igmp_notify" "p:igmpa br_igmp_add"; do echo "$p" >> /sys/kernel/tracing/kprobe_events 2>/dev/null; done; echo "r:igmpar br_igmp_add ret=\$retval" >> /sys/kernel/tracing/kprobe_events 2>/dev/null; echo 1 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/trace; echo TRACE_READY; cat /sys/kernel/tracing/kprobe_events
+TRACE_READY
+p:kprobes/bfr br_handle_frame
+p:kprobes/bfin br_handle_frame_finish
+p:kprobes/bupd br_fdb_update
+p:kprobes/mrcv br_multicast_rcv
+p:kprobes/igmpn br_igmp_notify
+p:kprobes/igmpa br_igmp_add
+r10:kprobes/igmpar br_igmp_add ret=$retval
+### dbgsh-rc=0
+### 2026-12-10T14:56:28Z DBGSH: echo SNAP_BASE; echo NETDEV; grep -E 'eth[0-5]:' /proc/net/dev; echo ETH1STATS; echo -n rx_packets=; cat /sys/class/net/eth1/statistics/rx_packets; echo -n rx_bytes=; cat /sys/class/net/eth1/statistics/rx_bytes; echo -n rx_dropped=; cat /sys/class/net/eth1/statistics/rx_dropped; echo -n rx_missed_errors=; cat /sys/class/net/eth1/statistics/rx_missed_errors; echo -n rx_multicast=; cat /sys/class/net/eth1/statistics/multicast; echo BR0STATS; echo -n rx_packets=; cat /sys/class/net/br0/statistics/rx_packets 2>/dev/null; echo -n rx_dropped=; cat /sys/class/net/br0/statistics/rx_dropped 2>/dev/null; echo -n rx_multicast=; cat /sys/class/net/br0/statistics/multicast 2>/dev/null; echo FLAGS; echo -n eth1_flags=; cat /sys/class/net/eth1/flags 2>/dev/null; echo -n br0_flags=; cat /sys/class/net/br0/flags 2>/dev/null; echo -n brport_state=; cat /sys/class/net/eth1/brport/state 2>/dev/null; echo DEVMCAST; grep eth1 /proc/net/dev_mcast 2>/dev/null; echo FP; cat /sys/kernel/fp_bridge_active /sys/kernel/fp_bridge_counter 2>/dev/null; echo ETHTOOL; ethtool -S eth1 2>/dev/null | grep -i -E 'multicast|rx_' | head -25
+~ # SNAP_BASE
+NETDEV
+  eth0:       0       0    0    0    0     0          0         0    15862     100    0    0    0     0       0          0
+  eth1:       0       0    0    0    0     0          0         0        0       0    0    1    0     0       0          0
+  eth2:   31878     194    0    0    0     0          0         0    15694     292    0    0    0     0       0          0
+  eth3:   31812     193    0    0    0     0          0         0    15756     294    0    0    0     0       0          0
+  eth4: 1363534   11131    0  825    0     0          0         0  8265973   20303    0    0    0     0       0          0
+  eth5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ETH1STATS
+rx_packets=0
+rx_bytes=0
+rx_dropped=0
+rx_missed_errors=0
+rx_multicast=0
+BR0STATS
+rx_packets=1
+rx_dropped=0
+rx_multicast=0
+FLAGS
+eth1_flags=0x1303
+br0_flags=0x1003
+brport_state=3
+DEVMCAST
+9    eth1            1     0     01005e000001
+9    eth1            1     0     01000ccccccc
+9    eth1            1     0     0180c200000e
+9    eth1            1     0     0180c2000003
+FP
+1
+0 0 0 0
+ETHTOOL
+### dbgsh-rc=0
+### 2026-12-10T14:56:28Z DBGSH: echo COUNTS_BASE; echo BFR=$(grep -c 'bfr:' /sys/kernel/tracing/trace); echo BFI=$(grep -c 'bfin:' /sys/kernel/tracing/trace); echo BUP=$(grep -c 'bupd:' /sys/kernel/tracing/trace); echo N=$(grep -c 'igmpn:' /sys/kernel/tracing/trace); echo A=$(grep -c 'igmpa:' /sys/kernel/tracing/trace); echo R=$(grep -c 'igmpar:' /sys/kernel/tracing/trace); echo M=$(grep -c 'mrcv:' /sys/kernel/tracing/trace); echo TAIL_BASE; grep -E 'bfr:|bfin:|bupd:|igmpn:|igmpa:|igmpar:|mrcv:' /sys/kernel/tracing/trace | tail -20
+COUNTS_BASE
+BFR=0
+BFI=0
+BUP=0
+N=0
+A=0
+R=0
+M=0
+TAIL_BASE
+### dbgsh-rc=0
+===== DIAG CYCLE 1 2026-12-10T14:56:29Z =====
+### 2026-12-10T14:56:37Z DBGSH: echo COUNTS_D1A; echo BFR=$(grep -c 'bfr:' /sys/kernel/tracing/trace); echo BFI=$(grep -c 'bfin:' /sys/kernel/tracing/trace); echo BUP=$(grep -c 'bupd:' /sys/kernel/tracing/trace); echo N=$(grep -c 'igmpn:' /sys/kernel/tracing/trace); echo A=$(grep -c 'igmpa:' /sys/kernel/tracing/trace); echo R=$(grep -c 'igmpar:' /sys/kernel/tracing/trace); echo M=$(grep -c 'mrcv:' /sys/kernel/tracing/trace); echo TAIL_D1A; grep -E 'bfr:|bfin:|bupd:|igmpn:|igmpa:|igmpar:|mrcv:' /sys/kernel/tracing/trace | tail -20
+COUNTS_D1A
+BFR=0
+BFI=0
+BUP=0
+N=0
+A=0
+R=0
+M=0
+TAIL_D1A
+### dbgsh-rc=0
+### 2026-12-10T14:56:37Z DBGSH: echo SNAP_D1A; echo NETDEV; grep -E 'eth[0-5]:' /proc/net/dev; echo ETH1STATS; echo -n rx_packets=; cat /sys/class/net/eth1/statistics/rx_packets; echo -n rx_bytes=; cat /sys/class/net/eth1/statistics/rx_bytes; echo -n rx_dropped=; cat /sys/class/net/eth1/statistics/rx_dropped; echo -n rx_missed_errors=; cat /sys/class/net/eth1/statistics/rx_missed_errors; echo -n rx_multicast=; cat /sys/class/net/eth1/statistics/multicast; echo BR0STATS; echo -n rx_packets=; cat /sys/class/net/br0/statistics/rx_packets 2>/dev/null; echo -n rx_dropped=; cat /sys/class/net/br0/statistics/rx_dropped 2>/dev/null; echo -n rx_multicast=; cat /sys/class/net/br0/statistics/multicast 2>/dev/null; echo FLAGS; echo -n eth1_flags=; cat /sys/class/net/eth1/flags 2>/dev/null; echo -n br0_flags=; cat /sys/class/net/br0/flags 2>/dev/null; echo -n brport_state=; cat /sys/class/net/eth1/brport/state 2>/dev/null; echo DEVMCAST; grep eth1 /proc/net/dev_mcast 2>/dev/null; echo FP; cat /sys/kernel/fp_bridge_active /sys/kernel/fp_bridge_counter 2>/dev/null; echo ETHTOOL; ethtool -S eth1 2>/dev/null | grep -i -E 'multicast|rx_' | head -25
+~ # SNAP_D1A
+NETDEV
+  eth0:       0       0    0    0    0     0          0         0    16522     104    0    0    0     0       0          0
+  eth1:       0       0    0    0    0     0          0         0        0       0    0    1    0     0       0          0
+  eth2:   33220     202    0    0    0     0          0         0    16344     304    0    0    0     0       0          0
+  eth3:   33154     201    0    0    0     0          0         0    16406     306    0    0    0     0       0          0
+  eth4: 1393335   11359    0  834    0     0          0         0  8381306   20653    0    0    0     0       0          0
+  eth5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ETH1STATS
+rx_packets=0
+rx_bytes=0
+rx_dropped=0
+rx_missed_errors=0
+rx_multicast=0
+BR0STATS
+rx_packets=6
+rx_dropped=0
+rx_multicast=2
+FLAGS
+eth1_flags=0x1303
+br0_flags=0x1003
+brport_state=3
+DEVMCAST
+9    eth1            1     0     01005e000001
+9    eth1            1     0     01000ccccccc
+9    eth1            1     0     0180c200000e
+9    eth1            1     0     0180c2000003
+FP
+1
+0 0 0 0
+ETHTOOL
+### dbgsh-rc=0
+### 2026-12-10T14:56:37Z CMD: /interface bridge mdb print detail; :put "=== host ==="; /interface bridge host print detail
+Flags: D - DYNAMIC
+0 D group=239.254.0.99 interface="" bridge=br-igmp on-interface=ether3
+ 
+1 D group=ff02::2 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+2 D group=ff02::6a interface="" bridge=br-igmp on-interface=br-igmp
+ 
+3 D group=ff02::1:ff00:0 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+4 D group=ff02::1:ffd4:b6f8 interface="" bridge=br-igmp on-interface=br-igmp
+
+=== host ===
+Flags: D - DYNAMIC; L - LOCAL
+0 DL mac-address=02:DD:57:D4:B6:F8 interface=ether3 bridge=br-igmp
+     on-interface=ether3
+ 
+1 D  mac-address=A8:80:38:39:54:36 interface=ether3 bridge=br-igmp
+     on-interface=ether3
+ 
+2 DL mac-address=02:DD:57:D4:B6:F8 vid=1 interface=ether3 bridge=br-igmp
+     on-interface=ether3
+
+### rc=0
+### 2026-12-10T14:56:42Z DBGSH: echo COUNTS_D1B; echo BFR=$(grep -c 'bfr:' /sys/kernel/tracing/trace); echo BFI=$(grep -c 'bfin:' /sys/kernel/tracing/trace); echo BUP=$(grep -c 'bupd:' /sys/kernel/tracing/trace); echo N=$(grep -c 'igmpn:' /sys/kernel/tracing/trace); echo A=$(grep -c 'igmpa:' /sys/kernel/tracing/trace); echo R=$(grep -c 'igmpar:' /sys/kernel/tracing/trace); echo M=$(grep -c 'mrcv:' /sys/kernel/tracing/trace); echo TAIL_D1B; grep -E 'bfr:|bfin:|bupd:|igmpn:|igmpa:|igmpar:|mrcv:' /sys/kernel/tracing/trace | tail -20
+COUNTS_D1B
+BFR=0
+BFI=0
+BUP=0
+N=0
+A=0
+R=0
+M=0
+TAIL_D1B
+### dbgsh-rc=0
+### 2026-12-10T14:56:42Z DBGSH: echo SNAP_D1B; echo NETDEV; grep -E 'eth[0-5]:' /proc/net/dev; echo ETH1STATS; echo -n rx_packets=; cat /sys/class/net/eth1/statistics/rx_packets; echo -n rx_bytes=; cat /sys/class/net/eth1/statistics/rx_bytes; echo -n rx_dropped=; cat /sys/class/net/eth1/statistics/rx_dropped; echo -n rx_missed_errors=; cat /sys/class/net/eth1/statistics/rx_missed_errors; echo -n rx_multicast=; cat /sys/class/net/eth1/statistics/multicast; echo BR0STATS; echo -n rx_packets=; cat /sys/class/net/br0/statistics/rx_packets 2>/dev/null; echo -n rx_dropped=; cat /sys/class/net/br0/statistics/rx_dropped 2>/dev/null; echo -n rx_multicast=; cat /sys/class/net/br0/statistics/multicast 2>/dev/null; echo FLAGS; echo -n eth1_flags=; cat /sys/class/net/eth1/flags 2>/dev/null; echo -n br0_flags=; cat /sys/class/net/br0/flags 2>/dev/null; echo -n brport_state=; cat /sys/class/net/eth1/brport/state 2>/dev/null; echo DEVMCAST; grep eth1 /proc/net/dev_mcast 2>/dev/null; echo FP; cat /sys/kernel/fp_bridge_active /sys/kernel/fp_bridge_counter 2>/dev/null; echo ETHTOOL; ethtool -S eth1 2>/dev/null | grep -i -E 'multicast|rx_' | head -25
+~ # SNAP_D1B
+NETDEV
+  eth0:       0       0    0    0    0     0          0         0    16522     104    0    0    0     0       0          0
+  eth1:       0       0    0    0    0     0          0         0        0       0    0    1    0     0       0          0
+  eth2:   33220     202    0    0    0     0          0         0    16344     304    0    0    0     0       0          0
+  eth3:   33154     201    0    0    0     0          0         0    16406     306    0    0    0     0       0          0
+  eth4: 1406304   11458    0  840    0     0          0         0  8453195   20848    0    0    0     0       0          0
+  eth5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ETH1STATS
+rx_packets=0
+rx_bytes=0
+rx_dropped=0
+rx_missed_errors=0
+rx_multicast=0
+BR0STATS
+rx_packets=8
+rx_dropped=0
+rx_multicast=2
+FLAGS
+eth1_flags=0x1303
+br0_flags=0x1003
+brport_state=3
+DEVMCAST
+9    eth1            1     0     01005e000001
+9    eth1            1     0     01000ccccccc
+9    eth1            1     0     0180c200000e
+9    eth1            1     0     0180c2000003
+FP
+1
+0 0 0 0
+ETHTOOL
+### dbgsh-rc=0
+SERIAL_RC_D1=0
+HOST_JOIN_SENT 2026-12-10T14:56:34Z
+HOST_LEAVE_SENT 2026-12-10T14:56:57Z
+=====PRE=====
+
+root@OpenWrt:/# =====CYCLE=====
+echo IGMP_B234_DIAG_BEGIN
+IGMP_B234_DIAG_BEGIN
+root@OpenWrt:/# kill $(pgrep -f "iperf -s -u -B 239.254.0.99") 2>/dev/null; ip r
+oute del 239.254.0.99/32 dev eth4 2>/dev/null; true
+root@OpenWrt:/# echo DEVBEFORE; grep eth4 /proc/net/dev
+DEVBEFORE
+  eth4:   88072     534    0  122    0     0          0       410   423056    1264    0    0    0     0       0          0
+root@OpenWrt:/# ip route add 239.254.0.99/32 dev eth4; ip route get 239.254.0.99
+multicast 239.254.0.99 dev eth4  src 192.168.50.50 
+    cache <mc> 
+root@OpenWrt:/# iperf -s -u -B 239.254.0.99 -i 1 >/tmp/igmp_join.log 2>&1 & P=$!
+; echo IGMP_PID=$P
+IGMP_PID=5147
+root@OpenWrt:/# echo DEVAFTERJOIN; grep eth4 /proc/net/dev
+DEVAFTERJOIN
+  eth4:   88556     537    0  123    0     0          0       412   423530    1267    0    0    0     0       0          0
+root@OpenWrt:/# echo MEMBERSHIP; cat /proc/net/igmp | grep -A2 eth4
+MEMBERSHIP
+7	eth4      :     2      V3
+				6300FEEF     1 0:00000000		0
+				010000E0     1 0:00000000		0
+root@OpenWrt:/# echo IPERFLOG; head -6 /tmp/igmp_join.log
+IPERFLOG
+------------------------------------------------------------
+Server listening on UDP port 5001
+Binding to local address 239.254.0.99
+Joining multicast group  239.254.0.99
+Receiving 1470 byte datagrams
+UDP buffer size:  160 KByte (default)
+root@OpenWrt:/# echo LEAVE; kill $P 2>/dev/null; sleep 1; cat /proc/net/igmp | g
+rep -A1 eth4
+LEAVE
+echo DEVAFTERLEAVE; grep eth4 /proc/net/dev
+ip route del 239.254.0.99/32 dev eth4 2>/dev/null; rm -f /tmp/igmp_join.log; echo IGMP_B234_DIAG_END
+7	eth4      :     1      V3
+				010000E0     1 0:00000000		0
+[1]+  Done                       iperf -s -u -B 239.254.0.99 -i 1 1>/tmp/igmp_join.log 2>&1
+root@OpenWrt:/# echo DEVAFTERLEAVE; grep eth4 /proc/net/dev
+DEVAFTERLEAVE
+  eth4:   88556     537    0  123    0     0          0       412   426250    1277    0    0    0     0       0          0
+root@OpenWrt:/# ip route del 239.254.0.99/32 dev eth4 2>/dev/null; rm -f /tmp/ig
+mp_join.log; echo IGMP_B234_DIAG_END
+IGMP_B234_DIAG_END
+root@OpenWrt:/# ### 2026-12-10T14:57:03Z DBGSH: echo COUNTS_D1P1; echo BFR=$(grep -c 'bfr:' /sys/kernel/tracing/trace); echo BFI=$(grep -c 'bfin:' /sys/kernel/tracing/trace); echo BUP=$(grep -c 'bupd:' /sys/kernel/tracing/trace); echo N=$(grep -c 'igmpn:' /sys/kernel/tracing/trace); echo A=$(grep -c 'igmpa:' /sys/kernel/tracing/trace); echo R=$(grep -c 'igmpar:' /sys/kernel/tracing/trace); echo M=$(grep -c 'mrcv:' /sys/kernel/tracing/trace); echo TAIL_D1P1; grep -E 'bfr:|bfin:|bupd:|igmpn:|igmpa:|igmpar:|mrcv:' /sys/kernel/tracing/trace | tail -20
+COUNTS_D1P1
+BFR=0
+BFI=0
+BUP=0
+N=0
+A=0
+R=0
+M=0
+TAIL_D1P1
+### dbgsh-rc=0
+### 2026-12-10T14:57:03Z DBGSH: echo SNAP_D1P1; echo NETDEV; grep -E 'eth[0-5]:' /proc/net/dev; echo ETH1STATS; echo -n rx_packets=; cat /sys/class/net/eth1/statistics/rx_packets; echo -n rx_bytes=; cat /sys/class/net/eth1/statistics/rx_bytes; echo -n rx_dropped=; cat /sys/class/net/eth1/statistics/rx_dropped; echo -n rx_missed_errors=; cat /sys/class/net/eth1/statistics/rx_missed_errors; echo -n rx_multicast=; cat /sys/class/net/eth1/statistics/multicast; echo BR0STATS; echo -n rx_packets=; cat /sys/class/net/br0/statistics/rx_packets 2>/dev/null; echo -n rx_dropped=; cat /sys/class/net/br0/statistics/rx_dropped 2>/dev/null; echo -n rx_multicast=; cat /sys/class/net/br0/statistics/multicast 2>/dev/null; echo FLAGS; echo -n eth1_flags=; cat /sys/class/net/eth1/flags 2>/dev/null; echo -n br0_flags=; cat /sys/class/net/br0/flags 2>/dev/null; echo -n brport_state=; cat /sys/class/net/eth1/brport/state 2>/dev/null; echo DEVMCAST; grep eth1 /proc/net/dev_mcast 2>/dev/null; echo FP; cat /sys/kernel/fp_bridge_active /sys/kernel/fp_bridge_counter 2>/dev/null; echo ETHTOOL; ethtool -S eth1 2>/dev/null | grep -i -E 'multicast|rx_' | head -25
+~ # SNAP_D1P1
+NETDEV
+  eth0:       0       0    0    0    0     0          0         0    16522     104    0    0    0     0       0          0
+  eth1:       0       0    0    0    0     0          0         0        0       0    0    1    0     0       0          0
+  eth2:   33220     202    0    0    0     0          0         0    16344     304    0    0    0     0       0          0
+  eth3:   33154     201    0    0    0     0          0         0    16406     306    0    0    0     0       0          0
+  eth4: 1443882   11776    0  865    0     0          0         0  8725166   21412    0    0    0     0       0          0
+  eth5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ETH1STATS
+rx_packets=0
+rx_bytes=0
+rx_dropped=0
+rx_missed_errors=0
+rx_multicast=0
+BR0STATS
+rx_packets=18
+rx_dropped=0
+rx_multicast=5
+FLAGS
+eth1_flags=0x1303
+br0_flags=0x1003
+brport_state=3
+DEVMCAST
+9    eth1            1     0     01005e000001
+9    eth1            1     0     01000ccccccc
+9    eth1            1     0     0180c200000e
+9    eth1            1     0     0180c2000003
+FP
+1
+0 0 0 0
+ETHTOOL
+### dbgsh-rc=0
+### 2026-12-10T14:57:03Z CMD: /interface bridge mdb print detail
+Flags: D - DYNAMIC
+0 D group=ff02::2 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+1 D group=ff02::6a interface="" bridge=br-igmp on-interface=br-igmp
+ 
+2 D group=ff02::1:ff00:0 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+3 D group=ff02::1:ffd4:b6f8 interface="" bridge=br-igmp on-interface=br-igmp
+
+### rc=0
+### 2026-12-10T14:57:08Z DBGSH: echo COUNTS_D1P2; echo BFR=$(grep -c 'bfr:' /sys/kernel/tracing/trace); echo BFI=$(grep -c 'bfin:' /sys/kernel/tracing/trace); echo BUP=$(grep -c 'bupd:' /sys/kernel/tracing/trace); echo N=$(grep -c 'igmpn:' /sys/kernel/tracing/trace); echo A=$(grep -c 'igmpa:' /sys/kernel/tracing/trace); echo R=$(grep -c 'igmpar:' /sys/kernel/tracing/trace); echo M=$(grep -c 'mrcv:' /sys/kernel/tracing/trace); echo TAIL_D1P2; grep -E 'bfr:|bfin:|bupd:|igmpn:|igmpa:|igmpar:|mrcv:' /sys/kernel/tracing/trace | tail -20
+COUNTS_D1P2
+BFR=0
+BFI=0
+BUP=0
+N=0
+A=0
+R=0
+M=0
+TAIL_D1P2
+### dbgsh-rc=0
+### 2026-12-10T14:57:08Z DBGSH: echo SNAP_D1P2; echo NETDEV; grep -E 'eth[0-5]:' /proc/net/dev; echo ETH1STATS; echo -n rx_packets=; cat /sys/class/net/eth1/statistics/rx_packets; echo -n rx_bytes=; cat /sys/class/net/eth1/statistics/rx_bytes; echo -n rx_dropped=; cat /sys/class/net/eth1/statistics/rx_dropped; echo -n rx_missed_errors=; cat /sys/class/net/eth1/statistics/rx_missed_errors; echo -n rx_multicast=; cat /sys/class/net/eth1/statistics/multicast; echo BR0STATS; echo -n rx_packets=; cat /sys/class/net/br0/statistics/rx_packets 2>/dev/null; echo -n rx_dropped=; cat /sys/class/net/br0/statistics/rx_dropped 2>/dev/null; echo -n rx_multicast=; cat /sys/class/net/br0/statistics/multicast 2>/dev/null; echo FLAGS; echo -n eth1_flags=; cat /sys/class/net/eth1/flags 2>/dev/null; echo -n br0_flags=; cat /sys/class/net/br0/flags 2>/dev/null; echo -n brport_state=; cat /sys/class/net/eth1/brport/state 2>/dev/null; echo DEVMCAST; grep eth1 /proc/net/dev_mcast 2>/dev/null; echo FP; cat /sys/kernel/fp_bridge_active /sys/kernel/fp_bridge_counter 2>/dev/null; echo ETHTOOL; ethtool -S eth1 2>/dev/null | grep -i -E 'multicast|rx_' | head -25
+~ # SNAP_D1P2
+NETDEV
+  eth0:       0       0    0    0    0     0          0         0    17182     108    0    0    0     0       0          0
+  eth1:       0       0    0    0    0     0          0         0        0       0    0    1    0     0       0          0
+  eth2:   34562     210    0    0    0     0          0         0    16994     316    0    0    0     0       0          0
+  eth3:   34496     209    0    0    0     0          0         0    17056     318    0    0    0     0       0          0
+  eth4: 1460124   11889    0  871    0     0          0         0  8796328   21626    0    0    0     0       0          0
+  eth5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ETH1STATS
+rx_packets=0
+rx_bytes=0
+rx_dropped=0
+rx_missed_errors=0
+rx_multicast=0
+BR0STATS
+rx_packets=19
+rx_dropped=0
+rx_multicast=5
+FLAGS
+eth1_flags=0x1303
+br0_flags=0x1003
+brport_state=3
+DEVMCAST
+9    eth1            1     0     01005e000001
+9    eth1            1     0     01000ccccccc
+9    eth1            1     0     0180c200000e
+9    eth1            1     0     0180c2000003
+FP
+1
+0 0 0 0
+ETHTOOL
+### dbgsh-rc=0
+===== DIAG CYCLE 2 2026-12-10T14:57:09Z =====
+### 2026-12-10T14:57:09Z CMD: /interface bridge port set [find bridge=br-igmp interface=ether3] hw=no
+
+### rc=0
+### 2026-12-10T14:57:09Z CMD: /interface bridge port print detail
+0  interface=ether3 bridge=br-igmp priority=0x80 edge=auto point-to-point=auto
+   learn=auto horizon=none hw=no auto-isolate=no restricted-role=no
+   restricted-tcn=no pvid=1 frame-types=admit-all ingress-filtering=yes
+   unknown-unicast-flood=yes unknown-multicast-flood=yes broadcast-flood=yes
+   tag-stacking=no bpdu-guard=no trusted=no trusted-ra=no trusted-dhcpv6=no
+   trusted-arp=no trusted-ipsg=no mvrp-registrar-state=normal
+   mvrp-applicant-state=normal-participant multicast-router=temporary-query
+   fast-leave=no neigh-suppress=no
+
+### rc=0
+### 2026-12-10T14:57:09Z DBGSH: echo 0 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/trace; echo 1 > /sys/kernel/tracing/tracing_on; echo TRACE_RESET
+TRACE_RESET
+### dbgsh-rc=0
+### 2026-12-10T14:57:17Z DBGSH: echo COUNTS_D2A; echo BFR=$(grep -c 'bfr:' /sys/kernel/tracing/trace); echo BFI=$(grep -c 'bfin:' /sys/kernel/tracing/trace); echo BUP=$(grep -c 'bupd:' /sys/kernel/tracing/trace); echo N=$(grep -c 'igmpn:' /sys/kernel/tracing/trace); echo A=$(grep -c 'igmpa:' /sys/kernel/tracing/trace); echo R=$(grep -c 'igmpar:' /sys/kernel/tracing/trace); echo M=$(grep -c 'mrcv:' /sys/kernel/tracing/trace); echo TAIL_D2A; grep -E 'bfr:|bfin:|bupd:|igmpn:|igmpa:|igmpar:|mrcv:' /sys/kernel/tracing/trace | tail -20
+COUNTS_D2A
+BFR=0
+BFI=0
+BUP=0
+N=0
+A=0
+R=0
+M=0
+TAIL_D2A
+### dbgsh-rc=0
+### 2026-12-10T14:57:17Z DBGSH: echo SNAP_D2A; echo NETDEV; grep -E 'eth[0-5]:' /proc/net/dev; echo ETH1STATS; echo -n rx_packets=; cat /sys/class/net/eth1/statistics/rx_packets; echo -n rx_bytes=; cat /sys/class/net/eth1/statistics/rx_bytes; echo -n rx_dropped=; cat /sys/class/net/eth1/statistics/rx_dropped; echo -n rx_missed_errors=; cat /sys/class/net/eth1/statistics/rx_missed_errors; echo -n rx_multicast=; cat /sys/class/net/eth1/statistics/multicast; echo BR0STATS; echo -n rx_packets=; cat /sys/class/net/br0/statistics/rx_packets 2>/dev/null; echo -n rx_dropped=; cat /sys/class/net/br0/statistics/rx_dropped 2>/dev/null; echo -n rx_multicast=; cat /sys/class/net/br0/statistics/multicast 2>/dev/null; echo FLAGS; echo -n eth1_flags=; cat /sys/class/net/eth1/flags 2>/dev/null; echo -n br0_flags=; cat /sys/class/net/br0/flags 2>/dev/null; echo -n brport_state=; cat /sys/class/net/eth1/brport/state 2>/dev/null; echo DEVMCAST; grep eth1 /proc/net/dev_mcast 2>/dev/null; echo FP; cat /sys/kernel/fp_bridge_active /sys/kernel/fp_bridge_counter 2>/dev/null; echo ETHTOOL; ethtool -S eth1 2>/dev/null | grep -i -E 'multicast|rx_' | head -25
+~ # SNAP_D2A
+NETDEV
+  eth0:       0       0    0    0    0     0          0         0    17182     108    0    0    0     0       0          0
+  eth1:       0       0    0    0    0     0          0         0        0       0    0    1    0     0       0          0
+  eth2:   34562     210    0    0    0     0          0         0    16994     316    0    0    0     0       0          0
+  eth3:   34496     209    0    0    0     0          0         0    17056     318    0    0    0     0       0          0
+  eth4: 1489314   12101    0  882    0     0          0         0  8922545   21994    0    0    0     0       0          0
+  eth5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ETH1STATS
+rx_packets=0
+rx_bytes=0
+rx_dropped=0
+rx_missed_errors=0
+rx_multicast=0
+BR0STATS
+rx_packets=24
+rx_dropped=0
+rx_multicast=7
+FLAGS
+eth1_flags=0x1303
+br0_flags=0x1003
+brport_state=3
+DEVMCAST
+9    eth1            1     0     01005e000001
+9    eth1            1     0     01000ccccccc
+9    eth1            1     0     0180c200000e
+9    eth1            1     0     0180c2000003
+FP
+1
+0 0 0 0
+ETHTOOL
+### dbgsh-rc=0
+### 2026-12-10T14:57:17Z CMD: /interface bridge mdb print detail; :put "=== host ==="; /interface bridge host print detail
+Flags: D - DYNAMIC
+0 D group=239.254.0.99 interface="" bridge=br-igmp on-interface=ether3
+ 
+1 D group=ff02::2 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+2 D group=ff02::6a interface="" bridge=br-igmp on-interface=br-igmp
+ 
+3 D group=ff02::1:ff00:0 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+4 D group=ff02::1:ffd4:b6f8 interface="" bridge=br-igmp on-interface=br-igmp
+
+=== host ===
+Flags: D - DYNAMIC; L - LOCAL
+0 DL mac-address=02:DD:57:D4:B6:F8 interface=ether3 bridge=br-igmp
+     on-interface=ether3
+ 
+1 D  mac-address=A8:80:38:39:54:36 interface=ether3 bridge=br-igmp
+     on-interface=ether3
+ 
+2 DL mac-address=02:DD:57:D4:B6:F8 vid=1 interface=ether3 bridge=br-igmp
+     on-interface=ether3
+
+### rc=0
+### 2026-12-10T14:57:23Z DBGSH: echo COUNTS_D2B; echo BFR=$(grep -c 'bfr:' /sys/kernel/tracing/trace); echo BFI=$(grep -c 'bfin:' /sys/kernel/tracing/trace); echo BUP=$(grep -c 'bupd:' /sys/kernel/tracing/trace); echo N=$(grep -c 'igmpn:' /sys/kernel/tracing/trace); echo A=$(grep -c 'igmpa:' /sys/kernel/tracing/trace); echo R=$(grep -c 'igmpar:' /sys/kernel/tracing/trace); echo M=$(grep -c 'mrcv:' /sys/kernel/tracing/trace); echo TAIL_D2B; grep -E 'bfr:|bfin:|bupd:|igmpn:|igmpa:|igmpar:|mrcv:' /sys/kernel/tracing/trace | tail -20
+COUNTS_D2B
+BFR=0
+BFI=0
+BUP=0
+N=0
+A=0
+R=0
+M=0
+TAIL_D2B
+### dbgsh-rc=0
+### 2026-12-10T14:57:23Z DBGSH: echo SNAP_D2B; echo NETDEV; grep -E 'eth[0-5]:' /proc/net/dev; echo ETH1STATS; echo -n rx_packets=; cat /sys/class/net/eth1/statistics/rx_packets; echo -n rx_bytes=; cat /sys/class/net/eth1/statistics/rx_bytes; echo -n rx_dropped=; cat /sys/class/net/eth1/statistics/rx_dropped; echo -n rx_missed_errors=; cat /sys/class/net/eth1/statistics/rx_missed_errors; echo -n rx_multicast=; cat /sys/class/net/eth1/statistics/multicast; echo BR0STATS; echo -n rx_packets=; cat /sys/class/net/br0/statistics/rx_packets 2>/dev/null; echo -n rx_dropped=; cat /sys/class/net/br0/statistics/rx_dropped 2>/dev/null; echo -n rx_multicast=; cat /sys/class/net/br0/statistics/multicast 2>/dev/null; echo FLAGS; echo -n eth1_flags=; cat /sys/class/net/eth1/flags 2>/dev/null; echo -n br0_flags=; cat /sys/class/net/br0/flags 2>/dev/null; echo -n brport_state=; cat /sys/class/net/eth1/brport/state 2>/dev/null; echo DEVMCAST; grep eth1 /proc/net/dev_mcast 2>/dev/null; echo FP; cat /sys/kernel/fp_bridge_active /sys/kernel/fp_bridge_counter 2>/dev/null; echo ETHTOOL; ethtool -S eth1 2>/dev/null | grep -i -E 'multicast|rx_' | head -25
+~ # SNAP_D2B
+NETDEV
+  eth0:       0       0    0    0    0     0          0         0    17182     108    0    0    0     0       0          0
+  eth1:       0       0    0    0    0     0          0         0        0       0    0    1    0     0       0          0
+  eth2:   34562     210    0    0    0     0          0         0    16994     316    0    0    0     0       0          0
+  eth3:   34496     209    0    0    0     0          0         0    17056     318    0    0    0     0       0          0
+  eth4: 1509011   12238    0  887    0     0          0         0  8994525   22233    0    0    0     0       0          0
+  eth5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ETH1STATS
+rx_packets=0
+rx_bytes=0
+rx_dropped=0
+rx_missed_errors=0
+rx_multicast=0
+BR0STATS
+rx_packets=26
+rx_dropped=0
+rx_multicast=7
+FLAGS
+eth1_flags=0x1303
+br0_flags=0x1003
+brport_state=3
+DEVMCAST
+9    eth1            1     0     01005e000001
+9    eth1            1     0     01000ccccccc
+9    eth1            1     0     0180c200000e
+9    eth1            1     0     0180c2000003
+FP
+1
+0 0 0 0
+ETHTOOL
+### dbgsh-rc=0
+SERIAL_RC_D2=0
+HOST_JOIN_SENT 2026-12-10T14:57:15Z
+HOST_LEAVE_SENT 2026-12-10T14:57:38Z
+=====PRE=====
+
+root@OpenWrt:/# =====CYCLE=====
+echo IGMP_B234_DIAG_BEGIN
+IGMP_B234_DIAG_BEGIN
+root@OpenWrt:/# kill $(pgrep -f "iperf -s -u -B 239.254.0.99") 2>/dev/null; ip r
+oute del 239.254.0.99/32 dev eth4 2>/dev/null; true
+root@OpenWrt:/# echo DEVBEFORE; grep eth4 /proc/net/dev
+DEVBEFORE
+  eth4:   89040     540    0  124    0     0          0       414   427980    1282    0    0    0     0       0          0
+root@OpenWrt:/# ip route add 239.254.0.99/32 dev eth4; ip route get 239.254.0.99
+multicast 239.254.0.99 dev eth4  src 192.168.50.50 
+    cache <mc> 
+root@OpenWrt:/# iperf -s -u -B 239.254.0.99 -i 1 >/tmp/igmp_join.log 2>&1 & P=$!
+; echo IGMP_PID=$P
+IGMP_PID=5165
+root@OpenWrt:/# echo DEVAFTERJOIN; grep eth4 /proc/net/dev
+DEVAFTERJOIN
+  eth4:   89040     540    0  124    0     0          0       414   428454    1285    0    0    0     0       0          0
+root@OpenWrt:/# echo MEMBERSHIP; cat /proc/net/igmp | grep -A2 eth4
+MEMBERSHIP
+7	eth4      :     2      V3
+				6300FEEF     1 0:00000000		0
+				010000E0     1 0:00000000		0
+root@OpenWrt:/# echo IPERFLOG; head -6 /tmp/igmp_join.log
+IPERFLOG
+------------------------------------------------------------
+Server listening on UDP port 5001
+Binding to local address 239.254.0.99
+Joining multicast group  239.254.0.99
+Receiving 1470 byte datagrams
+UDP buffer size:  160 KByte (default)
+root@OpenWrt:/# echo LEAVE; kill $P 2>/dev/null; sleep 1; cat /proc/net/igmp | g
+rep -A1 eth4
+LEAVE
+echo DEVAFTERLEAVE; grep eth4 /proc/net/dev
+ip route del 239.254.0.99/32 dev eth4 2>/dev/null; rm -f /tmp/igmp_join.log; echo IGMP_B234_DIAG_END
+7	eth4      :     1      V3
+				010000E0     1 0:00000000		0
+[1]+  Done                       iperf -s -u -B 239.254.0.99 -i 1 1>/tmp/igmp_join.log 2>&1
+root@OpenWrt:/# echo DEVAFTERLEAVE; grep eth4 /proc/net/dev
+DEVAFTERLEAVE
+  eth4:   89524     543    0  125    0     0          0       416   431004    1294    0    0    0     0       0          0
+root@OpenWrt:/# ip route del 239.254.0.99/32 dev eth4 2>/dev/null; rm -f /tmp/ig
+mp_join.log; echo IGMP_B234_DIAG_END
+IGMP_B234_DIAG_END
+root@OpenWrt:/# ### 2026-12-10T14:57:44Z DBGSH: echo COUNTS_D2P1; echo BFR=$(grep -c 'bfr:' /sys/kernel/tracing/trace); echo BFI=$(grep -c 'bfin:' /sys/kernel/tracing/trace); echo BUP=$(grep -c 'bupd:' /sys/kernel/tracing/trace); echo N=$(grep -c 'igmpn:' /sys/kernel/tracing/trace); echo A=$(grep -c 'igmpa:' /sys/kernel/tracing/trace); echo R=$(grep -c 'igmpar:' /sys/kernel/tracing/trace); echo M=$(grep -c 'mrcv:' /sys/kernel/tracing/trace); echo TAIL_D2P1; grep -E 'bfr:|bfin:|bupd:|igmpn:|igmpa:|igmpar:|mrcv:' /sys/kernel/tracing/trace | tail -20
+COUNTS_D2P1
+BFR=0
+BFI=0
+BUP=0
+N=0
+A=0
+R=0
+M=0
+TAIL_D2P1
+### dbgsh-rc=0
+### 2026-12-10T14:57:44Z DBGSH: echo SNAP_D2P1; echo NETDEV; grep -E 'eth[0-5]:' /proc/net/dev; echo ETH1STATS; echo -n rx_packets=; cat /sys/class/net/eth1/statistics/rx_packets; echo -n rx_bytes=; cat /sys/class/net/eth1/statistics/rx_bytes; echo -n rx_dropped=; cat /sys/class/net/eth1/statistics/rx_dropped; echo -n rx_missed_errors=; cat /sys/class/net/eth1/statistics/rx_missed_errors; echo -n rx_multicast=; cat /sys/class/net/eth1/statistics/multicast; echo BR0STATS; echo -n rx_packets=; cat /sys/class/net/br0/statistics/rx_packets 2>/dev/null; echo -n rx_dropped=; cat /sys/class/net/br0/statistics/rx_dropped 2>/dev/null; echo -n rx_multicast=; cat /sys/class/net/br0/statistics/multicast 2>/dev/null; echo FLAGS; echo -n eth1_flags=; cat /sys/class/net/eth1/flags 2>/dev/null; echo -n br0_flags=; cat /sys/class/net/br0/flags 2>/dev/null; echo -n brport_state=; cat /sys/class/net/eth1/brport/state 2>/dev/null; echo DEVMCAST; grep eth1 /proc/net/dev_mcast 2>/dev/null; echo FP; cat /sys/kernel/fp_bridge_active /sys/kernel/fp_bridge_counter 2>/dev/null; echo ETHTOOL; ethtool -S eth1 2>/dev/null | grep -i -E 'multicast|rx_' | head -25
+~ # SNAP_D2P1
+NETDEV
+  eth0:       0       0    0    0    0     0          0         0    17842     112    0    0    0     0       0          0
+  eth1:       0       0    0    0    0     0          0         0        0       0    0    1    0     0       0          0
+  eth2:   35904     218    0    0    0     0          0         0    17644     328    0    0    0     0       0          0
+  eth3:   35838     217    0    0    0     0          0         0    17706     330    0    0    0     0       0          0
+  eth4: 1544341   12543    0  912    0     0          0         0  9264992   22803    0    0    0     0       0          0
+  eth5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ETH1STATS
+rx_packets=0
+rx_bytes=0
+rx_dropped=0
+rx_missed_errors=0
+rx_multicast=0
+BR0STATS
+rx_packets=35
+rx_dropped=0
+rx_multicast=9
+FLAGS
+eth1_flags=0x1303
+br0_flags=0x1003
+brport_state=3
+DEVMCAST
+9    eth1            1     0     01005e000001
+9    eth1            1     0     01000ccccccc
+9    eth1            1     0     0180c200000e
+9    eth1            1     0     0180c2000003
+FP
+1
+0 0 0 0
+ETHTOOL
+### dbgsh-rc=0
+### 2026-12-10T14:57:44Z CMD: /interface bridge mdb print detail
+Flags: D - DYNAMIC
+0 D group=ff02::2 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+1 D group=ff02::6a interface="" bridge=br-igmp on-interface=br-igmp
+ 
+2 D group=ff02::1:ff00:0 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+3 D group=ff02::1:ffd4:b6f8 interface="" bridge=br-igmp on-interface=br-igmp
+
+### rc=0
+### 2026-12-10T14:57:49Z DBGSH: echo COUNTS_D2P2; echo BFR=$(grep -c 'bfr:' /sys/kernel/tracing/trace); echo BFI=$(grep -c 'bfin:' /sys/kernel/tracing/trace); echo BUP=$(grep -c 'bupd:' /sys/kernel/tracing/trace); echo N=$(grep -c 'igmpn:' /sys/kernel/tracing/trace); echo A=$(grep -c 'igmpa:' /sys/kernel/tracing/trace); echo R=$(grep -c 'igmpar:' /sys/kernel/tracing/trace); echo M=$(grep -c 'mrcv:' /sys/kernel/tracing/trace); echo TAIL_D2P2; grep -E 'bfr:|bfin:|bupd:|igmpn:|igmpa:|igmpar:|mrcv:' /sys/kernel/tracing/trace | tail -20
+COUNTS_D2P2
+BFR=0
+BFI=0
+BUP=0
+N=0
+A=0
+R=0
+M=0
+TAIL_D2P2
+### dbgsh-rc=0
+### 2026-12-10T14:57:49Z DBGSH: echo SNAP_D2P2; echo NETDEV; grep -E 'eth[0-5]:' /proc/net/dev; echo ETH1STATS; echo -n rx_packets=; cat /sys/class/net/eth1/statistics/rx_packets; echo -n rx_bytes=; cat /sys/class/net/eth1/statistics/rx_bytes; echo -n rx_dropped=; cat /sys/class/net/eth1/statistics/rx_dropped; echo -n rx_missed_errors=; cat /sys/class/net/eth1/statistics/rx_missed_errors; echo -n rx_multicast=; cat /sys/class/net/eth1/statistics/multicast; echo BR0STATS; echo -n rx_packets=; cat /sys/class/net/br0/statistics/rx_packets 2>/dev/null; echo -n rx_dropped=; cat /sys/class/net/br0/statistics/rx_dropped 2>/dev/null; echo -n rx_multicast=; cat /sys/class/net/br0/statistics/multicast 2>/dev/null; echo FLAGS; echo -n eth1_flags=; cat /sys/class/net/eth1/flags 2>/dev/null; echo -n br0_flags=; cat /sys/class/net/br0/flags 2>/dev/null; echo -n brport_state=; cat /sys/class/net/eth1/brport/state 2>/dev/null; echo DEVMCAST; grep eth1 /proc/net/dev_mcast 2>/dev/null; echo FP; cat /sys/kernel/fp_bridge_active /sys/kernel/fp_bridge_counter 2>/dev/null; echo ETHTOOL; ethtool -S eth1 2>/dev/null | grep -i -E 'multicast|rx_' | head -25
+~ # SNAP_D2P2
+NETDEV
+  eth0:       0       0    0    0    0     0          0         0    17842     112    0    0    0     0       0          0
+  eth1:       0       0    0    0    0     0          0         0        0       0    0    1    0     0       0          0
+  eth2:   35904     218    0    0    0     0          0         0    17644     328    0    0    0     0       0          0
+  eth3:   35838     217    0    0    0     0          0         0    17706     330    0    0    0     0       0          0
+  eth4: 1559475   12649    0  918    0     0          0         0  9338445   23004    0    0    0     0       0          0
+  eth5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ETH1STATS
+rx_packets=0
+rx_bytes=0
+rx_dropped=0
+rx_missed_errors=0
+rx_multicast=0
+BR0STATS
+rx_packets=37
+rx_dropped=0
+rx_multicast=9
+FLAGS
+eth1_flags=0x1303
+br0_flags=0x1003
+brport_state=3
+DEVMCAST
+9    eth1            1     0     01005e000001
+9    eth1            1     0     01000ccccccc
+9    eth1            1     0     0180c200000e
+9    eth1            1     0     0180c2000003
+FP
+1
+0 0 0 0
+ETHTOOL
+### dbgsh-rc=0
+===== CLEANUP PHASE 2026-12-10T14:57:49Z =====
+===== CLEANUP 2026-12-10T14:57:49Z =====
+### 2026-12-10T14:57:49Z DBGSH: echo 0 > /sys/kernel/tracing/tracing_on 2>/dev/null; echo > /sys/kernel/tracing/kprobe_events 2>/dev/null; echo KPROBE_CLEARED
+KPROBE_CLEARED
+### dbgsh-rc=0
+### 2026-12-10T14:57:50Z DBGSH: umount /sys/kernel/tracing 2>/dev/null; echo UMOUNT_RC=$?; echo -n TRACEFS_MOUNTS_AFTER=; grep -c "/sys/kernel/tracing" /proc/mounts 2>/dev/null || echo 0
+UMOUNT_RC=0
+TRACEFS_MOUNTS_AFTER=0
+0
+### dbgsh-rc=0
+### 2026-12-10T14:57:50Z CMD: /interface bridge port remove [find bridge=br-igmp]
+
+### rc=0
+### 2026-12-10T14:57:50Z CMD: /interface bridge remove [find name=br-igmp]
+
+### rc=0
+CFG_HASH_AFTER=2dc7897d0a2ce0b66d69ddaf365fffe97419993630d08bb11f19662e61ab91f4
+### 2026-12-10T14:57:51Z DBGSH: echo POST_CLEANUP; ps w | grep -E "nova/bin/(bridge2|net)" | grep -v grep; ls -d /sys/class/net/br* 2>/dev/null; echo NONE
+POST_CLEANUP
+ 1018 root      3996 S    /nova/bin/net
+ 2473 root      2024 S    /nova/bin/bridge2
+NONE
+### dbgsh-rc=0
+### 2026-12-10T14:57:51Z CMD: /interface bridge print
+
+### rc=0
+### 2026-12-10T14:57:51Z RCAP: /export -> /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b234_closure_20261210_work/final/export_diag_after.rsc
+### rc=0
+### 2026-12-10T14:58:02Z CMD: /system resource print
+                   uptime: 13m14s             
+                  version: 7.26beta7          
+               build-time: 2026-11-19 12:13:35
+              free-memory: 205.9MiB           
+             total-memory: 512.0MiB           
+                      cpu: ARM64              
+                cpu-count: 4                  
+                 cpu-load: 2%                 
+           free-hdd-space: 18.8MiB            
+          total-hdd-space: 153.5MiB           
+  write-sect-since-reboot: 0                  
+         write-sect-total: 0                  
+        architecture-name: arm64              
+               board-name: xg-040g-md         
+                 platform: MikroTik           
+
+### rc=0
+3 packets transmitted, 3 received, 0% packet loss, time 2081ms
+rtt min/avg/max/mdev = 0.329/0.374/0.410/0.033 ms
+### 2026-12-10T14:58:04Z DBGSH: echo FINAL_GUEST; uname -r; grep -c . /proc/modules
+FINAL_GUEST
+6.18.60
+65
+### dbgsh-rc=0
+RESULT DIAG_DONE 2026-12-10T14:58:04Z
+LOCK_RELEASED

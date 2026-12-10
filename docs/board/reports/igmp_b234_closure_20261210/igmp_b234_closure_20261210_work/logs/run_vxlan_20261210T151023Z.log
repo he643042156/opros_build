@@ -1,0 +1,451 @@
+LOCK_HELD 2026-12-10T15:10:23Z RUN=vxlan HOLD=20
+===== PREFLIGHT 2026-12-10T15:10:23Z =====
+3 packets transmitted, 3 received, 0% packet loss, time 2051ms
+rtt min/avg/max/mdev = 0.417/0.443/0.494/0.035 ms
+### 2026-12-10T15:10:25Z DBGSH: uname -r; echo -n MODULES=; grep -c . /proc/modules
+6.18.60
+MODULES=68
+### dbgsh-rc=0
+### 2026-12-10T15:10:25Z CMD: /interface bridge print
+
+### rc=0
+### 2026-12-10T15:10:26Z CMD: /interface vxlan print
+
+### rc=0
+### 2026-12-10T15:10:26Z CMD: /ip address print
+Flags: I - INVALID
+Columns: ADDRESS, NETWORK, INTERFACE, VRF
+#   ADDRESS       NETWORK   INTERFACE  VRF 
+;;; lab
+0 I 10.0.2.15/24  10.0.2.0  *2         main
+
+### rc=0
+===== SERIAL ATTACH 2026-12-10T15:10:26Z =====
+Device owrt-serial added to xgser
+CFG_HASH_PRE=0a8297567ed06bdae1582a000abe7e22c9a95f4da39183e4fafc9f1ab8009226
+Error: Forbidden
+OWRT_CHECK_RC=0
+===== BRIDGE+VXLAN CREATE 2026-12-10T15:10:33Z =====
+### 2026-12-10T15:10:33Z CMD: /interface bridge add name=br-igmp-vx igmp-snooping=yes protocol-mode=none
+
+### rc=0
+### 2026-12-10T15:10:34Z CMD: /interface vxlan add name=vx1 vni=100 port=4789
+
+### rc=0
+### 2026-12-10T15:10:34Z CMD: /interface vxlan vteps add interface=vx1 remote-ip=192.168.99.2
+
+### rc=0
+### 2026-12-10T15:10:34Z CMD: /interface bridge port add bridge=br-igmp-vx interface=ether3 hw=no
+
+### rc=0
+### 2026-12-10T15:10:35Z CMD: /interface bridge port add bridge=br-igmp-vx interface=vx1 hw=no
+
+### rc=0
+### 2026-12-10T15:10:35Z CMD: /ip address add address=192.168.99.1/24 interface=br-igmp-vx
+
+### rc=0
+### 2026-12-10T15:10:37Z CMD: /interface bridge print detail
+Flags: R - RUNNING
+0 R name="br-igmp-vx" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled
+    arp-timeout=auto mac-address=02:DD:57:D4:B6:F8 protocol-mode=none
+    fast-forward=yes igmp-snooping=yes multicast-router=temporary-query
+    multicast-querier=no querier-uses-bridge-address=yes startup-query-count=2
+    last-member-query-count=2 last-member-query-interval=1s
+    membership-interval=4m20s querier-interval=4m15s query-interval=2m5s
+    query-response-interval=10s startup-query-interval=31s250ms igmp-version=2
+    mld-version=1 auto-mac=yes ageing-time=5m vlan-filtering=no
+    dhcp-snooping=no dhcpv6-snooping=no ra-guard=no port-cost-mode=long
+    forward-reserved-addresses=no max-learned-entries=auto mlag-peer-port=none
+    mlag-priority=128 mlag-heartbeat=5s mlag-init-delay=1m
+    mlag-lacp-fallback=yes current-mac=02:DD:57:D4:B6:F8 current-mac-src=2
+
+### rc=0
+### 2026-12-10T15:10:37Z CMD: /interface bridge port print detail
+0  interface=ether3 bridge=br-igmp-vx priority=0x80 edge=auto
+   point-to-point=auto learn=auto horizon=none hw=no auto-isolate=no
+   restricted-role=no restricted-tcn=no pvid=1 frame-types=admit-all
+   ingress-filtering=yes unknown-unicast-flood=yes unknown-multicast-flood=yes
+   broadcast-flood=yes tag-stacking=no bpdu-guard=no trusted=no trusted-ra=no
+   trusted-dhcpv6=no trusted-arp=no trusted-ipsg=no mvrp-registrar-state=normal
+   mvrp-applicant-state=normal-participant multicast-router=temporary-query
+   fast-leave=no neigh-suppress=no
+ 
+1  interface=vx1 bridge=br-igmp-vx priority=0x80 edge=auto point-to-point=auto
+   learn=auto horizon=none hw=no auto-isolate=no restricted-role=no
+   restricted-tcn=no pvid=1 frame-types=admit-all ingress-filtering=yes
+   unknown-unicast-flood=yes unknown-multicast-flood=yes broadcast-flood=yes
+   tag-stacking=no bpdu-guard=no trusted=no trusted-ra=no trusted-dhcpv6=no
+   trusted-arp=no trusted-ipsg=no mvrp-registrar-state=normal
+   mvrp-applicant-state=normal-participant multicast-router=temporary-query
+   fast-leave=no neigh-suppress=no
+
+### rc=0
+### 2026-12-10T15:10:38Z CMD: /interface vxlan print detail
+Flags: R - RUNNING
+0  R name="vx1" mtu=1500 l2mtu=65535 mac-address=1A:52:E4:DB:78:F8 arp=enabled
+     arp-timeout=auto arp-accept=no loop-protect=default
+     loop-protect-status=off loop-protect-send-interval=5s
+     loop-protect-disable-time=5m vni=100 port=4789 dont-fragment=auto
+     vtep-vrf=main vteps-ip-version=ipv4 allow-fast-path=yes max-fdb-size=4096
+     ttl=auto learning=yes checksum=no rem-csum=none hw=yes
+
+### rc=0
+### 2026-12-10T15:10:38Z CMD: /interface vxlan vteps print detail
+0  interface=vx1 remote-ip=192.168.99.2
+
+### rc=0
+### 2026-12-10T15:10:38Z CMD: /ip address print detail
+Permission denied, please try again.
+### rc=5
+### 2026-12-10T15:10:41Z CMD: /ip address print detail
+Permission denied, please try again.
+### rc=5
+### 2026-12-10T15:10:43Z CMD: /ip address print detail
+Permission denied, please try again.
+### rc=5
+### 2026-12-10T15:10:45Z DBGSH: ps w | grep -E "nova/bin/(bridge2|net)" | grep -v grep; echo NETDEVS; ls -d /sys/class/net/*vx* 2>/dev/null; ls -d /sys/class/net/br* 2>/dev/null
+ 1018 root      3996 S    /nova/bin/net
+ 3133 root      2088 S    /nova/bin/bridge2
+NETDEVS
+/sys/class/net/vxlan14
+/sys/class/net/br0
+### dbgsh-rc=0
+===== TRACE SETUP 2026-12-10T15:10:45Z =====
+TRACE_PRE_MOUNTED=0
+### 2026-12-10T15:10:45Z DBGSH: PRE=$(grep -c "/sys/kernel/tracing" /proc/mounts); if [ "$PRE" -eq 0 ]; then mount -t tracefs nodev /sys/kernel/tracing 2>/dev/null; fi; echo 0 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/kprobe_events; for p in "p:bfr br_handle_frame" "p:bfin br_handle_frame_finish" "p:bupd br_fdb_update" "p:mrcv br_multicast_rcv" "p:igmpn br_igmp_notify" "p:igmpa br_igmp_add"; do echo "$p" >> /sys/kernel/tracing/kprobe_events 2>/dev/null; done; echo "r:igmpar br_igmp_add ret=\$retval" >> /sys/kernel/tracing/kprobe_events 2>/dev/null; echo 1 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/trace; echo TRACE_READY; cat /sys/kernel/tracing/kprobe_events
+TRACE_READY
+p:kprobes/bfr br_handle_frame
+p:kprobes/bfin br_handle_frame_finish
+p:kprobes/bupd br_fdb_update
+p:kprobes/mrcv br_multicast_rcv
+p:kprobes/igmpn br_igmp_notify
+p:kprobes/igmpa br_igmp_add
+r10:kprobes/igmpar br_igmp_add ret=$retval
+### dbgsh-rc=0
+### 2026-12-10T15:10:45Z DBGSH: echo COUNTS_BASE; echo BFR=$(grep -c 'bfr:' /sys/kernel/tracing/trace); echo BFI=$(grep -c 'bfin:' /sys/kernel/tracing/trace); echo BUP=$(grep -c 'bupd:' /sys/kernel/tracing/trace); echo N=$(grep -c 'igmpn:' /sys/kernel/tracing/trace); echo A=$(grep -c 'igmpa:' /sys/kernel/tracing/trace); echo R=$(grep -c 'igmpar:' /sys/kernel/tracing/trace); echo M=$(grep -c 'mrcv:' /sys/kernel/tracing/trace); echo TAIL_BASE; grep -E 'bfr:|bfin:|bupd:|igmpn:|igmpa:|igmpar:|mrcv:' /sys/kernel/tracing/trace | tail -20
+COUNTS_BASE
+BFR=0
+BFI=0
+BUP=0
+N=0
+A=0
+R=0
+M=0
+TAIL_BASE
+### dbgsh-rc=0
+### 2026-12-10T15:10:46Z CMD: /interface bridge mdb print detail
+Permission denied, please try again.
+### rc=5
+### 2026-12-10T15:10:48Z CMD: /interface bridge mdb print detail
+Permission denied, please try again.
+### rc=5
+### 2026-12-10T15:10:50Z CMD: /interface bridge mdb print detail
+Permission denied, please try again.
+### rc=5
+### 2026-12-10T15:11:02Z DBGSH: echo COUNTS_VXA; echo BFR=$(grep -c 'bfr:' /sys/kernel/tracing/trace); echo BFI=$(grep -c 'bfin:' /sys/kernel/tracing/trace); echo BUP=$(grep -c 'bupd:' /sys/kernel/tracing/trace); echo N=$(grep -c 'igmpn:' /sys/kernel/tracing/trace); echo A=$(grep -c 'igmpa:' /sys/kernel/tracing/trace); echo R=$(grep -c 'igmpar:' /sys/kernel/tracing/trace); echo M=$(grep -c 'mrcv:' /sys/kernel/tracing/trace); echo TAIL_VXA; grep -E 'bfr:|bfin:|bupd:|igmpn:|igmpa:|igmpar:|mrcv:' /sys/kernel/tracing/trace | tail -20
+COUNTS_VXA
+BFR=0
+BFI=0
+BUP=0
+N=0
+A=0
+R=0
+M=0
+TAIL_VXA
+### dbgsh-rc=0
+### 2026-12-10T15:11:02Z CMD: /interface bridge mdb print detail; :put "=== bridge ==="; /interface bridge print detail; :put "=== host ==="; /interface bridge host print detail
+Flags: D - DYNAMIC
+0 D group=ff02::2 interface="" bridge=br-igmp-vx on-interface=br-igmp-vx
+ 
+1 D group=ff02::6a interface="" bridge=br-igmp-vx on-interface=br-igmp-vx
+ 
+2 D group=ff02::1:ff00:0 interface="" bridge=br-igmp-vx on-interface=br-igmp-vx
+ 
+3 D group=ff02::1:ffd4:b6f8 interface="" bridge=br-igmp-vx
+    on-interface=br-igmp-vx
+
+=== bridge ===
+Flags: R - RUNNING
+0 R name="br-igmp-vx" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled
+    arp-timeout=auto mac-address=02:DD:57:D4:B6:F8 protocol-mode=none
+    fast-forward=yes igmp-snooping=yes multicast-router=temporary-query
+    multicast-querier=no querier-uses-bridge-address=yes startup-query-count=2
+    last-member-query-count=2 last-member-query-interval=1s
+    membership-interval=4m20s querier-interval=4m15s query-interval=2m5s
+    query-response-interval=10s startup-query-interval=31s250ms igmp-version=2
+    mld-version=1 auto-mac=yes ageing-time=5m vlan-filtering=no
+    dhcp-snooping=no dhcpv6-snooping=no ra-guard=no port-cost-mode=long
+    forward-reserved-addresses=no max-learned-entries=auto mlag-peer-port=none
+    mlag-priority=128 mlag-heartbeat=5s mlag-init-delay=1m
+    mlag-lacp-fallback=yes current-mac=02:DD:57:D4:B6:F8 current-mac-src=2
+
+=== host ===
+Flags: D - DYNAMIC; L - LOCAL
+0 DL mac-address=02:DD:57:D4:B6:F8 interface=ether3 bridge=br-igmp-vx
+     on-interface=ether3
+ 
+1 DL mac-address=1A:52:E4:DB:78:F8 interface=vx1 bridge=br-igmp-vx
+     on-interface=vx1
+ 
+2 D  mac-address=A8:80:38:39:54:36 interface=ether3 bridge=br-igmp-vx
+     on-interface=ether3
+ 
+3 DL mac-address=00:00:00:00:00:00 vid=1 interface=vx1 bridge=br-igmp-vx
+     on-interface=vx1
+ 
+4 DL mac-address=02:DD:57:D4:B6:F8 vid=1 interface=ether3 bridge=br-igmp-vx
+     on-interface=ether3
+ 
+5 DL mac-address=1A:52:E4:DB:78:F8 vid=1 interface=vx1 bridge=br-igmp-vx
+     on-interface=vx1
+
+### rc=0
+### 2026-12-10T15:11:03Z DBGSH: B2=$(pidof bridge2); echo B2PID=$B2; if [ -n "$B2" ]; then ls -l /proc/$B2/fd 2>/dev/null | head -20; fi
+B2PID=3133
+lr-x------    1 root     root            64 Nov 18 12:39 0 -> /ros/dev/null
+l-wx------    1 root     root            64 Nov 18 12:39 1 -> /ros/dev/null
+lrwx------    1 root     root            64 Nov 18 12:39 10 -> socket:[6471]
+l-wx------    1 root     root            64 Nov 18 12:39 2 -> /ros/dev/null
+lrwx------    1 root     root            64 Nov 18 12:39 3 -> socket:[5669]
+lrwx------    1 root     root            64 Nov 18 12:39 4 -> socket:[6463]
+lrwx------    1 root     root            64 Nov 18 12:39 5 -> socket:[1881]
+lrwx------    1 root     root            64 Nov 18 12:39 6 -> socket:[6466]
+lrwx------    1 root     root            64 Nov 18 12:39 7 -> socket:[6467]
+lrwx------    1 root     root            64 Nov 18 12:39 8 -> socket:[6469]
+lrwx------    1 root     root            64 Nov 18 12:39 9 -> socket:[6470]
+### dbgsh-rc=0
+### 2026-12-10T15:11:09Z DBGSH: echo COUNTS_VXB; echo BFR=$(grep -c 'bfr:' /sys/kernel/tracing/trace); echo BFI=$(grep -c 'bfin:' /sys/kernel/tracing/trace); echo BUP=$(grep -c 'bupd:' /sys/kernel/tracing/trace); echo N=$(grep -c 'igmpn:' /sys/kernel/tracing/trace); echo A=$(grep -c 'igmpa:' /sys/kernel/tracing/trace); echo R=$(grep -c 'igmpar:' /sys/kernel/tracing/trace); echo M=$(grep -c 'mrcv:' /sys/kernel/tracing/trace); echo TAIL_VXB; grep -E 'bfr:|bfin:|bupd:|igmpn:|igmpa:|igmpar:|mrcv:' /sys/kernel/tracing/trace | tail -20
+COUNTS_VXB
+BFR=0
+BFI=0
+BUP=0
+N=0
+A=0
+R=0
+M=0
+TAIL_VXB
+### dbgsh-rc=0
+SERIAL_RC_VX=0
+HOST_JOIN_SENT 2026-12-10T15:10:58Z
+HOST_LEAVE_SENT 2026-12-10T15:11:21Z
+=====PRE=====
+
+root@OpenWrt:/# =====CYCLE=====
+echo IGMP_B234_VXLAN_BEGIN
+IGMP_B234_VXLAN_BEGIN
+root@OpenWrt:/# kill $(pgrep -f "iperf -s -u -B 239.254.0.99") 2>/dev/null; ip r
+oute del 239.254.0.99/32 dev vx99 2>/dev/null; ip link del vx99 2>/dev/null; ip 
+addr del 192.168.99.2/24 dev eth4 2>/dev/null; true
+root@OpenWrt:/# ip addr add 192.168.99.2/24 dev eth4; ip link set eth4 up; echo 
+ETH4ADDR_DONE
+ETH4ADDR_DONE
+root@OpenWrt:/# ip link add vx99 type vxlan id 100 dstport 4789 remote 192.168.9
+9.1 local 192.168.99.2 dev eth4; ip addr add 10.99.0.3/24 dev vx99; ip link set 
+vx99 up; ip route add 239.254.0.99/32 dev vx99; ip route get 239.254.0.99
+multicast 239.254.0.99 dev vx99  src 10.99.0.3 
+    cache <mc> 
+root@OpenWrt:/# ping -c 2 -W 1 192.168.99.1; echo PING_RC=$?
+PING 192.168.99.1 (192.168.99.1): 56 data bytes
+64 bytes from 192.168.99.1: seq=0 ttl=64 time=0.966 ms
+iperf -s -u -B 239.254.0.99 -i 1 >/tmp/igmp_join.log 2>&1 & P=$!; echo IGMP_PID=$P
+64 bytes from 192.168.99.1: seq=1 ttl=64 time=0.612 ms
+
+--- 192.168.99.1 ping statistics ---
+2 packets transmitted, 2 packets received, 0% packet loss
+round-trip min/avg/max = 0.612/0.789/0.966 ms
+PING_RC=0
+root@OpenWrt:/# iperf -s -u -B 239.254.0.99 -i 1 >/tmp/igmp_join.log 2>&1 & P=$!
+; echo IGMP_PID=$P
+IGMP_PID=5274
+root@OpenWrt:/# echo MEMBERSHIP; cat /proc/net/igmp | grep -A2 vx99
+MEMBERSHIP
+23	vx99      :     2      V3
+				6300FEEF     1 0:00000000		0
+				010000E0     1 0:00000000		0
+root@OpenWrt:/# echo DEVVX; grep vx99 /proc/net/dev
+DEVVX
+  vx99:       0       0    0    0    0     0          0         0      720       9    0    0    0     0       0          0
+root@OpenWrt:/# echo IPERFLOG; head -6 /tmp/igmp_join.log
+IPERFLOG
+------------------------------------------------------------
+Server listening on UDP port 5001
+Binding to local address 239.254.0.99
+Joining multicast group  239.254.0.99
+Receiving 1470 byte datagrams
+UDP buffer size:  160 KByte (default)
+root@OpenWrt:/# echo LEAVE; kill $P 2>/dev/null; sleep 1; cat /proc/net/igmp | g
+rep -A1 vx99
+LEAVE
+ip route del 239.254.0.99/32 dev vx99 2>/dev/null; ip link del vx99 2>/dev/null; ip addr del 192.168.99.2/24 dev eth4 2>/dev/null; rm -f /tmp/igmp_join.log; echo IGMP_B234_VXLAN_END
+23	vx99      :     1      V3
+				010000E0     1 0:00000000		0
+[1]+  Done                       iperf -s -u -B 239.254.0.99 -i 1 1>/tmp/igmp_join.log 2>&1
+root@OpenWrt:/# ip route del 239.254.0.99/32 dev vx99 2>/dev/null; ip link del v
+x99 2>/dev/null; ip addr del 192.168.99.2/24 dev eth4 2>/dev/null; rm -f /tmp/ig
+mp_join.log; echo IGMP_B234_VXLAN_END
+IGMP_B234_VXLAN_END
+root@OpenWrt:/# ### 2026-12-10T15:11:27Z DBGSH: echo COUNTS_VXP1; echo BFR=$(grep -c 'bfr:' /sys/kernel/tracing/trace); echo BFI=$(grep -c 'bfin:' /sys/kernel/tracing/trace); echo BUP=$(grep -c 'bupd:' /sys/kernel/tracing/trace); echo N=$(grep -c 'igmpn:' /sys/kernel/tracing/trace); echo A=$(grep -c 'igmpa:' /sys/kernel/tracing/trace); echo R=$(grep -c 'igmpar:' /sys/kernel/tracing/trace); echo M=$(grep -c 'mrcv:' /sys/kernel/tracing/trace); echo TAIL_VXP1; grep -E 'bfr:|bfin:|bupd:|igmpn:|igmpa:|igmpar:|mrcv:' /sys/kernel/tracing/trace | tail -20
+COUNTS_VXP1
+BFR=0
+BFI=0
+BUP=0
+N=0
+A=0
+R=0
+M=0
+TAIL_VXP1
+### dbgsh-rc=0
+### 2026-12-10T15:11:27Z CMD: /interface bridge mdb print detail
+Flags: D - DYNAMIC
+0 D group=ff02::2 interface="" bridge=br-igmp-vx on-interface=br-igmp-vx
+ 
+1 D group=ff02::6a interface="" bridge=br-igmp-vx on-interface=br-igmp-vx
+ 
+2 D group=ff02::1:ff00:0 interface="" bridge=br-igmp-vx on-interface=br-igmp-vx
+ 
+3 D group=ff02::1:ffd4:b6f8 interface="" bridge=br-igmp-vx
+    on-interface=br-igmp-vx
+
+### rc=0
+### 2026-12-10T15:11:33Z DBGSH: echo COUNTS_VXP2; echo BFR=$(grep -c 'bfr:' /sys/kernel/tracing/trace); echo BFI=$(grep -c 'bfin:' /sys/kernel/tracing/trace); echo BUP=$(grep -c 'bupd:' /sys/kernel/tracing/trace); echo N=$(grep -c 'igmpn:' /sys/kernel/tracing/trace); echo A=$(grep -c 'igmpa:' /sys/kernel/tracing/trace); echo R=$(grep -c 'igmpar:' /sys/kernel/tracing/trace); echo M=$(grep -c 'mrcv:' /sys/kernel/tracing/trace); echo TAIL_VXP2; grep -E 'bfr:|bfin:|bupd:|igmpn:|igmpa:|igmpar:|mrcv:' /sys/kernel/tracing/trace | tail -20
+COUNTS_VXP2
+BFR=0
+BFI=0
+BUP=0
+N=0
+A=0
+R=0
+M=0
+TAIL_VXP2
+### dbgsh-rc=0
+### 2026-12-10T15:11:33Z CMD: /interface bridge mdb print detail
+Flags: D - DYNAMIC
+0 D group=ff02::2 interface="" bridge=br-igmp-vx on-interface=br-igmp-vx
+ 
+1 D group=ff02::6a interface="" bridge=br-igmp-vx on-interface=br-igmp-vx
+ 
+2 D group=ff02::1:ff00:0 interface="" bridge=br-igmp-vx on-interface=br-igmp-vx
+ 
+3 D group=ff02::1:ffd4:b6f8 interface="" bridge=br-igmp-vx
+    on-interface=br-igmp-vx
+
+### rc=0
+===== CLEANUP PHASE 2026-12-10T15:11:33Z =====
+===== CLEANUP 2026-12-10T15:11:33Z =====
+### 2026-12-10T15:11:33Z DBGSH: echo 0 > /sys/kernel/tracing/tracing_on 2>/dev/null; echo > /sys/kernel/tracing/kprobe_events 2>/dev/null; echo KPROBE_CLEARED
+KPROBE_CLEARED
+### dbgsh-rc=0
+### 2026-12-10T15:11:34Z DBGSH: umount /sys/kernel/tracing 2>/dev/null; echo UMOUNT_RC=$?; echo -n TRACEFS_MOUNTS_AFTER=; grep -c "/sys/kernel/tracing" /proc/mounts 2>/dev/null || echo 0
+UMOUNT_RC=0
+TRACEFS_MOUNTS_AFTER=0
+0
+### dbgsh-rc=0
+### 2026-12-10T15:11:34Z CMD: /interface bridge port remove [find bridge=br-igmp-vx]
+
+### rc=0
+### 2026-12-10T15:11:34Z CMD: /interface vxlan vteps remove [find interface=vx1]
+
+### rc=0
+### 2026-12-10T15:11:34Z CMD: /interface vxlan remove [find name=vx1]
+
+### rc=0
+### 2026-12-10T15:11:35Z CMD: /interface bridge remove [find name=br-igmp-vx]
+
+### rc=0
+### 2026-12-10T15:11:35Z CMD: /ip address remove [find interface=br-igmp-vx]
+
+### rc=0
+CFG_HASH_AFTER=2dc7897d0a2ce0b66d69ddaf365fffe97419993630d08bb11f19662e61ab91f4
+### 2026-12-10T15:11:36Z DBGSH: echo POST_CLEANUP; ps w | grep -E "nova/bin/(bridge2|net)" | grep -v grep; echo NETDEVS; ls -d /sys/class/net/*vx* 2>/dev/null; ls -d /sys/class/net/br* 2>/dev/null; echo NONE
+POST_CLEANUP
+ 1018 root      3996 S    /nova/bin/net
+ 3133 root      2024 S    /nova/bin/bridge2
+NETDEVS
+NONE
+### dbgsh-rc=0
+### 2026-12-10T15:11:36Z CMD: /interface bridge print
+Permission denied, please try again.
+### rc=5
+### 2026-12-10T15:11:38Z CMD: /interface bridge print
+Permission denied, please try again.
+### rc=5
+### 2026-12-10T15:11:40Z CMD: /interface bridge print
+Permission denied, please try again.
+### rc=5
+### 2026-12-10T15:11:43Z CMD: /interface vxlan print
+Permission denied, please try again.
+### rc=5
+### 2026-12-10T15:11:45Z CMD: /interface vxlan print
+Permission denied, please try again.
+### rc=5
+### 2026-12-10T15:11:47Z CMD: /interface vxlan print
+Permission denied, please try again.
+### rc=5
+### 2026-12-10T15:11:49Z CMD: /interface vxlan vteps print
+Permission denied, please try again.
+### rc=5
+### 2026-12-10T15:11:52Z CMD: /interface vxlan vteps print
+Permission denied, please try again.
+### rc=5
+### 2026-12-10T15:11:54Z CMD: /interface vxlan vteps print
+Permission denied, please try again.
+### rc=5
+### 2026-12-10T15:11:56Z CMD: /ip address print
+Permission denied, please try again.
+### rc=5
+### 2026-12-10T15:11:58Z CMD: /ip address print
+Permission denied, please try again.
+### rc=5
+### 2026-12-10T15:12:01Z CMD: /ip address print
+Permission denied, please try again.
+### rc=5
+### 2026-12-10T15:12:03Z RCAP: /export -> /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b234_closure_20261210_work/final/export_vxlan_after.rsc
+### rc=5
+EXPORT_BODY_DIFF_RC=nonzero
+--- /dev/fd/63	2026-12-10 23:12:03.804462270 +0800
++++ /dev/fd/62	2026-12-10 23:12:03.805462287 +0800
+@@ -1,25 +1 @@
+-# software id = IEMK-2YU4
+-#
+-# model = xg-040g-md
+-# serial number = 
+-/ip settings
+-set ipv4-high-fragment-thresh=32.0MiB
+-/ipv6 settings
+-set max-neighbor-entries=16384 min-neighbor-entries=4096 \
+-    soft-max-neighbor-entries=8192
+-/ip ssh
+-set host-key-type=rsa known-hosts-validation=no
+-/interface ethernet
+-set [ find default-name=ether1 ] name=ether2
+-set [ find default-name=ether2 ] name=ether3
+-/ip route
+-add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+-/system identity
+-set name=ax3-lab
+-/system logging action
+-set 1 disk-file-name=flash/log
+-#error exporting "/tool/traffic-generator" (timeout)
+-/ip address
+-add address=10.0.2.15/24 comment=lab interface=*2 network=10.0.2.0
+-/system resource irq rps
+-add disabled=no interface=*2
++Permission denied, please try again.
+### 2026-12-10T15:12:03Z CMD: /system resource print
+Permission denied, please try again.
+### rc=5
+### 2026-12-10T15:12:06Z CMD: /system resource print
+Permission denied, please try again.
+### rc=5
+### 2026-12-10T15:12:08Z CMD: /system resource print
+Permission denied, please try again.
+### rc=5
+3 packets transmitted, 3 received, 0% packet loss, time 2040ms
+rtt min/avg/max/mdev = 0.375/0.415/0.473/0.041 ms
+### 2026-12-10T15:12:12Z DBGSH: echo FINAL_GUEST; uname -r; grep -c . /proc/modules
+FINAL_GUEST
+6.18.60
+68
+### dbgsh-rc=0
+RESULT VXLAN_DONE 2026-12-10T15:12:12Z
+LOCK_RELEASED

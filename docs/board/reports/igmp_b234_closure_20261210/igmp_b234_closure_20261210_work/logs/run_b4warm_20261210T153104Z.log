@@ -1,0 +1,292 @@
+LOCK_HELD 2026-12-10T15:31:04Z RUN=b4warm HOLD=15
+===== PREFLIGHT 2026-12-10T15:31:04Z =====
+3 packets transmitted, 3 received, 0% packet loss, time 2011ms
+rtt min/avg/max/mdev = 0.364/0.382/0.404/0.016 ms
+### 2026-12-10T15:31:06Z CMD: /interface bridge print
+
+### rc=0
+===== SERIAL ATTACH 2026-12-10T15:31:07Z =====
+Device owrt-serial added to xgser
+Error: Forbidden
+Error: Forbidden
+OWRT_CHECK_RC=0
+===== TRACE SETUP 2026-12-10T15:31:15Z =====
+TRACE_PRE_MOUNTED=0
+### 2026-12-10T15:31:15Z DBGSH: mount -t tracefs nodev /sys/kernel/tracing 2>/dev/null; echo 0 > /sys/kernel/tracing/tracing_on; echo 0 > /sys/kernel/tracing/events/kprobes/enable 2>/dev/null; echo > /sys/kernel/tracing/kprobe_events 2>/dev/null; echo "p:ksan vfs_read" >> /sys/kernel/tracing/kprobe_events; echo 1 > /sys/kernel/tracing/events/kprobes/enable; echo 1 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/trace; cat /proc/version >/dev/null; echo 0 > /sys/kernel/tracing/tracing_on; echo -n SANITY_HITS=; grep -c ksan: /sys/kernel/tracing/trace; echo 0 > /sys/kernel/tracing/events/kprobes/enable; echo > /sys/kernel/tracing/kprobe_events; for p in "p:nls netlink_setsockopt opt=%x2 val=+0(%x3):u32" "p:bfr br_handle_frame" "p:mrcv br_multicast_rcv" "p:igmpn br_igmp_notify" "p:igmpa br_igmp_add"; do echo "$p" >> /sys/kernel/tracing/kprobe_events 2>/dev/null; done; echo "r:nlsr netlink_setsockopt ret=\$retval" >> /sys/kernel/tracing/kprobe_events 2>/dev/null; echo 1 > /sys/kernel/tracing/events/kprobes/enable; echo -n EN=; cat /sys/kernel/tracing/events/kprobes/enable; echo 1 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/trace; echo TRACE_READY
+~ # sh: can't create /sys/kernel/tracing/events/kprobes/enable: nonexistent directory
+SANITY_HITS=1
+EN=1
+TRACE_READY
+### dbgsh-rc=0
+===== WARM DAEMON: br-warm(lan2) 2026-12-10T15:31:15Z =====
+### 2026-12-10T15:31:15Z CMD: /interface bridge add name=br-warm igmp-snooping=yes protocol-mode=none
+
+### rc=0
+### 2026-12-10T15:31:17Z CMD: /interface bridge port add bridge=br-warm interface=lan2
+
+### rc=0
+### 2026-12-10T15:31:24Z DBGSH: echo B2PID=$(pidof bridge2)
+B2PID=4037
+### dbgsh-rc=0
+### 2026-12-10T15:31:24Z DBGSH: echo NLS_WARM; echo -n TOTAL_NLS=; grep -c 'nls:' /sys/kernel/tracing/trace; echo -n G34_HITS=; grep -c 'val=0x22' /sys/kernel/tracing/trace; echo -n A=; grep -c 'igmpa:' /sys/kernel/tracing/trace; echo -n N=; grep -c 'igmpn:' /sys/kernel/tracing/trace; echo LINES; grep -E 'nls:|nlsr:' /sys/kernel/tracing/trace | tail -20
+NLS_WARM
+TOTAL_NLS=2
+G34_HITS=0
+A=0
+N=0
+LINES
+         bridge2-4037    [002] d....  2788.560713: nls: (netlink_setsockopt+0x0/0x408) opt=0xa val=1
+         bridge2-4037    [002] d....  2788.560726: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-4037    [002] d....  2788.560729: nls: (netlink_setsockopt+0x0/0x408) opt=0xb val=1
+         bridge2-4037    [002] d....  2788.560732: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+### dbgsh-rc=0
+===== SECOND BRIDGE: br-igmp(ether3) 2026-12-10T15:31:24Z =====
+### 2026-12-10T15:31:24Z CMD: /interface bridge add name=br-igmp igmp-snooping=yes protocol-mode=none
+
+### rc=0
+### 2026-12-10T15:31:25Z CMD: /interface bridge port add bridge=br-igmp interface=ether3
+
+### rc=0
+### 2026-12-10T15:31:32Z CMD: /interface bridge print detail
+Flags: R - RUNNING
+0 R name="br-igmp" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled
+    arp-timeout=auto mac-address=02:DD:57:D4:B6:F8 protocol-mode=none
+    fast-forward=yes igmp-snooping=yes multicast-router=temporary-query
+    multicast-querier=no querier-uses-bridge-address=yes startup-query-count=2
+    last-member-query-count=2 last-member-query-interval=1s
+    membership-interval=4m20s querier-interval=4m15s query-interval=2m5s
+    query-response-interval=10s startup-query-interval=31s250ms igmp-version=2
+    mld-version=1 auto-mac=yes ageing-time=5m vlan-filtering=no
+    dhcp-snooping=no dhcpv6-snooping=no ra-guard=no port-cost-mode=long
+    forward-reserved-addresses=no max-learned-entries=auto mlag-peer-port=none
+    mlag-priority=128 mlag-heartbeat=5s mlag-init-delay=1m
+    mlag-lacp-fallback=yes current-mac=02:DD:57:D4:B6:F8 current-mac-src=2
+ 
+1 R name="br-warm" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled
+    arp-timeout=auto mac-address=02:DD:57:D4:B6:A2 protocol-mode=none
+    fast-forward=yes igmp-snooping=yes multicast-router=temporary-query
+    multicast-querier=no querier-uses-bridge-address=yes startup-query-count=2
+    last-member-query-count=2 last-member-query-interval=1s
+    membership-interval=4m20s querier-interval=4m15s query-interval=2m5s
+    query-response-interval=10s startup-query-interval=31s250ms igmp-version=2
+    mld-version=1 auto-mac=yes ageing-time=5m vlan-filtering=no
+    dhcp-snooping=no dhcpv6-snooping=no ra-guard=no port-cost-mode=long
+    forward-reserved-addresses=no max-learned-entries=auto mlag-peer-port=none
+    mlag-priority=128 mlag-heartbeat=5s mlag-init-delay=1m
+    mlag-lacp-fallback=yes current-mac=02:DD:57:D4:B6:A2 current-mac-src=2
+
+### rc=0
+### 2026-12-10T15:31:33Z DBGSH: echo B2PID=$(pidof bridge2)
+B2PID=4037
+### dbgsh-rc=0
+### 2026-12-10T15:31:33Z DBGSH: echo NLS_BR2; echo -n TOTAL_NLS=; grep -c 'nls:' /sys/kernel/tracing/trace; echo -n G34_HITS=; grep -c 'val=0x22' /sys/kernel/tracing/trace; echo -n A=; grep -c 'igmpa:' /sys/kernel/tracing/trace; echo -n N=; grep -c 'igmpn:' /sys/kernel/tracing/trace; echo LINES; grep -E 'nls:|nlsr:' /sys/kernel/tracing/trace | tail -20
+NLS_BR2
+TOTAL_NLS=2
+G34_HITS=0
+A=0
+N=0
+LINES
+         bridge2-4037    [002] d....  2788.560713: nls: (netlink_setsockopt+0x0/0x408) opt=0xa val=1
+         bridge2-4037    [002] d....  2788.560726: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-4037    [002] d....  2788.560729: nls: (netlink_setsockopt+0x0/0x408) opt=0xb val=1
+         bridge2-4037    [002] d....  2788.560732: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+### dbgsh-rc=0
+===== CYCLE 2026-12-10T15:31:33Z =====
+### 2026-12-10T15:31:41Z DBGSH: echo NLS_C1A; echo -n TOTAL_NLS=; grep -c 'nls:' /sys/kernel/tracing/trace; echo -n G34_HITS=; grep -c 'val=0x22' /sys/kernel/tracing/trace; echo -n A=; grep -c 'igmpa:' /sys/kernel/tracing/trace; echo -n N=; grep -c 'igmpn:' /sys/kernel/tracing/trace; echo LINES; grep -E 'nls:|nlsr:' /sys/kernel/tracing/trace | tail -20
+NLS_C1A
+TOTAL_NLS=2
+G34_HITS=0
+A=0
+N=2
+LINES
+         bridge2-4037    [002] d....  2788.560713: nls: (netlink_setsockopt+0x0/0x408) opt=0xa val=1
+         bridge2-4037    [002] d....  2788.560726: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-4037    [002] d....  2788.560729: nls: (netlink_setsockopt+0x0/0x408) opt=0xb val=1
+         bridge2-4037    [002] d....  2788.560732: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+### dbgsh-rc=0
+### 2026-12-10T15:31:41Z CMD: /interface bridge mdb print detail
+Flags: D - DYNAMIC
+0 D group=ff02::2 interface="" bridge=br-warm on-interface=br-warm
+ 
+1 D group=ff02::6a interface="" bridge=br-warm on-interface=br-warm
+ 
+2 D group=ff02::1:ff00:0 interface="" bridge=br-warm on-interface=br-warm
+ 
+3 D group=ff02::1:ffd4:b6a2 interface="" bridge=br-warm on-interface=br-warm
+ 
+4 D group=239.254.0.99 interface="" bridge=br-igmp on-interface=ether3
+ 
+5 D group=ff02::2 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+6 D group=ff02::6a interface="" bridge=br-igmp on-interface=br-igmp
+ 
+7 D group=ff02::1:ff00:0 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+8 D group=ff02::1:ffd4:b6f8 interface="" bridge=br-igmp on-interface=br-igmp
+
+### rc=0
+### 2026-12-10T15:31:46Z DBGSH: echo NLS_C1B; echo -n TOTAL_NLS=; grep -c 'nls:' /sys/kernel/tracing/trace; echo -n G34_HITS=; grep -c 'val=0x22' /sys/kernel/tracing/trace; echo -n A=; grep -c 'igmpa:' /sys/kernel/tracing/trace; echo -n N=; grep -c 'igmpn:' /sys/kernel/tracing/trace; echo LINES; grep -E 'nls:|nlsr:' /sys/kernel/tracing/trace | tail -20
+NLS_C1B
+TOTAL_NLS=3
+G34_HITS=0
+A=0
+N=2
+LINES
+         bridge2-4037    [002] d....  2788.560713: nls: (netlink_setsockopt+0x0/0x408) opt=0xa val=1
+         bridge2-4037    [002] d....  2788.560726: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-4037    [002] d....  2788.560729: nls: (netlink_setsockopt+0x0/0x408) opt=0xb val=1
+         bridge2-4037    [002] d....  2788.560732: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-4037    [002] d....  2814.387655: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=26
+         bridge2-4037    [002] d....  2814.387672: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+### dbgsh-rc=0
+SERIAL_RC=0
+HOST_JOIN_SENT 2026-12-10T15:31:39Z
+HOST_LEAVE_SENT 2026-12-10T15:31:56Z
+=====PRE=====
+
+root@OpenWrt:/# =====CYCLE=====
+echo IGMP_B234_BEGIN_plain
+IGMP_B234_BEGIN_plain
+root@OpenWrt:/# kill $(pgrep -f "iperf -s -u -B 239.254.0.99") 2>/dev/null; ip r
+oute del 239.254.0.99/32 dev eth4 2>/dev/null; true
+root@OpenWrt:/# echo CARRIER=$(cat /sys/class/net/eth4/carrier) SPEED=$(cat /sys
+/class/net/eth4/speed)
+CARRIER=1 SPEED=1000
+root@OpenWrt:/# ip route add 239.254.0.99/32 dev eth4; ip route get 239.254.0.99
+multicast 239.254.0.99 dev eth4  src 192.168.50.50 
+    cache <mc> 
+root@OpenWrt:/# iperf -s -u -B 239.254.0.99 -i 1 >/tmp/igmp_join.log 2>&1 & P=$!
+; echo IGMP_PID=$P
+IGMP_PID=5349
+root@OpenWrt:/# echo MEMBERSHIP; cat /proc/net/igmp | grep -A2 eth4
+MEMBERSHIP
+7	eth4      :     2      V3
+				6300FEEF     1 0:00000000		0
+				010000E0     1 0:00000000		0
+root@OpenWrt:/# echo IPERFLOG; head -6 /tmp/igmp_join.log
+IPERFLOG
+------------------------------------------------------------
+Server listening on UDP port 5001
+Binding to local address 239.254.0.99
+Joining multicast group  239.254.0.99
+Receiving 1470 byte datagrams
+UDP buffer size:  160 KByte (default)
+root@OpenWrt:/# echo LEAVE; kill $P 2>/dev/null; sleep 1; cat /proc/net/igmp | g
+rep -A1 eth4
+LEAVE
+ip route del 239.254.0.99/32 dev eth4 2>/dev/null; rm -f /tmp/igmp_join.log; echo IGMP_B234_END_plain
+7	eth4      :     1      V3
+				010000E0     1 0:00000000		0
+[1]+  Done                       iperf -s -u -B 239.254.0.99 -i 1 1>/tmp/igmp_join.log 2>&1
+root@OpenWrt:/# ip route del 239.254.0.99/32 dev eth4 2>/dev/null; rm -f /tmp/ig
+mp_join.log; echo IGMP_B234_END_plain
+IGMP_B234_END_plain
+root@OpenWrt:/# ### 2026-12-10T15:32:02Z DBGSH: echo NLS_C1P1; echo -n TOTAL_NLS=; grep -c 'nls:' /sys/kernel/tracing/trace; echo -n G34_HITS=; grep -c 'val=0x22' /sys/kernel/tracing/trace; echo -n A=; grep -c 'igmpa:' /sys/kernel/tracing/trace; echo -n N=; grep -c 'igmpn:' /sys/kernel/tracing/trace; echo LINES; grep -E 'nls:|nlsr:' /sys/kernel/tracing/trace | tail -20
+NLS_C1P1
+TOTAL_NLS=3
+G34_HITS=0
+A=0
+N=4
+LINES
+         bridge2-4037    [002] d....  2788.560713: nls: (netlink_setsockopt+0x0/0x408) opt=0xa val=1
+         bridge2-4037    [002] d....  2788.560726: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-4037    [002] d....  2788.560729: nls: (netlink_setsockopt+0x0/0x408) opt=0xb val=1
+         bridge2-4037    [002] d....  2788.560732: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-4037    [002] d....  2814.387655: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=26
+         bridge2-4037    [002] d....  2814.387672: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+### dbgsh-rc=0
+### 2026-12-10T15:32:02Z CMD: /interface bridge mdb print detail
+Flags: D - DYNAMIC
+0 D group=ff02::2 interface="" bridge=br-warm on-interface=br-warm
+ 
+1 D group=ff02::6a interface="" bridge=br-warm on-interface=br-warm
+ 
+2 D group=ff02::1:ff00:0 interface="" bridge=br-warm on-interface=br-warm
+ 
+3 D group=ff02::1:ffd4:b6a2 interface="" bridge=br-warm on-interface=br-warm
+ 
+4 D group=ff02::2 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+5 D group=ff02::6a interface="" bridge=br-igmp on-interface=br-igmp
+ 
+6 D group=ff02::1:ff00:0 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+7 D group=ff02::1:ffd4:b6f8 interface="" bridge=br-igmp on-interface=br-igmp
+
+### rc=0
+### 2026-12-10T15:32:07Z DBGSH: echo NLS_C1P2; echo -n TOTAL_NLS=; grep -c 'nls:' /sys/kernel/tracing/trace; echo -n G34_HITS=; grep -c 'val=0x22' /sys/kernel/tracing/trace; echo -n A=; grep -c 'igmpa:' /sys/kernel/tracing/trace; echo -n N=; grep -c 'igmpn:' /sys/kernel/tracing/trace; echo LINES; grep -E 'nls:|nlsr:' /sys/kernel/tracing/trace | tail -20
+NLS_C1P2
+TOTAL_NLS=3
+G34_HITS=0
+A=0
+N=4
+LINES
+         bridge2-4037    [002] d....  2788.560713: nls: (netlink_setsockopt+0x0/0x408) opt=0xa val=1
+         bridge2-4037    [002] d....  2788.560726: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-4037    [002] d....  2788.560729: nls: (netlink_setsockopt+0x0/0x408) opt=0xb val=1
+         bridge2-4037    [002] d....  2788.560732: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-4037    [002] d....  2814.387655: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=26
+         bridge2-4037    [002] d....  2814.387672: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+### dbgsh-rc=0
+===== CLEANUP PHASE 2026-12-10T15:32:08Z =====
+===== CLEANUP 2026-12-10T15:32:08Z =====
+### 2026-12-10T15:32:08Z DBGSH: echo 0 > /sys/kernel/tracing/tracing_on 2>/dev/null; echo 0 > /sys/kernel/tracing/events/kprobes/enable 2>/dev/null; echo > /sys/kernel/tracing/kprobe_events 2>/dev/null; echo KPROBE_CLEARED
+KPROBE_CLEARED
+### dbgsh-rc=0
+### 2026-12-10T15:32:08Z DBGSH: umount /sys/kernel/tracing 2>/dev/null; echo UMOUNT_RC=$?; echo -n TRACEFS_MOUNTS_AFTER=; grep -c "/sys/kernel/tracing" /proc/mounts 2>/dev/null || echo 0
+UMOUNT_RC=0
+TRACEFS_MOUNTS_AFTER=0
+0
+### dbgsh-rc=0
+### 2026-12-10T15:32:08Z CMD: /interface bridge port remove [find bridge=br-igmp]
+
+### rc=0
+### 2026-12-10T15:32:09Z CMD: /interface bridge port remove [find bridge=br-warm]
+
+### rc=0
+### 2026-12-10T15:32:11Z CMD: /interface bridge remove [find name=br-igmp]
+
+### rc=0
+### 2026-12-10T15:32:12Z CMD: /interface bridge remove [find name=br-warm]
+
+### rc=0
+CFG_HASH_AFTER=2dc7897d0a2ce0b66d69ddaf365fffe97419993630d08bb11f19662e61ab91f4
+### 2026-12-10T15:32:14Z DBGSH: echo POST_CLEANUP; ps w | grep -E "nova/bin/(bridge2|net)" | grep -v grep; ls -d /sys/class/net/br* 2>/dev/null; echo NONE
+POST_CLEANUP
+ 1018 root      4008 S    /nova/bin/net
+ 4037 root      2024 S    /nova/bin/bridge2
+NONE
+### dbgsh-rc=0
+### 2026-12-10T15:32:14Z CMD: /interface bridge print
+
+### rc=0
+### 2026-12-10T15:32:15Z CMD: /ip address print
+Flags: I - INVALID
+Columns: ADDRESS, NETWORK, INTERFACE, VRF
+#   ADDRESS       NETWORK   INTERFACE  VRF 
+;;; lab
+0 I 10.0.2.15/24  10.0.2.0  *2         main
+
+### rc=0
+### 2026-12-10T15:32:16Z CMD: /system resource print
+                   uptime: 47m29s             
+                  version: 7.26beta7          
+               build-time: 2026-11-19 12:13:35
+              free-memory: 172.1MiB           
+             total-memory: 512.0MiB           
+                      cpu: ARM64              
+                cpu-count: 4                  
+                 cpu-load: 1%                 
+           free-hdd-space: 18.8MiB            
+          total-hdd-space: 153.5MiB           
+  write-sect-since-reboot: 0                  
+         write-sect-total: 0                  
+        architecture-name: arm64              
+               board-name: xg-040g-md         
+                 platform: MikroTik           
+
+### rc=0
+3 packets transmitted, 3 received, 0% packet loss, time 2056ms
+rtt min/avg/max/mdev = 0.383/0.394/0.407/0.009 ms
+RESULT B4WARM_DONE 2026-12-10T15:32:20Z
+LOCK_RELEASED

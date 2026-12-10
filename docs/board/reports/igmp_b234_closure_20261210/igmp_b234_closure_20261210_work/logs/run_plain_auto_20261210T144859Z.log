@@ -1,0 +1,390 @@
+LOCK_HELD 2026-12-10T14:48:59Z MODE=plain CYCLES=1 HOLD=20
+===== PREFLIGHT 2026-12-10T14:48:59Z =====
+3 packets transmitted, 3 received, 0% packet loss, time 2049ms
+rtt min/avg/max/mdev = 0.415/0.429/0.455/0.018 ms
+### 2026-12-10T14:49:01Z DBGSH: uname -r; echo -n MODULES=; grep -c . /proc/modules; sha256sum /ros/lib/modules/6.18.60/net/bridge/bridge2.ko /ros/nova/bin/bridge2; echo KALLSYMS; grep -E " br_igmp_notify| br_igmp_add| br_igmp_rtnl_init" /proc/kallsyms
+6.18.60
+MODULES=64
+eeddd25c859276c392d7fc66849ae6e4bf91b272e3111418ef0c6d12f4b65f6f  /ros/lib/modules/6.18.60/net/bridge/bridge2.ko
+38870f2c054e1b476752a906e939d252795f7443a40af181091a6207a26d08a0  /ros/nova/bin/bridge2
+KALLSYMS
+ffffffc07a8f4b6c t br_igmp_add	[bridge2]
+ffffffc07a8f7c60 t br_igmp_rtnl_init	[bridge2]
+ffffffc07a8f7a40 t br_igmp_notify	[bridge2]
+### dbgsh-rc=0
+
+BRIDGE_PRE_RC=0
+### 2026-12-10T14:49:02Z RCAP: /export -> /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b234_closure_20261210_work/final/export_before_plain.rsc
+### rc=0
+### 2026-12-10T14:49:05Z CMD: /system resource print
+                   uptime: 4m17s              
+                  version: 7.26beta7          
+               build-time: 2026-11-19 12:13:35
+              free-memory: 213.5MiB           
+             total-memory: 512.0MiB           
+                      cpu: ARM64              
+                cpu-count: 4                  
+                 cpu-load: 2%                 
+           free-hdd-space: 18.8MiB            
+          total-hdd-space: 153.5MiB           
+  write-sect-since-reboot: 0                  
+         write-sect-total: 0                  
+        architecture-name: arm64              
+               board-name: xg-040g-md         
+                 platform: MikroTik           
+
+### rc=0
+===== SERIAL ATTACH + CHECK 2026-12-10T14:49:05Z =====
+Device owrt-serial added to xgser
+CFG_HASH_PRE=0a8297567ed06bdae1582a000abe7e22c9a95f4da39183e4fafc9f1ab8009226
+WARN CFG_HASH_PRE_DIFFERS_FROM_PREP_BASELINE
+OWRT_CHECK_OK
+---PRE---
+
+root@OpenWrt:/# ---CHECK2---
+echo OWRT_SHELL_OK
+OWRT_SHELL_OK
+root@OpenWrt:/# OWRT_CHECK_RC=0
+===== BRIDGE CREATE 2026-12-10T14:49:12Z =====
+### 2026-12-10T14:49:12Z CMD: /interface bridge add name=br-igmp igmp-snooping=yes protocol-mode=none
+
+### rc=0
+### 2026-12-10T14:49:13Z CMD: /interface bridge port add bridge=br-igmp interface=ether3
+
+### rc=0
+### 2026-12-10T14:49:15Z CMD: /interface bridge print detail
+Flags: R - RUNNING
+0 R name="br-igmp" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled
+    arp-timeout=auto mac-address=02:DD:57:D4:B6:F8 protocol-mode=none
+    fast-forward=yes igmp-snooping=yes multicast-router=temporary-query
+    multicast-querier=no querier-uses-bridge-address=yes startup-query-count=2
+    last-member-query-count=2 last-member-query-interval=1s
+    membership-interval=4m20s querier-interval=4m15s query-interval=2m5s
+    query-response-interval=10s startup-query-interval=31s250ms igmp-version=2
+    mld-version=1 auto-mac=yes ageing-time=5m vlan-filtering=no
+    dhcp-snooping=no dhcpv6-snooping=no ra-guard=no port-cost-mode=long
+    forward-reserved-addresses=no max-learned-entries=auto mlag-peer-port=none
+    mlag-priority=128 mlag-heartbeat=5s mlag-init-delay=1m
+    mlag-lacp-fallback=yes current-mac=02:DD:57:D4:B6:F8 current-mac-src=2
+
+### rc=0
+### 2026-12-10T14:49:16Z CMD: /interface bridge port print detail
+0  interface=ether3 bridge=br-igmp priority=0x80 edge=auto point-to-point=auto
+   learn=auto horizon=none hw=yes auto-isolate=no restricted-role=no
+   restricted-tcn=no pvid=1 frame-types=admit-all ingress-filtering=yes
+   unknown-unicast-flood=yes unknown-multicast-flood=yes broadcast-flood=yes
+   tag-stacking=no bpdu-guard=no trusted=no trusted-ra=no trusted-dhcpv6=no
+   trusted-arp=no trusted-ipsg=no mvrp-registrar-state=normal
+   mvrp-applicant-state=normal-participant multicast-router=temporary-query
+   fast-leave=no neigh-suppress=no
+
+### rc=0
+### 2026-12-10T14:49:16Z CMD: /interface bridge mdb print detail
+Flags: D - DYNAMIC
+0 D group=ff02::2 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+1 D group=ff02::6a interface="" bridge=br-igmp on-interface=br-igmp
+ 
+2 D group=ff02::1:ff00:0 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+3 D group=ff02::1:ffd4:b6f8 interface="" bridge=br-igmp on-interface=br-igmp
+
+### rc=0
+### 2026-12-10T14:49:16Z CMD: /interface bridge host print detail
+Flags: D - DYNAMIC; L - LOCAL
+0 DL mac-address=02:DD:57:D4:B6:F8 interface=ether3 bridge=br-igmp
+     on-interface=ether3
+ 
+1 D  mac-address=A8:80:38:39:54:36 interface=ether3 bridge=br-igmp
+     on-interface=ether3
+ 
+2 DL mac-address=02:DD:57:D4:B6:F8 vid=1 interface=ether3 bridge=br-igmp
+     on-interface=ether3
+
+### rc=0
+### 2026-12-10T14:49:16Z DBGSH: ps w | grep -E "nova/bin/(bridge2|net)" | grep -v grep; echo NETDEVS; ls -d /sys/class/net/br* 2>/dev/null; echo BRIDGEDIRS; ls -d /sys/class/net/*/bridge 2>/dev/null
+ 1018 root      3996 S    /nova/bin/net
+ 1371 root      2084 S    /nova/bin/bridge2
+NETDEVS
+/sys/class/net/br0
+BRIDGEDIRS
+/sys/class/net/br0/bridge
+### dbgsh-rc=0
+===== TRACE SETUP 2026-12-10T14:49:17Z =====
+TRACE_PRE_MOUNTED=0
+### 2026-12-10T14:49:17Z DBGSH: PRE=$(grep -c "/sys/kernel/tracing" /proc/mounts); if [ "$PRE" -eq 0 ]; then mount -t tracefs nodev /sys/kernel/tracing 2>/dev/null; echo MOUNT_RC=$?; fi; echo 0 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/kprobe_events; echo "p:igmpn br_igmp_notify port=%x0 skb=%x1 vid=%x2" >> /sys/kernel/tracing/kprobe_events 2>/dev/null || echo "p:igmpn br_igmp_notify" >> /sys/kernel/tracing/kprobe_events; echo "p:igmpa br_igmp_add" >> /sys/kernel/tracing/kprobe_events; echo "r:igmpar br_igmp_add ret=\$retval" >> /sys/kernel/tracing/kprobe_events; echo "p:mrcv br_multicast_rcv" >> /sys/kernel/tracing/kprobe_events; echo 1 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/trace; echo TRACE_READY; cat /sys/kernel/tracing/kprobe_events
+MOUNT_RC=0
+TRACE_READY
+p:kprobes/igmpn br_igmp_notify port=%x0 skb=%x1 vid=%x2
+p:kprobes/igmpa br_igmp_add
+r10:kprobes/igmpar br_igmp_add ret=$retval
+p:kprobes/mrcv br_multicast_rcv
+### dbgsh-rc=0
+### 2026-12-10T14:49:17Z DBGSH: echo COUNTS_BASE; echo N=$(grep -c 'igmpn:' /sys/kernel/tracing/trace); echo A=$(grep -c 'igmpa:' /sys/kernel/tracing/trace); echo R=$(grep -c 'igmpar:' /sys/kernel/tracing/trace); echo M=$(grep -c 'mrcv:' /sys/kernel/tracing/trace); echo TAIL_BASE; grep -E 'igmpn:|igmpa:|igmpar:|mrcv:' /sys/kernel/tracing/trace | tail -15
+COUNTS_BASE
+N=0
+A=0
+R=0
+M=0
+TAIL_BASE
+### dbgsh-rc=0
+### 2026-12-10T14:49:17Z CMD: /interface bridge mdb print detail
+Flags: D - DYNAMIC
+0 D group=ff02::2 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+1 D group=ff02::6a interface="" bridge=br-igmp on-interface=br-igmp
+ 
+2 D group=ff02::1:ff00:0 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+3 D group=ff02::1:ffd4:b6f8 interface="" bridge=br-igmp on-interface=br-igmp
+
+### rc=0
+===== CYCLE 1 2026-12-10T14:49:17Z =====
+### 2026-12-10T14:49:21Z DBGSH: echo COUNTS_C1_MID1; echo N=$(grep -c 'igmpn:' /sys/kernel/tracing/trace); echo A=$(grep -c 'igmpa:' /sys/kernel/tracing/trace); echo R=$(grep -c 'igmpar:' /sys/kernel/tracing/trace); echo M=$(grep -c 'mrcv:' /sys/kernel/tracing/trace); echo TAIL_C1_MID1; grep -E 'igmpn:|igmpa:|igmpar:|mrcv:' /sys/kernel/tracing/trace | tail -15
+COUNTS_C1_MID1
+N=0
+A=0
+R=0
+M=0
+TAIL_C1_MID1
+### dbgsh-rc=0
+### 2026-12-10T14:49:21Z CMD: /interface bridge mdb print detail; :put "=== bridge ==="; /interface bridge print detail; :put "=== host ==="; /interface bridge host print detail
+Flags: D - DYNAMIC
+0 D group=ff02::2 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+1 D group=ff02::6a interface="" bridge=br-igmp on-interface=br-igmp
+ 
+2 D group=ff02::1:ff00:0 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+3 D group=ff02::1:ffd4:b6f8 interface="" bridge=br-igmp on-interface=br-igmp
+
+=== bridge ===
+Flags: R - RUNNING
+0 R name="br-igmp" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled
+    arp-timeout=auto mac-address=02:DD:57:D4:B6:F8 protocol-mode=none
+    fast-forward=yes igmp-snooping=yes multicast-router=temporary-query
+    multicast-querier=no querier-uses-bridge-address=yes startup-query-count=2
+    last-member-query-count=2 last-member-query-interval=1s
+    membership-interval=4m20s querier-interval=4m15s query-interval=2m5s
+    query-response-interval=10s startup-query-interval=31s250ms igmp-version=2
+    mld-version=1 auto-mac=yes ageing-time=5m vlan-filtering=no
+    dhcp-snooping=no dhcpv6-snooping=no ra-guard=no port-cost-mode=long
+    forward-reserved-addresses=no max-learned-entries=auto mlag-peer-port=none
+    mlag-priority=128 mlag-heartbeat=5s mlag-init-delay=1m
+    mlag-lacp-fallback=yes current-mac=02:DD:57:D4:B6:F8 current-mac-src=2
+
+=== host ===
+Flags: D - DYNAMIC; L - LOCAL
+0 DL mac-address=02:DD:57:D4:B6:F8 interface=ether3 bridge=br-igmp
+     on-interface=ether3
+ 
+1 D  mac-address=A8:80:38:39:54:36 interface=ether3 bridge=br-igmp
+     on-interface=ether3
+ 
+2 DL mac-address=02:DD:57:D4:B6:F8 vid=1 interface=ether3 bridge=br-igmp
+     on-interface=ether3
+
+### rc=0
+### 2026-12-10T14:49:21Z DBGSH: B2=$(pidof bridge2); echo B2PID=$B2; if [ -n "$B2" ]; then echo CMDLINE=$(tr "\0" " " < /proc/$B2/cmdline); ls -l /proc/$B2/fd 2>/dev/null | head -25; for f in 1 2; do T=$(readlink /proc/$B2/fd/$f); echo FD$f=$T; case "$T" in /*) tail -30 "$T" 2>/dev/null;; esac; done; fi
+B2PID=1371
+CMDLINE=/nova/bin/bridge2
+lr-x------    1 root     root            64 Nov 18 12:17 0 -> /ros/dev/null
+l-wx------    1 root     root            64 Nov 18 12:17 1 -> /ros/dev/null
+lrwx------    1 root     root            64 Nov 18 12:17 10 -> socket:[4377]
+lrwx------    1 root     root            64 Nov 18 12:17 11 -> socket:[4382]
+l-wx------    1 root     root            64 Nov 18 12:17 2 -> /ros/dev/null
+lrwx------    1 root     root            64 Nov 18 12:17 3 -> socket:[4336]
+lrwx------    1 root     root            64 Nov 18 12:17 4 -> socket:[757]
+lrwx------    1 root     root            64 Nov 18 12:17 5 -> socket:[4361]
+lrwx------    1 root     root            64 Nov 18 12:17 6 -> socket:[4362]
+lrwx------    1 root     root            64 Nov 18 12:17 7 -> socket:[4365]
+lrwx------    1 root     root            64 Nov 18 12:17 8 -> socket:[4371]
+lrwx------    1 root     root            64 Nov 18 12:17 9 -> socket:[4372]
+FD1=/ros/dev/null
+FD2=/ros/dev/null
+### dbgsh-rc=0
+### 2026-12-10T14:49:27Z DBGSH: echo COUNTS_C1_MID2; echo N=$(grep -c 'igmpn:' /sys/kernel/tracing/trace); echo A=$(grep -c 'igmpa:' /sys/kernel/tracing/trace); echo R=$(grep -c 'igmpar:' /sys/kernel/tracing/trace); echo M=$(grep -c 'mrcv:' /sys/kernel/tracing/trace); echo TAIL_C1_MID2; grep -E 'igmpn:|igmpa:|igmpar:|mrcv:' /sys/kernel/tracing/trace | tail -15
+COUNTS_C1_MID2
+N=0
+A=0
+R=0
+M=0
+TAIL_C1_MID2
+### dbgsh-rc=0
+SERIAL_RC_C1=0
+HOST_JOIN_SENT 2026-12-10T14:49:23Z
+HOST_LEAVE_SENT 2026-12-10T14:49:45Z
+=====PRE=====
+
+root@OpenWrt:/# =====CYCLE=====
+echo IGMP_B234_BEGIN_plain
+IGMP_B234_BEGIN_plain
+root@OpenWrt:/# kill $(pgrep -f "iperf -s -u -B 239.254.0.99") 2>/dev/null; ip r
+oute del 239.254.0.99/32 dev eth4 2>/dev/null; true
+root@OpenWrt:/# echo CARRIER=$(cat /sys/class/net/eth4/carrier) SPEED=$(cat /sys
+/class/net/eth4/speed)
+CARRIER=1 SPEED=1000
+root@OpenWrt:/# ip route add 239.254.0.99/32 dev eth4; ip route get 239.254.0.99
+multicast 239.254.0.99 dev eth4  src 192.168.50.50 
+    cache <mc> 
+root@OpenWrt:/# iperf -s -u -B 239.254.0.99 -i 1 >/tmp/igmp_join.log 2>&1 & P=$!
+; echo IGMP_PID=$P
+IGMP_PID=5117
+root@OpenWrt:/# echo MEMBERSHIP; cat /proc/net/igmp | grep -A2 eth4
+MEMBERSHIP
+7	eth4      :     2      V3
+				6300FEEF     1 0:00000000		0
+				010000E0     1 0:00000000		0
+root@OpenWrt:/# echo IPERFLOG; head -6 /tmp/igmp_join.log
+IPERFLOG
+------------------------------------------------------------
+Server listening on UDP port 5001
+Binding to local address 239.254.0.99
+Joining multicast group  239.254.0.99
+Receiving 1470 byte datagrams
+UDP buffer size:  160 KByte (default)
+root@OpenWrt:/# echo LEAVE; kill $P 2>/dev/null; sleep 1; cat /proc/net/igmp | g
+rep -A1 eth4
+LEAVE
+ip route del 239.254.0.99/32 dev eth4 2>/dev/null; rm -f /tmp/igmp_join.log; echo IGMP_B234_END_plain
+7	eth4      :     1      V3
+				010000E0     1 0:00000000		0
+[1]+  Done                       iperf -s -u -B 239.254.0.99 -i 1 1>/tmp/igmp_join.log 2>&1
+root@OpenWrt:/# ip route del 239.254.0.99/32 dev eth4 2>/dev/null; rm -f /tmp/ig
+mp_join.log; echo IGMP_B234_END_plain
+IGMP_B234_END_plain
+root@OpenWrt:/# ### 2026-12-10T14:49:51Z DBGSH: echo COUNTS_C1_POST1; echo N=$(grep -c 'igmpn:' /sys/kernel/tracing/trace); echo A=$(grep -c 'igmpa:' /sys/kernel/tracing/trace); echo R=$(grep -c 'igmpar:' /sys/kernel/tracing/trace); echo M=$(grep -c 'mrcv:' /sys/kernel/tracing/trace); echo TAIL_C1_POST1; grep -E 'igmpn:|igmpa:|igmpar:|mrcv:' /sys/kernel/tracing/trace | tail -15
+COUNTS_C1_POST1
+N=0
+A=0
+R=0
+M=0
+TAIL_C1_POST1
+### dbgsh-rc=0
+### 2026-12-10T14:49:51Z CMD: /interface bridge mdb print detail
+Flags: D - DYNAMIC
+0 D group=ff02::2 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+1 D group=ff02::6a interface="" bridge=br-igmp on-interface=br-igmp
+ 
+2 D group=ff02::1:ff00:0 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+3 D group=ff02::1:ffd4:b6f8 interface="" bridge=br-igmp on-interface=br-igmp
+
+### rc=0
+### 2026-12-10T14:49:57Z DBGSH: echo COUNTS_C1_POST2; echo N=$(grep -c 'igmpn:' /sys/kernel/tracing/trace); echo A=$(grep -c 'igmpa:' /sys/kernel/tracing/trace); echo R=$(grep -c 'igmpar:' /sys/kernel/tracing/trace); echo M=$(grep -c 'mrcv:' /sys/kernel/tracing/trace); echo TAIL_C1_POST2; grep -E 'igmpn:|igmpa:|igmpar:|mrcv:' /sys/kernel/tracing/trace | tail -15
+COUNTS_C1_POST2
+N=0
+A=0
+R=0
+M=0
+TAIL_C1_POST2
+### dbgsh-rc=0
+### 2026-12-10T14:49:57Z CMD: /interface bridge mdb print detail
+Flags: D - DYNAMIC
+0 D group=ff02::2 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+1 D group=ff02::6a interface="" bridge=br-igmp on-interface=br-igmp
+ 
+2 D group=ff02::1:ff00:0 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+3 D group=ff02::1:ffd4:b6f8 interface="" bridge=br-igmp on-interface=br-igmp
+
+### rc=0
+===== OPENWRT FINAL CHECK 2026-12-10T14:49:59Z =====
+=====PRE=====
+
+root@OpenWrt:/# =====FINAL=====
+echo IGMP_B234_FINAL_CHECK
+IGMP_B234_FINAL_CHECK
+root@OpenWrt:/# echo ROUTE; ip route get 239.254.0.99
+ROUTE
+multicast 239.254.0.99 dev br-lan  src 192.168.50.50 
+    cache <mc> 
+root@OpenWrt:/# echo IGMP; cat /proc/net/igmp | grep -A1 eth4
+IGMP
+7	eth4      :     1      V3
+				010000E0     1 0:00000000		0
+root@OpenWrt:/# echo TMPFILES; ls /tmp | grep -i -E "igmp|iperf" || echo NONE
+TMPFILES
+NONE
+root@OpenWrt:/# echo VLANIF; ip link show eth4.10 2>/dev/null || echo NO_ETH4_10
+VLANIF
+NO_ETH4_10
+root@OpenWrt:/# echo IPADDR; ip -4 addr show dev eth4 | grep inet || echo NO_IPV
+4_ON_ETH4
+IPADDR
+NO_IPV4_ON_ETH4
+root@OpenWrt:/# OWRT_FINAL_RC=0
+===== CLEANUP PHASE 2026-12-10T14:50:09Z =====
+===== CLEANUP 2026-12-10T14:50:09Z =====
+### 2026-12-10T14:50:09Z DBGSH: echo 0 > /sys/kernel/tracing/tracing_on 2>/dev/null; echo > /sys/kernel/tracing/kprobe_events 2>/dev/null; echo KPROBE_CLEARED; echo -n KPROBE_LINES=; grep -c . /sys/kernel/tracing/kprobe_events 2>/dev/null || echo 0
+KPROBE_CLEARED
+KPROBE_LINES=0
+0
+### dbgsh-rc=0
+### 2026-12-10T14:50:09Z DBGSH: umount /sys/kernel/tracing 2>/dev/null; echo UMOUNT_RC=$?; echo -n TRACEFS_MOUNTS_AFTER=; grep -c "/sys/kernel/tracing" /proc/mounts 2>/dev/null || echo 0
+UMOUNT_RC=0
+TRACEFS_MOUNTS_AFTER=0
+0
+### dbgsh-rc=0
+### 2026-12-10T14:50:09Z CMD: /interface bridge port remove [find bridge=br-igmp]
+
+### rc=0
+### 2026-12-10T14:50:09Z CMD: /interface bridge remove [find name=br-igmp]
+
+### rc=0
+CFG_HASH_AFTER=2dc7897d0a2ce0b66d69ddaf365fffe97419993630d08bb11f19662e61ab91f4
+### 2026-12-10T14:50:10Z DBGSH: echo POST_CLEANUP; ps w | grep -E "nova/bin/(bridge2|net)" | grep -v grep; ls -d /sys/class/net/br* 2>/dev/null; echo NONE
+POST_CLEANUP
+ 1018 root      3996 S    /nova/bin/net
+ 1371 root      2020 S    /nova/bin/bridge2
+NONE
+### dbgsh-rc=0
+### 2026-12-10T14:50:10Z CMD: /interface bridge print
+
+### rc=0
+### 2026-12-10T14:50:11Z CMD: /interface bridge port print
+
+### rc=0
+### 2026-12-10T14:50:11Z CMD: /interface bridge mdb print
+
+### rc=0
+### 2026-12-10T14:50:11Z RCAP: /export -> /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b234_closure_20261210_work/final/export_after_plain.rsc
+### rc=0
+EXPORT_DIFF_RC=nonzero
+--- /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b234_closure_20261210_work/final/export_before_plain.rsc	2026-12-10 22:49:05.141118670 +0800
++++ /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b234_closure_20261210_work/final/export_after_plain.rsc	2026-12-10 22:50:14.575301845 +0800
+@@ -1,4 +1,4 @@
+-# 2026-11-18 12:17:33 by RouterOS 7.26beta7
++# 2026-11-18 12:18:42 by RouterOS 7.26beta7
+ # software id = IEMK-2YU4
+ #
+ # model = xg-040g-md
+### 2026-12-10T14:50:14Z CMD: /system resource print
+                   uptime: 5m27s              
+                  version: 7.26beta7          
+               build-time: 2026-11-19 12:13:35
+              free-memory: 213.1MiB           
+             total-memory: 512.0MiB           
+                      cpu: ARM64              
+                cpu-count: 4                  
+                 cpu-load: 0%                 
+           free-hdd-space: 18.8MiB            
+          total-hdd-space: 153.5MiB           
+  write-sect-since-reboot: 0                  
+         write-sect-total: 0                  
+        architecture-name: arm64              
+               board-name: xg-040g-md         
+                 platform: MikroTik           
+
+### rc=0
+3 packets transmitted, 3 received, 0% packet loss, time 2081ms
+rtt min/avg/max/mdev = 0.301/0.376/0.424/0.054 ms
+### 2026-12-10T14:50:16Z DBGSH: echo FINAL_GUEST; uname -r; grep -c . /proc/modules
+FINAL_GUEST
+6.18.60
+65
+### dbgsh-rc=0
+RESULT RUN_DONE 2026-12-10T14:50:17Z MODE=plain
+LOCK_RELEASED

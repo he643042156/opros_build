@@ -1,0 +1,599 @@
+LOCK_HELD 2026-12-10T15:02:17Z RUN=diag2 HOLD=20
+===== PREFLIGHT 2026-12-10T15:02:17Z =====
+3 packets transmitted, 3 received, 0% packet loss, time 2053ms
+rtt min/avg/max/mdev = 0.396/0.411/0.420/0.010 ms
+### 2026-12-10T15:02:19Z DBGSH: uname -r; echo -n MODULES=; grep -c . /proc/modules
+6.18.60
+MODULES=65
+### dbgsh-rc=0
+
+===== SERIAL ATTACH 2026-12-10T15:02:19Z =====
+Device owrt-serial added to xgser
+CFG_HASH_PRE=0a8297567ed06bdae1582a000abe7e22c9a95f4da39183e4fafc9f1ab8009226
+Error: Forbidden
+Error: Forbidden
+OWRT_CHECK_RC=0
+===== BRIDGE CREATE hw=no 2026-12-10T15:02:26Z =====
+### 2026-12-10T15:02:26Z CMD: /interface bridge add name=br-igmp igmp-snooping=yes protocol-mode=none
+
+### rc=0
+### 2026-12-10T15:02:26Z CMD: /interface bridge port add bridge=br-igmp interface=ether3 hw=no
+
+### rc=0
+### 2026-12-10T15:02:29Z CMD: /interface bridge print detail
+Flags: R - RUNNING
+0 R name="br-igmp" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled
+    arp-timeout=auto mac-address=02:DD:57:D4:B6:F8 protocol-mode=none
+    fast-forward=yes igmp-snooping=yes multicast-router=temporary-query
+    multicast-querier=no querier-uses-bridge-address=yes startup-query-count=2
+    last-member-query-count=2 last-member-query-interval=1s
+    membership-interval=4m20s querier-interval=4m15s query-interval=2m5s
+    query-response-interval=10s startup-query-interval=31s250ms igmp-version=2
+    mld-version=1 auto-mac=yes ageing-time=5m vlan-filtering=no
+    dhcp-snooping=no dhcpv6-snooping=no ra-guard=no port-cost-mode=long
+    forward-reserved-addresses=no max-learned-entries=auto mlag-peer-port=none
+    mlag-priority=128 mlag-heartbeat=5s mlag-init-delay=1m
+    mlag-lacp-fallback=yes current-mac=02:DD:57:D4:B6:F8 current-mac-src=2
+
+### rc=0
+### 2026-12-10T15:02:29Z CMD: /interface bridge port print detail
+0  interface=ether3 bridge=br-igmp priority=0x80 edge=auto point-to-point=auto
+   learn=auto horizon=none hw=no auto-isolate=no restricted-role=no
+   restricted-tcn=no pvid=1 frame-types=admit-all ingress-filtering=yes
+   unknown-unicast-flood=yes unknown-multicast-flood=yes broadcast-flood=yes
+   tag-stacking=no bpdu-guard=no trusted=no trusted-ra=no trusted-dhcpv6=no
+   trusted-arp=no trusted-ipsg=no mvrp-registrar-state=normal
+   mvrp-applicant-state=normal-participant multicast-router=temporary-query
+   fast-leave=no neigh-suppress=no
+
+### rc=0
+### 2026-12-10T15:02:29Z CMD: /interface bridge host print detail
+Flags: D - DYNAMIC; L - LOCAL
+0 DL mac-address=02:DD:57:D4:B6:F8 interface=ether3 bridge=br-igmp
+     on-interface=ether3
+ 
+1 D  mac-address=A8:80:38:39:54:36 interface=ether3 bridge=br-igmp
+     on-interface=ether3
+ 
+2 DL mac-address=02:DD:57:D4:B6:F8 vid=1 interface=ether3 bridge=br-igmp
+     on-interface=ether3
+
+### rc=0
+### 2026-12-10T15:02:30Z DBGSH: ps w | grep -E "nova/bin/(bridge2|net)" | grep -v grep
+ 1018 root      3996 S    /nova/bin/net
+ 2918 root      2088 S    /nova/bin/bridge2
+### dbgsh-rc=0
+===== TRACE SETUP 2026-12-10T15:02:30Z =====
+TRACE_PRE_MOUNTED=0
+### 2026-12-10T15:02:30Z DBGSH: PRE=$(grep -c "/sys/kernel/tracing" /proc/mounts); if [ "$PRE" -eq 0 ]; then mount -t tracefs nodev /sys/kernel/tracing 2>/dev/null; fi; echo 0 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/kprobe_events; for p in "p:bfr br_handle_frame" "p:bfin br_handle_frame_finish" "p:bupd br_fdb_update" "p:mrcv br_multicast_rcv" "p:igmpn br_igmp_notify" "p:igmpa br_igmp_add"; do echo "$p" >> /sys/kernel/tracing/kprobe_events 2>/dev/null; done; echo "r:igmpar br_igmp_add ret=\$retval" >> /sys/kernel/tracing/kprobe_events 2>/dev/null; echo 1 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/trace; echo TRACE_READY; cat /sys/kernel/tracing/kprobe_events
+TRACE_READY
+p:kprobes/bfr br_handle_frame
+p:kprobes/bfin br_handle_frame_finish
+p:kprobes/bupd br_fdb_update
+p:kprobes/mrcv br_multicast_rcv
+p:kprobes/igmpn br_igmp_notify
+p:kprobes/igmpa br_igmp_add
+r10:kprobes/igmpar br_igmp_add ret=$retval
+### dbgsh-rc=0
+### 2026-12-10T15:02:30Z DBGSH: echo SNAP_BASE; echo NETDEV; grep -E 'eth[0-5]:|switch0:|br0:' /proc/net/dev; echo ETHSTATS; echo -n eth0_rx=; cat /sys/class/net/eth0/statistics/rx_packets; echo -n eth1_rx=; cat /sys/class/net/eth1/statistics/rx_packets; echo -n eth1_rxmc=; cat /sys/class/net/eth1/statistics/multicast; echo -n eth1_rxdrop=; cat /sys/class/net/eth1/statistics/rx_dropped; echo -n br0_rx=; cat /sys/class/net/br0/statistics/rx_packets 2>/dev/null; echo -n br0_rxmc=; cat /sys/class/net/br0/statistics/multicast 2>/dev/null; echo BRPORT; ls /sys/class/net/eth1/brport/ 2>/dev/null; echo -n state=; cat /sys/class/net/eth1/brport/state 2>/dev/null; echo -n mcast_router=; cat /sys/class/net/eth1/brport/multicast_router 2>/dev/null; echo FLAGS; echo -n eth1_flags=; cat /sys/class/net/eth1/flags 2>/dev/null; echo -n br0_flags=; cat /sys/class/net/br0/flags 2>/dev/null; echo DEVMCAST; grep eth1 /proc/net/dev_mcast 2>/dev/null; echo FP; cat /sys/kernel/fp_bridge_active /sys/kernel/fp_bridge_counter 2>/dev/null
+SNAP_BASE
+NETDEV
+switch0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  eth0:       0       0    0    0    0     0          0         0    23782     148    0    0    0     0       0          0
+  eth1:       0       0    0    0    0     0          0         0        0       0    0    1    0     0       0          0
+  eth2:   47982     290    0    0    0     0          0         0    23494     436    0    0    0     0       0          0
+  eth3:   47916     289    0    0    0     0          0         0    23556     438    0    0    0     0       0          0
+  eth4: 2083845   16996    0 1250    0     0          0         0 12672932   30863    0    0    0     0       0          0
+  eth5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+   br0:     328       1    0    0    0     0          0         0     1296      12    0    1    0     0       0          0
+ETHSTATS
+eth0_rx=0
+eth1_rx=0
+eth1_rxmc=0
+eth1_rxdrop=0
+br0_rx=1
+br0_rxmc=0
+BRPORT
+backup_port
+bpdu_filter
+bpdu_guard
+bridge
+broadcast_flood
+change_ack
+config_pending
+designated_bridge
+designated_cost
+designated_port
+designated_root
+flush
+forward_delay_timer
+group_fwd_mask
+hairpin_mode
+hold_timer
+isolated
+learning
+message_age_timer
+multicast_fast_leave
+multicast_flood
+multicast_router
+multicast_to_unicast
+neigh_suppress
+path_cost
+port_id
+port_no
+priority
+proxyarp
+proxyarp_wifi
+root_block
+state
+unicast_flood
+state=3
+mcast_router=1
+FLAGS
+eth1_flags=0x1303
+br0_flags=0x1003
+DEVMCAST
+9    eth1            1     0     01005e000001
+9    eth1            1     0     01000ccccccc
+9    eth1            1     0     0180c200000e
+9    eth1            1     0     0180c2000003
+FP
+1
+0 0 0 0
+### dbgsh-rc=0
+### 2026-12-10T15:02:30Z DBGSH: echo COUNTS_BASE; echo BFR=$(grep -c 'bfr:' /sys/kernel/tracing/trace); echo BFI=$(grep -c 'bfin:' /sys/kernel/tracing/trace); echo BUP=$(grep -c 'bupd:' /sys/kernel/tracing/trace); echo N=$(grep -c 'igmpn:' /sys/kernel/tracing/trace); echo A=$(grep -c 'igmpa:' /sys/kernel/tracing/trace); echo R=$(grep -c 'igmpar:' /sys/kernel/tracing/trace); echo M=$(grep -c 'mrcv:' /sys/kernel/tracing/trace); echo TAIL_BASE; grep -E 'bfr:|bfin:|bupd:|igmpn:|igmpa:|igmpar:|mrcv:' /sys/kernel/tracing/trace | tail -20
+COUNTS_BASE
+BFR=0
+BFI=0
+BUP=0
+N=0
+A=0
+R=0
+M=0
+TAIL_BASE
+### dbgsh-rc=0
+### 2026-12-10T15:02:38Z DBGSH: echo COUNTS_D2A; echo BFR=$(grep -c 'bfr:' /sys/kernel/tracing/trace); echo BFI=$(grep -c 'bfin:' /sys/kernel/tracing/trace); echo BUP=$(grep -c 'bupd:' /sys/kernel/tracing/trace); echo N=$(grep -c 'igmpn:' /sys/kernel/tracing/trace); echo A=$(grep -c 'igmpa:' /sys/kernel/tracing/trace); echo R=$(grep -c 'igmpar:' /sys/kernel/tracing/trace); echo M=$(grep -c 'mrcv:' /sys/kernel/tracing/trace); echo TAIL_D2A; grep -E 'bfr:|bfin:|bupd:|igmpn:|igmpa:|igmpar:|mrcv:' /sys/kernel/tracing/trace | tail -20
+COUNTS_D2A
+BFR=0
+BFI=0
+BUP=0
+N=0
+A=0
+R=0
+M=0
+TAIL_D2A
+### dbgsh-rc=0
+### 2026-12-10T15:02:38Z DBGSH: echo SNAP_D2A; echo NETDEV; grep -E 'eth[0-5]:|switch0:|br0:' /proc/net/dev; echo ETHSTATS; echo -n eth0_rx=; cat /sys/class/net/eth0/statistics/rx_packets; echo -n eth1_rx=; cat /sys/class/net/eth1/statistics/rx_packets; echo -n eth1_rxmc=; cat /sys/class/net/eth1/statistics/multicast; echo -n eth1_rxdrop=; cat /sys/class/net/eth1/statistics/rx_dropped; echo -n br0_rx=; cat /sys/class/net/br0/statistics/rx_packets 2>/dev/null; echo -n br0_rxmc=; cat /sys/class/net/br0/statistics/multicast 2>/dev/null; echo BRPORT; ls /sys/class/net/eth1/brport/ 2>/dev/null; echo -n state=; cat /sys/class/net/eth1/brport/state 2>/dev/null; echo -n mcast_router=; cat /sys/class/net/eth1/brport/multicast_router 2>/dev/null; echo FLAGS; echo -n eth1_flags=; cat /sys/class/net/eth1/flags 2>/dev/null; echo -n br0_flags=; cat /sys/class/net/br0/flags 2>/dev/null; echo DEVMCAST; grep eth1 /proc/net/dev_mcast 2>/dev/null; echo FP; cat /sys/kernel/fp_bridge_active /sys/kernel/fp_bridge_counter 2>/dev/null
+SNAP_D2A
+NETDEV
+switch0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  eth0:       0       0    0    0    0     0          0         0    24442     152    0    0    0     0       0          0
+  eth1:       0       0    0    0    0     0          0         0        0       0    0    1    0     0       0          0
+  eth2:   49324     298    0    0    0     0          0         0    24144     448    0    0    0     0       0          0
+  eth3:   49258     297    0    0    0     0          0         0    24206     450    0    0    0     0       0          0
+  eth4: 2102861   17161    0 1261    0     0          0         0 12779499   31137    0    0    0     0       0          0
+  eth5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+   br0:    1404       6    0    0    0     0          0         2     1296      12    0    1    0     0       0          0
+ETHSTATS
+eth0_rx=0
+eth1_rx=0
+eth1_rxmc=0
+eth1_rxdrop=0
+br0_rx=6
+br0_rxmc=2
+BRPORT
+backup_port
+bpdu_filter
+bpdu_guard
+bridge
+broadcast_flood
+change_ack
+config_pending
+designated_bridge
+designated_cost
+designated_port
+designated_root
+flush
+forward_delay_timer
+group_fwd_mask
+hairpin_mode
+hold_timer
+isolated
+learning
+message_age_timer
+multicast_fast_leave
+multicast_flood
+multicast_router
+multicast_to_unicast
+neigh_suppress
+path_cost
+port_id
+port_no
+priority
+proxyarp
+proxyarp_wifi
+root_block
+state
+unicast_flood
+state=3
+mcast_router=1
+FLAGS
+eth1_flags=0x1303
+br0_flags=0x1003
+DEVMCAST
+9    eth1            1     0     01005e000001
+9    eth1            1     0     01000ccccccc
+9    eth1            1     0     0180c200000e
+9    eth1            1     0     0180c2000003
+FP
+1
+0 0 0 0
+### dbgsh-rc=0
+### 2026-12-10T15:02:38Z CMD: /interface bridge mdb print detail; :put "=== host ==="; /interface bridge host print detail
+Flags: D - DYNAMIC
+0 D group=239.254.0.99 interface="" bridge=br-igmp on-interface=ether3
+ 
+1 D group=ff02::2 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+2 D group=ff02::6a interface="" bridge=br-igmp on-interface=br-igmp
+ 
+3 D group=ff02::1:ff00:0 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+4 D group=ff02::1:ffd4:b6f8 interface="" bridge=br-igmp on-interface=br-igmp
+
+=== host ===
+Flags: D - DYNAMIC; L - LOCAL
+0 DL mac-address=02:DD:57:D4:B6:F8 interface=ether3 bridge=br-igmp
+     on-interface=ether3
+ 
+1 D  mac-address=A8:80:38:39:54:36 interface=ether3 bridge=br-igmp
+     on-interface=ether3
+ 
+2 DL mac-address=02:DD:57:D4:B6:F8 vid=1 interface=ether3 bridge=br-igmp
+     on-interface=ether3
+
+### rc=0
+### 2026-12-10T15:02:43Z DBGSH: echo COUNTS_D2B; echo BFR=$(grep -c 'bfr:' /sys/kernel/tracing/trace); echo BFI=$(grep -c 'bfin:' /sys/kernel/tracing/trace); echo BUP=$(grep -c 'bupd:' /sys/kernel/tracing/trace); echo N=$(grep -c 'igmpn:' /sys/kernel/tracing/trace); echo A=$(grep -c 'igmpa:' /sys/kernel/tracing/trace); echo R=$(grep -c 'igmpar:' /sys/kernel/tracing/trace); echo M=$(grep -c 'mrcv:' /sys/kernel/tracing/trace); echo TAIL_D2B; grep -E 'bfr:|bfin:|bupd:|igmpn:|igmpa:|igmpar:|mrcv:' /sys/kernel/tracing/trace | tail -20
+COUNTS_D2B
+BFR=0
+BFI=0
+BUP=0
+N=0
+A=0
+R=0
+M=0
+TAIL_D2B
+### dbgsh-rc=0
+### 2026-12-10T15:02:44Z DBGSH: echo SNAP_D2B; echo NETDEV; grep -E 'eth[0-5]:|switch0:|br0:' /proc/net/dev; echo ETHSTATS; echo -n eth0_rx=; cat /sys/class/net/eth0/statistics/rx_packets; echo -n eth1_rx=; cat /sys/class/net/eth1/statistics/rx_packets; echo -n eth1_rxmc=; cat /sys/class/net/eth1/statistics/multicast; echo -n eth1_rxdrop=; cat /sys/class/net/eth1/statistics/rx_dropped; echo -n br0_rx=; cat /sys/class/net/br0/statistics/rx_packets 2>/dev/null; echo -n br0_rxmc=; cat /sys/class/net/br0/statistics/multicast 2>/dev/null; echo BRPORT; ls /sys/class/net/eth1/brport/ 2>/dev/null; echo -n state=; cat /sys/class/net/eth1/brport/state 2>/dev/null; echo -n mcast_router=; cat /sys/class/net/eth1/brport/multicast_router 2>/dev/null; echo FLAGS; echo -n eth1_flags=; cat /sys/class/net/eth1/flags 2>/dev/null; echo -n br0_flags=; cat /sys/class/net/br0/flags 2>/dev/null; echo DEVMCAST; grep eth1 /proc/net/dev_mcast 2>/dev/null; echo FP; cat /sys/kernel/fp_bridge_active /sys/kernel/fp_bridge_counter 2>/dev/null
+SNAP_D2B
+NETDEV
+switch0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  eth0:       0       0    0    0    0     0          0         0    24442     152    0    0    0     0       0          0
+  eth1:       0       0    0    0    0     0          0         0        0       0    0    1    0     0       0          0
+  eth2:   49324     298    0    0    0     0          0         0    24144     448    0    0    0     0       0          0
+  eth3:   49258     297    0    0    0     0          0         0    24206     450    0    0    0     0       0          0
+  eth4: 2118559   17276    0 1266    0     0          0         0 12854002   31353    0    0    0     0       0          0
+  eth5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+   br0:    2060       8    0    0    0     0          0         2     1296      12    0    1    0     0       0          0
+ETHSTATS
+eth0_rx=0
+eth1_rx=0
+eth1_rxmc=0
+eth1_rxdrop=0
+br0_rx=8
+br0_rxmc=2
+BRPORT
+backup_port
+bpdu_filter
+bpdu_guard
+bridge
+broadcast_flood
+change_ack
+config_pending
+designated_bridge
+designated_cost
+designated_port
+designated_root
+flush
+forward_delay_timer
+group_fwd_mask
+hairpin_mode
+hold_timer
+isolated
+learning
+message_age_timer
+multicast_fast_leave
+multicast_flood
+multicast_router
+multicast_to_unicast
+neigh_suppress
+path_cost
+port_id
+port_no
+priority
+proxyarp
+proxyarp_wifi
+root_block
+state
+unicast_flood
+state=3
+mcast_router=1
+FLAGS
+eth1_flags=0x1303
+br0_flags=0x1003
+DEVMCAST
+9    eth1            1     0     01005e000001
+9    eth1            1     0     01000ccccccc
+9    eth1            1     0     0180c200000e
+9    eth1            1     0     0180c2000003
+FP
+1
+0 0 0 0
+### dbgsh-rc=0
+SERIAL_RC_D2=0
+HOST_JOIN_SENT 2026-12-10T15:02:36Z
+HOST_LEAVE_SENT 2026-12-10T15:02:59Z
+=====PRE=====
+
+root@OpenWrt:/# =====CYCLE=====
+echo IGMP_B234_DIAG_BEGIN
+IGMP_B234_DIAG_BEGIN
+root@OpenWrt:/# kill $(pgrep -f "iperf -s -u -B 239.254.0.99") 2>/dev/null; ip r
+oute del 239.254.0.99/32 dev eth4 2>/dev/null; true
+root@OpenWrt:/# echo DEVBEFORE; grep eth4 /proc/net/dev
+DEVBEFORE
+  eth4:   99172     606    0  136    0     0          0       468   464560    1392    0    0    0     0       0          0
+root@OpenWrt:/# ip route add 239.254.0.99/32 dev eth4; ip route get 239.254.0.99
+multicast 239.254.0.99 dev eth4  src 192.168.50.50 
+    cache <mc> 
+root@OpenWrt:/# iperf -s -u -B 239.254.0.99 -i 1 >/tmp/igmp_join.log 2>&1 & P=$!
+; echo IGMP_PID=$P
+IGMP_PID=5187
+root@OpenWrt:/# echo DEVAFTERJOIN; grep eth4 /proc/net/dev
+DEVAFTERJOIN
+  eth4:   99172     606    0  136    0     0          0       468   465034    1395    0    0    0     0       0          0
+root@OpenWrt:/# echo MEMBERSHIP; cat /proc/net/igmp | grep -A2 eth4
+MEMBERSHIP
+7	eth4      :     2      V3
+				6300FEEF     1 0:00000000		0
+				010000E0     1 0:00000000		0
+root@OpenWrt:/# echo IPERFLOG; head -6 /tmp/igmp_join.log
+IPERFLOG
+------------------------------------------------------------
+Server listening on UDP port 5001
+Binding to local address 239.254.0.99
+Joining multicast group  239.254.0.99
+Receiving 1470 byte datagrams
+UDP buffer size:  160 KByte (default)
+root@OpenWrt:/# echo LEAVE; kill $P 2>/dev/null; sleep 1; cat /proc/net/igmp | g
+rep -A1 eth4
+LEAVE
+echo DEVAFTERLEAVE; grep eth4 /proc/net/dev
+ip route del 239.254.0.99/32 dev eth4 2>/dev/null; rm -f /tmp/igmp_join.log; echo IGMP_B234_DIAG_END
+7	eth4      :     1      V3
+				010000E0     1 0:00000000		0
+[1]+  Done                       iperf -s -u -B 239.254.0.99 -i 1 1>/tmp/igmp_join.log 2>&1
+root@OpenWrt:/# echo DEVAFTERLEAVE; grep eth4 /proc/net/dev
+DEVAFTERLEAVE
+  eth4:   99172     606    0  136    0     0          0       468   467754    1405    0    0    0     0       0          0
+root@OpenWrt:/# ip route del 239.254.0.99/32 dev eth4 2>/dev/null; rm -f /tmp/ig
+mp_join.log; echo IGMP_B234_DIAG_END
+IGMP_B234_DIAG_END
+root@OpenWrt:/# ### 2026-12-10T15:03:05Z DBGSH: echo COUNTS_D2P1; echo BFR=$(grep -c 'bfr:' /sys/kernel/tracing/trace); echo BFI=$(grep -c 'bfin:' /sys/kernel/tracing/trace); echo BUP=$(grep -c 'bupd:' /sys/kernel/tracing/trace); echo N=$(grep -c 'igmpn:' /sys/kernel/tracing/trace); echo A=$(grep -c 'igmpa:' /sys/kernel/tracing/trace); echo R=$(grep -c 'igmpar:' /sys/kernel/tracing/trace); echo M=$(grep -c 'mrcv:' /sys/kernel/tracing/trace); echo TAIL_D2P1; grep -E 'bfr:|bfin:|bupd:|igmpn:|igmpa:|igmpar:|mrcv:' /sys/kernel/tracing/trace | tail -20
+COUNTS_D2P1
+BFR=0
+BFI=0
+BUP=0
+N=0
+A=0
+R=0
+M=0
+TAIL_D2P1
+### dbgsh-rc=0
+### 2026-12-10T15:03:05Z DBGSH: echo SNAP_D2P1; echo NETDEV; grep -E 'eth[0-5]:|switch0:|br0:' /proc/net/dev; echo ETHSTATS; echo -n eth0_rx=; cat /sys/class/net/eth0/statistics/rx_packets; echo -n eth1_rx=; cat /sys/class/net/eth1/statistics/rx_packets; echo -n eth1_rxmc=; cat /sys/class/net/eth1/statistics/multicast; echo -n eth1_rxdrop=; cat /sys/class/net/eth1/statistics/rx_dropped; echo -n br0_rx=; cat /sys/class/net/br0/statistics/rx_packets 2>/dev/null; echo -n br0_rxmc=; cat /sys/class/net/br0/statistics/multicast 2>/dev/null; echo BRPORT; ls /sys/class/net/eth1/brport/ 2>/dev/null; echo -n state=; cat /sys/class/net/eth1/brport/state 2>/dev/null; echo -n mcast_router=; cat /sys/class/net/eth1/brport/multicast_router 2>/dev/null; echo FLAGS; echo -n eth1_flags=; cat /sys/class/net/eth1/flags 2>/dev/null; echo -n br0_flags=; cat /sys/class/net/br0/flags 2>/dev/null; echo DEVMCAST; grep eth1 /proc/net/dev_mcast 2>/dev/null; echo FP; cat /sys/kernel/fp_bridge_active /sys/kernel/fp_bridge_counter 2>/dev/null
+SNAP_D2P1
+NETDEV
+switch0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  eth0:       0       0    0    0    0     0          0         0    25102     156    0    0    0     0       0          0
+  eth1:       0       0    0    0    0     0          0         0        0       0    0    1    0     0       0          0
+  eth2:   50666     306    0    0    0     0          0         0    24794     460    0    0    0     0       0          0
+  eth3:   50600     305    0    0    0     0          0         0    24856     462    0    0    0     0       0          0
+  eth4: 2160323   17625    0 1292    0     0          0         0 13124652   31943    0    0    0     0       0          0
+  eth5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+   br0:    4600      18    0    0    0     0          0         5     1296      12    0    1    0     0       0          0
+ETHSTATS
+eth0_rx=0
+eth1_rx=0
+eth1_rxmc=0
+eth1_rxdrop=0
+br0_rx=18
+br0_rxmc=5
+BRPORT
+backup_port
+bpdu_filter
+bpdu_guard
+bridge
+broadcast_flood
+change_ack
+config_pending
+designated_bridge
+designated_cost
+designated_port
+designated_root
+flush
+forward_delay_timer
+group_fwd_mask
+hairpin_mode
+hold_timer
+isolated
+learning
+message_age_timer
+multicast_fast_leave
+multicast_flood
+multicast_router
+multicast_to_unicast
+neigh_suppress
+path_cost
+port_id
+port_no
+priority
+proxyarp
+proxyarp_wifi
+root_block
+state
+unicast_flood
+state=3
+mcast_router=1
+FLAGS
+eth1_flags=0x1303
+br0_flags=0x1003
+DEVMCAST
+9    eth1            1     0     01005e000001
+9    eth1            1     0     01000ccccccc
+9    eth1            1     0     0180c200000e
+9    eth1            1     0     0180c2000003
+FP
+1
+0 0 0 0
+### dbgsh-rc=0
+### 2026-12-10T15:03:05Z CMD: /interface bridge mdb print detail
+Flags: D - DYNAMIC
+0 D group=ff02::2 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+1 D group=ff02::6a interface="" bridge=br-igmp on-interface=br-igmp
+ 
+2 D group=ff02::1:ff00:0 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+3 D group=ff02::1:ffd4:b6f8 interface="" bridge=br-igmp on-interface=br-igmp
+
+### rc=0
+### 2026-12-10T15:03:10Z DBGSH: echo COUNTS_D2P2; echo BFR=$(grep -c 'bfr:' /sys/kernel/tracing/trace); echo BFI=$(grep -c 'bfin:' /sys/kernel/tracing/trace); echo BUP=$(grep -c 'bupd:' /sys/kernel/tracing/trace); echo N=$(grep -c 'igmpn:' /sys/kernel/tracing/trace); echo A=$(grep -c 'igmpa:' /sys/kernel/tracing/trace); echo R=$(grep -c 'igmpar:' /sys/kernel/tracing/trace); echo M=$(grep -c 'mrcv:' /sys/kernel/tracing/trace); echo TAIL_D2P2; grep -E 'bfr:|bfin:|bupd:|igmpn:|igmpa:|igmpar:|mrcv:' /sys/kernel/tracing/trace | tail -20
+COUNTS_D2P2
+BFR=0
+BFI=0
+BUP=0
+N=0
+A=0
+R=0
+M=0
+TAIL_D2P2
+### dbgsh-rc=0
+### 2026-12-10T15:03:10Z DBGSH: echo SNAP_D2P2; echo NETDEV; grep -E 'eth[0-5]:|switch0:|br0:' /proc/net/dev; echo ETHSTATS; echo -n eth0_rx=; cat /sys/class/net/eth0/statistics/rx_packets; echo -n eth1_rx=; cat /sys/class/net/eth1/statistics/rx_packets; echo -n eth1_rxmc=; cat /sys/class/net/eth1/statistics/multicast; echo -n eth1_rxdrop=; cat /sys/class/net/eth1/statistics/rx_dropped; echo -n br0_rx=; cat /sys/class/net/br0/statistics/rx_packets 2>/dev/null; echo -n br0_rxmc=; cat /sys/class/net/br0/statistics/multicast 2>/dev/null; echo BRPORT; ls /sys/class/net/eth1/brport/ 2>/dev/null; echo -n state=; cat /sys/class/net/eth1/brport/state 2>/dev/null; echo -n mcast_router=; cat /sys/class/net/eth1/brport/multicast_router 2>/dev/null; echo FLAGS; echo -n eth1_flags=; cat /sys/class/net/eth1/flags 2>/dev/null; echo -n br0_flags=; cat /sys/class/net/br0/flags 2>/dev/null; echo DEVMCAST; grep eth1 /proc/net/dev_mcast 2>/dev/null; echo FP; cat /sys/kernel/fp_bridge_active /sys/kernel/fp_bridge_counter 2>/dev/null
+SNAP_D2P2
+NETDEV
+switch0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  eth0:       0       0    0    0    0     0          0         0    25102     156    0    0    0     0       0          0
+  eth1:       0       0    0    0    0     0          0         0        0       0    0    1    0     0       0          0
+  eth2:   50666     306    0    0    0     0          0         0    24794     460    0    0    0     0       0          0
+  eth3:   50600     305    0    0    0     0          0         0    24856     462    0    0    0     0       0          0
+  eth4: 2174326   17731    0 1298    0     0          0         0 13205763   32149    0    0    0     0       0          0
+  eth5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+   br0:    4928      19    0    0    0     0          0         5     1296      12    0    1    0     0       0          0
+ETHSTATS
+eth0_rx=0
+eth1_rx=0
+eth1_rxmc=0
+eth1_rxdrop=0
+br0_rx=19
+br0_rxmc=5
+BRPORT
+backup_port
+bpdu_filter
+bpdu_guard
+bridge
+broadcast_flood
+change_ack
+config_pending
+designated_bridge
+designated_cost
+designated_port
+designated_root
+flush
+forward_delay_timer
+group_fwd_mask
+hairpin_mode
+hold_timer
+isolated
+learning
+message_age_timer
+multicast_fast_leave
+multicast_flood
+multicast_router
+multicast_to_unicast
+neigh_suppress
+path_cost
+port_id
+port_no
+priority
+proxyarp
+proxyarp_wifi
+root_block
+state
+unicast_flood
+state=3
+mcast_router=1
+FLAGS
+eth1_flags=0x1303
+br0_flags=0x1003
+DEVMCAST
+9    eth1            1     0     01005e000001
+9    eth1            1     0     01000ccccccc
+9    eth1            1     0     0180c200000e
+9    eth1            1     0     0180c2000003
+FP
+1
+0 0 0 0
+### dbgsh-rc=0
+===== CLEANUP PHASE 2026-12-10T15:03:10Z =====
+===== CLEANUP 2026-12-10T15:03:10Z =====
+### 2026-12-10T15:03:10Z DBGSH: echo 0 > /sys/kernel/tracing/tracing_on 2>/dev/null; echo > /sys/kernel/tracing/kprobe_events 2>/dev/null; echo KPROBE_CLEARED
+KPROBE_CLEARED
+### dbgsh-rc=0
+### 2026-12-10T15:03:11Z DBGSH: umount /sys/kernel/tracing 2>/dev/null; echo UMOUNT_RC=$?; echo -n TRACEFS_MOUNTS_AFTER=; grep -c "/sys/kernel/tracing" /proc/mounts 2>/dev/null || echo 0
+UMOUNT_RC=0
+TRACEFS_MOUNTS_AFTER=0
+0
+### dbgsh-rc=0
+### 2026-12-10T15:03:11Z CMD: /interface bridge port remove [find bridge=br-igmp]
+
+### rc=0
+### 2026-12-10T15:03:11Z CMD: /interface bridge remove [find name=br-igmp]
+
+### rc=0
+CFG_HASH_AFTER=2dc7897d0a2ce0b66d69ddaf365fffe97419993630d08bb11f19662e61ab91f4
+### 2026-12-10T15:03:12Z DBGSH: echo POST_CLEANUP; ps w | grep -E "nova/bin/(bridge2|net)" | grep -v grep; ls -d /sys/class/net/br* 2>/dev/null; echo NONE
+POST_CLEANUP
+ 1018 root      3996 S    /nova/bin/net
+ 2918 root      2024 S    /nova/bin/bridge2
+NONE
+### dbgsh-rc=0
+### 2026-12-10T15:03:12Z CMD: /interface bridge print
+
+### rc=0
+### 2026-12-10T15:03:12Z CMD: /system resource print
+                   uptime: 18m25s             
+                  version: 7.26beta7          
+               build-time: 2026-11-19 12:13:35
+              free-memory: 203.2MiB           
+             total-memory: 512.0MiB           
+                      cpu: ARM64              
+                cpu-count: 4                  
+                 cpu-load: 5%                 
+           free-hdd-space: 18.8MiB            
+          total-hdd-space: 153.5MiB           
+  write-sect-since-reboot: 0                  
+         write-sect-total: 0                  
+        architecture-name: arm64              
+               board-name: xg-040g-md         
+                 platform: MikroTik           
+
+### rc=0
+3 packets transmitted, 3 received, 0% packet loss, time 2044ms
+rtt min/avg/max/mdev = 0.379/0.392/0.413/0.014 ms
+### 2026-12-10T15:03:14Z DBGSH: echo FINAL_GUEST; uname -r; grep -c . /proc/modules
+FINAL_GUEST
+6.18.60
+65
+### dbgsh-rc=0
+RESULT DIAG2_DONE 2026-12-10T15:03:14Z
+LOCK_RELEASED
