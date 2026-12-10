@@ -1,0 +1,43 @@
+### /interface ethernet monitor lan3 once
+             name: lan3   
+           status: link-ok
+             rate: 1Gbps  
+      full-duplex: yes    
+  tx-flow-control: no     
+  rx-flow-control: no     
+        supported:        
+         phy-regs: phy11  
+                   00:1000
+                   01:796d
+                   02:03a2
+                   03:94c1
+                   04:0de1
+                   05:cde1
+                   06:000f
+                   07:2801
+                   08:4569
+                   09:0200
+                   0a:3800
+                   0b:0000
+                   0c:0000
+                   0d:0000
+                   0e:0000
+                   0f:2000
+                   10:0000
+                   11:d000
+                   12:0048
+                   13:0000
+                   14:0000
+                   15:0000
+                   16:3000
+                   17:00b0
+                   18:0000
+                   19:0000
+                   1a:2480
+                   1b:0000
+                   1c:8000
+                   1d:2030
+                   1e:0000
+                   1f:0000
+
+### rc=0

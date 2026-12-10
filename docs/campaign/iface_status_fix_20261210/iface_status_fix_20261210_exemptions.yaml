@@ -1,0 +1,82 @@
+wave: IFACE-STATUS-FIX-20261210
+title: 接口状态 Rate/Full Duplex 与 Stats 页 F1/F2/F3 修复波
+date: 2026-12-10
+rules: [R-01, R-02, R-03, R-05, R-06, R-07, R-10, S-1, S-5, S-7, S-10]
+changes:
+  - id: F1-ETHTOOL-56-DIALECT
+    kind: kernel-patch
+    target: net/ethtool/ioctl.c
+    patch: kernel/patches/0011-ethtool-56-link-ksettings-compat.patch
+    patch_sha256: 44cb636145dc7ee152ec03498664ef5db10c1d45282e130fda22d5ecc7433613
+    reason: |
+      官方 RouterOS 7.26beta7 net 按 Linux v5.6.3 方言调用 ETHTOOL_GLINKSETTINGS：
+      link_mode_masks_nwords 硬编码 3、单次调用、期望 0x54 字节 5.6.3 应答。6.18 的
+      __ETHTOOL_LINK_MODE_MASK_NU32=4，在调用驱动之前就以 nwords=-4 + 清零基座应答，
+      net 读取 speed(+4)=0 后在 FUN_0003fe14 L55-62 提前 return，Rate 与 Full Duplex
+      一并缺失（6 个口全部受影响）。v5.6.3 __ETHTOOL_LINK_MODE_MASK_NBITS=74 →
+      NU32=3，应答大小 = 0x30 基座 + 3×3×4 掩码 = 0x54 B。
+    evidence:
+      rea_net_sha256: fc7ab1e5a2ac23ad363a9239bd15ca71440932f12adda264653d894be9029c95
+      rea:
+        - "FUN_00041dd0@0x41dd0 L425-427: {cmd=0x4c, nwords=3} 单次 SIOCETHTOOL"
+        - "FUN_00043d08@0x43d08 L129-135: {cmd=0x4c, nwords=3} 单次 SIOCETHTOOL"
+        - "FUN_0003fe14@0x3fe14 L39/49/55-62/132/134: supported +0x30, advertising +0x3c, lp_advertising +0x48；speed +4；duplex +8；speed==0 提前 return"
+        - "12/12 SIOCETHTOOL(0x8946) 站点枚举无 GSTATS/GSTRINGS（诊断书 §2.2）"
+      source_5_6_3:
+        - "/home/free/ros-work/linux-5.6.3/include/uapi/linux/ethtool.h: 最后显式 link mode = 400000baseCR8_Full_BIT = 73; __ETHTOOL_LINK_MODE_MASK_NBITS = 74"
+        - "/home/free/ros-work/linux-5.6.3/net/ethtool/ioctl.c: struct ethtool_link_usettings{base, supported[3], advertising[3], lp_advertising[3]} = 0x54 B; store_link_ksettings_for_user 原样布局"
+    impact: |
+      仅在 link_mode_masks_nwords==3 时进入 5.6.3 兼容分支：调用驱动 get_link_ksettings，
+      返回 0x30 基座 + 三组 3 字掩码（0x54 B），第三字按 v5.6.3 位宽 74 清尾（bit 74..95
+      置零，与 5.6.3 内核可产生内容逐字节一致）。nwords==4 现代路径代码零改动；其他
+      nwords 继续走现代负值握手。无导出符号变化：Module.symvers 与 #150 逐字节相同
+      (d2af9a22…)，.config 零 delta (ebc22197…)。
+    verification:
+      - "QEMU #151: 5.6 方言 nwords=3 → ret=0/nwords=3/speed=10000/duplex=1/port=2，bit74 被清，0x54 哨兵干净；handshake nwords=0 → -4；现代 nwords=4 → 4 且 bit74 在位"
+      - "QEMU #150 负对照: nwords=3 → nwords=-4/零基座/掩码区保持 0xaa（原缺陷签名逐项复现）"
+      - "Boot #82: /interface ethernet monitor 各口显示 Rate/Full Duplex（见报告）"
+      - "patch 正向/反向 apply 逐字节一致（/tmp/rt151 往返验证）"
+    rollback: "patch -R -p1 < 0011-ethtool-56-link-ksettings-compat.patch（已验证反向逐字节还原 #150 源）"
+
+  - id: F2-GDM1-FIXED-KSETTINGS
+    kind: module-source-change
+    module: en7581_fp
+    target: modules/en7581_fp/en7581_dp.c
+    patch: patches/f2-en7581-dp-gdm1-ksettings.patch
+    patch_sha256: 083f9ef5b55e36ff7d7512117ec281684c6fb786c00ad2805b0fa6ec6e21348b
+    reason: |
+      eth0 = GDM1 是内部固定 10G 交换机 conduit，无 phylink；原 en7581_dp_eth0_ethtool_ops
+      缺少 get_link_ksettings，内核在 F1 分支之前即返回 -EOPNOTSUPP，ether2 在 F1 生效后
+      仍然没有 Rate。按诊断书 F2 语义回固定 speed=10000/duplex=full/autoneg=off。
+    evidence:
+      - "en7581_dp.c en7581_dp_gdm_open(): GDM1 is the internal 10G switch conduit: always linked"
+      - "iface_status_diagnosis_20261210.md §2.1 失败形态匹配（eth0 无回调 → 默认全表 advertise）与 §6 F2"
+    impact: |
+      仅 eth0 netdev ethtool_ops 增加一个回调；eth1 (GDM4/phylink) 与 eth5 (GDM2/PON) 不变；
+      不动冻结模块；无新增导出符号。
+    verification:
+      - "QEMU F2-semantics: 同固定值 dummy netdev 经 5.6/现代双方言均返回 10G/full（源码级同值，EN7581 实体回调由 Boot #82 验证）"
+      - "Boot #82: ether2 monitor 显示 10Gbps/full duplex"
+    rollback: "patch -R -p1 < f2-en7581-dp-gdm1-ksettings.patch（已验证反向逐字节还原）"
+
+  - id: F3-NON-GSW-STATS-OFFICIAL-MODEL
+    kind: research-verdict-no-code
+    reason: |
+      非 GSW 口（ether2/ether3/pon1 = eth0/eth1/eth5）无统计源是官方模型约束，不是缺陷：
+      官方 net 的统计唯一契约是 master 私有 ioctl 0x89f8/0x89f9 读 GSW MIB（MT753x
+      MIB 寄存器窗口）；二进制中 12/12 个 SIOCETHTOOL 站点无 GSTATS/GSTRINGS；
+      NETLINK-31 订阅回调经 REA 确认为交换事件通知（L3HW init 0x17eda0、链路/端口
+      事件 0x183ec8/0x17ed4c/0x17ece0/0x17ec60、虚分派 thunk 0x17b834），不携带
+      计数器，也不存在 net 侧的计数消费路径。GDM1/GDM4/GDM2 不在 GSW MIB 端口表内，
+      因此官方语义下没有可发布的计数器通道；新增任何通道都需要 net 侧消费代码，而那是
+      官方 ELF，禁止修改。按诊断书选项 (a) 记录为官方语义限制。
+    evidence:
+      - "REA net: rb_table@0x1c4780/0x1c48a0 指针表；分组 0x108/0x202/0x203/0x205/0x206/0x207/0x300/0x800/0x801/0x803"
+      - "REA net FUN_0017eda0 (l3hw init), FUN_00183ec8/0017ed4c/0017ece0/0017ec60 (port/link events), FUN_0017b834 (vtable+0x68 thunk)"
+      - "诊断书 §2.2: GSW MIB ioctl 0x89f8/0x89f9；12/12 SIOCETHTOOL 枚举无 GSTATS"
+    verification: "REA 证据 + 板级 print stats 三列空白（lan2-4 有值）"
+
+notes:
+  qemu_first: "S-5：F1 在 ax3lab QEMU 同时跑 #151（正）与 #150（负对照）；F2 语义用同值 dummy netdev；EN7581 实体语义以 Boot #82 为准"
+  no_config_delta: "#151 .config 与 #150 逐字节相同"
+  module_rebuild: "55 个外部/配置外模块全部按 #151 重建；Module.symvers 构建前后 0-diff"

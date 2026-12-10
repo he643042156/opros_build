@@ -1,0 +1,48 @@
+                    name: ether2 ether3   lan2   lan3      lan4 pon1
+          driver-rx-byte:                    0      0         0     
+        driver-rx-packet:                    0      0         0     
+          driver-tx-byte:               11 856 11 794 6 073 970     
+        driver-tx-packet:                   76     75     7 193     
+                rx-bytes:               23 760 23 826   964 012     
+               rx-packet:                  145    146     8 029     
+            rx-too-short:                    0      0         0     
+                   rx-64:                    0      0     4 372     
+               rx-65-127:                   40     41       506     
+              rx-128-255:                  105    105     2 371     
+              rx-256-511:                    0      0       733     
+             rx-512-1023:                    0      0        24     
+            rx-1024-1518:                    0      0        23     
+             rx-too-long:                    0      0         0     
+              rx-unicast:                    0      0     7 149     
+            rx-broadcast:                   34     34       781     
+                rx-pause:                    0      0         0     
+            rx-multicast:                  111    112        99     
+            rx-fcs-error:                    0      0         0     
+          rx-align-error:                    0      0         0     
+             rx-fragment:                    0      0         0     
+              rx-control:                    0      0         0     
+         rx-length-error:                   32     32        21     
+               rx-jabber:                    0      0         0     
+                 rx-drop:                    0      0         0     
+               tx-packet:                  146    145     7 237     
+                   tx-64:                    0      0        52     
+               tx-65-127:                   41     40       401     
+              tx-128-255:                  105    105     1 865     
+              tx-256-511:                    0      0     1 315     
+             tx-512-1023:                    0      0       534     
+            tx-1024-1518:                    0      0     3 070     
+              tx-unicast:                    0      0     7 081     
+            tx-broadcast:                   34     34        37     
+                tx-pause:                    0      0         0     
+            tx-multicast:                  112    111       119     
+            tx-collision:                    0      0         0     
+  tx-excessive-collision:                    0      0         0     
+   tx-multiple-collision:                    0      0         0     
+     tx-single-collision:                    0      0         0     
+             tx-deferred:                    0      0         0     
+       tx-late-collision:                    0      0         0     
+                 tx-drop:                    0      0         0     
+            tx-fcs-error:                    0      0         0     
+      policy-drop-packet:                    0      0         0     
+      custom-drop-packet:                    0      0         0     
+

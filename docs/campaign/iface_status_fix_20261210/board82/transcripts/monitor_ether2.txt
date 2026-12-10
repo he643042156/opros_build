@@ -1,0 +1,8 @@
+### /interface ethernet monitor ether2 once
+         name: ether2 
+       status: link-ok
+         rate: 10Gbps 
+  full-duplex: yes    
+    supported:        
+
+### rc=0

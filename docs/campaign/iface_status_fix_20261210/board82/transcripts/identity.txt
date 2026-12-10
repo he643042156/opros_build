@@ -1,0 +1,4 @@
+### /system identity print
+  name: ax3-lab
+
+### rc=0
