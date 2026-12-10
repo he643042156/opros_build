@@ -1485,3 +1485,25 @@ dirs `07_rate_test/` and `08_cleanup_diff/` are empty — that evidence lives in
 - **guest 只读观测（dbgsh, PON R5 只读）**：modules=26; dmesg_crash=0; provider.hasHandler0=1; explicit_id=1; publish=1; republish=0; version=Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST 2026。
 - **串口/终态**：`/home/free/xg-040g-md/logs/board/boot68_20261209_141303.log` **71640 B** sha256 `b45eae7a44de7e8bdddcbd446e747fef2bc257dcddd1d7d6ed5f6153aa17077a`；marker `/home/free/xg-040g-md/logs/board/boot68_20261209_141303.log.marker` sha256 `17143502fd6ea42bdaa7230b78a552762f920bd99e3160ce40daf76cbcbd58e8`；板卡 **RUNNING**（xg-md-boot67-w14a.itb，未触发回滚）。
 - **证据**：本 boot 由 `xg_boot.sh` 自动记账；driver 事件 `/home/free/xg-040g-md/logs/board/b68-driver.log`；driver/bin sha256 `48bb160840dab11816c1f2d985525deb0a4ddbcd99cb3cd9228bf957d5115dfb`；write-sect **PENDING-CREDENTIALS**（无 ROS_*，未执行 CLI）。
+
+
+## Boot #69 — 用户请求设备启动（xg_boot.sh boot）（kernel #149，2026-12-10）
+
+- **目的**：用户请求设备启动（xg_boot.sh boot）；RAM-only（S-6）；由 `/home/free/xg-040g-md/bin/xg_boot.sh boot` 自动执行并记账。
+- **镜像**：FIT `xg-md-boot67-w14a.itb` sha256 `5e40a32cd3ec82ec3dfbbc325b76daf4043450f0eeb204d275074f13b00c946f` / **122025035 B**；TFTP `/srv/tftp/xg-md/`（`tftp_bytes=122025035`），装载 `0x87000000`。
+- **bootargs/协议**：U-Boot 瞬态 `setenv`，959 B 行（文件 sha `ae88032f24a6dfa190a6398c8aca7877bc49f74d9bdfbc313b5260c1a8d54392`、行 sha `d6a2c608b1ec289e1f5ceca4b33ae4f08fd93993daf97a4bf854df61da3065ff`）；**未 saveenv、无 flash/NAND 写**。单飞锁 `work/cli_test_726/.lock` 全程持有；relay `C0 01` → `c1000000000100000000000000`（13 B）；`D0 01` 断电 hold **32 s** → `D0 00`；U-Boot `AN758X>`；PHY10 回读门；串口 capture（`WP12I_DRAIN_CR=0`，240 s）。
+- **行 a 启动健康（PASS）**：banner #149（1）、Starting kernel（1）；串口 crash 行 **0**；`PON data path uses the en7581_fp provider`=1、`PON resources bound to eth5`=1、`airoha-pond started`=1、`OMCI agent started`=1、`static(pon-provider)`=1；ping 3/3、TCP 8291 OPEN；串口 **0 Oops/WARN/BUG**。
+- **guest 只读观测（dbgsh, PON R5 只读）**：modules=26; dmesg_crash=0; provider.hasHandler0=1; explicit_id=2; publish=2; republish=1; version=Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST 2026。
+- **串口/终态**：`/home/free/xg-040g-md/logs/board/boot69_20261210_090154.log` **77028 B** sha256 `e60ff304f0f053bc8dcfb6c241bb73aa3dbedcec21c38e1d78793a75ffe5f685`；marker `/home/free/xg-040g-md/logs/board/boot69_20261210_090154.log.marker` sha256 `3445e5e7cd1f3b571d5c86595ce9d82b39a4b11a57a3edcd7c230d167869092a`；板卡 **RUNNING**（xg-md-boot67-w14a.itb，未触发回滚）。
+- **证据**：本 boot 由 `xg_boot.sh` 自动记账；driver 事件 `/home/free/xg-040g-md/logs/board/b69-driver.log`；driver/bin sha256 `48bb160840dab11816c1f2d985525deb0a4ddbcd99cb3cd9228bf957d5115dfb`；write-sect **PENDING-CREDENTIALS**（无 ROS_*，未执行 CLI）。
+
+
+## Boot #70 — IGMP 0x73 bridge2 board validation (S-7 step 4)（kernel #149，2026-12-10）
+
+- **目的**：IGMP 0x73 bridge2 board validation (S-7 step 4)；RAM-only（S-6）；由 `/home/free/xg-040g-md/bin/xg_boot.sh boot` 自动执行并记账。
+- **镜像**：FIT `xg-md-boot70-igmp.itb` sha256 `c5e0f463f2329f16e77d9ddc8d30001cf7249d54fbec22a220b7b3deeb9e450c` / **122040631 B**；TFTP `/srv/tftp/xg-md/`（`tftp_bytes=122040631`），装载 `0x87000000`。
+- **bootargs/协议**：U-Boot 瞬态 `setenv`，959 B 行（文件 sha `ae88032f24a6dfa190a6398c8aca7877bc49f74d9bdfbc313b5260c1a8d54392`、行 sha `d6a2c608b1ec289e1f5ceca4b33ae4f08fd93993daf97a4bf854df61da3065ff`）；**未 saveenv、无 flash/NAND 写**。单飞锁 `work/cli_test_726/.lock` 全程持有；relay `C0 01` → `c1000000000100000000000000`（13 B）；`D0 01` 断电 hold **32 s** → `D0 00`；U-Boot `AN758X>`；PHY10 回读门；串口 capture（`WP12I_DRAIN_CR=0`，240 s）。
+- **行 a 启动健康（PASS）**：banner #149（1）、Starting kernel（1）；串口 crash 行 **0**；`PON data path uses the en7581_fp provider`=1、`PON resources bound to eth5`=1、`airoha-pond started`=1、`OMCI agent started`=1、`static(pon-provider)`=1；ping 3/3、TCP 8291 OPEN；串口 **0 Oops/WARN/BUG**。
+- **guest 只读观测（dbgsh, PON R5 只读）**：modules=26; dmesg_crash=0; provider.hasHandler0=1; explicit_id=1; publish=1; republish=0; version=Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #149 SMP Mon Dec  7 10:11:46 CST 2026。
+- **串口/终态**：`/home/free/xg-040g-md/logs/board/boot70_20261210_110302.log` **77019 B** sha256 `3c9673112d1ec07a9b93d20465b93a24423caf4fbbc4ed0e45e1278c566abbff`；marker `/home/free/xg-040g-md/logs/board/boot70_20261210_110302.log.marker` sha256 `7db9bcbaeeafd391ba9797f9754ff53b80557881511b6fa1715dfe3656b221b1`；板卡 **RUNNING**（xg-md-boot70-igmp.itb，未触发回滚）。
+- **证据**：本 boot 由 `xg_boot.sh` 自动记账；driver 事件 `/home/free/xg-040g-md/logs/board/b70-driver.log`；driver/bin sha256 `48bb160840dab11816c1f2d985525deb0a4ddbcd99cb3cd9228bf957d5115dfb`；write-sect **PENDING-CREDENTIALS**（无 ROS_*，未执行 CLI）。

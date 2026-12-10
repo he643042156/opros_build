@@ -1,0 +1,2 @@
+-rwxr-xr-x    1 1000     1000        305668 Jan  1  1970 /ros/openwrt/ros/nova/bin/bridge2
+-rwxr-xr-x    1 1000     1000       1846012 Jan  1  1970 /ros/openwrt/ros/nova/bin/net

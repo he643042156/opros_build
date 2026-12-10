@@ -125,3 +125,17 @@
 - **凭据纪律（PON R10）**：新增内容凭据扫描 0 命中；未推送 `cdfd328` 中两份测试 PKI
   导入 JSON 的 RSA 私钥已通过未推送历史重写清除（内容除该两文件外逐字节不变；
   本地备份 ref 永不推送）。
+
+## 最近变更（2026-12-10 Boot #70 IGMP 0x73 真机复核）
+
+| 项 | 变更 | 说明 |
+|---|---|---|
+| `docs/board/reports/board70_igmp_20261210/` | **新增** | Boot #70 板级证据：FIT 构建记录/成员 diff、Boot 健康、B1–B7 门证据、kprobe、串口 77,019 B、回退离线证据；排除 itb/cpio/gz/dtb/ko 构建产物 |
+| `docs/board/BOARD_BOOT_LEDGER.md` | **追加** | Boot #69（用户请求启动）与 Boot #70（IGMP 0x73 复核）两段；#70 after sha256 `cedfa494…`；append-only |
+| `docs/campaign/ledger/results.jsonl` | **追加** | `XG040G-BR-IGMP-001` PARTIAL；1505 → **1506** 行，sha256 `2bb591e2…` → `7a97b08f…` |
+| `docs/campaign/pon_campaign_20261207/reports/` | **新增** | `igmp_impl_20261210.md`（`924e394a…`）、`igmp_abi_contract_20261210.md`（`f611c2fc…`）、`igmp_board_20261210.md`（`5e9a3656…`）、artifacts sha256 |
+| `docs/campaign/pon_campaign_20261207/exemptions/` | **新增** | `igmp_impl_20261210_exemptions.yaml`（S-1 `IGMP-ABI-20261210`，`2560250b…`） |
+| `opros_fwdfast` 子模块 pin | 维持 | 不作为随附提交 re-pin；源码提交 `0ff9795` 待推送后按惯例 re-pin |
+| 凭据纪律 | PASS | 新内容凭据扫描 0 命中；无 token/私钥/口令值 |
+
+- **判定**：Boot #70 PASS；B1 PASS；B2/B3/B4 PENDING-CREDENTIALS（板上无 ROS 桥、官方 bridge2 daemon 未运行、无 ROS_*）；B5/B6/B7 PARTIAL；Q-USER-1 PENDING-USER；官方二进制零改动；总体 PARTIAL。

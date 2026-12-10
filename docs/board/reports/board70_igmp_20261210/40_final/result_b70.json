@@ -1,0 +1,58 @@
+{
+ "id": "XG040G-BR-IGMP-001",
+ "wave": "S-7 step 4 (board) + step 5 (commit)",
+ "date": "2026-12-10",
+ "board_boot": 70,
+ "fit": {
+  "name": "xg-md-boot70-igmp.itb",
+  "sha256": "c5e0f463f2329f16e77d9ddc8d30001cf7249d54fbec22a220b7b3deeb9e450c",
+  "size": 122040631,
+  "tftp": "/srv/tftp/xg-md/xg-md-boot70-igmp.itb"
+ },
+ "kernel": {
+  "sha256": "5402b2baef0a377be21e0d56fc92d52a3ca6ef359882dc9f3978b6ee91f651ea",
+  "size": 17088104,
+  "version": "6.18.60 #149"
+ },
+ "dtb": {
+  "sha256": "cd34284b5cb124adbef380bf435de08e5f9b21a445096fd618c9c59273cb1244",
+  "size": 24213
+ },
+ "initrd": {
+  "sha256": "d98333de0fd6870ac1116bb3a5097ddf6fe3728521e2213ac931b2c39fdd792a",
+  "size": 104926520,
+  "base_sha256": "f4d91a383781e9969a276869b69d0af67c4a59a82b3bf3e33041f512e6441e08",
+  "base_size": 104910920
+ },
+ "bridge2_ko": {
+  "before_sha256": "adfb1157956619a243652c6b86defcb1350df6f64752d671ea48454200c177ba",
+  "before_size": 3282392,
+  "after_sha256": "de5f646f7401f1573f0365b90380886883c17f5d1e9c74b765171a1c4b9e53a3",
+  "after_size": 3297992,
+  "member_diff_count": 1
+ },
+ "boot_result": "PASS",
+ "serial": {
+  "path": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/30_serial/b70-boot70.log",
+  "size": 77019,
+  "sha256": "3c9673112d1ec07a9b93d20465b93a24423caf4fbbc4ed0e45e1278c566abbff",
+  "marker_sha256": "7db9bcbaeeafd391ba9797f9754ff53b80557881511b6fa1715dfe3656b221b1"
+ },
+ "ledger": {
+  "path": "/home/free/xg-040g-md/fwdfast_rea/git/opros_build/docs/board/BOARD_BOOT_LEDGER.md",
+  "after_sha256": "cedfa494dd9d5a0bd0bd4d89fb4aef366320feebc87b9aa262fb028fd9b05853",
+  "boot_entry": "Boot #70"
+ },
+ "gates": {
+  "B1": "PASS",
+  "B2": "PENDING-CREDENTIALS",
+  "B3": "PENDING-CREDENTIALS",
+  "B4": "PENDING-CREDENTIALS",
+  "B5": "PARTIAL",
+  "B6": "PARTIAL",
+  "B7": "PARTIAL"
+ },
+ "q_user_1": "PENDING-USER",
+ "overall": "PARTIAL",
+ "official_binaries_unchanged": true
+}

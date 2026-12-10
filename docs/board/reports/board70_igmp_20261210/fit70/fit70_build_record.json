@@ -1,0 +1,51 @@
+{
+ "wave": "S-7 step 4 (board revalidation) + step 5 (commit)",
+ "date": "2026-12-10",
+ "fit": {
+  "name": "xg-md-boot70-igmp.itb",
+  "sha256": "c5e0f463f2329f16e77d9ddc8d30001cf7249d54fbec22a220b7b3deeb9e450c",
+  "size": 122040631,
+  "tftp_path": "/srv/tftp/xg-md/xg-md-boot70-igmp.itb",
+  "its": "fit70/boot70.its",
+  "its_sha256": "8e02721ee265f9d687ef33c74583f496b5911f7517b1a447988dd96eb611b8a0",
+  "description": "xg-md-boot70-igmp-s7-board",
+  "members": {
+   "kernel": {
+    "sha256": "5402b2baef0a377be21e0d56fc92d52a3ca6ef359882dc9f3978b6ee91f651ea",
+    "size": 17088104,
+    "source": "fit67 work dir Image.gz-k149 (unchanged from Boot #67)"
+   },
+   "fdt": {
+    "sha256": "cd34284b5cb124adbef380bf435de08e5f9b21a445096fd618c9c59273cb1244",
+    "size": 24213,
+    "source": "fit67 work dir leds-fix-nvmem.dtb (unchanged from Boot #67)"
+   },
+   "ramdisk": {
+    "sha256": "d98333de0fd6870ac1116bb3a5097ddf6fe3728521e2213ac931b2c39fdd792a",
+    "size": 104926520,
+    "base_sha256": "f4d91a383781e9969a276869b69d0af67c4a59a82b3bf3e33041f512e6441e08",
+    "base_size": 104910920
+   }
+  },
+  "manifest_registered": "/home/free/xg-040g-md/bin/fit_sha256.txt (appended; file sha256 de8e55bebd8f0012c24da4e01a401faba174950b062aeb5db74d892dfa4bd3b8)"
+ },
+ "initrd_member_swap": {
+  "target": "ros/lib/modules/6.18.60/net/bridge/bridge2.ko",
+  "before_sha256": "adfb1157956619a243652c6b86defcb1350df6f64752d671ea48454200c177ba",
+  "before_size": 3282392,
+  "after_sha256": "de5f646f7401f1573f0365b90380886883c17f5d1e9c74b765171a1c4b9e53a3",
+  "after_size": 3297992,
+  "member_inventory_before": 1332,
+  "member_inventory_after": 1332,
+  "member_diff_count": 1,
+  "diff_record": "fit70/initrd_member_diff.json",
+  "tool": "tools/newc_swap.py (newc record-level replacement; all other records byte-preserved)",
+  "gnu_cpio_crosscheck": "extracted new initrd via cpio -id; member sha256 = de5f646f\u2026; entries=1332; /ros/nova/bin/bridge2 unchanged 38870f2c\u2026"
+ },
+ "tooling_hashes": {
+  "tools/newc_swap.py": "3bef3018b4f46e713b4c1004eebc6ab33ec739246dc0551ae4423bda7ca916d4",
+  "tools/cpio_inventory.py": "8dad0fa835fdb5460a48bc4b9a71b7160f89197833461e39501e537b115e6047",
+  "tools/gate_collect.py": "9971c31d6e2dff0f8e3f37f5453164174011568be7e3f2ff747457dc4931a4d9"
+ },
+ "utc": "2026-12-10T03:06:14Z"
+}

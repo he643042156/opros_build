@@ -1,0 +1,13 @@
+/ros/ram/pon-rep.bin
+/ros/ram/pon-req.bin
+/ros/ram/userseq.console
+/ros/ram/history.console
+/ros/ram/pon-parser-table.log
+/ros/ram/pon.conf
+/ros/ram/ipv6
+/ros/ram/ww2.dflags
+/ros/ram/dhcpv6_duid_store.lock
+/ros/ram/pon-provider.log
+/ros/ram/pon-table.log
+/ros/ram/pon-selftest.log
+/ros/ram/gum.list

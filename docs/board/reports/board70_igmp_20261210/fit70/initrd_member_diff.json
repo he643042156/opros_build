@@ -1,0 +1,22 @@
+{
+ "a": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/fit70/initrd-boot67-base.cpio",
+ "a_count": 1333,
+ "a_sha": "f4d91a383781e9969a276869b69d0af67c4a59a82b3bf3e33041f512e6441e08",
+ "b": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/fit70/initrd-boot70-igmp.cpio",
+ "b_count": 1333,
+ "b_sha": "d98333de0fd6870ac1116bb3a5097ddf6fe3728521e2213ac931b2c39fdd792a",
+ "only_a": [],
+ "only_b": [],
+ "changed": [
+  {
+   "name": "ros/lib/modules/6.18.60/net/bridge/bridge2.ko",
+   "mode_a": "0o100755",
+   "mode_b": "0o100755",
+   "size_a": 3282392,
+   "size_b": 3297992,
+   "sha_a": "adfb1157956619a243652c6b86defcb1350df6f64752d671ea48454200c177ba",
+   "sha_b": "de5f646f7401f1573f0365b90380886883c17f5d1e9c74b765171a1c4b9e53a3"
+  }
+ ],
+ "changed_count": 1
+}

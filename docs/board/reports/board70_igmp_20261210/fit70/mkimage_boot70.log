@@ -1,0 +1,36 @@
+FIT description: xg-md-boot70-igmp-s7-board
+Created:         Thu Dec 10 10:53:44 2026
+ Image 0 (kernel)
+  Description:  k
+  Created:      Thu Dec 10 10:53:44 2026
+  Type:         Kernel Image
+  Compression:  gzip compressed
+  Data Size:    17088104 Bytes = 16687.60 KiB = 16.30 MiB
+  Architecture: AArch64
+  OS:           Linux
+  Load Address: 0x82000000
+  Entry Point:  0x82000000
+ Image 1 (fdt)
+  Description:  d
+  Created:      Thu Dec 10 10:53:44 2026
+  Type:         Flat Device Tree
+  Compression:  uncompressed
+  Data Size:    24213 Bytes = 23.65 KiB = 0.02 MiB
+  Architecture: AArch64
+  Load Address: 0x8fc00000
+ Image 2 (ramdisk)
+  Description:  r
+  Created:      Thu Dec 10 10:53:44 2026
+  Type:         RAMDisk Image
+  Compression:  uncompressed
+  Data Size:    104926520 Bytes = 102467.30 KiB = 100.07 MiB
+  Architecture: AArch64
+  OS:           Linux
+  Load Address: 0x90000000
+  Entry Point:  unavailable
+ Default Configuration: 'conf'
+ Configuration 0 (conf)
+  Description:  unavailable
+  Kernel:       kernel
+  Init Ramdisk: ramdisk
+  FDT:          fdt

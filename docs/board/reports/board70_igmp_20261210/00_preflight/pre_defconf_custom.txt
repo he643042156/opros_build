@@ -1,0 +1,86 @@
+#| Welcome to RouterOS!
+#|    1) Set a strong router password in the System > Users menu
+#|    2) Upgrade the software in the System > Packages menu
+#|    3) Enable firewall on untrusted networks
+#| -----------------------------------------------------------------------------
+#| LAN:
+#|     IP on ether1:    192.168.88.1/24;
+#| Login
+#|     admin user protected by password
+:global defconfMode;
+:log info "Starting defconf script";
+#-------------------------------------------------------------------------------
+# Apply configuration.
+# these commands are executed after installation or configuration reset
+#-------------------------------------------------------------------------------
+:if ($action = "apply") do={
+  # wait for interfaces
+  :local count 0;
+  :while ([/interface ethernet find] = "") do={
+    :if ($count = 30) do={
+      :log warning "DefConf: Unable to find ethernet interfaces";
+      /quit;
+    }
+    :delay 1s; :set count ($count +1); 
+  };
+/ip address add address=192.168.88.1/24 interface=ether1 comment="defconf";
+ :if (!($keepUsers = "yes")) do={
+   :if (!($defconfPassword = "" || $defconfPassword = nil)) do={
+     /user set admin password=$defconfPassword
+     :delay 0.5
+     /user expire-password admin 
+   }
+ }
+}
+#-------------------------------------------------------------------------------
+# Revert configuration.
+# these commands are executed if user requests to remove default configuration
+#-------------------------------------------------------------------------------
+:if ($action = "revert") do={
+ :if (!($keepUsers = "yes")) do={
+   /user set admin password=""
+   :delay 0.5
+   /user expire-password admin 
+ }
+ /ip firewall filter remove [find comment~"defconf"]
+ /ipv6 firewall filter remove [find comment~"defconf"]
+ /ipv6 firewall address-list remove [find comment~"defconf"]
+ /ip firewall nat remove [find comment~"defconf"]
+ /interface list member remove [find comment~"defconf"]
+ /interface detect-internet set detect-interface-list=none
+ /interface detect-internet set lan-interface-list=none
+ /interface detect-internet set wan-interface-list=none
+ /interface detect-internet set internet-interface-list=none
+ /interface list remove [find comment~"defconf"]
+ /tool mac-server set allowed-interface-list=all
+ /tool mac-server mac-winbox set allowed-interface-list=all
+ /ip neighbor discovery-settings set discover-interface-list=!dynamic
+   :local o [/ip dhcp-server network find comment="defconf"]
+   :if ([:len $o] != 0) do={ /ip dhcp-server network remove $o }
+   :local o [/ip dhcp-server find name="defconf" !disabled]
+   :if ([:len $o] != 0) do={ /ip dhcp-server remove $o }
+   /ip pool {
+     :local o [find name="default-dhcp" ranges=192.168.88.10-192.168.88.254]
+     :if ([:len $o] != 0) do={ remove $o }
+   }
+   :local o [/ip dhcp-client find comment="defconf"]
+   :if ([:len $o] != 0) do={ /ip dhcp-client remove $o }
+ /ip dns {
+   set allow-remote-requests=no
+   :local o [static find comment="defconf"]
+   :if ([:len $o] != 0) do={ static remove $o }
+ }
+ /ip address {
+   :local o [find comment="defconf"]
+   :if ([:len $o] != 0) do={ remove $o }
+ }
+ :foreach iface in=[/interface ethernet find] do={
+   /interface ethernet set $iface name=[get $iface default-name]
+ }
+ /interface bridge port remove [find comment="defconf"]
+ /interface bridge remove [find comment="defconf"]
+ /interface bonding remove [find comment="defconf"]
+ /ip neighbor discovery-settings set discover-interface-list=static
+}
+:log info Defconf_script_finished;
+:set defconfMode;

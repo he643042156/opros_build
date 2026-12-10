@@ -1,0 +1,17 @@
+{
+ "fit70_exists": true,
+ "fit70_sha": true,
+ "fit70_tftp_same": true,
+ "fit70_size": true,
+ "kernel_member_unchanged": true,
+ "dtb_member_unchanged": true,
+ "ramdisk_member_new": true,
+ "initrd_member_diff_1": true,
+ "manifest_registered": true,
+ "base_initrd_member_hash": "adfb1157956619a243652c6b86defcb1350df6f64752d671ea48454200c177ba",
+ "new_module_sha": "de5f646f7401f1573f0365b90380886883c17f5d1e9c74b765171a1c4b9e53a3",
+ "new_module_size": 3297992,
+ "lock_free_at_preflight": false,
+ "utc": "2026-12-10T02:56:58Z",
+ "all_ok": false
+}

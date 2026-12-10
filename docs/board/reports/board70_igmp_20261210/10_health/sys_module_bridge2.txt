@@ -1,0 +1,5 @@
+initstate=live
+refcnt=1
+coresize=262144
+taint=O
+9

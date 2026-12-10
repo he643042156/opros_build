@@ -1,0 +1,73 @@
+make: Entering directory '/home/free/xg-040g-md/fwdfast_rea/work/kernel149/linux-6.18.60-149-src'
+make[1]: Entering directory '/tmp/b70_rbrebuild/src'
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0
+  You are using:           aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-15f71509c9) 14.4.0
+  CC [M]  br.o
+  CC [M]  br_device.o
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+  CC [M]  br_fdb.o
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+  CC [M]  br_forward.o
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+  CC [M]  br_if.o
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+  CC [M]  br_input.o
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+  CC [M]  br_ioctl.o
+  CC [M]  br_stp.o
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+  CC [M]  br_stp_bpdu.o
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+  CC [M]  br_stp_if.o
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+  CC [M]  br_stp_timer.o
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+  CC [M]  br_netlink.o
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+  CC [M]  br_netlink_tunnel.o
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+  CC [M]  br_arp_nd_proxy.o
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+  CC [M]  fast_path.o
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+  CC [M]  br_dhcp_snooping.o
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+  CC [M]  br_sysfs_if.o
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+  CC [M]  br_sysfs_br.o
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+  CC [M]  br_multicast.o
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+  CC [M]  br_mdb.o
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+  CC [M]  br_multicast_eht.o
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+  CC [M]  br_vlan.o
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+  CC [M]  br_vlan_tunnel.o
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+  CC [M]  br_vlan_options.o
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+  CC [M]  br_mst.o
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+  CC [M]  br_switchdev.o
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+  CC [M]  br_nf_utils.o
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+  CC [M]  bridge_trace.o
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+  CC [M]  br_nf_core.o
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+  LD [M]  bridge2.o
+  MODPOST Module.symvers
+WARNING: modpost: missing MODULE_DESCRIPTION() in bridge2.o
+  CC [M]  bridge2.mod.o
+  CC [M]  .module-common.o
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+aarch64-openwrt-linux-musl-gcc: warning: environment variable 'STAGING_DIR' not defined
+  LD [M]  bridge2.ko
+make[1]: Leaving directory '/tmp/b70_rbrebuild/src'
+make: Leaving directory '/home/free/xg-040g-md/fwdfast_rea/work/kernel149/linux-6.18.60-149-src'

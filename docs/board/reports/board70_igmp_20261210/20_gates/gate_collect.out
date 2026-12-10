@@ -1,0 +1,14 @@
+b1_module_count_26                                   PASS | modules=26
+b1_bridge2_loaded                                    PASS | bridge2 262144 1 bridge2_netfilter, Live 0xffffffc07a8ce000 (O)
+b1_kallsyms_br_igmp_notify_init                      PASS | ffffffc07a8eeb6c t br_igmp_add	[bridge2] | ffffffc07a8f1c60 t br_igmp_rtnl_init	[bridge2] | ffffffc07a8f1c84 t br_igmp_rtnl_uninit	[bridge2] | ffffffc07a8f1a40 t br_igmp_notify	[br
+b1_kallsyms_br_igmp_add_static                       PASS | br_igmp_add present
+b1_dmesg_crash_0                                     PASS | crash lines=0
+b1_dmesg_unknown_symbol_0                            PASS | unknown-symbol lines=0
+b1_module_file_sha_de5f646f                          PASS | de5f646f7401f1573f0365b90380886883c17f5d1e9c74b765171a1c4b9e53a3  /ros/lib/modules/6.18.60/net/bridge/bridge2.ko
+b1_official_binaries_unchanged                       PASS | {'net': True, 'loader': True, 'mproxy': True, 'libumsg': True, 'bridge2_userspace': True, 'console_mem': True}
+b1_sys_module_bridge2_live                           PASS | initstate=live | refcnt=1 | coresize=262144 | taint=O | 9
+b2_ros_bridge_present                                PENDING | bridge netdevs=none; no ROS bridge -> official CLI bridge creation unavailable (PENDING-CREDENTIALS)
+b2_official_bridge2_daemon_running                   FAIL | official bridge2 daemon not running (no bridge object)
+b5_baseline_notify_count_0                           PASS | br_igmp_notify hits in 20s baseline=0 (no bridge/no IGMP mirror expected)
+b5_cpu_baseline_captured                             PASS | two /proc/stat samples 10s apart
+COLLECT_DONE {"checks": {"b1_module_count_26": true, "b1_bridge2_loaded": true, "b1_kallsyms_br_igmp_notify_init": true, "b1_kallsyms_br_igmp_add_static": true, "b1_dmesg_crash_0": true, "b1_dmesg_unknown_symbol_0": true, "b1_module_file_sha_de5f646f": true, "b1_official_binaries_unchanged": true, "b1_sys_module_bridge2_live": true, "b2_ros_bridge_present": null, "b2_official_bridge2_daemon_running": false, "b5_baseline_notify_count_0": true, "b5_cpu_baseline_captured": true}}

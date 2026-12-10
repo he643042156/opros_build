@@ -1,0 +1,5 @@
+/ros/openwrt/ros/lib/libumsg.so
+/ros/lib/libumsg.so
+---
+e8182610977e056e1328df4811cf35da2a3ad6e4b841c82069103cd919de5394  /ros/openwrt/ros/lib/libumsg.so
+e8182610977e056e1328df4811cf35da2a3ad6e4b841c82069103cd919de5394  /ros/lib/libumsg.so

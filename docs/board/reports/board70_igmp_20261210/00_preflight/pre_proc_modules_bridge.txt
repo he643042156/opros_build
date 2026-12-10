@@ -1,0 +1,2 @@
+bridge2_netfilter 24576 0 - Live 0xffffffc07a925000 (O)
+bridge2 262144 1 bridge2_netfilter, Live 0xffffffc07a8d3000 (O)

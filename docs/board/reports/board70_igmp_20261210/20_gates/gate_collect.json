@@ -1,0 +1,93 @@
+{
+ "utc": "2026-12-10T03:03:40Z",
+ "artifacts": {
+  "proc_version.txt": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/10_health/proc_version.txt",
+  "proc_cmdline.txt": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/10_health/proc_cmdline.txt",
+  "proc_modules.txt": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/10_health/proc_modules.txt",
+  "kallsyms_igmp.txt": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/10_health/kallsyms_igmp.txt",
+  "dmesg_full.txt": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/10_health/dmesg_full.txt",
+  "bridge2_module_file_hash.txt": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/10_health/bridge2_module_file_hash.txt",
+  "official_elf_hashes.txt": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/10_health/official_elf_hashes.txt",
+  "sys_module_bridge2.txt": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/10_health/sys_module_bridge2.txt",
+  "sys_class_net.txt": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/20_gates/sys_class_net.txt",
+  "bridge_netdevs.txt": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/20_gates/bridge_netdevs.txt",
+  "ps_official.txt": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/20_gates/ps_official.txt",
+  "proc_net_igmp.txt": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/20_gates/proc_net_igmp.txt",
+  "proc_net_dev.txt": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/20_gates/proc_net_dev.txt",
+  "tracefs_mount.txt": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/20_gates/tracefs_mount.txt",
+  "kprobe_setup.txt": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/20_gates/kprobe_setup.txt",
+  "kprobe_trace_20s.txt": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/20_gates/kprobe_trace_20s.txt",
+  "proc_stat_10s.txt": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/20_gates/proc_stat_10s.txt"
+ },
+ "checks": {
+  "b1_module_count_26": {
+   "ok": true,
+   "detail": "modules=26",
+   "evidence": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/10_health/module_count.txt"
+  },
+  "b1_bridge2_loaded": {
+   "ok": true,
+   "detail": "bridge2 262144 1 bridge2_netfilter, Live 0xffffffc07a8ce000 (O)",
+   "evidence": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/10_health/bridge2_module_line.txt"
+  },
+  "b1_kallsyms_br_igmp_notify_init": {
+   "ok": true,
+   "detail": "ffffffc07a8eeb6c t br_igmp_add\t[bridge2] | ffffffc07a8f1c60 t br_igmp_rtnl_init\t[bridge2] | ffffffc07a8f1c84 t br_igmp_rtnl_uninit\t[bridge2] | ffffffc07a8f1a40 t br_igmp_notify\t[bridge2] | ffffffc07a8ecbe0 t br_multicast_rcv\t[bridge2]",
+   "evidence": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/10_health/kallsyms_igmp.txt"
+  },
+  "b1_kallsyms_br_igmp_add_static": {
+   "ok": true,
+   "detail": "br_igmp_add present",
+   "evidence": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/10_health/kallsyms_igmp.txt"
+  },
+  "b1_dmesg_crash_0": {
+   "ok": true,
+   "detail": "crash lines=0",
+   "evidence": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/10_health/dmesg_crash_count.txt"
+  },
+  "b1_dmesg_unknown_symbol_0": {
+   "ok": true,
+   "detail": "unknown-symbol lines=0",
+   "evidence": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/10_health/dmesg_unknown_symbol_count.txt"
+  },
+  "b1_module_file_sha_de5f646f": {
+   "ok": true,
+   "detail": "de5f646f7401f1573f0365b90380886883c17f5d1e9c74b765171a1c4b9e53a3  /ros/lib/modules/6.18.60/net/bridge/bridge2.ko",
+   "evidence": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/10_health/bridge2_module_file_hash.txt"
+  },
+  "b1_official_binaries_unchanged": {
+   "ok": true,
+   "detail": "{'net': True, 'loader': True, 'mproxy': True, 'libumsg': True, 'bridge2_userspace': True, 'console_mem': True}",
+   "evidence": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/10_health/official_elf_hashes.txt"
+  },
+  "b1_sys_module_bridge2_live": {
+   "ok": true,
+   "detail": "initstate=live | refcnt=1 | coresize=262144 | taint=O | 9",
+   "evidence": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/10_health/sys_module_bridge2.txt"
+  },
+  "b2_ros_bridge_present": {
+   "ok": null,
+   "detail": "bridge netdevs=none; no ROS bridge -> official CLI bridge creation unavailable (PENDING-CREDENTIALS)",
+   "evidence": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/20_gates/bridge_netdevs.txt"
+  },
+  "b2_official_bridge2_daemon_running": {
+   "ok": false,
+   "detail": "official bridge2 daemon not running (no bridge object)",
+   "evidence": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/20_gates/ps_official.txt"
+  },
+  "b5_baseline_notify_count_0": {
+   "ok": true,
+   "detail": "br_igmp_notify hits in 20s baseline=0 (no bridge/no IGMP mirror expected)",
+   "evidence": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/20_gates/kprobe_trace_20s.txt"
+  },
+  "b5_cpu_baseline_captured": {
+   "ok": true,
+   "detail": "two /proc/stat samples 10s apart",
+   "evidence": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/20_gates/proc_stat_10s.txt"
+  }
+ },
+ "kprobe": {
+  "notify": 0,
+  "add": 0
+ }
+}

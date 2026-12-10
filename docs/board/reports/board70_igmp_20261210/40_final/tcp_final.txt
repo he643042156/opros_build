@@ -1,0 +1,3 @@
+tcp22=OPEN
+tcp8291=OPEN
+tcp2222=OPEN

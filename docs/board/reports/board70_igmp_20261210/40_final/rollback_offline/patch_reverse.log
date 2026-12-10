@@ -1,0 +1,6 @@
+patching file br_device.c
+patching file br_input.c
+patching file br_mdb.c
+patching file br_multicast.c
+patching file br_netlink.c
+patching file br_private.h

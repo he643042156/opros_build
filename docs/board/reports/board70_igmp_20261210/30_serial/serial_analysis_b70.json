@@ -1,0 +1,17 @@
+{
+ "serial_size": 77019,
+ "serial_sha256": "3c9673112d1ec07a9b93d20465b93a24423caf4fbbc4ed0e45e1278c566abbff",
+ "banner_149": true,
+ "starting_kernel": true,
+ "provider_marker": 1,
+ "bound_marker": 1,
+ "pon_launch_done": 1,
+ "omci_started": 1,
+ "crash_patterns": 0,
+ "warn_patterns": 0,
+ "unknown_symbol": 0,
+ "rtmsgindex": 0,
+ "bridge2_module_mentions": 34,
+ "tftp_bytes": "122040631",
+ "utc": "2026-12-10T03:04:53Z"
+}

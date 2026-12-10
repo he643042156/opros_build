@@ -78,3 +78,7 @@ __pycache__/
 !docs/board/reports/board48_pagefix_20261208/**/*.log
 !docs/board/reports/board49_bootscript_20261209/*.log
 !docs/board/reports/board49_bootscript_20261209/**/*.log
+
+# Boot #70 IGMP 0x73 board evidence logs are tracked
+!docs/board/reports/board70_igmp_20261210/*.log
+!docs/board/reports/board70_igmp_20261210/**/*.log

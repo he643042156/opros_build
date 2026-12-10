@@ -1,0 +1,15 @@
+total 16
+drwxr-xr-x   10 1000     1000           280 Jan  1  1970 .
+drwxrwxr-x   21 1000     1000           680 Jan  1  1970 ..
+drwx------    3 1000     1000            60 Jan  1  1970 cm
+-rw-rw-rw-    1 1000     1000          3609 Jan  1  1970 defconf-custom
+drwxr-xr-x    2 1000     1000            40 Jan  1  1970 disk
+drwxrw-rw-    2 1000     1000           120 Jan  1  1970 logs
+drwxrw-rw-    2 1000     1000            40 Jan  1  1970 media
+drwxr-xr-x    2 1000     1000            40 Jan  1  1970 pckg
+-rw-rw-rw-    1 1000     1000            32 Jan  1  1970 rnd_seed
+-rw-rw-rw-    1 1000     1000           178 Jan  1  1970 rosmode.msg
+drwxr-xr-x    2 root     root            60 Nov 18 12:14 run
+-rw-rw-rw-    1 1000     1000             8 Jan  1  1970 startcount
+drwxrwxrwx    2 1000     1000           120 Jan  1  1970 store
+drwxrw-rw-    2 1000     1000            40 Jan  1  1970 tmp

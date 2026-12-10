@@ -1,0 +1,24 @@
+{
+ "utc": "2026-12-10T03:07:29Z",
+ "results_jsonl_work": {
+  "path": "/home/free/xg-040g-md/fwdfast_rea/work/cli_test_726/results.jsonl",
+  "before_sha256": "2bb591e2816979b360182e90e590763b6cd52d47457f65ecad1e87f953c20c20",
+  "after_sha256": "7a97b08f1c46c88e2246f4f09d4bac40cde2cc224746eb4227b3f7bf155ae7f6",
+  "lines_before": 1505,
+  "lines_after": 1506
+ },
+ "results_jsonl_repo": {
+  "path": "/home/free/xg-040g-md/fwdfast_rea/git/opros_build/docs/campaign/ledger/results.jsonl",
+  "before_sha256": "2bb591e2816979b360182e90e590763b6cd52d47457f65ecad1e87f953c20c20",
+  "after_sha256": "7a97b08f1c46c88e2246f4f09d4bac40cde2cc224746eb4227b3f7bf155ae7f6",
+  "lines_before": 1505,
+  "lines_after": 1506
+ },
+ "row_id": "XG040G-BR-IGMP-001",
+ "row_file": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board70_igmp_20261210/40_final/row_b70.json",
+ "ledger": {
+  "path": "/home/free/xg-040g-md/fwdfast_rea/git/opros_build/docs/board/BOARD_BOOT_LEDGER.md",
+  "after_sha256": "cedfa494dd9d5a0bd0bd4d89fb4aef366320feebc87b9aa262fb028fd9b05853"
+ },
+ "board_state": "RUNNING Boot #70 (no rollback)"
+}

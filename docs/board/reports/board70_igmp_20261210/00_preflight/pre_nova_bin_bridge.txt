@@ -1,0 +1,2 @@
+-rwxr-xr-x    1 1000     1000        305668 Jan  1  1970 bridge2
+-rwxr-xr-x    1 1000     1000        150168 Jan  1  1970 login

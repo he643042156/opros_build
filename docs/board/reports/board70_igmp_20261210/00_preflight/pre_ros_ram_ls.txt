@@ -1,0 +1,23 @@
+total 196
+drwxrwxrwt    5 root     root           440 Nov 18 13:10 .
+drwxrwxr-x   19 1000     1000          1440 Jan  1  1970 ..
+srwxr-xr-x    1 root     root             0 Nov 18 13:10 conssock
+-rw-rw-rw-    1 root     root             0 Nov 18 12:13 dhcpv6_duid_store.lock
+-rw-r--r--    1 root     root           894 Jan  1  1970 gum.list
+-rw-r-----    1 root     root         65536 Nov 18 12:14 history.console
+-rw-r--r--    1 root     root             0 Nov 18 12:13 ipv6
+srwxr-xr-x    1 root     root             0 Nov 18 12:13 logsocket
+srwxr-xr-x    1 root     root             0 Jan  1  1970 novasock
+drwxr-xr-x    2 root     root           220 Jan  1  1970 pckg
+drw-r--r--    3 root     root            60 Nov 18 12:13 pdb
+-rw-r--r--    1 root     root           100 Nov 18 13:10 pon-parser-table.log
+-rw-r--r--    1 root     root        149546 Nov 18 12:49 pon-provider.log
+-rw-r--r--    1 root     root          7898 Nov 18 12:49 pon-rep.bin
+-rw-r--r--    1 root     root           163 Nov 18 12:49 pon-req.bin
+-rw-------    1 root     root          2299 Nov 18 12:14 pon-selftest.log
+-rw-r--r--    1 root     root           100 Jan  1  1970 pon-table.log
+-rw-------    1 root     root          1151 Nov 18 12:14 pon.conf
+drwxr-xr-x    2 root     root            40 Jan  1  1970 rtrace
+srwxr-xr-x    1 root     root             0 Jan  1  1970 storereg
+-rw-r--r--    1 root     root          2048 Nov 18 13:10 userseq.console
+-rw-r--r--    1 root     root             1 Nov 18 12:13 ww2.dflags

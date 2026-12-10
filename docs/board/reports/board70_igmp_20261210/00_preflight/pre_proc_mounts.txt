@@ -1,0 +1,12 @@
+rootfs / rootfs rw,size=158632k,nr_inodes=39658 0 0
+devtmpfs /dev devtmpfs rw,relatime,size=158632k,nr_inodes=39658,mode=755 0 0
+proc /proc proc rw,relatime 0 0
+sysfs /sys sysfs rw,relatime 0 0
+proc /ros/proc proc rw,relatime 0 0
+sysfs /ros/sys sysfs rw,relatime 0 0
+debugfs /ros/sys/kernel/debug debugfs ro,relatime 0 0
+devpts /ros/dev/pts devpts rw,relatime,mode=600,ptmxmode=000 0 0
+rootfs /ros/openwrt rootfs rw,size=158632k,nr_inodes=39658 0 0
+tmpfs /ros/ram tmpfs rw,relatime 0 0
+rootfs /ros/bndl/option rootfs rw,size=158632k,nr_inodes=39658 0 0
+rootfs /ros/flash/rw rootfs rw,size=158632k,nr_inodes=39658 0 0

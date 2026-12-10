@@ -1,0 +1,5 @@
+ffffffc07a8eeb6c t br_igmp_add	[bridge2]
+ffffffc07a8f1c60 t br_igmp_rtnl_init	[bridge2]
+ffffffc07a8f1c84 t br_igmp_rtnl_uninit	[bridge2]
+ffffffc07a8f1a40 t br_igmp_notify	[bridge2]
+ffffffc07a8ecbe0 t br_multicast_rcv	[bridge2]

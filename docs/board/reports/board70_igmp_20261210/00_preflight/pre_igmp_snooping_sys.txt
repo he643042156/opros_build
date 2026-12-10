@@ -1,0 +1,1 @@
+cat: can't open '/sys/class/net/*/bridge/igmp_snooping': No such file or directory
