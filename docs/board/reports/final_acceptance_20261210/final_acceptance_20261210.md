@@ -49,7 +49,7 @@
 
 - `user active` 显示 5 个来自 `192.168.50.181` 的 WinBox 会话（用户验收连接，登录时刻 guest 13:04:08）和用户 SSH 会话；本波开始后用户无新的 WinBox 配置事件。
 - 在 11:24 与 11:50 两次读取之间，PON provider 配置被**用户 WinBox Apply** 从 `disable_enhanced_security=0 / operator_id=""` 改为 `1 / "123"`（provider 日志 `set fields` 与 pon.conf mtime 13:03 对应，日志 13:03:58 用户 WinBox 登出/13:04:08 重新登录）。本波据此把 PON 基线定为该状态，并在 SET 回合结束时**逐字节还原**（§2.7）；未与用户写操作发生实质冲突。
-- 网络拓扑（关键）：ax3lab `ens18` 仅与板卡 **lan4** 同一 L2。向 lan3 临时加地址的 ping 应答 MAC 为 lan4（`02:dd:57:d4:b6:a4`）；100 个以太网广播 + 100 个 IP 组播从 ens18 发出后，eth3 的 RX 计数零增长、桥 `br_multicast_rcv` 零命中（`transcripts/L2_broadcast_vs_multicast.txt`）。空闲口（ether2/ether3/lan2/lan3）不在 ax3lab 的 L2 段；管理口 lan4 按硬规则不得入桥。
+- 网络拓扑（关键）：ax3lab `ens18` 仅与板卡 **lan4** 同一 L2。向 lan3 临时加地址的 ping 应答 MAC 为 lan4（`02:dd:57:d4:b6:a4`）；桥内 100 广播 + 100 组播突发对 eth3 的 RX 与 `br_multicast_rcv` 均为零（`transcripts/L2_broadcast_vs_multicast.txt`）；**全端口复核**：再次 100 广播后 eth0/eth1/eth2/eth3/eth5 的 RX 包计数全部 0 增长，仅 eth4（管理口）增长（管理流量），见 `misc/allport_bcast_summary.txt` + `allport_bcast_t0/t1.txt`。结论：全部空闲口（ether2/ether3/lan2/lan3/pon1）均不在 ax3lab 的 L2 段；管理口 lan4 按硬规则不得入桥。
 
 ---
 
@@ -171,7 +171,7 @@
 | 门 | 判定 | 证据/说明 |
 |---|---|---|
 | B1 加载/静态 | **PASS** | bridge2 Live（#150 构建）；`br_igmp_notify/br_igmp_rtnl_init/br_igmp_rtnl_uninit/br_igmp_add` 可 kprobe；dmesg 0 crash；官方 ELF/资产未改 |
-| B2 发射 | **BLOCKED-BY-ENVIRONMENT** | ax3lab 侧真实 IGMPv3 join/leave（`misc/igmp_tool*.log`）发出，但桥口 eth3 RX 零增长、`br_multicast_rcv`/`br_igmp_notify` 0 命中；100 广播 + 100 组播对照同样 0 到达（`L2_broadcast_vs_multicast.txt`）→ 空闲口不在 ax3lab L2 |
+| B2 发射 | **BLOCKED-BY-ENVIRONMENT** | ax3lab 侧真实 IGMPv3 join/leave（`misc/igmp_tool*.log`）发出，但桥口 eth3 RX 零增长、`br_multicast_rcv`/`br_igmp_notify` 0 命中；100 广播 + 100 组播对照同样 0 到达（`L2_broadcast_vs_multicast.txt`）；全端口 100 广播复核 eth0–eth3 均 0 增长（`misc/allport_bcast_summary.txt`）→ 全部空闲口不在 ax3lab L2 |
 | B3 MDB/转发 | **BLOCKED-BY-ENVIRONMENT** | MDB 仅出现桥自身 IPv6 组（ff02::/ff05::）与 querier 临时项；无测试组 239.50.13.1 |
 | B4 注入受理 / Q-USER-1 | **BLOCKED-BY-ENVIRONMENT（内核受理已被 QEMU 10/10 证明）** | 官方 bridge2 daemon 已运行；无真实报文可触发用户态 hop，`br_igmp_add` 0 命中 |
 | B5 无回环/无风暴 | **PASS（负向）** | 桥存在且 ax3lab 广播/组播突发期间，`br_igmp_notify=0`、`br_igmp_add=0`（无虚假通知/注入）；CPU 空闲、无 crash；桥删除后 daemon 仍驻留但无异常 |
@@ -275,7 +275,8 @@
 
 - `opros_build` 主提交 `a49d778`：报告 + 全量证据 + 10 条台账行（81 files, +4272）；
 - `opros_build` 终检追加 `90b68df`：最终板卡检查 transcript + SHA256SUMS 刷新；
-- 本版报告（含 §2.0 关闭清单与提交哈希）为随后的独立追加提交。
+- `opros_build` 报告修订 `445aad2`：§2.0 关闭清单 + 提交哈希；
+- 本版报告（全端口 L2 复核证据 + §1.2/§2.8 更新）为再一独立追加提交。
 - 全部**未 push**（R-09）；分支 `main` 领先 `github/main`，工作树干净。
 
 ### 5.5 凭据纪律证明

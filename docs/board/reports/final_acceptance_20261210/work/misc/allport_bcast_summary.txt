@@ -1,0 +1,8 @@
+== all-port L2 broadcast check (ax3lab -> 255.255.255.255 x100) ==
+eth0(ether2) rx_pkt_delta=0
+eth1(ether3) rx_pkt_delta=0
+eth2(lan2)   rx_pkt_delta=0
+eth3(lan3)   rx_pkt_delta=0
+eth4(lan4,management) rx_pkt_delta=+119 (management/SSH traffic)
+eth5(pon1)   rx_pkt_delta=0
+conclusion: no free port is on ax3lab ens18 L2; only management lan4 is
