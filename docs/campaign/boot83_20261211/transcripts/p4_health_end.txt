@@ -1,0 +1,6 @@
+### /system health print
+Columns: NAME, VALUE, TYPE
+#  NAME             VALUE  TYPE
+0  cpu-temperature     60  C   
+
+### rc=0

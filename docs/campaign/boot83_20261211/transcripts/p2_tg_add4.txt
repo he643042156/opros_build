@@ -1,0 +1,3 @@
+### /tool traffic-generator stream add name=b83s packet-size=4000
+Script Error: missing value(s) of argument(s) tx-template (/tool/traffic-generator/stream/add; line 1)
+### rc=1

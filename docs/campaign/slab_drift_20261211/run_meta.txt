@@ -1,0 +1,5 @@
+board=192.168.50.136 Boot #82 kernel #151 RAM-only
+lock=/home/free/xg-040g-md/fwdfast_rea/work/cli_test_726/.lock (flock per probe, never during sleep)
+sampler_sha256= 35177f11ca6630d5ea64986344e9bea476fbad972e35286d31e10dede8da34ee
+board_cmd_sha256= ef6a9363f9eefe93ebc79732ad02311a2089530c9cf7742606ac7f91182e5e31
+start= 2026-12-11 09:27:00 CST

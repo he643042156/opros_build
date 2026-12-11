@@ -1,0 +1,93 @@
+wave: ETHSTATS-S11-20261211
+title: 全部以太网口统计（ether2/ether3/pon1 经 RouterOS ethtool 统计块供数）
+date: 2026-12-11
+rules: [R-01, R-02, R-03, R-05, R-06, R-07, R-10, S-1, S-5, S-7, S-9, S-10, S-11]
+baseline:
+  board: "Boot #82 RUNNING, kernel #151"
+  net_sha256: fc7ab1e5a2ac23ad363a9239bd15ca71440932f12adda264653d894be9029c95
+  switch_ko_source: "work/kernel149/modsrc/switch (switch_port.c/switch.h)"
+  canonical_backend: "work/fwdfast_kmod/en7581_fp_work_lag (与 #151 模块集一致；任务书 kernel149/modsrc 副本为 12-07 旧版)"
+changes:
+  - id: S11-GDM-ETHSTATS
+    kind: module-source-change
+    module: en7581_fp
+    target: |
+      modules/en7581_fp/en7581_ethstats.c (new)
+      modules/en7581_fp/en7581_dp.c (ethtool_ops x3)
+      modules/en7581_fp/en7581_fp.h (prototypes)
+      modules/en7581_fp/en7581_main.c (dmesg marker)
+      modules/en7581_fp/Makefile (object list)
+    patch: patches/en7581_fp_ethstats_s11.patch
+    patch_sha256: 642ed21f56d086632598cd5759181568d15fef56d8c508f4ff470d2d6cfcb9c5
+    reason: |
+      S-11 目标：/interface ethernet print stats 与协议层 getall 对全部 6 口
+      （ether2=eth0/GDM1、ether3=eth1/GDM4、lan2/3/4=GSW 2/3/4、pon1=eth5/GDM2）
+      返回统计值。官方 7.26beta7 ARM64 制品中没有 EN7581 后端，本实现属超出
+      官方奇偶的功能增强，由 S-11 用户指令（2026-12-11）授权。
+
+      关键 REA 更正（否定了任务书设计基线的“0x89f8 按端口 id 组 MIB 地址”
+      前提）：官方 net 的统计通道是 ETHTOOL_GSSET_INFO(0x37, sset_mask=bit1)
+      + ETHTOOL_GSTATS(0x1d)，按接口名发 SIOCETHTOOL；返回 0x3f0 字节块
+      {u64 flags[2]; u64 value[124]}，net 以 id=0x44c+idx 逐槽读取
+      （FUN_00036814@0x36814, FUN_00036914@0x36914, FUN_000445a8@0x445a8）。
+      net 的 0x89f8 单读调用点全部是配置/PHY/SERDES/S17/QoS 窗口，没有任何
+      0x4000+port*0x100 端口 MIB 读取，也没有按端口 id 组地址的循环；统计
+      路径也不写 0x89f9。旧诊断书“net 无 GSTATS 路径”的负结论不成立（它漏掉
+      了命令字在数据缓冲里的 FUN_00036814）；旧“0x3080=MIB 捕获”维持 E11
+      更正（实为 S17 ACL）。
+    evidence:
+      rea_net_sha256: fc7ab1e5a2ac23ad363a9239bd15ca71440932f12adda264653d894be9029c95
+      rea:
+        - "FUN_00036814@0x36814: ETHTOOL_GSSET_INFO cmd=0x37 sset_mask=2；count==block_bytes/8 校验；ETHTOOL_GSTATS cmd=0x1d 拷贝 0x3f0 字节块"
+        - "FUN_00036914@0x36914: 组跨度 0x3f0；flags[0]@+0x00 flags[1]@+0x08；value[i]@+0x10+i*8；有效槽插入 id=0x44c+i"
+        - "FUN_000445a8@0x445a8: 每接口 get，请求掩码 bit3(0x8) 时调用 FUN_00036914(iface+0x16c, fd, msg, 0)"
+        - "FUN_00045750@0x45750: 泛型接口 get 分发器，对任意 ethernet 接口调用 FUN_000445a8"
+        - "FUN_00041dd0@0x41dd0 L94-95: 每个接口初始化 FUN_00049804(+0x16c,1)，元素大小 0x3f0（FUN_00049804/FUN_00021bbc 0x3f0）"
+        - "FUN_0004accc case 0x3e9: FUN_000368f0 刷新当前块并拷贝 previous（FUN_000498f0(+8,+0)）"
+        - "FUN_0006bdec@0x6bdec: switch 对象统计路径以 *(switch+0x74)（0x89fa 端口 id）作为组索引；master stat_group_count=4 → 合成 id 8/9/10 有越界风险"
+      source:
+        - "switch_port.c:427-450 switch_get_sset_count: ETH_SS_STATS -> mac->stat_group_count*0xfc；port 版 = 0x7e(126)"
+        - "switch_port.c:453-487 switch_get_ethtool_stats: 0x3f0/组 {flags[2],value[124]}"
+        - "switch_port.c:1593-1616 switch_port_get_ethtool_stats: 端口 0x3f0 块"
+        - "switch_port.c:1777-1925 端口私有 ioctl 0x89f0/0x89f1/0x89fa 应答语义（仅身份，不供统计）"
+        - "en7581_regs.h:203-266 REG_FE_GDM_* GDM MIB（含 H/L 64 位高端）"
+        - "ros-kernel airoha_eth.c:2114-2300 airoha_update_hw_stats GDM MIB 语义与 RMON 桶"
+    impact: |
+      - 冻结调度层（switch.ko 分派/switch.h ABI）零改动；只改 en7581_fp 后端。
+      - eth0/eth1/eth5 三个 GDM netdev 的 ethtool_ops 增加 get_sset_count=0x7e、
+        get_strings、get_ethtool_stats；每口返回 2 个 flags 字 + 124 个 u64 槽，
+        由 FE GDM MIB 填充 31 个槽（包/字节/长度桶/BC/MC/FCS/runt/frag/jabber/
+        drop/overflow/error events），其余 93 槽 flags=0（net 按 hideonempty
+        不显示），与“硬件没有该计数器”的语义一致。
+      - 未注册合成端口 id，未扩展 0x89f8 翻译：REA 证明其对统计无效且
+        id≥4 会触发 net switch 对象统计向量越界/配置 ioctl 失败风险（E18）。
+      - 无新增导出符号；未定义符号集合与基线模块逐项一致（diff 空）；
+        Module.symvers 0-diff；vermagic 6.18.60 SMP mod_unload aarch64。
+      - dmesg 机器门：`en7581_fp: GDM/PON port model registered: ids gdm1,gdm4,gdm2
+        eth0=... eth1=... eth5=... (RouterOS 126-slot ethtool stats block)`。
+    verification:
+      - "构建：#151 树（linux-6.18.60-151-src / build151），en7581_fp.ko 1,612,056 B，sha256 66403c48835791e33708d74e4217e1e373afe2cac703b1f6e1bd3edb22ea5c05，vermagic 6.18.60 SMP mod_unload aarch64"
+      - "逻辑 harness（服务器，解析交付源码）：PASS；块 126 u64=0x3f0；31 槽有效；name 表与 switch.ko 逐项一致；31 个 idx→REG 映射与设计契约一致；64 位 H/L 非相邻校验；模拟 net FUN_00036914：Q44c/Q44e/Q44f/Q451/Q453/Q45c/Q469/Q478/Q480/Q4ad 全部有效且值等于 mock 寄存器，未映射槽保持无效"
+      - "静态交叉核对：每个表项偏移在 GDM1/2/4 三个基址下差值为同一常量；H 字位于 0x280/0x2b8/0x2e8 高端块；struct 尺寸 static_assert 0x3f0"
+      - "QEMU：en7581_fp 绑定真实 EN7581 平台设备/MMIO（rb,eth-en7581-fp + FE 0x1fb50000），现有 QEMU 实例无可探测硬件，加载无验证意义；按 S-5 如实记录，由 Boot #83 真机复核"
+      - "补丁往返：正向 apply 后与交付源逐字节一致；反向 apply 后与 12-10 基线源逐字节一致并删除新文件"
+      - "Boot #83（主 agent 排期）：grep dmesg 机器门 + /interface ethernet print stats 六列有值 + 协议层 getall 复核 [PLANNED-BOOT83-PENDING]"
+    rollback: "patch -R -p1 < en7581_fp_ethstats_s11.patch（已在临时树验证逐字节还原 12-10 基线并删除新文件）"
+deviations:
+  - id: S11-METHOD-CORRECTION
+    what: |
+      S-11 解释第 1 条要求“注册进 master 端口表并把 net 经 0x89f8/0x89f9 的
+      MT753x MIB 捕获时序翻译为 GMAC/PON MIB 访问”。本波 REA 证明该描述所
+      依据的统计通道假设不成立：net 统计来自每接口 ethtool 126 值块，不是
+      0x89f8；0x3080 序列是 S17 ACL（E11 已更正）。
+    why: |
+      R-01/AGENT_RULES 第 3/4 条：官方二进制为准，未知先 REA。S-11 同条也
+      要求“官方/SDK 证据优先、net 端口迭代口径”。按错误前提实现端口模型+
+      地址翻译既不能产生统计值，又会让 net 把 GDM 口纳入 switch 对象并可能
+      以 id 8/9/10 越界索引统计向量（E18），因此不实施；以官方真实通道实现
+      用户目标（6 口有统计）。
+    authorization: "S-11 用户指令（2026-12-11）本身即超出官方奇偶的授权；本偏离是方法级修正，目标是 S-11 验收目标"
+    follow_up: |
+      若后续要求字面端口模型（例如官方 net 未来版本改走 switch 对象统计），
+      应以真实 switch_port 对象（有对应 stat group）注册，并在同一 REA 证据下
+      扩展；不得伪造 id。

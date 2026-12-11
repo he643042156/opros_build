@@ -1,0 +1,12 @@
+== UNFIXED diag (82 MB TCP tx, 5 s) ==
+cache                       objsz   d_num_objs     d_active   d_slab_bytes
+skbuff_small_head             704        59455        59455       42352640
+kmemleak_object               168       118008       119044       20140032
+skbuff_head_cache             256        59472        59472       15224832
+sighand_cache                2112          -30          -36         -65536
+kmalloc-2k                   2048           16           16          32768
+
+== FIXED diag (70 MB TCP tx, 3 s) ==
+cache                       objsz   d_num_objs     d_active   d_slab_bytes
+kmalloc-4k                   4096            8           -7          32768
+

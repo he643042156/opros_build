@@ -1,0 +1,93 @@
+# SKBBIN-GROW-BOUNCE - S-1 exemption entry (frozen module amendment)
+# Wave: skbbin_grow_bounce_20261211 (C3 residual of trafficgen_skbbin_fix_20261210)
+# Base: trafficgen_skbbin_fix_20261210_exemptions.yaml entry PH-SKB-BIN-RELEASE
+entries:
+  - id: PH-SKB-BIN-GROW-BOUNCE
+    wave: skbbin_grow_bounce_20261211
+    date: 2026-12-11
+    module: packet_hook
+    freeze_rules: [R-03, S-1]
+    amends:
+      entry: PH-SKB-BIN-RELEASE
+      wave: trafficgen_skbbin_fix_20261210
+      closes_deviation: "增长时关闭/重开其它已注册设备 + per-CPU bin purge/重建未复刻 (残余项)"
+    changed_files:
+      - path: work/fwdfast_kmod/packet_hook/skb_bin.c
+        baseline_sha256: 8f79a8c62f738ea2a98baee7a30391daaaacae87d34149c3a6cbe24404da7a8a
+        amended_sha256: 001dce89282a6f2b1b7148cead10e8817d36541d073593f190138c695319cf9e
+    reason: |
+      官方 packet_hook.ko (sha256 84ec3b4b4437d97240d80beba73a12ac8793f9b2063f0ae41960963b6ff83111)
+      skb_bin_update_max_len 0x107d00 增长路径的指令级顺序（本波 fresh REA 复核）：
+        resize++ (0x107d2c-0x107d34) -> 探测新类，若新帧容量不大于当前类则
+        resize-- 并返回 (0x107d98-0x107dc8, 不 close/不重建/不 open) ->
+        printk "%u->%u" (0x107dcc) -> 先关闭所有其它已注册 netdev
+        (0x107de0 循环, dev_close 0x107e00, 跳过 requester param_1) ->
+        写全局 max_len (0x107e10)、2 的幂校验 (0x107e18-0x107eb8)、写 mask
+        (0x107e24) -> 每在线 CPU INIT_WORK + queue_work_on
+        (0x107e28-0x107e3c, 工作体 0x107f98-0x107fc4, queue_work_on 0x107fc0)
+        -> 每在线 CPU flush_work (0x107e44-0x107e88, flush_work 0x107e84)
+        -> local_bh_disable (0x107ebc) -> 尾调用 FUN_00108710 (0x108710)
+        进入 FUN_00107f90：先清空官方自身的 pending free 列表（0x107ef4
+        块, 锁 state+0x218），local_bh_enable (0x107f44)，然后重新打开
+        第 4 步关闭的设备 (0x107f48-0x107f78, dev_open 0x107f6c)，最后
+        resize-- 并返回 (0x107f7c -> 0x107da4)。
+      per-CPU worker skb_bin_update_max_len_cpu 0x1082a0：IRQ save ->
+        skb_bin_purge_cpu 0x1081f0（skb_queue_purge + 缓冲数组 kfree、
+        count 清零）-> per_cpu_skb_bin+0x2034 = 全局 max_len -> IRQ restore。
+      即官方顺序为 close -> set class -> per-CPU rebuild -> pending-free
+      flush -> open；open 在 flush_work 之后执行，ndo_open 的新分配必然
+      使用新类。TGKOM-FIX 把该 bounce/rebuild 明确列为残余项，本豁免
+      按官方二进制补齐。
+    impact: |
+      仅 packet_hook/skb_bin.c 内部：新增 resize 守卫/owner、增长 helper、
+      per-CPU work（purge + 类更新）、dev_get_by_name 解析后的 close/open
+      bounce 以及 request/release 的重入处理。不做导出符号、ioctl、
+      netlink、sysfs、CONFIG 或其它模块改动；导出符号集合与 #151 基线
+      完全一致（65 个 __ksymtab_*）。skb_bin_state 布局、max_len/mask
+      语义与增长数学（round_up(len+0x180,64)）不变，因此 en7581 QDMA
+      缓冲类选择与既有消费者不受影响。dev_close()/dev_open() 需要 RTNL；
+      本树全部 request 站点（en7581 ndo_open/ndo_stop/ndo_change_l2mtu
+      与 traffic_gen SET_PORT 的 rtnl_lock 区）均持有。
+    evidence:
+      ko_sha256_official: 84ec3b4b4437d97240d80beba73a12ac8793f9b2063f0ae41960963b6ff83111
+      rea_functions:
+        - 0x107d00 skb_bin_update_max_len (整体顺序)
+        - 0x1082a0 skb_bin_update_max_len_cpu (purge -> +0x2034=全局 max_len)
+        - 0x1081f0 skb_bin_purge_cpu (队列/数组清理)
+        - 0x108710 FUN_00108710 (增长尾部包装/尾调用)
+        - 0x107f90 FUN_00107f90 (pending-free flush + bh_enable + open 循环)
+        - 0x107ef4 (REA 判定归属 0x107d00 非连续体；pending-free flush 块)
+      rea_evidence_ids:
+        - ev_e4f88b5f702ed1015304b0be3d726b84e1fcd932cfdca1f9781ab540a82b176a
+        - ev_a02e846e8c7eb9539a8a59167741bb944fb6ea0ad86fd7073ff9b52861c60961
+        - ev_9d160ae078243d2680a130c17381b45c53889bcb74433ced40716481ea17b453
+        - ev_c6619b0ee9e8506b3bb0c9cb71b097af1fefdde67c36d1166b9421457afe3404
+        - ev_17bc57d5a25f40063f8d5f3163cf6fae54e29603c9458ab112a4f1ab8d1e03a4
+        - ev_cb026720f26eb7b80efda2de963706fece41562f8c893fddf1b403625accd285
+      rea_corpus: rea/packet_hook_0x107d00.fresh.corpus.c, rea/packet_hook_0x107d00.fresh.asm.txt, rea/packet_hook_0x1082a0.fresh.corpus.c, rea/packet_hook_0x1081f0.fresh.corpus.c, rea/f0x108710.json, rea/f0x107f90.json
+      evidence_dir: skbbin_grow_bounce_20261211_work/rea/
+    verification:
+      build: packet_hook.ko 7574042e850f71d0c458bf5188157dc824f5011ac6e6055e18c4e6b3bf557f2e (1,411,904 B)
+      build_kernel: "6.18.60 #151 (work/kernel149/linux-6.18.60-151-src + build151)"
+      vermagic: "6.18.60 SMP mod_unload aarch64"
+      module_symvers: d2af9a22e33ced2d2ba1e5b3e7fd20851feff35819e6df5268ed16b4cd196530 (0-diff before/after)
+      exports_unchanged: "65 __ksymtab_* symbols identical to #151 baseline 9f697dab"
+      qemu_grow: "SET_PORT 4000 @ mtu 9000 -> max frame length 9408 + close sktest0 + STOP + open sktest0; open 回调 per-CPU bin_max_len=9024 (cpu0/1); SET_PORT 9500 @ mtu 16000 -> 16448 同上, per-CPU=16064"
+      qemu_no_grow: "SET_PORT 9025 @ mtu 9010 -> bigger dummy mtu 9010 + too big packet, 无 close/open; SET_PORT rc=-EINVAL(22); /proc/skbtest cycle release+request 1500 -> running=1, 无 close/open"
+      qemu_stream: "ALL_CTL 3 s -> GET_COUNTERS PKTS=600 BYTES=5700000; GET_STATS 一致"
+      qemu_negative_control: "Boot #81 packet_hook fd41b219 -> 同样 9408/16448 增长但 COUNT_CLOSE/OPEN/STOP=0, per-CPU 保持 0"
+      board: "本波无上板步骤（主 agent 统一排 Boot）；QEMU S-5 全矩阵 PASS"
+    rollback:
+      patch: skbbin_grow_bounce_20261211_work/patches/03_packet_hook_skb_bin_grow_bounce.patch
+      patch_sha256: 34838f6216b8b4b97bbc026bb4264be8b2ab797e188e8f2f1e16d402493fc33a
+      reverse_apply_verified: true
+      restores_sha256: 8f79a8c62f738ea2a98baee7a30391daaaacae87d34149c3a6cbe24404da7a8a
+    deviations:
+      - "重复 request (同名不同长) 官方 BUG_ON；本移植更新注册项并告警日志（TGKOM-FIX 偏差，保留）"
+      - "未知 name release 官方 BUG_ON；本移植 pr_info 后返回（TGKOM-FIX 偏差，保留）"
+      - "resize 中不同尺寸的重入 request 官方 BUG_ON；本移植记录并更新槽（宽容，保留）"
+      - "name-only 注册 (traffic_gen) 无 net_device，增长时无法 close/open；官方会按 dev 指针解引用（厂商隐患），本移植 dev_get_by_name 解析失败即跳过"
+      - "mask 固定 0x7ff（官方 ksize-1）：兼容不可 bounce 的 name-only 缓冲与跨类存活缓冲"
+      - "官方在 rebuild 与 open 之间的全局 pending-free 列表清理（state+0x218）：本移植 free_buffer 直接 kfree，无该列表，等价空操作"
+      - "官方 skb_bin_purge_cpu 还清理 per-CPU sk_buff 队列；本移植 skb_bin_pcpu 无该队列生产者，仅清理 free[]/count 并更新 max_len"
+      - "dev_close()/dev_open() 的 RTNL 前提由调用方提供（本树全部 request 站点均持 RTNL）"

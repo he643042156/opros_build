@@ -1,0 +1,24 @@
+== Official RouterOS 7.26beta7 artifacts ==
+df034b9dc3f7a8682028b4f2499b5f5e57d005144ece1bd8f693c87808de125c  /home/free/xg-040g-md/fwdfast_rea/work/rootfs/nova/bin/watchdog
+f51eeeb8ab5c7bdf8de084475f126510764dae5c93c81ecc2021e674d9f632e7  /home/free/xg-040g-md/fwdfast_rea/work/rootfs/nova/bin/led
+9886fe6da4c0a6c43abdbadff29251f7ca91421f12c4a42921c74b9ad50a5038  /home/free/xg-040g-md/fwdfast_rea/work/rootfs/nova/bin/sys2
+df1dde5f210e3c195bd2dcabe9d8436f5a98d2c34ff7a08ec71e302d6a533ad5  /home/free/xg-040g-md/fwdfast_rea/work/rootfs/nova/bin/mode
+e3a389d5a4a41e98946c572f7b1298eec97063344e304100e0e9ce10a24d5a2d  /home/free/xg-040g-md/fwdfast_rea/work/rootfs/nova/bin/logmaker
+e96623f5dfa91bf65682df7c8d728770057829b81f077b92e518c50bf3ce3f03  /home/free/xg-040g-md/fwdfast_rea/work/rootfs/lib/modules/5.6.3/misc/ledgroup.ko
+e403c97ac1a86915eb31610406e362803394547b8ebb5fad5e3850a2bd958e86  /home/free/xg-040g-md/fwdfast_rea/work/rootfs/nova/etc/leds/system.x3
+e8182610977e056e1328df4811cf35da2a3ad6e4b841c82069103cd919de5394  /home/free/xg-040g-md/fwdfast_rea/work/rootfs/lib/libumsg.so
+77810cccfd0b19d0a9d3e808de12cf4d2096296185898d178613968bd542f7e2  /home/free/xg-040g-md/fwdfast_rea/work/rootfs/nova/lib/console/1073741824.mem
+
+== Boot image / DTB ==
+0016cab31cd348f2e88d8333177e195c5b4906f9acdbc8d8d324cf3905d2968b  /srv/tftp/xg-md/xg-md-boot82-f1f2.itb
+cd34284b5cb124adbef380bf435de08e5f9b21a445096fd618c9c59273cb1244  /tmp/b82fit/board.dtb
+
+== Recovered module (kernel #151 build) ==
+2b5f404e79ad1f4a02e710802d4c1bc87fea0f618fa9fff17ed5d0ad669a3223  /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/ledgroup/ledgroup.ko
+9cae6955d833eb6947f70367832739e0973773c94c09e96e51fed599a57d014c  /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/ledgroup/ledgroup.c
+482c27a4e04fe7e2ad2356df75498de79e880a7c6cef661c0f86945f2ce125ca  /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/ledgroup/Makefile
+ec5859c229aa9c9dc9bc3ac38655acfd42596000f8d5964c077ec9b7a3d99b89  /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/ledgroup/init.c
+
+== Build inputs ==
+d2af9a22e33ced2d2ba1e5b3e7fd20851feff35819e6df5268ed16b4cd196530  /home/free/xg-040g-md/fwdfast_rea/work/kernel149/build151/Module.symvers
+CONFIG_CC_VERSION_TEXT="aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-15f71509c9) 14.4.0"

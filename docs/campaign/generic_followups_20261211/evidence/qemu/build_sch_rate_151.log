@@ -1,0 +1,10 @@
+make: Entering directory '/home/free/xg-040g-md/fwdfast_rea/work/kernel149/linux-6.18.60-151-src'
+make[1]: Entering directory '/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/generic_followups_20261211/work/n12/sch_rate_151'
+  CC [M]  sch_rate.o
+  MODPOST Module.symvers
+WARNING: modpost: missing MODULE_DESCRIPTION() in sch_rate.o
+  CC [M]  sch_rate.mod.o
+  CC [M]  .module-common.o
+  LD [M]  sch_rate.ko
+make[1]: Leaving directory '/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/generic_followups_20261211/work/n12/sch_rate_151'
+make: Leaving directory '/home/free/xg-040g-md/fwdfast_rea/work/kernel149/linux-6.18.60-151-src'

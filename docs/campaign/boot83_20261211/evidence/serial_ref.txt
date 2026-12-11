@@ -1,0 +1,8 @@
+serial_log=/home/free/xg-040g-md/logs/board/boot83_20261211_125631.log
+serial_size=80189
+serial_sha256=61e33876eff407414f27894800a44af7cf739d1b687037868318af635ce76ce0
+marker=/home/free/xg-040g-md/logs/board/boot83_20261211_125631.log.marker
+marker_sha256=276d02828d1028142d5f2b6d7b16d8151352ec9a35540e216f352b07d1d8517f
+driver_log=/home/free/xg-040g-md/logs/board/b83-driver.log
+driver_log_sha256=dbde6565a3bfac4b3c4b8c97d6a36dd7a268dfeacc9d236db685c5eebefb422d
+serial_crash_count=0

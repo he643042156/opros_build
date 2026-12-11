@@ -1,0 +1,28 @@
+ffffffc0805bc100 t set_machine_constraints
+ffffffc08069ef84 t virtnet_set_mac_address
+ffffffc0806a9c10 t mt753x_set_mac_eee
+ffffffc0806b048c t airoha_set_macaddr
+ffffffc0806b0670 t airoha_dev_set_macaddr
+ffffffc080752508 T netif_set_mac_address
+ffffffc080756800 T dev_set_mac_address
+ffffffc0807568e8 T dev_set_mac_address_user
+ffffffc080974310 t dsa_user_set_mac_address
+ffffffc080979228 t vlan_dev_set_mac_address
+ffffffc07a9dd960 t en7581_ops_self_test	[en7581_fp]
+ffffffc07a9dddc0 t en7581_ops_flush_vlan	[en7581_fp]
+ffffffc07a9ddea0 t en7581_ops_set_bridge	[en7581_fp]
+ffffffc07a9ddf60 t en7581_ops_set_mac_address	[en7581_fp]
+ffffffc07a9de02c t en7581_dp_pon_set_mac_address	[en7581_fp]
+ffffffc07a9df424 t en7581_dp_gdm_set_mac_address	[en7581_fp]
+ffffffc07a9db180 t en7581_gsw_self_test	[en7581_fp]
+ffffffc07a9db080 t en7581_gsw_flush_vlan	[en7581_fp]
+ffffffc07a9daec0 t en7581_gsw_set_bridge	[en7581_fp]
+ffffffc07a9dada0 t en7581_gsw_set_mac_address	[en7581_fp]
+ffffffc07a9d1f2c t en7581_gdm_set_mac	[en7581_fp]
+ffffffc07a8d660c t br_set_mac_address	[bridge2]
+ffffffc07a8e2080 t br_stp_set_bridge_priority	[bridge2]
+ffffffc07a8bfd00 t switch_port_set_mac_address	[switch]
+ffffffc07a8c1020 T switch_self_test	[switch]
+ffffffc07a8c0b60 t switch_port_self_test	[switch]
+ffffffc07a8bfcc0 T switch_set_mac_address	[switch]
+ffffffc07a86ecc8 t fp_tun_set_mac	[packet_hook]

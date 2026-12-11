@@ -1,0 +1,11 @@
+Image726 sha256: fc16f87b40589c153c4b47282efcf4a5b8f11b8c1ade1f693be7a6b6ae8a4afa
+Image726.elf sha256: 2c79f464b5857123443de79d5f8914e713441ae3d14deb6a0ffef4dc978baa86
+banner: Linux version 5.6.3 (gitlab-runner@cicd-a13.mt.lv) (gcc version 16.2.0 (GCC)) #2 SMP Thu Nov 19 12:30:17 EET 2026
+
+marvell,armada7040 @ 0x864e3f
+armada7040 DT fixup @ 0x864e52
+board=5009 @ 0x864e78
+RB5009 DT fixup @ 0x864e83
+hw_opt= @ 0x864e94
+embedded FDT magic offsets: 0x9d7880 (MA53m/IPQ5332), 0x9e5c00 (unittest)
+no RB5009 DTB bytes and no 88E6393/88e6393 literal in Image726

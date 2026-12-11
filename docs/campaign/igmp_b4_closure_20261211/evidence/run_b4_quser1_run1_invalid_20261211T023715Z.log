@@ -1,0 +1,501 @@
+LOG=/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b4_closure_20261211_work/logs/run_b4_quser1_20261211T023715Z.log
+LOCK_HELD 2026-12-11T02:37:15Z RUN=b4_quser1 TS=20261211T023715Z
+===== AUTH + PREFLIGHT 2026-12-11T02:37:15Z =====
+3 packets transmitted, 3 received, 0% packet loss, time 2032ms
+rtt min/avg/max/mdev = 0.334/0.413/0.540/0.090 ms
+### AUTH CHECK 1 2026-12-11T02:37:17Z
+  name: ax3-lab
+
+### rc=0
+### 2026-12-11T02:37:17Z RCAP: /system identity print -> /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b4_closure_20261211/evidence/baseline_identity.txt
+### rc=0
+### 2026-12-11T02:37:19Z RCAP: /system resource print -> /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b4_closure_20261211/evidence/baseline_resource.txt
+### rc=0
+### 2026-12-11T02:37:20Z RCAP: /system routerboard print -> /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b4_closure_20261211/evidence/baseline_routerboard.txt
+### rc=0
+### 2026-12-11T02:37:21Z RCAP: /interface ethernet monitor ether3 once -> /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b4_closure_20261211/evidence/baseline_ether3_monitor.txt
+### rc=0
+### 2026-12-11T02:37:22Z CMD: /interface bridge print
+
+### rc=0
+### 2026-12-11T02:37:23Z CMD: /interface bridge port print
+
+### rc=0
+### 2026-12-11T02:37:25Z CMD: /ip address print
+Flags: I - INVALID
+Columns: ADDRESS, NETWORK, INTERFACE, VRF
+#   ADDRESS       NETWORK   INTERFACE  VRF 
+;;; lab
+0 I 10.0.2.15/24  10.0.2.0  *2         main
+
+### rc=0
+### 2026-12-11T02:37:26Z RCAP: /export -> /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b4_closure_20261211/evidence/baseline_export.rsc
+### rc=0
+===== GUEST PREFLIGHT 2026-12-11T02:37:30Z =====
+### 2026-12-11T02:37:30Z DBGSH: uname -r; echo -n MODULES=; grep -c . /proc/modules; sha256sum /ros/lib/modules/6.18.60/net/bridge/bridge2.ko /ros/nova/bin/bridge2 2>/dev/null; grep -E " br_igmp_notify| br_igmp_add" /proc/kallsyms; echo -n B2PID_PRE=; pidof bridge2; echo -n NETPID=; pidof net; echo -n PRE_KPROBE_BYTES=; wc -c < /sys/kernel/tracing/kprobe_events 2>/dev/null; echo
+6.18.60
+MODULES=65
+1ad10cf7a7d46e94e9e9cd6c95b5f0f71cd38fefe1679ba40004061a4a9631d8  /ros/lib/modules/6.18.60/net/bridge/bridge2.ko
+38870f2c054e1b476752a906e939d252795f7443a40af181091a6207a26d08a0  /ros/nova/bin/bridge2
+ffffffc07a8f4b6c t br_igmp_add	[bridge2]
+ffffffc07a8f7a40 t br_igmp_notify	[bridge2]
+B2PID_PRE=2463
+NETPID=1016
+PRE_KPROBE_BYTES=sh: can't open /sys/kernel/tracing/kprobe_events: no such file
+### dbgsh-rc=0
+TRACE_PRE_MOUNTED=0
+===== TRACE SETUP + SANITY 2026-12-11T02:37:31Z =====
+### 2026-12-11T02:37:31Z DBGSH: mount -t tracefs nodev /sys/kernel/tracing 2>/dev/null; echo 0 > /sys/kernel/tracing/tracing_on; echo 0 > /sys/kernel/tracing/events/kprobes/enable 2>/dev/null; echo > /sys/kernel/tracing/kprobe_events 2>/dev/null; echo "p:ksan vfs_read" >> /sys/kernel/tracing/kprobe_events; echo KSAN_ADD_RC=$?; echo 1 > /sys/kernel/tracing/events/kprobes/enable; echo -n EN_SANITY=; cat /sys/kernel/tracing/events/kprobes/enable; echo 1 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/trace; cat /proc/version >/dev/null; echo 0 > /sys/kernel/tracing/tracing_on; echo -n SANITY_HITS=; grep -c "ksan:" /sys/kernel/tracing/trace; echo 0 > /sys/kernel/tracing/events/kprobes/enable; echo > /sys/kernel/tracing/kprobe_events
+sh: can't create /sys/kernel/tracing/events/kprobes/enable: nonexistent directory
+KSAN_ADD_RC=0
+EN_SANITY=1
+SANITY_HITS=1
+### dbgsh-rc=0
+### 2026-12-11T02:37:31Z DBGSH: echo 0 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/kprobe_events; for p in "p:nls netlink_setsockopt opt=%x2 val=+0(%x3):u32 len=%x4" "p:nlsx netlink_setsockopt opt=%x2 val=+0(%x3):x32" "p:mrcv br_multicast_rcv" "p:igmpn br_igmp_notify" "p:igmpa br_igmp_add"; do echo "$p" >> /sys/kernel/tracing/kprobe_events 2>/dev/null; done; echo "r:nlsr netlink_setsockopt ret=\$retval" >> /sys/kernel/tracing/kprobe_events 2>/dev/null; echo 1 > /sys/kernel/tracing/events/kprobes/enable; echo -n EN_KPROBES=; cat /sys/kernel/tracing/events/kprobes/enable; echo 1 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/trace; echo TRACE_READY; cat /sys/kernel/tracing/kprobe_events
+EN_KPROBES=1
+TRACE_READY
+p:kprobes/nls netlink_setsockopt opt=%x2 val=+0(%x3):u32 len=%x4
+p:kprobes/nlsx netlink_setsockopt opt=%x2 val=+0(%x3):x32
+p:kprobes/mrcv br_multicast_rcv
+p:kprobes/igmpn br_igmp_notify
+p:kprobes/igmpa br_igmp_add
+r10:kprobes/nlsr netlink_setsockopt ret=$retval
+### dbgsh-rc=0
+### 2026-12-11T02:37:31Z DBGSH: echo -n EN_KPROBES_RECHECK=; cat /sys/kernel/tracing/events/kprobes/enable; echo -n TRACING_ON=; cat /sys/kernel/tracing/tracing_on; echo -n BUFSIZE_KB=; cat /sys/kernel/tracing/buffer_size_kb
+EN_KPROBES_RECHECK=1
+TRACING_ON=1
+BUFSIZE_KB=1410
+### dbgsh-rc=0
+===== BRIDGE CREATE 2026-12-11T02:37:31Z =====
+### 2026-12-11T02:37:31Z CMD: /interface bridge add name=br-igmp igmp-snooping=yes protocol-mode=none
+
+### rc=0
+### 2026-12-11T02:37:32Z CMD: /interface bridge port add bridge=br-igmp interface=ether3
+
+### rc=0
+### 2026-12-11T02:37:39Z CMD: /interface bridge print detail
+Flags: R - RUNNING
+0 R name="br-igmp" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled
+    arp-timeout=auto mac-address=02:DD:57:D4:B6:F8 protocol-mode=none
+    fast-forward=yes igmp-snooping=yes multicast-router=temporary-query
+    multicast-querier=no querier-uses-bridge-address=yes startup-query-count=2
+    last-member-query-count=2 last-member-query-interval=1s
+    membership-interval=4m20s querier-interval=4m15s query-interval=2m5s
+    query-response-interval=10s startup-query-interval=31s250ms igmp-version=2
+    mld-version=1 auto-mac=yes ageing-time=5m vlan-filtering=no
+    dhcp-snooping=no dhcpv6-snooping=no ra-guard=no port-cost-mode=long
+    forward-reserved-addresses=no max-learned-entries=auto mlag-peer-port=none
+    mlag-priority=128 mlag-heartbeat=5s mlag-init-delay=1m
+    mlag-lacp-fallback=yes current-mac=02:DD:57:D4:B6:F8 current-mac-src=2
+
+### rc=0
+### 2026-12-11T02:37:40Z CMD: /interface bridge port print detail
+0  interface=ether3 bridge=br-igmp priority=0x80 edge=auto point-to-point=auto
+   learn=auto horizon=none hw=yes auto-isolate=no restricted-role=no
+   restricted-tcn=no pvid=1 frame-types=admit-all ingress-filtering=yes
+   unknown-unicast-flood=yes unknown-multicast-flood=yes broadcast-flood=yes
+   tag-stacking=no bpdu-guard=no trusted=no trusted-ra=no trusted-dhcpv6=no
+   trusted-arp=no trusted-ipsg=no mvrp-registrar-state=normal
+   mvrp-applicant-state=normal-participant multicast-router=temporary-query
+   fast-leave=no neigh-suppress=no
+
+### rc=0
+### 2026-12-11T02:37:41Z CMD: /interface print detail where name=ether3
+Flags: R - RUNNING; S - SLAVE
+0 RS name="ether3" default-name="ether2" type="ether" mtu=1500 actual-mtu=1500
+     l2mtu=1600 vrf=main mac-address=02:DD:57:D4:B6:F8
+     status="--LERU-BO----S-p---------"
+     caps=" ARP DHCP USERARP BRIDGE VLAN BOND ONLYHWQUEUE" ifname="eth1"
+     ifindex=9 flags=" UP BROADCAST RUNNING MULTICAST LOWER_UP (0x11043)" id=4
+     bindstr="02:dd:57:d4:b6:f8" last-link-up-time=2026-11-18 12:13:36
+     link-downs=0
+
+### rc=0
+### 2026-12-11T02:37:42Z DBGSH: echo NLINFO_BEFORE; B2=$(pidof bridge2); echo B2=$B2; if [ -n "$B2" ]; then echo -n SOCKETS=; ls -l /proc/$B2/fd 2>/dev/null | grep -c socket; fi; cat /proc/net/netlink
+NLINFO_BEFORE
+B2=2463
+SOCKETS=7
+sk               Eth Pid        Groups   Rmem     Wmem     Dump  Locks    Drops    Inode
+00000000efbd8bbb 0   3532968109 00000000 0        0        0     2        0        379     
+000000004012025c 0   1045       00000000 0        0        0     2        261932   1130    
+00000000986b2e56 0   2463       00000000 0        0        0     2        0        4632    
+0000000055c69bb5 0   0          00000000 0        0        0     2        0        14      
+0000000021926fba 0   1016       00000001 0        0        0     2        0        445     
+00000000ac24ebd1 0   3367254475 00000104 0        0        0     2        0        3140    
+00000000d64b9647 4   0          00000000 0        0        0     2        0        2377    
+00000000cc281772 5   0          00000000 0        0        0     2        0        242     
+00000000b4b89d99 5   1013       ffffffff 0        0        0     2        0        2909    
+0000000010fb86ea 6   0          00000000 0        0        0     2        0        2379    
+00000000825de640 6   3860374240 00000000 0        0        0     2        0        5639    
+0000000000d864e5 6   2467       0000000b 0        0        0     2        0        5638    
+000000008ae24368 10  0          00000000 0        0        0     2        0        1031    
+0000000089b00fc2 12  0          00000000 0        0        0     2        0        2378    
+00000000bc7cbee9 15  0          00000000 0        0        0     2        0        23      
+000000003fd6c4e4 15  1014       ffffffff 0        0        0     2        0        2685    
+000000006be24b41 16  0          00000000 0        0        0     2        0        15      
+0000000019a1c56b 26  0          00000000 0        0        0     2        0        245     
+00000000d54447cc 26  1013       ffffffff 0        0        0     2        0        1090    
+0000000065a3fc9c 27  1012       00000001 0        0        0     2        0        6332    
+000000004987c728 27  1032       00000001 0        0        0     2        0        4889    
+00000000ec9c26a7 27  2467       00000010 0        0        0     2        0        5632    
+00000000cb330953 27  1015       00000002 0        0        0     2        0        3216    
+000000004fa9eb73 27  1034       00000001 0        0        0     2        0        3100    
+00000000fa29f3f5 27  0          00000000 0        0        0     2        0        244     
+00000000048808a9 29  1016       ffffffff 0        0        0     2        0        378     
+000000007df5b2f4 29  0          00000000 0        0        0     2        0        243     
+000000004993b404 30  0          00000000 0        0        0     2        0        246     
+0000000092d63b89 31  0          00000000 0        0        0     2        0        247     
+### dbgsh-rc=0
+### 2026-12-11T02:37:42Z DBGSH: echo NLS_BEFORE; echo -n TOTAL_NLS=; grep -c 'nls:' /sys/kernel/tracing/trace; echo -n G3=; grep -c 'nls:.* val=3 ' /sys/kernel/tracing/trace; echo -n G26=; grep -c 'nls:.* val=26 ' /sys/kernel/tracing/trace; echo -n G34_DEC=; grep -c 'nls:.* val=34 ' /sys/kernel/tracing/trace; echo -n G34_HEX=; grep -c 'nlsx:.* val=0x22' /sys/kernel/tracing/trace; echo -n B2_NLS=; grep 'nls:' /sys/kernel/tracing/trace | grep -c 'bridge2-'; echo -n B2_NLSX=; grep 'nlsx:' /sys/kernel/tracing/trace | grep -c 'bridge2-'; echo NLS_LINES; grep -E 'nls:|nlsx:' /sys/kernel/tracing/trace | tail -60
+NLS_BEFORE
+TOTAL_NLS=0
+G3=0
+G26=0
+G34_DEC=0
+G34_HEX=0
+B2_NLS=0
+B2_NLSX=0
+NLS_LINES
+### dbgsh-rc=0
+### 2026-12-11T02:37:42Z DBGSH: echo IGC_BEFORE; echo -n MRCV=; grep -c 'mrcv:' /sys/kernel/tracing/trace; echo -n IGMPN=; grep -c 'igmpn:' /sys/kernel/tracing/trace; echo -n IGMPA=; grep -c 'igmpa:' /sys/kernel/tracing/trace; echo IGMP_LINES; grep -E 'mrcv:|igmpn:|igmpa:' /sys/kernel/tracing/trace | tail -12
+IGC_BEFORE
+MRCV=11
+IGMPN=0
+IGMPA=0
+IGMP_LINES
+          <idle>-0       [003] DNs.. 38976.553339: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/2:1-53      [002] D.... 38976.553339: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+          <idle>-0       [003] D.s.. 38976.703283: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/2:1-53      [002] D.... 38976.873312: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+   kworker/u16:0-12      [002] D.... 38977.103285: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/3:3-1128    [003] D.... 38977.563301: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+   kworker/u16:0-12      [002] D.... 38978.163580: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/2:1-53      [002] D.... 38978.203276: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/1:2-400     [001] D.... 38978.433311: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/3:3-1128    [003] D.... 38978.533277: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+           radvd-1036    [001] D.... 38979.139940: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+### dbgsh-rc=0
+### 2026-12-11T02:37:42Z CMD: /interface bridge mdb print detail
+Permission denied, please try again.
+### rc=5
+### auth-retry 1
+### 2026-12-11T02:37:46Z CMD: /interface bridge mdb print detail
+Permission denied, please try again.
+### rc=5
+### auth-retry 2
+### 2026-12-11T02:37:49Z CMD: /interface bridge mdb print detail
+Permission denied, please try again.
+### rc=5
+### auth-retry 3
+### 2026-12-11T02:37:52Z CMD: /interface bridge mdb print detail
+Permission denied, please try again.
+### rc=5
+### auth-retry 4
+### 2026-12-11T02:37:55Z CMD: /interface bridge mdb print detail
+Permission denied, please try again.
+### rc=5
+### auth-retry 5
+### R_FAILED_AUTH: /interface bridge mdb print detail
+===== SET mlag-peer-port=ether3 2026-12-11T02:37:59Z =====
+### 2026-12-11T02:37:59Z CMD: /interface bridge set [find name=br-igmp] mlag-peer-port=ether3
+Permission denied, please try again.
+### rc=5
+### auth-retry 1
+### 2026-12-11T02:38:02Z CMD: /interface bridge set [find name=br-igmp] mlag-peer-port=ether3
+Permission denied, please try again.
+### rc=5
+### auth-retry 2
+### 2026-12-11T02:38:05Z CMD: /interface bridge set [find name=br-igmp] mlag-peer-port=ether3
+Permission denied, please try again.
+### rc=5
+### auth-retry 3
+### 2026-12-11T02:38:09Z CMD: /interface bridge set [find name=br-igmp] mlag-peer-port=ether3
+Permission denied, please try again.
+### rc=5
+### auth-retry 4
+### 2026-12-11T02:38:12Z CMD: /interface bridge set [find name=br-igmp] mlag-peer-port=ether3
+Permission denied, please try again.
+### rc=5
+### auth-retry 5
+### R_FAILED_AUTH: /interface bridge set [find name=br-igmp] mlag-peer-port=ether3
+### 2026-12-11T02:38:17Z DBGSH: echo NLS_AFTER_2S; echo -n TOTAL_NLS=; grep -c 'nls:' /sys/kernel/tracing/trace; echo -n G3=; grep -c 'nls:.* val=3 ' /sys/kernel/tracing/trace; echo -n G26=; grep -c 'nls:.* val=26 ' /sys/kernel/tracing/trace; echo -n G34_DEC=; grep -c 'nls:.* val=34 ' /sys/kernel/tracing/trace; echo -n G34_HEX=; grep -c 'nlsx:.* val=0x22' /sys/kernel/tracing/trace; echo -n B2_NLS=; grep 'nls:' /sys/kernel/tracing/trace | grep -c 'bridge2-'; echo -n B2_NLSX=; grep 'nlsx:' /sys/kernel/tracing/trace | grep -c 'bridge2-'; echo NLS_LINES; grep -E 'nls:|nlsx:' /sys/kernel/tracing/trace | tail -60
+NLS_AFTER_2S
+TOTAL_NLS=0
+G3=0
+G26=0
+G34_DEC=0
+G34_HEX=0
+B2_NLS=0
+B2_NLSX=0
+NLS_LINES
+### dbgsh-rc=0
+### 2026-12-11T02:38:17Z CMD: /interface bridge print detail
+Permission denied, please try again.
+### rc=5
+### auth-retry 1
+### 2026-12-11T02:38:20Z CMD: /interface bridge print detail
+Permission denied, please try again.
+### rc=5
+### auth-retry 2
+### 2026-12-11T02:38:24Z CMD: /interface bridge print detail
+Permission denied, please try again.
+### rc=5
+### auth-retry 3
+### 2026-12-11T02:38:27Z CMD: /interface bridge print detail
+Permission denied, please try again.
+### rc=5
+### auth-retry 4
+### 2026-12-11T02:38:30Z CMD: /interface bridge print detail
+Permission denied, please try again.
+### rc=5
+### auth-retry 5
+### R_FAILED_AUTH: /interface bridge print detail
+### 2026-12-11T02:38:42Z DBGSH: echo NLS_AFTER_10S; echo -n TOTAL_NLS=; grep -c 'nls:' /sys/kernel/tracing/trace; echo -n G3=; grep -c 'nls:.* val=3 ' /sys/kernel/tracing/trace; echo -n G26=; grep -c 'nls:.* val=26 ' /sys/kernel/tracing/trace; echo -n G34_DEC=; grep -c 'nls:.* val=34 ' /sys/kernel/tracing/trace; echo -n G34_HEX=; grep -c 'nlsx:.* val=0x22' /sys/kernel/tracing/trace; echo -n B2_NLS=; grep 'nls:' /sys/kernel/tracing/trace | grep -c 'bridge2-'; echo -n B2_NLSX=; grep 'nlsx:' /sys/kernel/tracing/trace | grep -c 'bridge2-'; echo NLS_LINES; grep -E 'nls:|nlsx:' /sys/kernel/tracing/trace | tail -60
+NLS_AFTER_10S
+TOTAL_NLS=0
+G3=0
+G26=0
+G34_DEC=0
+G34_HEX=0
+B2_NLS=0
+B2_NLSX=0
+NLS_LINES
+### dbgsh-rc=0
+### 2026-12-11T02:39:02Z DBGSH: echo NLS_AFTER_30S; echo -n TOTAL_NLS=; grep -c 'nls:' /sys/kernel/tracing/trace; echo -n G3=; grep -c 'nls:.* val=3 ' /sys/kernel/tracing/trace; echo -n G26=; grep -c 'nls:.* val=26 ' /sys/kernel/tracing/trace; echo -n G34_DEC=; grep -c 'nls:.* val=34 ' /sys/kernel/tracing/trace; echo -n G34_HEX=; grep -c 'nlsx:.* val=0x22' /sys/kernel/tracing/trace; echo -n B2_NLS=; grep 'nls:' /sys/kernel/tracing/trace | grep -c 'bridge2-'; echo -n B2_NLSX=; grep 'nlsx:' /sys/kernel/tracing/trace | grep -c 'bridge2-'; echo NLS_LINES; grep -E 'nls:|nlsx:' /sys/kernel/tracing/trace | tail -60
+NLS_AFTER_30S
+TOTAL_NLS=0
+G3=0
+G26=0
+G34_DEC=0
+G34_HEX=0
+B2_NLS=0
+B2_NLSX=0
+NLS_LINES
+### dbgsh-rc=0
+### 2026-12-11T02:39:32Z DBGSH: echo NLS_AFTER_60S; echo -n TOTAL_NLS=; grep -c 'nls:' /sys/kernel/tracing/trace; echo -n G3=; grep -c 'nls:.* val=3 ' /sys/kernel/tracing/trace; echo -n G26=; grep -c 'nls:.* val=26 ' /sys/kernel/tracing/trace; echo -n G34_DEC=; grep -c 'nls:.* val=34 ' /sys/kernel/tracing/trace; echo -n G34_HEX=; grep -c 'nlsx:.* val=0x22' /sys/kernel/tracing/trace; echo -n B2_NLS=; grep 'nls:' /sys/kernel/tracing/trace | grep -c 'bridge2-'; echo -n B2_NLSX=; grep 'nlsx:' /sys/kernel/tracing/trace | grep -c 'bridge2-'; echo NLS_LINES; grep -E 'nls:|nlsx:' /sys/kernel/tracing/trace | tail -60
+NLS_AFTER_60S
+TOTAL_NLS=0
+G3=0
+G26=0
+G34_DEC=0
+G34_HEX=0
+B2_NLS=0
+B2_NLSX=0
+NLS_LINES
+### dbgsh-rc=0
+### 2026-12-11T02:39:32Z DBGSH: echo IGC_AFTER_60S; echo -n MRCV=; grep -c 'mrcv:' /sys/kernel/tracing/trace; echo -n IGMPN=; grep -c 'igmpn:' /sys/kernel/tracing/trace; echo -n IGMPA=; grep -c 'igmpa:' /sys/kernel/tracing/trace; echo IGMP_LINES; grep -E 'mrcv:|igmpn:|igmpa:' /sys/kernel/tracing/trace | tail -12
+IGC_AFTER_60S
+MRCV=12
+IGMPN=0
+IGMPA=0
+IGMP_LINES
+          <idle>-0       [003] DNs.. 38976.553339: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/2:1-53      [002] D.... 38976.553339: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+          <idle>-0       [003] D.s.. 38976.703283: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/2:1-53      [002] D.... 38976.873312: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+   kworker/u16:0-12      [002] D.... 38977.103285: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/3:3-1128    [003] D.... 38977.563301: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+   kworker/u16:0-12      [002] D.... 38978.163580: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/2:1-53      [002] D.... 38978.203276: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/1:2-400     [001] D.... 38978.433311: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/3:3-1128    [003] D.... 38978.533277: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+           radvd-1036    [001] D.... 38979.139940: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-701     [000] D.... 39001.209794: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+### dbgsh-rc=0
+### 2026-12-11T02:39:32Z DBGSH: echo NLINFO_AFTER; B2=$(pidof bridge2); echo B2=$B2; if [ -n "$B2" ]; then echo -n SOCKETS=; ls -l /proc/$B2/fd 2>/dev/null | grep -c socket; fi; cat /proc/net/netlink
+NLINFO_AFTER
+B2=2463
+SOCKETS=7
+sk               Eth Pid        Groups   Rmem     Wmem     Dump  Locks    Drops    Inode
+00000000efbd8bbb 0   3532968109 00000000 0        0        0     2        0        379     
+000000004012025c 0   1045       00000000 0        0        0     2        261932   1130    
+00000000986b2e56 0   2463       00000000 0        0        0     2        0        4632    
+0000000055c69bb5 0   0          00000000 0        0        0     2        0        14      
+0000000021926fba 0   1016       00000001 0        0        0     2        0        445     
+00000000ac24ebd1 0   3367254475 00000104 0        0        0     2        0        3140    
+00000000d64b9647 4   0          00000000 0        0        0     2        0        2377    
+00000000cc281772 5   0          00000000 0        0        0     2        0        242     
+00000000b4b89d99 5   1013       ffffffff 0        0        0     2        0        2909    
+0000000010fb86ea 6   0          00000000 0        0        0     2        0        2379    
+000000008ae24368 10  0          00000000 0        0        0     2        0        1031    
+0000000089b00fc2 12  0          00000000 0        0        0     2        0        2378    
+00000000bc7cbee9 15  0          00000000 0        0        0     2        0        23      
+000000003fd6c4e4 15  1014       ffffffff 0        0        0     2        0        2685    
+000000006be24b41 16  0          00000000 0        0        0     2        0        15      
+0000000019a1c56b 26  0          00000000 0        0        0     2        0        245     
+00000000d54447cc 26  1013       ffffffff 0        0        0     2        0        1090    
+0000000065a3fc9c 27  1012       00000001 0        0        0     2        0        6332    
+000000004987c728 27  1032       00000001 0        0        0     2        0        4889    
+00000000cb330953 27  1015       00000002 0        0        0     2        0        3216    
+000000004fa9eb73 27  1034       00000001 0        0        0     2        0        3100    
+00000000fa29f3f5 27  0          00000000 0        0        0     2        0        244     
+00000000048808a9 29  1016       ffffffff 0        0        0     2        0        378     
+000000007df5b2f4 29  0          00000000 0        0        0     2        0        243     
+000000004993b404 30  0          00000000 0        0        0     2        0        246     
+0000000092d63b89 31  0          00000000 0        0        0     2        0        247     
+### dbgsh-rc=0
+===== OPENWRT SECONDARY 2026-12-11T02:39:32Z =====
+OWRT_CHECK_RC=0
+### 2026-12-11T02:39:47Z DBGSH: echo IGC_C1A; echo -n MRCV=; grep -c 'mrcv:' /sys/kernel/tracing/trace; echo -n IGMPN=; grep -c 'igmpn:' /sys/kernel/tracing/trace; echo -n IGMPA=; grep -c 'igmpa:' /sys/kernel/tracing/trace; echo IGMP_LINES; grep -E 'mrcv:|igmpn:|igmpa:' /sys/kernel/tracing/trace | tail -12
+IGC_C1A
+MRCV=14
+IGMPN=2
+IGMPA=0
+IGMP_LINES
+   kworker/u16:0-12      [002] D.... 38977.103285: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/3:3-1128    [003] D.... 38977.563301: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+   kworker/u16:0-12      [002] D.... 38978.163580: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/2:1-53      [002] D.... 38978.203276: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/1:2-400     [001] D.... 38978.433311: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/3:3-1128    [003] D.... 38978.533277: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+           radvd-1036    [001] D.... 38979.139940: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-701     [000] D.... 39001.209794: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-701     [000] D.... 39108.080809: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-701     [000] D.... 39108.080850: igmpn: (br_igmp_notify+0x0/0x220 [bridge2])
+ napi/en7581_qdm-701     [000] D.... 39108.630632: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-701     [000] D.... 39108.630650: igmpn: (br_igmp_notify+0x0/0x220 [bridge2])
+### dbgsh-rc=0
+### 2026-12-11T02:39:47Z CMD: /interface bridge mdb print detail
+Flags: D - DYNAMIC
+0 D group=239.254.0.99 interface="" bridge=br-igmp on-interface=ether3
+ 
+1 D group=ff02::2 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+2 D group=ff02::6a interface="" bridge=br-igmp on-interface=br-igmp
+ 
+3 D group=ff02::1:ff00:0 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+4 D group=ff02::1:ffd4:b6f8 interface="" bridge=br-igmp on-interface=br-igmp
+
+### rc=0
+SERIAL_RC=0
+HOST_JOIN_SENT 2026-12-11T02:39:44Z
+HOST_LEAVE_SENT 2026-12-11T02:40:02Z
+=====PRE=====
+
+root@OpenWrt:/# =====CYCLE=====
+echo IGMP_B234_BEGIN_plain
+IGMP_B234_BEGIN_plain
+root@OpenWrt:/# kill $(pgrep -f "iperf -s -u -B 239.254.0.99") 2>/dev/null; ip r
+oute del 239.254.0.99/32 dev eth4 2>/dev/null; true
+root@OpenWrt:/# echo CARRIER=$(cat /sys/class/net/eth4/carrier) SPEED=$(cat /sys
+/class/net/eth4/speed)
+CARRIER=1 SPEED=1000
+root@OpenWrt:/# ip route add 239.254.0.99/32 dev eth4; ip route get 239.254.0.99
+multicast 239.254.0.99 dev eth4  src 192.168.50.50 
+    cache <mc> 
+root@OpenWrt:/# iperf -s -u -B 239.254.0.99 -i 1 >/tmp/igmp_join.log 2>&1 & P=$!
+; echo IGMP_PID=$P
+IGMP_PID=5647
+root@OpenWrt:/# echo MEMBERSHIP; cat /proc/net/igmp | grep -A2 eth4
+MEMBERSHIP
+7	eth4      :     2      V3
+				6300FEEF     1 0:00000000		0
+				010000E0     1 0:00000000		0
+root@OpenWrt:/# echo IPERFLOG; head -6 /tmp/igmp_join.log
+IPERFLOG
+------------------------------------------------------------
+Server listening on UDP port 5001
+Binding to local address 239.254.0.99
+Joining multicast group  239.254.0.99
+Receiving 1470 byte datagrams
+UDP buffer size:  160 KByte (default)
+root@OpenWrt:/# echo LEAVE; kill $P 2>/dev/null; sleep 1; cat /proc/net/igmp | g
+rep -A1 eth4
+LEAVE
+ip route del 239.254.0.99/32 dev eth4 2>/dev/null; rm -f /tmp/igmp_join.log; echo IGMP_B234_END_plain
+7	eth4      :     1      V3
+				010000E0     1 0:00000000		0
+[1]+  Done                       iperf -s -u -B 239.254.0.99 -i 1 1>/tmp/igmp_join.log 2>&1
+root@OpenWrt:/# ip route del 239.254.0.99/32 dev eth4 2>/dev/null; rm -f /tmp/ig
+mp_join.log; echo IGMP_B234_END_plain
+IGMP_B234_END_plain
+root@OpenWrt:/# ### 2026-12-11T02:40:10Z DBGSH: echo IGC_C1P1; echo -n MRCV=; grep -c 'mrcv:' /sys/kernel/tracing/trace; echo -n IGMPN=; grep -c 'igmpn:' /sys/kernel/tracing/trace; echo -n IGMPA=; grep -c 'igmpa:' /sys/kernel/tracing/trace; echo IGMP_LINES; grep -E 'mrcv:|igmpn:|igmpa:' /sys/kernel/tracing/trace | tail -12
+IGC_C1P1
+MRCV=17
+IGMPN=4
+IGMPA=0
+IGMP_LINES
+     kworker/3:3-1128    [003] D.... 38978.533277: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+           radvd-1036    [001] D.... 38979.139940: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-701     [000] D.... 39001.209794: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-701     [000] D.... 39108.080809: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-701     [000] D.... 39108.080850: igmpn: (br_igmp_notify+0x0/0x220 [bridge2])
+ napi/en7581_qdm-701     [000] D.... 39108.630632: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-701     [000] D.... 39108.630650: igmpn: (br_igmp_notify+0x0/0x220 [bridge2])
+ napi/en7581_qdm-701     [000] D.... 39113.630938: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-701     [000] D.... 39125.340886: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-701     [000] D.... 39125.340904: igmpn: (br_igmp_notify+0x0/0x220 [bridge2])
+ napi/en7581_qdm-701     [000] D.... 39125.520820: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-701     [000] D.... 39125.520831: igmpn: (br_igmp_notify+0x0/0x220 [bridge2])
+### dbgsh-rc=0
+### 2026-12-11T02:40:10Z CMD: /interface bridge mdb print detail
+Flags: D - DYNAMIC
+0 D group=ff02::2 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+1 D group=ff02::6a interface="" bridge=br-igmp on-interface=br-igmp
+ 
+2 D group=ff02::1:ff00:0 interface="" bridge=br-igmp on-interface=br-igmp
+ 
+3 D group=ff02::1:ffd4:b6f8 interface="" bridge=br-igmp on-interface=br-igmp
+
+### rc=0
+===== CLEANUP PHASE 2026-12-11T02:40:11Z =====
+===== CLEANUP 2026-12-11T02:40:11Z =====
+### 2026-12-11T02:40:11Z DBGSH: echo 0 > /sys/kernel/tracing/tracing_on 2>/dev/null; echo 0 > /sys/kernel/tracing/events/kprobes/enable 2>/dev/null; echo > /sys/kernel/tracing/kprobe_events 2>/dev/null; echo KPROBE_CLEARED; echo -n KPROBE_EVENTS_BYTES=; wc -c < /sys/kernel/tracing/kprobe_events 2>/dev/null; echo -n EN_AFTER=; cat /sys/kernel/tracing/events/kprobes/enable 2>/dev/null; echo
+KPROBE_CLEARED
+KPROBE_EVENTS_BYTES=0
+EN_AFTER=
+### dbgsh-rc=0
+### 2026-12-11T02:40:11Z DBGSH: umount /sys/kernel/tracing 2>/dev/null; echo UMOUNT_RC=$?; echo -n TRACEFS_MOUNTS_AFTER=; grep -c "/sys/kernel/tracing" /proc/mounts 2>/dev/null || echo 0
+UMOUNT_RC=0
+TRACEFS_MOUNTS_AFTER=0
+0
+### dbgsh-rc=0
+### 2026-12-11T02:40:11Z CMD: /interface bridge set [find name=br-igmp] mlag-peer-port=none
+
+### rc=0
+### 2026-12-11T02:40:13Z CMD: /interface bridge port remove [find bridge=br-igmp]
+
+### rc=0
+### 2026-12-11T02:40:14Z CMD: /interface bridge remove [find name=br-igmp]
+
+### rc=0
+CFG_HASH_AFTER=2dc7897d0a2ce0b66d69ddaf365fffe97419993630d08bb11f19662e61ab91f4
+### 2026-12-11T02:40:16Z DBGSH: echo POST_CLEANUP; ps w | grep -E "nova/bin/(bridge2|net)" | grep -v grep; ls -d /sys/class/net/br* 2>/dev/null; echo NONE; uname -r; echo -n MODULES=; grep -c . /proc/modules; echo -n POST_KPROBE_BYTES=; wc -c < /sys/kernel/tracing/kprobe_events 2>/dev/null; echo
+POST_CLEANUP
+ 1016 root      4004 S    /nova/bin/net
+ 2463 root      2024 S    /nova/bin/bridge2
+NONE
+6.18.60
+MODULES=65
+POST_KPROBE_BYTES=sh: can't open /sys/kernel/tracing/kprobe_events: no such file
+### dbgsh-rc=0
+### 2026-12-11T02:40:16Z CMD: /interface bridge print
+
+### rc=0
+### 2026-12-11T02:40:17Z CMD: /interface bridge port print
+
+### rc=0
+### 2026-12-11T02:40:18Z CMD: /interface bridge mdb print
+
+### rc=0
+### 2026-12-11T02:40:19Z CMD: /ip address print
+Flags: I - INVALID
+Columns: ADDRESS, NETWORK, INTERFACE, VRF
+#   ADDRESS       NETWORK   INTERFACE  VRF 
+;;; lab
+0 I 10.0.2.15/24  10.0.2.0  *2         main
+
+### rc=0
+### 2026-12-11T02:40:20Z RCAP: /export -> /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b4_closure_20261211/evidence/final_export.rsc
+### rc=0
+EXPORT_BODY_DIFF_RC=0
+### 2026-12-11T02:40:24Z RCAP: /system resource print -> /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b4_closure_20261211/evidence/final_resource.txt
+### rc=0
+### 2026-12-11T02:40:25Z RCAP: /system routerboard print -> /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b4_closure_20261211/evidence/final_routerboard.txt
+### rc=0
+3 packets transmitted, 3 received, 0% packet loss, time 2070ms
+rtt min/avg/max/mdev = 0.399/0.418/0.429/0.013 ms
+RESULT B4_QUSER1_DONE 2026-12-11T02:40:29Z
+LOCK_RELEASED

@@ -1,0 +1,28 @@
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # ~ # MemAvailable:    1850068 kB
+Slab:              16692 kB
+SUnreclaim:        14688 kB
+~ #     lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  eth0:    3190      45    0    0    0     0          0         0     3048      44    0    0    0     0       0          0
+~ # ~ # - - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  4]   0.00-5.07   sec   142 MBytes   234 Mbits/sec    0            sender
+[  4]   0.00-5.11   sec   142 MBytes   232 Mbits/sec                  receiver
+
+iperf Done.
+~ # MemAvailable:    1739108 kB
+Slab:             114956 kB
+SUnreclaim:       112320 kB
+~ #     lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  eth0: 5511423  102043    0    0    0     0          0         0 153885900  102044    0    0    0     0       0          0
+~ # ~ # - - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  4]   0.00-5.12   sec   155 MBytes   253 Mbits/sec   10            sender
+[  4]   0.00-5.00   sec   148 MBytes   248 Mbits/sec                  receiver
+
+iperf Done.
+~ # MemAvailable:    1562440 kB
+Slab:             122864 kB
+SUnreclaim:       120036 kB
+~ # ~ # ~ # ~ # D_END

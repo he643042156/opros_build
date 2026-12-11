@@ -1,0 +1,49 @@
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # ~ # MemAvailable:    1832692 kB
+Slab:              18876 kB
+SReclaimable:       2844 kB
+SUnreclaim:        16032 kB
+~ # awk: cmd. line:1: Unexpected token
+~ # 60.91 101.18
+~ # ~ # - - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  4]   0.00-5.05   sec   185 MBytes   307 Mbits/sec    0            sender
+[  4]   0.00-5.10   sec   185 MBytes   304 Mbits/sec                  receiver
+
+iperf Done.
+~ # MemAvailable:    1832236 kB
+Slab:              18928 kB
+SUnreclaim:        16084 kB
+~ # awk: cmd. line:1: Unexpected token
+~ # ~ # - - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  4]   0.00-5.05   sec   180 MBytes   298 Mbits/sec    4            sender
+[  4]   0.00-5.00   sec   173 MBytes   291 Mbits/sec                  receiver
+
+iperf Done.
+~ # MemAvailable:    1832772 kB
+Slab:              18968 kB
+SUnreclaim:        16124 kB
+~ # awk: cmd. line:1: Unexpected token
+~ # ~ # - - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  4]   0.00-5.07   sec   190 MBytes   314 Mbits/sec    0            sender
+[  4]   0.00-5.12   sec   190 MBytes   311 Mbits/sec                  receiver
+
+iperf Done.
+~ # MemAvailable:    1831364 kB
+Slab:              18996 kB
+SUnreclaim:        16152 kB
+~ # awk: cmd. line:1: Unexpected token
+~ # ~ # - - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  4]   0.00-5.05   sec   164 MBytes   272 Mbits/sec    0            sender
+[  4]   0.00-5.00   sec   157 MBytes   264 Mbits/sec                  receiver
+
+iperf Done.
+~ # MemAvailable:    1832724 kB
+Slab:              18996 kB
+SUnreclaim:        16152 kB
+~ # awk: cmd. line:1: Unexpected token
+~ # ~ # ~ # ~ # D_END

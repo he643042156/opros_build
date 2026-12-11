@@ -1,0 +1,6 @@
+grep -E "^(MemAvailable|SUnreclaim|Slab):" /proc/meminfo
+cat /proc/uptime
+echo M_DEV
+cat /proc/net/dev
+echo M_SLAB
+cat /proc/slabinfo

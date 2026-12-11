@@ -1,0 +1,2 @@
+[   12.347351] skb_bin: max frame length 2112
+[  414.536514] traffic_gen: loaded (4 CPUs)

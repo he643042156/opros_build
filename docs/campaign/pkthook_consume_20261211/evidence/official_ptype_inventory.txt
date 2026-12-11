@@ -1,0 +1,19 @@
+Official packet_type registration inventory (fresh REA, ko sha256 84ec3b4b...):
+init_module 0x122700: dev_add_pack references = 1
+  "0x1227a0: mov w0, #0x8",
+  "0x1227a4: strh w0, [x20, #0x8]",
+  "0x1227b8: add x0, x20, #0x8",
+  -> DAT_0011a888.type = 8 = ETH_P_IP; DAT_0011a898.func = packet_hook_rx (pseudocode)
+
+ptp_hook_inc 0x114d80: dev_add_pack references = 2
+  "0x114da0: mov w1, #0x8",
+  "0x114da4: strh w1, [x19, #0x10]",
+  "0x114db0: bl 0x001290a8",
+  "0x114db8: mov w1, #0xfffff788",
+  "0x114dbc: strh w1, [x19, #0x50]",
+  "0x114dcc: b 0x001290a8",
+  -> 0x10 type=8 ETH_P_IP; 0x50 type=htons(0x88f7) ETH_P_1588
+
+ptp_hook_ptype_rx 0x114e28: kfree_skb references = 5 (all exits consume the delivered reference)
+
+No ETH_P_IPV6 (0x86dd) registration exists in init_module or the ptp taps.

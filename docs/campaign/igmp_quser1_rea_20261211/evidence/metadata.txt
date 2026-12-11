@@ -1,0 +1,15 @@
+# Evidence metadata and key hashes
+date: 2026-12-11 (CST)
+host: ax3lab
+REA: 6.10.1 / Ghidra 12.2
+
+38870f2c054e1b476752a906e939d252795f7443a40af181091a6207a26d08a0  /home/free/xg-040g-md/fwdfast_rea/work/rootfs/nova/bin/bridge2
+983bdc31bde7a66483185edbe18c8b98d0407ff361c4f23b24ef1591cfe8ac55  /home/free/xg-040g-md/fwdfast_rea/work/pseudocode_user/nova__bin__bridge2/decompile-index.json
+acdd667ac614045b56f13b026bd8525247253b185a1c128a0aa953bf4ed331e4  /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/bridge2/br_mdb.c
+479d9443912e71c6492d486ce60d2bf211d8871454e8a68228592fbc0ccf38f2  /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/bridge2/br_private.h
+0703834871e77fe017074e54f445b87ec09d1b23f204096bbadaf0c15d13ad9e  /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b234_closure_20261210_work/logs/run_b4diag_20261210T152500Z.log
+30faac35f9c6f4ef2d64911665064932b1031cf716d520676bce2e201ff2e469  /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b234_closure_20261210_work/logs/run_plain2_20261210T151952Z.log
+
+--- REA fresh evidence subjects:
+evidence/rea_instr_0x33194.json 38870f2c054e1b476752a906e939d252795f7443a40af181091a6207a26d08a0 12.2
+evidence/rea_decompile_0x30490.json 38870f2c054e1b476752a906e939d252795f7443a40af181091a6207a26d08a0 12.2

@@ -1,0 +1,42 @@
+         bridge2-2935    [001] d.... 39460.298592: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [001] d.... 39460.298594: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [001] d.... 39460.298592: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [001] d.... 39460.298594: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [002] d.... 39465.463392: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [002] d.... 39465.463399: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [001] d.... 39460.298592: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [001] d.... 39460.298594: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [002] d.... 39465.463392: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [002] d.... 39465.463399: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [002] d.... 39470.623374: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [002] d.... 39470.623380: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [002] d.... 39475.773375: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [002] d.... 39475.773380: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [003] d.... 39480.913393: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [003] d.... 39480.913399: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [002] d.... 39486.023403: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [002] d.... 39486.023411: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [001] d.... 39460.298592: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [001] d.... 39460.298594: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [002] d.... 39465.463392: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [002] d.... 39465.463399: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [002] d.... 39470.623374: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [002] d.... 39470.623380: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [002] d.... 39475.773375: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [002] d.... 39475.773380: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [003] d.... 39480.913393: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [003] d.... 39480.913399: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [002] d.... 39486.023403: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [002] d.... 39486.023411: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [002] d.... 39491.203395: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [002] d.... 39491.203404: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [002] d.... 39496.323420: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [002] d.... 39496.323429: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [002] d.... 39501.453418: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [002] d.... 39501.453426: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [001] d.... 39506.633390: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [001] d.... 39506.633398: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [003] d.... 39511.803398: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [003] d.... 39511.803406: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [003] d.... 39516.983409: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [003] d.... 39516.983417: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0

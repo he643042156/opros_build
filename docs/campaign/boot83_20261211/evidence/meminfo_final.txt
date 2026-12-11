@@ -1,0 +1,13 @@
+MemFree:          220928 kB
+MemAvailable:     219980 kB
+Slab:              45304 kB
+SReclaimable:       4824 kB
+SUnreclaim:        40480 kB
+---
+0
+---
+[   12.347351] skb_bin: max frame length 2112
+---
+0
+---
+65 /proc/modules

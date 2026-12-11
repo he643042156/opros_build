@@ -1,0 +1,22 @@
+OURS packet_hook_rx disassembly (built packet_hook.ko sha256 f804fb03...):
+0000000000000cc0 <packet_hook_rx>:
+     cc0:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+     cc4:	910003fd 	mov	x29, sp
+     cc8:	f9000bf3 	str	x19, [sp, #16]
+     ccc:	aa0003f3 	mov	x19, x0
+     cd0:	97ffff55 	bl	a24 <fp_packet_hook_udp_tap>
+     cd4:	aa1303e0 	mov	x0, x19
+     cd8:	94000000 	bl	0 <consume_skb>
+     cdc:	f9400bf3 	ldr	x19, [sp, #16]
+     ce0:	52800000 	mov	w0, #0x0                   	// #0
+     ce4:	a8c27bfd 	ldp	x29, x30, [sp], #32
+     ce8:	d65f03c0 	ret
+
+Grow-bounce symbol presence (C3 retained):
+0000000000000044 t skb_bin_grow_locked
+0000000000000e28 b skb_bin_resize_owner
+0000000000000e30 b skb_bin_resize
+00000000000027e0 t skb_bin_update_max_len_cpu
+0000000000004c90 d skb_bin_max_len_work
+
+Export count: 65

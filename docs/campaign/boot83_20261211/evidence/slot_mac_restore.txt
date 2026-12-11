@@ -1,0 +1,2 @@
+### /interface ethernet set ether3 mac-address=02:DD:57:D4:B6:F8
+### rc=0

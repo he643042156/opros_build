@@ -1,0 +1,16 @@
+
+===== packet-template add (no args) =====
+/tool traffic-generator packet-template add[admin@ax3-lab] > /tool traffic-generator packet-template add
+interrupted
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > [admin@ax3-lab] > 
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+===== packet-template add name=b83t, wait 8s =====
+/tool traffic-generator packet-template add name=b83t[admin@ax3-lab] > /tool traffic-generator packet-template add name=b83t
+interrupted
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > [admin@ax3-lab] > 
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+===== packet-template print after =====
+/tool traffic-generator packet-template print detail[admin@ax3-lab] > /tool traffic-generator packet-template print detail
+
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > [admin@ax3-lab] > 
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 

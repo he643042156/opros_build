@@ -1,0 +1,29 @@
+Official /nova/bin/bridge2 (sha256 38870f2c...; ARM32 ELF) NETLINK_ADD_MEMBERSHIP enumeration
+wrapper: FUN_00029564 at 0x29564
+  setsockopt(fd, SOL_NETLINK=0x10e, NETLINK_ADD_MEMBERSHIP=1, &group, 4)
+
+ADD sites (all setsockopt opt=1):
+1) FUN_0002d5e0 @0x2d5e0, group 3 (RTNLGRP_NEIGH)
+   guard: *(char *)(param_1+0x144) == 0 (one-time global FDB monitor init)
+   callers: FDB store init path (0x2d5e0 called from object start; one-shot byte)
+2) FUN_00030fec @0x30fec, group 0x1a (26, RTNLGRP_MDB)
+   guard: *(byte *)(param_1+0x110) != 0 -> return; set to 1 after subscription
+   callers: 0x2d6b0 (bridge/switch port-add config path, near "HW: switchEnable"),
+            0x33194 (MLAG engine creation block), 0x40f78
+3) FUN_00033194 @0x33194, group 0x22 (34, vendor RTNLGRP_BRIGMP)
+   site: 0x3343c mov r1,#0x22; 0x33440 ldr r0,[r8],#0x24; 0x33444 bl 0x29564
+   guard: inside state==3 creation block, reached only when FUN_00030490 (MLAG peer-port
+          gate) returns nonzero; no config-property check inside the block.
+   callers: FUN_000339b8 (BridgeHandler::setConfig -> 0x33194 with state 1/2),
+            FUN_00033868 (state refresh -> 0x33194 with state 3/1),
+            FUN_0001e4d0 ("bridgeDisable" -> state 0, no creation),
+            FUN_00035998 (MLAG handler -> FUN_00033868).
+
+DROP sites (opt=2, no ADD):
+- FUN_0002e0ac @0x2e0ac: opt=2 group 3 ("FDB: stopUpdate", shutdown path)
+- FUN_0003557c @0x3557c: opt=2 group 0x1a (26) when the bridge-mdb store's port list empties
+- no DROP for group 0x22 anywhere in bridge2.
+
+Other SOL_NETLINK setsockopts (not membership):
+- FUN_0004d4b4 @0x4d4b4: opt=10 (CAP_ACK), opt=11 (EXT_ACK) on the main netlink socket.
+Legacy bind() nl_groups: none found; all memberships use setsockopt.

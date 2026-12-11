@@ -1,0 +1,66 @@
+evidence_id: ev_9ed88a6c69e1af69eb38e9d82f08d9c44b4f469393eb8a44631d5a7a2e580fcd
+operation: analyze_function
+provider: ghidra 12.2
+target_sha256: 84ec3b4b4437d97240d80beba73a12ac8793f9b2063f0ae41960963b6ff83111
+function: 0x114d80 ptp_hook_inc
+
+ASSEMBLY
+0x114d80: stp x30, x19, [sp, #-0x10]!
+0x114d84: ldr x19, 0x114dd8
+0x114d88: ldr w0, [x19, #0x8]
+0x114d8c: add w0, w0, #0x1
+0x114d90: str w0, [x19, #0x8]
+0x114d94: cmp w0, #0x1
+0x114d98: b.ne 0x00114dd0
+0x114d9c: add x0, x19, #0x10
+0x114da0: mov w1, #0x8
+0x114da4: strh w1, [x19, #0x10]
+0x114da8: ldr x1, 0x114de0
+0x114dac: stp xzr, x1, [x0, #0x8]
+0x114db0: bl 0x001290a8
+0x114db4: add x0, x19, #0x50
+0x114db8: mov w1, #0xfffff788
+0x114dbc: strh w1, [x19, #0x50]
+0x114dc0: ldr x1, 0x114de0
+0x114dc4: stp xzr, x1, [x0, #0x8]
+0x114dc8: ldp x30, x19, [sp], #0x10
+0x114dcc: b 0x001290a8
+0x114dd0: ldp x30, x19, [sp], #0x10
+0x114dd4: ret
+
+PSEUDOCODE
+
+void ptp_hook_inc(void)
+
+{
+  DAT_001201b0 = DAT_001201b0 + 1;
+  if (DAT_001201b0 == 1) {
+    DAT_001201b8 = 8;
+    DAT_001201c0 = 0;
+    DAT_001201c8 = ptp_hook_ptype_rx;
+    dev_add_pack();
+    DAT_001201f8 = 0xf788;
+    DAT_00120200 = 0;
+    DAT_00120208 = ptp_hook_ptype_rx;
+    dev_add_pack();
+    return;
+  }
+  return;
+}
+
+
+
+LIMITATIONS
+- The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.
+- Ghidra Program checkpoint mode is disabled: closing discards metadata edits; original executable bytes are unchanged. For stock ELF/PE/Mach-O on Linux/macOS, set REA_GHIDRA_CHECKPOINT_DIR to a private absolute directory before starting REA (restart MCP after changing its startup environment).
+- Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.
+- Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.
+- References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.
+- The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.
+- Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.
+- Synthetic Ghidra entry-point references without actionable memory sources are omitted.
+- The Java bridge serializes one function request per Program. Decompilation runs until completion or caller cancellation unless REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS sets a per-function limit. That limit stops the requested decompile without requesting session closure; caller cancellation requests session closure.
+- Ghidra Listing reports a terminal call at 0x114dcc to 0x1290a8 <EXTERNAL>::dev_add_pack (external=false, thunk=true, hasNoReturn=false); fallthrough is excluded by Ghidra's flow model. The reason for the terminal flow is not established by this observation.
+- Ghidra's ReferenceManager returned no actionable incoming references from outside this function's body in this session. An empty incoming list reflects what this analysis resolved, not proof that nothing references this function: synthetic entry-point references are omitted before the dossier's body filter, and sources inside the body are excluded (a self-recursive call is one), so the list can be empty even when such edges exist. In-body edges remain visible in the outgoing references and disassembly, and procedure_references(incoming) reads the same ReferenceManager stream without the in-body exclusion (it omits synthetic entry-point references as well) to separate the cases. Sources outside the program's observed references still require an external scan (for example otool -tV, pairing adrp with add or ldr) before concluding there are none.
+- Known provider defect ghidra-9996 (jump-table-flow-references-omitted): Ghidra 12.2 can omit jump-table flow references and emit incorrect decompiler output for clang -O0 x86-64 switches whose case labels start above zero. Upstream issue https://github.com/NationalSecurityAgency/ghidra/issues/9996 is closed by c93917a622211349998f641de54cfdbe0e0e5bee, milestone 12.2.1, which is not yet released. This limitation is recorded for parsed 12.2 releases whose patch is below 12.2.1, including a zero patch and a suffix, and clears on 12.2.1. REA's verified switch lane compiles with -O2 and does not cover this shape.
+- Known provider defect ghidra-10154 (jump-table-unrecovered-function-truncated): Ghidra 12.2 leaves an aarch64 switch unrecovered when it is a byte-offset bounded by and-0xff. The function body stops at the indirect branch. Upstream issue https://github.com/NationalSecurityAgency/ghidra/issues/10154 is open and names a Swift -O swift-enum switch; it has no fix commit and no milestone. REA reproduced the unrecovered jump table on the exact 12.2 build with an AArch64 ELF object of that instruction shape. A compare-bounded byte table still recovers. This record stays on every admitted build until a release is known to clear it.

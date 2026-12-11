@@ -1,0 +1,13 @@
+Our recovered bridge2 source cross-check
+The recovered tree /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/bridge2 is the KERNEL
+module (net/bridge replacement), not the official userspace C++ daemon.
+Relevant kernel emission path (mirrored in git opros_fwdfast modules/bridge2):
+  br_private.h: RTNLGRP_BRIGMP 34 (private vendor group)
+  br_mdb.c: br_igmp_notify() -> rtnl_notify(..., RTNLGRP_BRIGMP, ...) at ~line 1813
+            br_igmp_add() registered as RTM_NEWIGMP handler (~line 1810)
+Our module emits the 0x73 notification unconditionally for snooped IGMP frames and accepts
+RTM_NEWIGMP injections; it contains no NETLINK_ADD_MEMBERSHIP call and no MLAG logic.
+The MLAG peer-port gate and group-34 subscription live only in the official userspace
+/nova/bin/bridge2 (functions above). Input needed for our source: none; kernel side is
+correct. To get the official userspace to consume group 34, the bridge must have a valid
+mlag-peer-port and (for injection) an MLAG bond carrying the IGMP frames.

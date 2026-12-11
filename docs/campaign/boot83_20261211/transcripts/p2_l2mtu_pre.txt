@@ -1,0 +1,3 @@
+### /interface ethernet get ether3 l2mtu
+
+### rc=0

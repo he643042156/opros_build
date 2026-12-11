@@ -1,0 +1,8 @@
+qemu-system-aarch64 -M virt -cpu cortex-a53 -m 1024 -smp 1 \
+  -kernel /home/free/xg-040g-md/fwdfast_rea/work/kernel149/build151/arch/arm64/boot/Image.gz -initrd /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/generic_followups_20261211/work/n12/n12.cpio \
+  -append "console=ttyAMA0,115200 ignore_loglevel rdinit=/init panic=0" \
+  -netdev user,id=n0 -device virtio-net-pci,netdev=n0,mac=52:54:00:12:34:99 \
+  -display none -serial file:/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/generic_followups_20261211/evidence/qemu/n12_qemu_console.log -monitor none -no-reboot
+kernel_sha256=f2bfb3954bd9143f6417cc95068a4f6119e0d91b3dbaa6fb2a98cd2fd41c3063
+initrd_sha256=517a4632091b33dcceaa75d5ed5e95273e5d800b776b85517e950d369893f63c
+started=2026-12-11T12:07:27+08:00

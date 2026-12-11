@@ -1,0 +1,11 @@
+URL: https://download.mikrotik.com/routeros/7.26beta7/routeros-arm64-7.26beta7.npk
+local npk path: /home/free/xg-040g-md/fwdfast_rea/work/routeros-7.26beta7-arm64.npk
+29d3e0c2d0b75b9cf733c1e58f6c8af4588259995eff0c0c2def45e1438196b6  /home/free/xg-040g-md/fwdfast_rea/work/routeros-7.26beta7-arm64.npk  npk
+fc16f87b40589c153c4b47282efcf4a5b8f11b8c1ade1f693be7a6b6ae8a4afa  /home/free/xg-040g-md/fwdfast_rea/work/kernel726/Image726  Image726
+2c79f464b5857123443de79d5f8914e713441ae3d14deb6a0ffef4dc978baa86  /home/free/xg-040g-md/fwdfast_rea/work/kernel726/Image726.elf  Image726.elf
+4a7dfbbb3903c69c966f52c73d032475e26c5a61a2356f877e71bf3192b58acc  /home/free/xg-040g-md/fwdfast_rea/work/rootfs/lib/modules/5.6.3/drivers/net/marvell_amethyst.ko  marvell_amethyst.ko
+f933371fb3167aefde9a4c4e0c5b2c35e548ac601c44d26b856f6cc0e45e7054  /home/free/xg-040g-md/fwdfast_rea/work/rootfs/lib/modules/5.6.3/drivers/net/switch.ko  switch.ko
+c33cb45828694f5dc02aac3c375a30f9366c4099da502806d89db6da6c830bea  /home/free/xg-040g-md/fwdfast_rea/work/rootfs/lib/modules/5.6.3/drivers/net/hk_eth.ko  hk_eth.ko
+5814be519432bdc14c2e6ad84d600fa3b390c0e891013f3a93c8b7fde7687b21  /home/free/xg-040g-md/fwdfast_rea/work/rootfs/lib/modules/5.6.3/drivers/net/ath8327.ko  ath8327.ko
+ba3650fe7fa733de71f9166f1967124e241c236eb4336e5c85dd2d401c7961a4  /home/free/xg-040g-md/fwdfast_rea/work/rootfs/lib/modules/5.6.3/drivers/net/prestera_dx_mac.ko  prestera_dx_mac.ko
+9ce5de7adfa389c36573a41657ff688e79152a596c0688e4ee85a579beaa36b8  /home/free/xg-040g-md/fwdfast_rea/work/rootfs/lib/modules/5.6.3/drivers/net/alder_eth.ko  alder_eth.ko

@@ -1,0 +1,33 @@
+# E05 官方 switch.ko 内的 switch 节点 compatible 字符串表（22 个）
+# 方法1: strings -a（triage）；方法2: REA search_strings 得到地址（见下）
+
+econet,en7523
+rb,switch
+rb,switch-98cx8410
+rb,switch-98dx1508m
+rb,switch-98dx226s
+rb,switch-98dx2521
+rb,switch-98dx2528
+rb,switch-98dx2556
+rb,switch-98dx2588
+rb,switch-98dx3255
+rb,switch-98dx3510
+rb,switch-98dx3530
+rb,switch-98dx3550
+rb,switch-98dx4310
+rb,switch-98dx4550m
+rb,switch-98dx7335
+rb,switch-98dx7335m
+rb,switch-98dx8525
+rb,switch-alder-ppe
+rb,switch-atheros8327
+rb,switch-mt7531ae
+rb,switch-mv88e6191x
+rb,switch-mv88e6341
+
+# REA search_strings 地址:
+econet,en7523        [('0x109700', 'econet,en7523')]
+rb,switch-mt7531ae   [('0x10c0f8', 'rb,switch-mt7531ae')]
+
+# 对 rb,switch-mt7531ae@0x10c0f8 的 REA inspect-native-instruction 结果: incoming_references = [] （Ghidra 参考管理器无引用；字符串为数据表内容/未被直接引用）
+# 全镜像(295 个 .ko)扫描: 只有 switch.ko 自身包含 rb,switch-mt7531ae；没有任何模块实现该 family 的 switch_type

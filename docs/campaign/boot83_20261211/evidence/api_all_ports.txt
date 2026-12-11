@@ -1,0 +1,72 @@
+## ether2
+rx-bytes=688193
+tx-bytes=4862741
+rx-packet=6468
+tx-packet=5609
+rx-drop=0
+tx-drop=0
+mtu=1500
+l2mtu=1600
+mac-address=02:DD:57:D4:B6:F6
+running=true
+
+## ether3
+rx-bytes=48270
+tx-bytes=10224
+rx-packet=147
+tx-packet=63
+rx-drop=0
+tx-drop=0
+mtu=1500
+l2mtu=1600
+mac-address=02:DD:57:D4:B6:F8
+running=true
+
+## lan2
+rx-bytes=19800
+tx-bytes=<absent>
+rx-packet=122
+tx-packet=121
+rx-drop=0
+tx-drop=0
+mtu=1500
+l2mtu=1500
+mac-address=02:DD:57:D4:B6:A2
+running=true
+
+## lan3
+rx-bytes=19734
+tx-bytes=<absent>
+rx-packet=121
+tx-packet=122
+rx-drop=0
+tx-drop=0
+mtu=1500
+l2mtu=1500
+mac-address=02:DD:57:D4:B6:A3
+running=true
+
+## lan4
+rx-bytes=681436
+tx-bytes=<absent>
+rx-packet=6257
+tx-packet=5444
+rx-drop=0
+tx-drop=0
+mtu=1500
+l2mtu=1500
+mac-address=02:DD:57:D4:B6:A4
+running=true
+
+## pon1
+rx-bytes=0
+tx-bytes=0
+rx-packet=0
+tx-packet=0
+rx-drop=0
+tx-drop=0
+mtu=1500
+l2mtu=1600
+mac-address=02:DD:57:D4:B6:F7
+running=false
+

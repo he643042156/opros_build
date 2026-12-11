@@ -1,0 +1,10 @@
+make: Entering directory '/home/free/xg-040g-md/fwdfast_rea/work/kernel149/build151'
+make[1]: Entering directory '/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/ledgroup'
+  CC [M]  ledgroup.o
+  MODPOST Module.symvers
+WARNING: modpost: missing MODULE_DESCRIPTION() in ledgroup.o
+  CC [M]  ledgroup.mod.o
+  CC [M]  .module-common.o
+  LD [M]  ledgroup.ko
+make[1]: Leaving directory '/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/ledgroup'
+make: Leaving directory '/home/free/xg-040g-md/fwdfast_rea/work/kernel149/build151'

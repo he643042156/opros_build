@@ -1,0 +1,3 @@
+### /tool traffic-generator raw-packet-template print detail
+
+### rc=0

@@ -1,0 +1,13 @@
+--- /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/packet_hook/main.c	2026-12-04 15:11:16.119853803 +0800
++++ /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/slab_rootcause_20261211/fixtest/packet_hook/main.c	2026-12-11 11:38:48.770368981 +0800
+@@ -518,6 +518,10 @@
+ 	 * by netif_receive_try_fp (when the kernel provides a call site).
+ 	 * Vendor 0x101488 also runs the NETLINK 27 userspace packet tap. */
+ 	fp_packet_hook_udp_tap(skb);
++	/* QEMU fixtest: the ptype was called via deliver_skb() with a
++	 * reference for this handler; consume it or ip_rcv_core sees a
++	 * shared skb and leaks the original via skb_share_check(). */
++	consume_skb(skb);
+ 	return 0;
+ }
+ 

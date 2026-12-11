@@ -1,0 +1,3 @@
+### /interface bridge remove [find where name=b83br]
+
+### rc=0

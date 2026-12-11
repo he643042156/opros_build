@@ -1,0 +1,13 @@
+### /interface bridge print detail
+Flags: R - RUNNING
+0 R ;;; boot83-test
+    name="b83br" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled
+    arp-timeout=auto mac-address=02:DD:57:D4:B6:A3 protocol-mode=rstp
+    fast-forward=yes igmp-snooping=no auto-mac=yes ageing-time=5m
+    priority=0x8000 max-message-age=20s forward-delay=15s transmit-hold-count=6
+    vlan-filtering=no dhcp-snooping=no dhcpv6-snooping=no ra-guard=no
+    port-cost-mode=long max-learned-entries=auto mlag-peer-port=none
+    mlag-priority=128 mlag-heartbeat=5s mlag-init-delay=1m
+    mlag-lacp-fallback=yes current-mac=02:DD:57:D4:B6:A3 current-mac-src=2
+
+### rc=0

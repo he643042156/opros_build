@@ -1,0 +1,113 @@
+IGC_BEFORE
+MRCV=9
+IGMPN=0
+IGMPA=0
+IGMP_LINES
+     kworker/0:0-9       [000] D.... 39439.653400: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+   kworker/u16:0-12      [000] D.... 39440.243505: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/0:0-9       [000] D.... 39440.643300: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+          <idle>-0       [003] D.s.. 39440.643301: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+   kworker/u16:0-12      [000] D.... 39441.283386: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/0:0-9       [000] D.... 39441.313273: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/1:2-400     [001] D.... 39441.773304: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/1:2-400     [001] D.... 39442.243302: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+           radvd-1036    [001] D.... 39442.445046: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+### dbgsh-rc=0
+MDBK_BEFORE
+dev br0 port br0 grp ff02::1:ff00:0 temp
+dev br0 port br0 grp ff02::2 temp
+dev br0 port br0 grp ff02::6a temp
+dev br0 port br0 grp ff02::1:ffd4:b6f8 temp
+END_MDBK
+### dbgsh-rc=0
+IGC_AFTER_2S
+MRCV=9
+IGMPN=0
+IGMPA=0
+IGMP_LINES
+     kworker/0:0-9       [000] D.... 39439.653400: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+   kworker/u16:0-12      [000] D.... 39440.243505: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/0:0-9       [000] D.... 39440.643300: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+          <idle>-0       [003] D.s.. 39440.643301: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+   kworker/u16:0-12      [000] D.... 39441.283386: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/0:0-9       [000] D.... 39441.313273: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/1:2-400     [001] D.... 39441.773304: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/1:2-400     [001] D.... 39442.243302: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+           radvd-1036    [001] D.... 39442.445046: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+### dbgsh-rc=0
+IGC_AFTER_60S
+MRCV=32
+IGMPN=0
+IGMPA=0
+IGMP_LINES
+     kworker/2:1-53      [002] D.... 39491.153316: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/2:1-53      [002] D.... 39491.373304: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/1:2-400     [001] D.... 39496.293324: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/1:2-400     [001] D.... 39496.353291: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/2:1-53      [002] D.... 39501.423304: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/2:1-53      [002] D.... 39501.503323: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/2:1-53      [002] D.... 39506.563327: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/2:1-53      [002] D.... 39507.443308: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/1:2-400     [001] D.... 39511.763306: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/1:2-400     [001] D.... 39512.723309: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/0:0-9       [000] D.... 39516.943312: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/1:2-400     [001] D.... 39517.273316: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+### dbgsh-rc=0
+MDBK_AFTER
+dev br0 port br0 grp ff02::1:ff00:0 temp
+dev br0 port br0 grp ff02::2 temp
+dev br0 port br0 grp ff02::6a temp
+dev br0 port br0 grp ff02::1:ffd4:b6f8 temp
+END_MDBK
+### dbgsh-rc=0
+IGC_C1A
+MRCV=40
+IGMPN=2
+IGMPA=0
+IGMP_LINES
+     kworker/0:0-9       [000] D.... 39516.943312: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/1:2-400     [001] D.... 39517.273316: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/3:3-1128    [003] D.... 39522.113306: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/3:3-1128    [003] D.... 39522.883300: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/3:3-1128    [003] D.... 39527.253304: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/3:3-1128    [003] D.... 39528.003296: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-701     [000] D.... 39532.254630: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-701     [000] D.... 39532.254680: igmpn: (br_igmp_notify+0x0/0x220 [bridge2])
+     kworker/1:2-400     [001] D.... 39532.433318: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/3:3-1128    [003] D.... 39532.713296: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-701     [000] D.... 39533.174487: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-701     [000] D.... 39533.174537: igmpn: (br_igmp_notify+0x0/0x220 [bridge2])
+### dbgsh-rc=0
+MDBK_C1A
+dev br0 port eth1 grp 239.254.0.99 temp
+dev br0 port br0 grp ff02::1:ff00:0 temp
+dev br0 port br0 grp ff02::2 temp
+dev br0 port br0 grp ff02::6a temp
+dev br0 port br0 grp ff02::1:ffd4:b6f8 temp
+END_MDBK
+### dbgsh-rc=0
+IGC_C1P1
+MRCV=50
+IGMPN=4
+IGMPA=0
+IGMP_LINES
+     kworker/2:1-53      [002] D.... 39537.613310: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/0:0-9       [000] D.... 39538.053298: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/0:2-2375    [000] D.... 39542.773377: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/0:2-2375    [000] D.... 39543.683296: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/0:2-2375    [000] D.... 39547.903306: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/0:2-2375    [000] D.... 39548.013311: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-701     [001] D.... 39549.514702: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-701     [001] D.... 39549.514718: igmpn: (br_igmp_notify+0x0/0x220 [bridge2])
+ napi/en7581_qdm-701     [001] D.... 39550.254787: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-701     [001] D.... 39550.254803: igmpn: (br_igmp_notify+0x0/0x220 [bridge2])
+     kworker/0:2-2375    [000] D.... 39553.043312: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/0:2-2375    [000] D.... 39553.763302: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+### dbgsh-rc=0
+MDBK_C1P1
+dev br0 port br0 grp ff02::1:ff00:0 temp
+dev br0 port br0 grp ff02::2 temp
+dev br0 port br0 grp ff02::6a temp
+dev br0 port br0 grp ff02::1:ffd4:b6f8 temp
+END_MDBK
+### dbgsh-rc=0

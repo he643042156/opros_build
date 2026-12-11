@@ -1,0 +1,3 @@
+### /tool traffic-generator quick interface=ether3 packet-size=4000
+failure: not allowed by device-mode (/tool/traffic-generator/quick; line 1)
+### rc=1

@@ -1,0 +1,3 @@
+### /interface ethernet set ether3 mtu=9000
+failure: cannot set mtu bigger than l2mtu (9000 > 1600) (/interface/ethernet/set; line 1)
+### rc=0

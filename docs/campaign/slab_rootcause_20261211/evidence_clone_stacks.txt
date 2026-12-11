@@ -1,0 +1,209 @@
+can't access tty; job control turned off
+~ # D_BEGIN
+~ #           iperf3-1261    [001] d....  2135.011318: cl: (__skb_clone+0x0/0x110)
+          iperf3-1261    [001] d....  2135.011340: <stack trace>
+ => kprobe_trace_func
+ => kprobe_dispatcher
+ => kprobe_brk_handler
+ => do_el1_brk64
+ => el1_brk64
+ => el1h_64_sync_handler
+ => el1h_64_sync
+ => __skb_clone
+ => __tcp_transmit_skb
+ => tcp_connect
+ => tcp_v4_connect
+ => __inet_stream_connect
+ => inet_stream_connect
+ => __sys_connect
+ => __arm64_sys_connect
+--
+          <idle>-0       [001] d.s..  2135.011950: cl: (__skb_clone+0x0/0x110)
+          <idle>-0       [001] d.s..  2135.011961: <stack trace>
+ => kprobe_trace_func
+ => kprobe_dispatcher
+ => kprobe_brk_handler
+ => do_el1_brk64
+ => el1_brk64
+ => el1h_64_sync_handler
+ => el1h_64_sync
+ => __skb_clone
+ => ip_rcv_core
+ => ip_list_rcv
+ => __netif_receive_skb_list_core
+ => netif_receive_skb_list_internal
+ => napi_complete_done
+ => virtnet_poll
+ => __napi_poll
+--
+          iperf3-1261    [001] d....  2135.013090: cl: (__skb_clone+0x0/0x110)
+          iperf3-1261    [001] d....  2135.013108: <stack trace>
+ => kprobe_trace_func
+ => kprobe_dispatcher
+ => kprobe_brk_handler
+ => do_el1_brk64
+ => el1_brk64
+ => el1h_64_sync_handler
+ => el1h_64_sync
+ => __skb_clone
+ => __tcp_transmit_skb
+ => tcp_write_xmit
+ => __tcp_push_pending_frames
+ => tcp_push
+ => tcp_sendmsg_locked
+ => tcp_sendmsg
+ => inet_sendmsg
+--
+          iperf3-1261    [001] d.s..  2135.013614: cl: (__skb_clone+0x0/0x110)
+          iperf3-1261    [001] d.s..  2135.013628: <stack trace>
+ => kprobe_trace_func
+ => kprobe_dispatcher
+ => kprobe_brk_handler
+ => do_el1_brk64
+ => el1_brk64
+ => el1h_64_sync_handler
+ => el1h_64_sync
+ => __skb_clone
+ => ip_rcv_core
+ => ip_list_rcv
+ => __netif_receive_skb_list_core
+ => netif_receive_skb_list_internal
+ => napi_complete_done
+ => virtnet_poll
+ => __napi_poll
+--
+          iperf3-1261    [001] d.s..  2135.013651: cl: (__skb_clone+0x0/0x110)
+          iperf3-1261    [001] d.s..  2135.013658: <stack trace>
+ => kprobe_trace_func
+ => kprobe_dispatcher
+ => kprobe_brk_handler
+ => do_el1_brk64
+ => el1_brk64
+ => el1h_64_sync_handler
+ => el1h_64_sync
+ => __skb_clone
+ => ip_rcv_core
+ => ip_list_rcv
+ => __netif_receive_skb_list_core
+ => netif_receive_skb_list_internal
+ => napi_complete_done
+ => virtnet_poll
+ => __napi_poll
+--
+          iperf3-1261    [001] d....  2135.019041: cl: (__skb_clone+0x0/0x110)
+          iperf3-1261    [001] d....  2135.019066: <stack trace>
+ => kprobe_trace_func
+ => kprobe_dispatcher
+ => kprobe_brk_handler
+ => do_el1_brk64
+ => el1_brk64
+ => el1h_64_sync_handler
+ => el1h_64_sync
+ => __skb_clone
+ => __tcp_transmit_skb
+ => tcp_write_xmit
+ => __tcp_push_pending_frames
+ => tcp_push
+ => tcp_sendmsg_locked
+ => tcp_sendmsg
+ => inet_sendmsg
+--
+          iperf3-1261    [001] d.s..  2135.019692: cl: (__skb_clone+0x0/0x110)
+          iperf3-1261    [001] d.s..  2135.019708: <stack trace>
+ => kprobe_trace_func
+ => kprobe_dispatcher
+ => kprobe_brk_handler
+ => do_el1_brk64
+ => el1_brk64
+ => el1h_64_sync_handler
+ => el1h_64_sync
+ => __skb_clone
+ => ip_rcv_core
+ => ip_list_rcv
+ => __netif_receive_skb_list_core
+ => netif_receive_skb_list_internal
+ => napi_complete_done
+ => virtnet_poll
+ => __napi_poll
+--
+          iperf3-1261    [001] d....  2135.020115: cl: (__skb_clone+0x0/0x110)
+          iperf3-1261    [001] d....  2135.020130: <stack trace>
+ => kprobe_trace_func
+ => kprobe_dispatcher
+ => kprobe_brk_handler
+ => do_el1_brk64
+ => el1_brk64
+ => el1h_64_sync_handler
+ => el1h_64_sync
+ => __skb_clone
+ => __tcp_transmit_skb
+ => tcp_write_xmit
+ => __tcp_push_pending_frames
+ => tcp_push
+ => tcp_sendmsg_locked
+ => tcp_sendmsg
+ => inet_sendmsg
+--
+          iperf3-1261    [001] d.s..  2135.020617: cl: (__skb_clone+0x0/0x110)
+          iperf3-1261    [001] d.s..  2135.020632: <stack trace>
+ => kprobe_trace_func
+ => kprobe_dispatcher
+ => kprobe_brk_handler
+ => do_el1_brk64
+ => el1_brk64
+ => el1h_64_sync_handler
+ => el1h_64_sync
+ => __skb_clone
+ => ip_rcv_core
+ => ip_list_rcv
+ => __netif_receive_skb_list_core
+ => netif_receive_skb_list_internal
+ => napi_complete_done
+ => virtnet_poll
+ => __napi_poll
+--
+          iperf3-1261    [001] d.s..  2135.020657: cl: (__skb_clone+0x0/0x110)
+          iperf3-1261    [001] d.s..  2135.020663: <stack trace>
+ => kprobe_trace_func
+ => kprobe_dispatcher
+ => kprobe_brk_handler
+ => do_el1_brk64
+ => el1_brk64
+ => el1h_64_sync_handler
+ => el1h_64_sync
+ => __skb_clone
+ => ip_rcv_core
+ => ip_list_rcv
+ => __netif_receive_skb_list_core
+ => netif_receive_skb_list_internal
+ => napi_complete_done
+ => virtnet_poll
+ => __napi_poll
+--
+          iperf3-1261    [001] d....  2135.026450: cl: (__skb_clone+0x0/0x110)
+          iperf3-1261    [001] d....  2135.026467: <stack trace>
+ => kprobe_trace_func
+ => kprobe_dispatcher
+ => kprobe_brk_handler
+ => do_el1_brk64
+ => el1_brk64
+ => el1h_64_sync_handler
+ => el1h_64_sync
+ => __skb_clone
+ => __tcp_transmit_skb
+ => tcp_connect
+ => tcp_v4_connect
+ => __inet_stream_connect
+ => inet_stream_connect
+ => __sys_connect
+ => __arm64_sys_connect
+--
+          iperf3-1261    [001] d.s..  2135.027069: cl: (__skb_clone+0x0/0x110)
+          iperf3-1261    [001] d.s..  2135.027084: <stack trace>
+~ # ---DEV---
+~ #   eth0: 159878956  200844    0    0    0     0          0         0 144715701   99721    0    0    0     0       0          0
+~ # ---MEM---
+~ # MemAvailable:    1355156 kB
+Slab:             167032 kB
+SUnreclaim:       163448 kB
+~ # ~ # D_END

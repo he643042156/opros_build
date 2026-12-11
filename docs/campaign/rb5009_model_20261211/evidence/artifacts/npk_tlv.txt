@@ -1,0 +1,5 @@
+squashfs magic at 0x1000, bytes_used=0x9c0422 end=0x9c1422
+boot/kernel name string at 0x9c83e2
+payload bytes after name: b'\x7fELF'
+member size (u32 at name-0x14): 0x62076afe
+only one boot/kernel member in TLV tail; squashfs boot/ directory is empty; no .dtb members

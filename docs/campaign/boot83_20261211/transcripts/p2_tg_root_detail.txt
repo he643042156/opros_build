@@ -1,0 +1,3 @@
+### /tool traffic-generator print detail
+bad parameter detail (line 1 column 37)
+### rc=1

@@ -1,0 +1,42 @@
+===== L3: CLEANUP (single login) 2026-12-11T02:47:14Z =====
+### LOGIN#3 2026-12-11T02:47:29Z: /interface bridge set [find name=br-igmp] mlag-peer-port=none; /interface bridge port remove [find bridge=br-igmp]; /interface bridge remove [find name=br-igmp]; :delay 2s; /interface bridge print; /interface bridge port print; /interface bridge mdb print -> /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b4_closure_20261211/evidence/run2_L3_cleanup.txt
+### login rc=0
+
+
+
+### end-login
+L3_RC=0
+### 2026-12-11T02:47:32Z DBGSH: echo POST_CLEANUP; ps w | grep -E "nova/bin/(bridge2|net)" | grep -v grep; ls -d /sys/class/net/br* 2>/dev/null; echo NONE; uname -r; echo -n MODULES=; grep -c . /proc/modules; echo -n POST_KPROBE_BYTES=; wc -c < /sys/kernel/tracing/kprobe_events 2>/dev/null; echo
+POST_CLEANUP
+ 1016 root      4004 S    /nova/bin/net
+ 2935 root      2024 S    /nova/bin/bridge2
+NONE
+6.18.60
+MODULES=65
+POST_KPROBE_BYTES=262
+### dbgsh-rc=0
+===== CLEANUP 2026-12-11T02:47:32Z =====
+### 2026-12-11T02:47:32Z DBGSH: echo 0 > /sys/kernel/tracing/tracing_on 2>/dev/null; echo 0 > /sys/kernel/tracing/events/kprobes/enable 2>/dev/null; echo > /sys/kernel/tracing/kprobe_events 2>/dev/null; echo KPROBE_CLEARED; echo -n KPROBE_EVENTS_BYTES=; wc -c < /sys/kernel/tracing/kprobe_events 2>/dev/null; echo -n EN_AFTER=; cat /sys/kernel/tracing/events/kprobes/enable 2>/dev/null; echo
+KPROBE_CLEARED
+KPROBE_EVENTS_BYTES=0
+EN_AFTER=
+### dbgsh-rc=0
+### 2026-12-11T02:47:32Z DBGSH: umount /sys/kernel/tracing 2>/dev/null; echo UMOUNT_RC=$?; echo -n TRACEFS_MOUNTS_AFTER=; grep -c "/sys/kernel/tracing" /proc/mounts 2>/dev/null || echo 0
+UMOUNT_RC=0
+TRACEFS_MOUNTS_AFTER=0
+0
+### dbgsh-rc=0
+CFG_HASH_AFTER=2dc7897d0a2ce0b66d69ddaf365fffe97419993630d08bb11f19662e61ab91f4
+===== L4: FINAL EXPORT (single login) 2026-12-11T02:47:47Z =====
+3 packets transmitted, 3 received, 0% packet loss, time 2061ms
+  write-sect-since-reboot: 0                  
+         write-sect-total: 0                  
+EXPORT_BODY_DIFF_RC=0
+/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b4_closure_20261211/evidence/baseline_resource.txt:  write-sect-since-reboot: 0                  
+/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b4_closure_20261211/evidence/baseline_resource.txt:         write-sect-total: 0                  
+/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b4_closure_20261211/evidence/run2_final_state.txt:  write-sect-since-reboot: 0                  
+/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b4_closure_20261211/evidence/run2_final_state.txt:         write-sect-total: 0                  
+3 packets transmitted, 3 received, 0% packet loss, time 2037ms
+LOGIN_COUNT_TOTAL=5
+RESULT B4_QUSER1_LOWRATE_DONE 2026-12-11T02:48:07Z
+SCRIPT_END

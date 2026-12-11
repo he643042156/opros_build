@@ -1,0 +1,15 @@
+Flags: R - RUNNING
+0 R name="br-igmp" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled
+    arp-timeout=auto mac-address=02:DD:57:D4:B6:F8 protocol-mode=none
+    fast-forward=yes igmp-snooping=yes multicast-router=temporary-query
+    multicast-querier=no querier-uses-bridge-address=yes startup-query-count=2
+    last-member-query-count=2 last-member-query-interval=1s
+    membership-interval=4m20s querier-interval=4m15s query-interval=2m5s
+    query-response-interval=10s startup-query-interval=31s250ms igmp-version=2
+    mld-version=1 auto-mac=yes ageing-time=5m vlan-filtering=no
+    dhcp-snooping=no dhcpv6-snooping=no ra-guard=no port-cost-mode=long
+    forward-reserved-addresses=no max-learned-entries=auto
+    mlag-peer-port=ether3 mlag-priority=128 mlag-heartbeat=5s
+    mlag-init-delay=1m mlag-lacp-fallback=yes current-mac=02:DD:57:D4:B6:F8
+    current-mac-src=2
+

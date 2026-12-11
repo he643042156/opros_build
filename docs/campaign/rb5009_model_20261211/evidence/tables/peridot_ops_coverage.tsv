@@ -1,0 +1,61 @@
+slot_offset	slot_name	peridot_implementation	filled	note
++0x00	list.next	(runtime)	1	registry list head
++0x08	list.prev	(runtime)	1	registry list head
++0x10	id	0x23 = 35 (u32)	1	switch_find_type compares this
++0x14	tx_reserve	1	1	
++0x18	overhead	4	1	
++0x1c	flags	1	1	
++0x20	max_l2mtu	0x2800 = 10240	1	
++0x24	fdb_size	0xd838 = 55352	1	
++0x28	bond_count	0x10 = 16	1	
++0x2c	vlan_bitmap_size	0x20 = 32	1	
++0x30	flags2	0	0	
++0x34	reserved_34	0	0	
++0x38	counter_map	-> .rodata+0	1	per-type MIB-to-published map
++0x40	phy_ops	-> .data+0x6c0	1	external phy_ops table
++0x48	set_bandwidth	amethyst_set_bandwidth @0x2df8	1	
++0x50	set_switched	mv88e6xxx_set_switched @0x16ac	1	
++0x58	set_isolation	NULL	0	
++0x60	set_enabled	mv88e6xxx_set_enabled @0x49b0	1	
++0x68	set_mac_address	mv88e6xxx_set_mac_address @0xd88	1	
++0x70	port_xmit	NULL	0	
++0x78	port_xmit_fast	mv88e6xxx_xmit @0x4d88	1	
++0x80	link_changed	NULL	0	PHY/core link path instead
++0x88	info	mv88e6xxx_info @0x4c	1	
++0x90	set_stp	mv88e6xxx_set_stp @0x48f4	1	
++0x98	set_bridge	mv88e6xxx_set_bridge @0x1e18	1	
++0xa0	set_aging	mv88e6xxx_port_set_aging @0x1684	1	
++0xa8	set_opts	mv88e6xxx_port_set_opts @0x184c	1	
++0xb0	port_flush	mv88e6xxx_flush @0x1e08	1	
++0xb8	port_add_vlan	mv88e6xxx_port_add_vlan @0x4a10	1	
++0xc0	port_del_vlan	mv88e6xxx_port_del_vlan @0x4814	1	
++0xc8	port_set_vlan_opts	mv88e6xxx_port_set_vlan_opts @0x1618	1	
++0xd0	flush_vlan	mv88e6xxx_msti_set @0x1b40	1	
++0xd8	mdb_set	mv88e6xxx_igmp_notify_group @0x2fc4	1	
++0xe0	mdb_update	mv88e6xxx_igmp_notify_router @0x304c	1	
++0xe8	update_mc_flooding	mv88e6xxx_update_mc_flooding @0x30e0	1	
++0xf0	bond_flush	mv88e6xxx_bond_flush @0x1ba0	1	
++0xf8	bond_add	mv88e6xxx_port_set_bond @0x1a50	1	
++0x100	bond_set_state	mv88e6xxx_port_set_bond_state @0x1934	1	
++0x108	fdb_set	mv88e6xxx_fdb_op @0x12d4	1	
++0x110	fdb_get	mv88e6xxx_fdb_get @0x327c	1	
++0x118	init	mv88e6xxx_init @0x5b0	1	
++0x120	cleanup	mv88e6xxx_cleanup @0x84	1	
++0x128	reset	peridot_reset @0x46c0	1	
++0x130	check	mv88e6xxx_start @0x508	1	
++0x138	stop	mv88e6xxx_stop @0x74	1	
++0x140	rx	NULL	0	
++0x148	rx_fast	mv88e6xxx_rx @0x31a8	1	
++0x150	set_l2mtu	mv88e6xxx_set_l2mtu @0x70	1	
++0x158	set_mirror	mv88e6341_set_mirror @0xca8	1	
++0x160	set_mirror_port	mv88e6341_port_set_mirror @0x17f0	1	
++0x168	read	mv88e6xxx_read @0xa94	1	
++0x170	write	mv88e6xxx_write @0xc98	1	
++0x178	update_stats	mv88e6xxx_update_stats @0x280	1	per-port MIB refresh
++0x180	dump	NULL	0	
++0x188	dump2	NULL	0	
++0x190	self_test	mv88e6xxx_debug @0x35d8	1	
++0x198	ioctl	NULL	0	
++0x1a0	reserved_1a0	NULL	0	
++0x1a8	reserved_1a8	NULL	0	
++0x1b0	phy_ops_store	ABSENT in this build	0	struct stride 0x1b0; +0x40 points external

@@ -1,0 +1,6 @@
+patching file Makefile
+patching file en7581_dp.c
+patching file en7581_fp.h
+Hunk #1 succeeded at 524 (offset 13 lines).
+patching file en7581_main.c
+patching file en7581_ethstats.c

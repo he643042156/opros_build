@@ -1,0 +1,299 @@
+evidence_id: ev_d4be92300078f6aa6e38414ed6eab09b2137b8b3339071abc68d8b4d2760dd28
+operation: analyze_function
+provider: ghidra 12.2
+target_sha256: 84ec3b4b4437d97240d80beba73a12ac8793f9b2063f0ae41960963b6ff83111
+function: 0x122700 init_module
+
+ASSEMBLY
+0x122700: stp x30, x19, [sp, #-0x50]!
+0x122704: bl 0x00122940
+0x122708: mov w19, w0
+0x12270c: cbnz w0, 0x00122720
+0x122710: bl 0x00122d20
+0x122714: mov w19, w0
+0x122718: cbz w0, 0x0012272c
+0x12271c: bl 0x00105990
+0x122720: mov w0, w19
+0x122724: ldp x30, x19, [sp], #0x50
+0x122728: ret
+0x12272c: bl 0x00122c80
+0x122730: mov w19, w0
+0x122734: cbz w0, 0x00122744
+0x122738: bl 0x001073a0
+0x12273c: bl 0x00116bd0
+0x122740: b 0x0012271c
+0x122744: bl 0x00123340
+0x122748: mov w19, w0
+0x12274c: cbz w0, 0x0012275c
+0x122750: bl 0x00106ef0
+0x122754: bl 0x001073a0
+0x122758: b 0x0012273c
+0x12275c: bl 0x00122d40
+0x122760: mov w19, w0
+0x122764: cbz w0, 0x00122774
+0x122768: bl 0x00116070
+0x12276c: bl 0x00106ef0
+0x122770: b 0x00122754
+0x122774: bl 0x00122f20
+0x122778: mov w19, w0
+0x12277c: cbz w0, 0x0012278c
+0x122780: bl 0x00107540
+0x122784: bl 0x00116070
+0x122788: b 0x0012276c
+0x12278c: str x20, [sp, #0x10]
+0x122790: ldr x20, 0x122918
+0x122794: stp xzr, xzr, [sp, #0x20]
+0x122798: ldr x0, 0x122910
+0x12279c: str x0, [sp, #0x28]
+0x1227a0: mov w0, #0x8
+0x1227a4: strh w0, [x20, #0x8]
+0x1227a8: ldr x0, 0x122920
+0x1227ac: stp xzr, xzr, [sp, #0x30]
+0x1227b0: stp xzr, xzr, [sp, #0x40]
+0x1227b4: stp xzr, x0, [x20, #0x10]
+0x1227b8: add x0, x20, #0x8
+0x1227bc: bl 0x001290a8
+0x1227c0: add x3, sp, #0x20
+0x1227c4: ldr x2, 0x122928
+0x1227c8: mov w1, #0x1b
+0x1227cc: ldr x0, 0x122930
+0x1227d0: bl 0x00129120
+0x1227d4: str x0, [x20]
+0x1227d8: cbnz x0, 0x001227e4
+0x1227dc: mov w19, #0xffffffea
+0x1227e0: b 0x00122810
+0x1227e4: bl 0x00122d60
+0x1227e8: mov w19, w0
+0x1227ec: cbnz w0, 0x00122800
+0x1227f0: bl 0x00122d80
+0x1227f4: mov w19, w0
+0x1227f8: cbz w0, 0x00122820
+0x1227fc: bl 0x00107c80
+0x122800: ldr x0, [x20], #0x8
+0x122804: bl 0x00129350
+0x122808: mov x0, x20
+0x12280c: bl 0x001292d0
+0x122810: bl 0x001096a0
+0x122814: ldr x20, [sp, #0x10]
+0x122818: bl 0x00107540
+0x12281c: b 0x00122784
+0x122820: bl 0x00122e80
+0x122824: mov w19, w0
+0x122828: cbz w0, 0x00122834
+0x12282c: bl 0x001086b0
+0x122830: b 0x001227fc
+0x122834: bl 0x00108ac0
+0x122838: mov w19, w0
+0x12283c: cbz w0, 0x0012284c
+0x122840: bl 0x00108a40
+0x122844: bl 0x001086b0
+0x122848: b 0x001227fc
+0x12284c: bl 0x00122fa0
+0x122850: mov w19, w0
+0x122854: cbz w0, 0x00122864
+0x122858: bl 0x00108ac8
+0x12285c: bl 0x00108a40
+0x122860: b 0x00122844
+0x122864: bl 0x001230a0
+0x122868: mov w19, w0
+0x12286c: cbz w0, 0x0012287c
+0x122870: bl 0x00109ca0
+0x122874: bl 0x00108ac8
+0x122878: b 0x0012285c
+0x12287c: bl 0x00123100
+0x122880: mov w19, w0
+0x122884: cbz w0, 0x00122894
+0x122888: bl 0x0010dda0
+0x12288c: bl 0x00109ca0
+0x122890: b 0x00122874
+0x122894: bl 0x00123120
+0x122898: mov w19, w0
+0x12289c: cbz w0, 0x001228ac
+0x1228a0: bl 0x0010e1c0
+0x1228a4: bl 0x0010dda0
+0x1228a8: b 0x0012288c
+0x1228ac: bl 0x001231a0
+0x1228b0: mov w19, w0
+0x1228b4: cbz w0, 0x001228c4
+0x1228b8: bl 0x00112ce0
+0x1228bc: bl 0x0010e1c0
+0x1228c0: b 0x001228a4
+0x1228c4: bl 0x001232a0
+0x1228c8: mov w19, w0
+0x1228cc: cbz w0, 0x001228dc
+0x1228d0: bl 0x00114000
+0x1228d4: bl 0x00112ce0
+0x1228d8: b 0x001228bc
+0x1228dc: bl 0x00123320
+0x1228e0: mov w19, w0
+0x1228e4: cbz w0, 0x001228f4
+0x1228e8: bl 0x001150e8
+0x1228ec: bl 0x00114000
+0x1228f0: b 0x001228d4
+0x1228f4: bl 0x001233e0
+0x1228f8: mov w19, w0
+0x1228fc: ldr x20, [sp, #0x10]
+0x122900: cbz w0, 0x00122720
+0x122904: bl 0x00116bd0
+0x122908: b 0x0012271c
+
+PSEUDOCODE
+
+int init_module(void)
+
+{
+  int iVar1;
+  undefined8 local_30;
+  code *local_28;
+  undefined8 local_20;
+  undefined8 uStack_18;
+  undefined8 local_10;
+  undefined8 uStack_8;
+  
+  iVar1 = fp_init();
+  if (iVar1 != 0) {
+    return iVar1;
+  }
+  iVar1 = fp_vlan_init();
+  if (iVar1 == 0) {
+    iVar1 = fp_ipv4_init();
+    if (iVar1 == 0) {
+      iVar1 = fp_ipv6_init();
+      if (iVar1 == 0) {
+        iVar1 = fp_bond_init();
+        if (iVar1 == 0) {
+          iVar1 = vrrp_init();
+          if (iVar1 == 0) {
+            local_30 = 0;
+            local_28 = packet_hook_netlink_rx;
+            DAT_0011a888 = 8;
+            local_20 = 0;
+            uStack_18 = 0;
+            local_10 = 0;
+            uStack_8 = 0;
+            DAT_0011a890 = 0;
+            DAT_0011a898 = packet_hook_rx;
+            dev_add_pack(&DAT_0011a888);
+            state = __netlink_kernel_create(&init_net,0x1b,&__this_module,&local_30);
+            if (state == 0) {
+              iVar1 = -0x16;
+            }
+            else {
+              iVar1 = sniffer_init();
+              if (iVar1 == 0) {
+                iVar1 = skb_bin_init();
+                if (iVar1 == 0) {
+                  iVar1 = log_init();
+                  if (iVar1 == 0) {
+                    iVar1 = ptrace_init();
+                    if (iVar1 == 0) {
+                      iVar1 = gre_init();
+                      if (iVar1 == 0) {
+                        iVar1 = tunnel_init();
+                        if (iVar1 == 0) {
+                          iVar1 = util_init();
+                          if (iVar1 == 0) {
+                            iVar1 = trafflow_init();
+                            if (iVar1 == 0) {
+                              iVar1 = addrlist_init();
+                              if (iVar1 == 0) {
+                                iVar1 = ptp_hook_init();
+                                if (iVar1 == 0) {
+                                  iVar1 = passthrough_init();
+                                  if (iVar1 == 0) {
+                                    iVar1 = fp_rps_init();
+                                    if (iVar1 == 0) {
+                                      return 0;
+                                    }
+                                    fp_rps_exit();
+                                    goto LAB_0012271c;
+                                  }
+                                  ptp_hook_exit();
+                                  addrlist_exit();
+                                }
+                                else {
+                                  addrlist_exit();
+                                }
+                                trafflow_exit();
+                              }
+                              else {
+                                trafflow_exit();
+                              }
+                              util_exit();
+                            }
+                            else {
+                              util_exit();
+                            }
+                            tunnel_exit();
+                          }
+                          else {
+                            tunnel_exit();
+                          }
+                          gre_exit();
+                        }
+                        else {
+                          gre_exit();
+                        }
+                        ptrace_exit();
+                      }
+                      else {
+                        ptrace_exit();
+                      }
+                      log_exit();
+                    }
+                    else {
+                      log_exit();
+                    }
+                    skb_bin_exit();
+                  }
+                  else {
+                    skb_bin_exit();
+                  }
+                }
+                sniffer_exit();
+              }
+              netlink_kernel_release(state);
+              dev_remove_pack(&DAT_0011a888);
+            }
+            vrrp_exit();
+            fp_bond_exit();
+          }
+          else {
+            fp_bond_exit();
+          }
+          fp_ipv6_exit();
+        }
+        else {
+          fp_ipv6_exit();
+        }
+        fp_ipv4_exit();
+      }
+      else {
+        fp_ipv4_exit();
+      }
+      fp_vlan_exit();
+    }
+    else {
+      fp_vlan_exit();
+    }
+    fp_rps_exit();
+  }
+LAB_0012271c:
+  fp_exit();
+  return iVar1;
+}
+
+
+
+LIMITATIONS
+- The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.
+- Ghidra Program checkpoint mode is disabled: closing discards metadata edits; original executable bytes are unchanged. For stock ELF/PE/Mach-O on Linux/macOS, set REA_GHIDRA_CHECKPOINT_DIR to a private absolute directory before starting REA (restart MCP after changing its startup environment).
+- Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.
+- Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.
+- References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.
+- The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.
+- Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.
+- Synthetic Ghidra entry-point references without actionable memory sources are omitted.
+- The Java bridge serializes one function request per Program. Decompilation runs until completion or caller cancellation unless REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS sets a per-function limit. That limit stops the requested decompile without requesting session closure; caller cancellation requests session closure.
+- Known provider defect ghidra-9996 (jump-table-flow-references-omitted): Ghidra 12.2 can omit jump-table flow references and emit incorrect decompiler output for clang -O0 x86-64 switches whose case labels start above zero. Upstream issue https://github.com/NationalSecurityAgency/ghidra/issues/9996 is closed by c93917a622211349998f641de54cfdbe0e0e5bee, milestone 12.2.1, which is not yet released. This limitation is recorded for parsed 12.2 releases whose patch is below 12.2.1, including a zero patch and a suffix, and clears on 12.2.1. REA's verified switch lane compiles with -O2 and does not cover this shape.
+- Known provider defect ghidra-10154 (jump-table-unrecovered-function-truncated): Ghidra 12.2 leaves an aarch64 switch unrecovered when it is a byte-offset bounded by and-0xff. The function body stops at the indirect branch. Upstream issue https://github.com/NationalSecurityAgency/ghidra/issues/10154 is open and names a Swift -O swift-enum switch; it has no fix commit and no milestone. REA reproduced the unrecovered jump table on the exact 12.2 build with an AArch64 ELF object of that instruction shape. A compare-bounded byte table still recovers. This record stays on every admitted build until a release is known to clear it.

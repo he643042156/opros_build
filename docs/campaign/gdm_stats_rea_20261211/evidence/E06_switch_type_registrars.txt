@@ -1,0 +1,22 @@
+# E06 官方 295 个 .ko 中 import register_switch_type 的模块（nm -u 交叉核对；REA 语料为主要证据）
+# 以及各静态 switch_type 实例的 id（struct switch_type +0x10，见 en7581_abi_check.c 断言）
+
+IMPORT ./lib/modules/5.6.3/drivers/net/alder_eth.ko
+IMPORT ./lib/modules/5.6.3/drivers/net/prestera_dx_mac.ko
+IMPORT ./lib/modules/5.6.3/drivers/net/hk_eth.ko
+IMPORT ./lib/modules/5.6.3/drivers/net/marvell_amethyst.ko
+IMPORT ./lib/modules/5.6.3/drivers/net/ath8327.ko
+
+# id 读取: rea read-bytes <ko> <type_addr> --length 24（Ghidra 初始化内存），字节 16..19 为小端 id
+alder_eth.ko        @0x11a398 id=0x29 (41)
+hk_eth.ko           @0x10dbf8 id=0x16 (22)
+marvell_amethyst.ko @0x105660 id=0x1c (28)
+marvell_amethyst.ko @0x105810 id=0x23 (35)
+marvell_amethyst.ko @0x1059c0 id=0x21 (33)
+prestera_dx_mac.ko  @0x18ac98 id=0x10 (16)
+prestera_dx_mac.ko  @0x18aee8 id=0x11 (17)
+prestera_dx_mac.ko  @0x18b6f8 id=0x18 (24)
+ath8327.ko          @0x105e00 id=0x07 (7)
+
+# 结论: 不存在 id=0xe(14) 的 econet/EN7523 家族实现，也不存在 MT7531 family 实现。
+# switch.ko 自身 init_module(@0x108b60) 只建 NETLINK 31 socket，不注册任何内建 type。

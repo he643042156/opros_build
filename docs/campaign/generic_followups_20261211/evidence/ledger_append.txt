@@ -1,0 +1,15 @@
+{
+  "ledger": "/home/free/xg-040g-md/fwdfast_rea/git/opros_build/docs/campaign/ledger/results.jsonl",
+  "appended": [
+    "XG040G-N12-SCRATE-WASH",
+    "XG040G-ROUTE-89E1-REA",
+    "XG040G-BRIDGE2-IOCTL-CONSTS",
+    "XG040G-MFC-VENDOR-ABI"
+  ],
+  "skipped_existing": [],
+  "lines_before": 1547,
+  "lines_after": 1551,
+  "sha256_before": "4a14d8ca35eb804e4051aee5714400d99f54c4afd427f5bc8124829e706b4c8c",
+  "sha256_after": "603392595ba8763b96e6fe6c4a3b051f84ff16a3ec7e281fb15f7505c30cb6d6",
+  "at": "2026-12-11T12:50:48+0800"
+}

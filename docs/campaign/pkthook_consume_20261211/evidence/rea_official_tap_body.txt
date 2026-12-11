@@ -1,0 +1,331 @@
+evidence_id: ev_4ca9d0416cbc032d72d7b1d897bba9c6f80c04a60ba414ab69d2c569c6c6acef
+operation: analyze_function
+provider: ghidra 12.2
+target_sha256: 84ec3b4b4437d97240d80beba73a12ac8793f9b2063f0ae41960963b6ff83111
+function: 0x10117c FUN_0010117c
+
+ASSEMBLY
+0x10117c: mov w1, #0x2
+0x101180: bl 0x001291d0
+0x101184: ldp w1, w0, [x19, #0x78]
+0x101188: sub w2, w1, w0
+0x10118c: cmp w2, #0x13
+0x101190: b.ls 0x001011c8
+0x101194: cbnz x19, 0x00101228
+0x101198: ldp x20, x21, [sp, #0x10]
+0x10119c: ldp x30, x19, [sp], #0x30
+0x1011a0: ret
+0x1011c8: cmp w1, #0x13
+0x1011cc: b.hi 0x001011e4
+0x1011d0: mov x21, x19
+0x1011d4: mov x0, x21
+0x1011d8: ldp x20, x21, [sp, #0x10]
+0x1011dc: ldp x30, x19, [sp], #0x30
+0x1011e0: b 0x001291b0
+0x1011e4: ldr w2, [x19, #0xdc]
+0x1011e8: cmp w2, #0x1
+0x1011ec: b.eq 0x0010125c
+0x1011f0: mov x0, x19
+0x1011f4: mov w1, #0xa20
+0x1011f8: bl 0x00129548
+0x1011fc: mov x21, x0
+0x101200: mov x0, x19
+0x101204: cbz x21, 0x00101250
+0x101208: bl 0x001291b0
+0x10120c: ldp w1, w0, [x21, #0x78]
+0x101210: add w0, w0, #0x14
+0x101214: sub w1, w0, w1
+0x101218: mov x0, x21
+0x10121c: bl 0x00129410
+0x101220: cbz x0, 0x001011d4
+0x101224: mov x19, x21
+0x101228: ldr x2, [x19, #0xc8]
+0x10122c: ldrh w0, [x19, #0xbc]
+0x101230: add x3, x2, x0
+0x101234: ldrb w0, [x2, x0]
+0x101238: ldrb w1, [x3, #0x9]
+0x10123c: ubfiz w0, w0, #0x2, #0x4
+0x101240: cmp w1, #0x11
+0x101244: ccmp w0, #0x13, #0x4, eq
+0x101248: b.gt 0x00101278
+0x10124c: mov x0, x19
+0x101250: ldp x20, x21, [sp, #0x10]
+0x101254: ldp x30, x19, [sp], #0x30
+0x101258: b 0x001291b0
+0x10125c: add w0, w0, #0x14
+0x101260: sub w1, w0, w1
+0x101264: mov x0, x19
+0x101268: bl 0x00129410
+0x10126c: cbz x0, 0x001011d0
+0x101270: cbz x19, 0x00101198
+0x101274: b 0x00101228
+0x101278: stp x22, x23, [sp, #0x20]
+0x10127c: add w22, w0, #0x8
+0x101280: mov w21, w0
+0x101284: ldp w1, w4, [x19, #0x78]
+0x101288: sub w5, w1, w4
+0x10128c: cmp w22, w5
+0x101290: b.ls 0x00101308
+0x101294: cmp w22, w1
+0x101298: b.ls 0x001012b0
+0x10129c: mov x0, x19
+0x1012a0: ldp x20, x21, [sp, #0x10]
+0x1012a4: ldp x22, x23, [sp, #0x20]
+0x1012a8: ldp x30, x19, [sp], #0x30
+0x1012ac: b 0x001291b0
+0x1012b0: ldr w0, [x19, #0xdc]
+0x1012b4: cmp w0, #0x1
+0x1012b8: b.eq 0x001012e0
+0x1012bc: mov x0, x19
+0x1012c0: mov w1, #0xa20
+0x1012c4: bl 0x00129548
+0x1012c8: mov x23, x0
+0x1012cc: mov x0, x19
+0x1012d0: cbz x23, 0x001012a0
+0x1012d4: bl 0x001291b0
+0x1012d8: mov x19, x23
+0x1012dc: ldp w1, w4, [x23, #0x78]
+0x1012e0: add w22, w22, w4
+0x1012e4: sub w1, w22, w1
+0x1012e8: mov x0, x19
+0x1012ec: bl 0x00129410
+0x1012f0: cbz x0, 0x0010129c
+0x1012f4: ldr x2, [x19, #0xc8]
+0x1012f8: ldrh w0, [x19, #0xbc]
+0x1012fc: add x3, x2, x0
+0x101300: ldrb w0, [x2, x0]
+0x101304: ubfiz w0, w0, #0x2, #0x4
+0x101308: add x0, x3, w0, UXTW 
+0x10130c: mov w3, #0x5150
+0x101310: ldrh w1, [x0, #0x2]
+0x101314: cmp w1, w3
+0x101318: b.eq 0x00101350
+0x10131c: b.hi 0x00101348
+0x101320: mov w0, #0x4400
+0x101324: cmp w1, w0
+0x101328: b.eq 0x00101424
+0x10132c: b.hi 0x00101348
+0x101330: mov w0, #0x2e16
+0x101334: cmp w1, w0
+0x101338: b.eq 0x0010143c
+0x10133c: mov w0, #0x4300
+0x101340: cmp w1, w0
+0x101344: b.eq 0x0010141c
+0x101348: ldp x22, x23, [sp, #0x20]
+0x10134c: b 0x0010124c
+0x101350: ldr w1, [x19, #0x78]
+0x101354: cmp w1, #0x31
+0x101358: b.ls 0x00101348
+0x10135c: ldr w3, [x19, #0x7c]
+0x101360: add w21, w21, #0x1e
+0x101364: sub w4, w1, w3
+0x101368: cmp w21, w4
+0x10136c: b.ls 0x001013d4
+0x101370: cmp w1, w21
+0x101374: b.cc 0x0010129c
+0x101378: ldr w0, [x19, #0xdc]
+0x10137c: cmp w0, #0x1
+0x101380: b.eq 0x001013a8
+0x101384: mov x0, x19
+0x101388: mov w1, #0xa20
+0x10138c: bl 0x00129548
+0x101390: mov x22, x0
+0x101394: mov x0, x19
+0x101398: cbz x22, 0x001012a0
+0x10139c: bl 0x001291b0
+0x1013a0: mov x19, x22
+0x1013a4: ldp w1, w3, [x22, #0x78]
+0x1013a8: add w21, w21, w3
+0x1013ac: sub w1, w21, w1
+0x1013b0: mov x0, x19
+0x1013b4: bl 0x00129410
+0x1013b8: cbz x0, 0x0010129c
+0x1013bc: ldr x2, [x19, #0xc8]
+0x1013c0: ldrh w1, [x19, #0xbc]
+0x1013c4: add x0, x2, x1
+0x1013c8: ldrb w1, [x2, x1]
+0x1013cc: ubfiz x1, x1, #0x2, #0x4
+0x1013d0: add x0, x0, x1
+0x1013d4: ldrh w1, [x19, #0xbe]
+0x1013d8: add x2, x2, x1
+0x1013dc: ldr x1, [x19, #0xd0]
+0x1013e0: sub x1, x1, x2
+0x1013e4: cmp w1, #0xe
+0x1013e8: b.ne 0x00101348
+0x1013ec: ldrb w1, [x0, #0x9]
+0x1013f0: sub w0, w1, #0x4
+0x1013f4: cmp w1, #0x0
+0x1013f8: and w0, w0, #0xff
+0x1013fc: ccmp w0, #0x1, #0x0, ne
+0x101400: b.hi 0x00101348
+0x101404: ldr w1, [x20, #0x100]
+0x101408: mov x2, x19
+0x10140c: mov w0, #0x1
+0x101410: bl 0x00100f40
+0x101414: ldp x22, x23, [sp, #0x20]
+0x101418: b 0x0010124c
+0x10141c: ldrb w0, [x19, #0x87]
+0x101420: tbnz w0, #0x1, 0x00101454
+0x101424: ldr w1, [x20, #0x100]
+0x101428: mov x2, x19
+0x10142c: mov w0, #0x3
+0x101430: bl 0x00100f40
+0x101434: ldp x22, x23, [sp, #0x20]
+0x101438: b 0x0010124c
+0x10143c: ldr w1, [x20, #0x100]
+0x101440: mov x2, x19
+0x101444: mov w0, #0x2
+0x101448: bl 0x00100f40
+0x10144c: ldp x22, x23, [sp, #0x20]
+0x101450: b 0x0010124c
+0x101454: ldr w1, [x20, #0x100]
+0x101458: mov x2, x19
+0x10145c: mov w0, #0x5
+0x101460: bl 0x00100f40
+0x101464: ldr w1, [x20, #0x100]
+0x101468: mov x2, x19
+0x10146c: mov w0, #0x3
+0x101470: bl 0x00100f40
+0x101474: ldp x22, x23, [sp, #0x20]
+0x101478: b 0x0010124c
+
+PSEUDOCODE
+
+void FUN_0010117c(undefined8 param_1)
+
+{
+  char cVar1;
+  ushort uVar2;
+  uint uVar3;
+  uint uVar4;
+  long lVar5;
+  long lVar6;
+  uint uVar7;
+  uint uVar8;
+  long lVar9;
+  int iVar10;
+  long unaff_x19;
+  long unaff_x20;
+  
+  refcount_warn_saturate(param_1,2);
+  if (*(uint *)(unaff_x19 + 0x78) - *(int *)(unaff_x19 + 0x7c) < 0x14) {
+    if (*(uint *)(unaff_x19 + 0x78) < 0x14) {
+LAB_001011d4:
+      kfree_skb(unaff_x19);
+      return;
+    }
+    if (*(int *)(unaff_x19 + 0xdc) == 1) {
+      lVar6 = __pskb_pull_tail();
+      if (lVar6 == 0) goto LAB_001011d4;
+      goto joined_r0x00101270;
+    }
+    unaff_x19 = skb_clone();
+    if (unaff_x19 == 0) goto LAB_00101250;
+    kfree_skb();
+    lVar6 = __pskb_pull_tail(unaff_x19,
+                             (*(int *)(unaff_x19 + 0x7c) + 0x14) - *(int *)(unaff_x19 + 0x78));
+    if (lVar6 == 0) goto LAB_001011d4;
+  }
+  else {
+joined_r0x00101270:
+    if (unaff_x19 == 0) {
+      return;
+    }
+  }
+  lVar9 = *(long *)(unaff_x19 + 200);
+  lVar6 = lVar9 + (ulong)*(ushort *)(unaff_x19 + 0xbc);
+  uVar3 = (*(byte *)(lVar9 + (ulong)*(ushort *)(unaff_x19 + 0xbc)) & 0xf) * 4;
+  if (*(char *)(lVar6 + 9) != '\x11' || uVar3 < 0x14) goto LAB_00101250;
+  uVar8 = uVar3 + 8;
+  uVar7 = *(uint *)(unaff_x19 + 0x78);
+  iVar10 = *(int *)(unaff_x19 + 0x7c);
+  uVar4 = uVar3;
+  if (uVar7 - iVar10 < uVar8) {
+    if (uVar7 < uVar8) goto LAB_001012a0;
+    lVar5 = unaff_x19;
+    if (*(int *)(unaff_x19 + 0xdc) != 1) {
+      lVar5 = skb_clone(unaff_x19,0xa20);
+      if (lVar5 == 0) goto LAB_001012a0;
+      kfree_skb(unaff_x19);
+      uVar7 = *(uint *)(lVar5 + 0x78);
+      iVar10 = *(int *)(lVar5 + 0x7c);
+    }
+    lVar6 = __pskb_pull_tail(lVar5,(uVar8 + iVar10) - uVar7);
+    unaff_x19 = lVar5;
+    if (lVar6 == 0) goto LAB_001012a0;
+    lVar9 = *(long *)(lVar5 + 200);
+    lVar6 = lVar9 + (ulong)*(ushort *)(lVar5 + 0xbc);
+    uVar4 = (*(byte *)(lVar9 + (ulong)*(ushort *)(lVar5 + 0xbc)) & 0xf) << 2;
+  }
+  lVar6 = lVar6 + (ulong)uVar4;
+  uVar2 = *(ushort *)(lVar6 + 2);
+  if (uVar2 == 0x5150) {
+    uVar8 = *(uint *)(unaff_x19 + 0x78);
+    if (uVar8 < 0x32) goto LAB_00101250;
+    iVar10 = *(int *)(unaff_x19 + 0x7c);
+    uVar3 = uVar3 + 0x1e;
+    lVar5 = unaff_x19;
+    if (uVar8 - iVar10 < uVar3) {
+      if (uVar8 < uVar3) {
+LAB_001012a0:
+        kfree_skb(unaff_x19);
+        return;
+      }
+      if (*(int *)(unaff_x19 + 0xdc) != 1) {
+        lVar5 = skb_clone(unaff_x19,0xa20);
+        if (lVar5 == 0) goto LAB_001012a0;
+        kfree_skb(unaff_x19);
+        uVar8 = *(uint *)(lVar5 + 0x78);
+        iVar10 = *(int *)(lVar5 + 0x7c);
+      }
+      lVar6 = __pskb_pull_tail(lVar5,(uVar3 + iVar10) - uVar8);
+      unaff_x19 = lVar5;
+      if (lVar6 == 0) goto LAB_001012a0;
+      lVar9 = *(long *)(lVar5 + 200);
+      lVar6 = lVar9 + (ulong)*(ushort *)(lVar5 + 0xbc) +
+              ((ulong)*(byte *)(lVar9 + (ulong)*(ushort *)(lVar5 + 0xbc)) & 0xf) * 4;
+    }
+    if (((int)*(undefined8 *)(lVar5 + 0xd0) - ((int)lVar9 + (uint)*(ushort *)(lVar5 + 0xbe)) == 0xe)
+       && (cVar1 = *(char *)(lVar6 + 9), cVar1 == '\0' || (cVar1 == '\x04' || cVar1 == '\x05'))) {
+      packet_hook_send(1,*(undefined4 *)(unaff_x20 + 0x100),lVar5);
+    }
+  }
+  else {
+    if (0x5150 < uVar2) goto LAB_00101250;
+    if (uVar2 != 0x4400) {
+      if (0x4400 < uVar2) goto LAB_00101250;
+      if (uVar2 == 0x2e16) {
+        packet_hook_send(2,*(undefined4 *)(unaff_x20 + 0x100),unaff_x19);
+        goto LAB_00101250;
+      }
+      if (uVar2 != 0x4300) goto LAB_00101250;
+      if ((*(byte *)(unaff_x19 + 0x87) >> 1 & 1) != 0) {
+        packet_hook_send(5,*(undefined4 *)(unaff_x20 + 0x100),unaff_x19);
+        packet_hook_send(3,*(undefined4 *)(unaff_x20 + 0x100),unaff_x19);
+        goto LAB_00101250;
+      }
+    }
+    packet_hook_send(3,*(undefined4 *)(unaff_x20 + 0x100),unaff_x19);
+  }
+LAB_00101250:
+  kfree_skb();
+  return;
+}
+
+
+
+LIMITATIONS
+- The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.
+- Ghidra Program checkpoint mode is disabled: closing discards metadata edits; original executable bytes are unchanged. For stock ELF/PE/Mach-O on Linux/macOS, set REA_GHIDRA_CHECKPOINT_DIR to a private absolute directory before starting REA (restart MCP after changing its startup environment).
+- Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.
+- Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.
+- References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.
+- The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.
+- Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.
+- Synthetic Ghidra entry-point references without actionable memory sources are omitted.
+- The Java bridge serializes one function request per Program. Decompilation runs until completion or caller cancellation unless REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS sets a per-function limit. That limit stops the requested decompile without requesting session closure; caller cancellation requests session closure.
+- Ghidra Listing reports a terminal call at 0x1011e0 to 0x1291b0 <EXTERNAL>::kfree_skb (external=false, thunk=true, hasNoReturn=false); fallthrough is excluded by Ghidra's flow model. The reason for the terminal flow is not established by this observation.
+- Ghidra Listing reports a terminal call at 0x101258 to 0x1291b0 <EXTERNAL>::kfree_skb (external=false, thunk=true, hasNoReturn=false); fallthrough is excluded by Ghidra's flow model. The reason for the terminal flow is not established by this observation.
+- Ghidra Listing reports a terminal call at 0x1012ac to 0x1291b0 <EXTERNAL>::kfree_skb (external=false, thunk=true, hasNoReturn=false); fallthrough is excluded by Ghidra's flow model. The reason for the terminal flow is not established by this observation.
+- Known provider defect ghidra-9996 (jump-table-flow-references-omitted): Ghidra 12.2 can omit jump-table flow references and emit incorrect decompiler output for clang -O0 x86-64 switches whose case labels start above zero. Upstream issue https://github.com/NationalSecurityAgency/ghidra/issues/9996 is closed by c93917a622211349998f641de54cfdbe0e0e5bee, milestone 12.2.1, which is not yet released. This limitation is recorded for parsed 12.2 releases whose patch is below 12.2.1, including a zero patch and a suffix, and clears on 12.2.1. REA's verified switch lane compiles with -O2 and does not cover this shape.
+- Known provider defect ghidra-10154 (jump-table-unrecovered-function-truncated): Ghidra 12.2 leaves an aarch64 switch unrecovered when it is a byte-offset bounded by and-0xff. The function body stops at the indirect branch. Upstream issue https://github.com/NationalSecurityAgency/ghidra/issues/10154 is open and names a Swift -O swift-enum switch; it has no fix commit and no milestone. REA reproduced the unrecovered jump table on the exact 12.2 build with an AArch64 ELF object of that instruction shape. A compare-bounded byte table still recovers. This record stays on every admitted build until a release is known to clear it.

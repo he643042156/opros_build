@@ -1,0 +1,2 @@
+captured /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/boot83_20261211/api_getall.json
+api helper rc=0

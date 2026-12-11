@@ -1,0 +1,18 @@
+--- /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/generic_followups_20261211/work/n12/sch_rate_151/sch_rate.c	2026-12-11 12:13:18.218665833 +0800
++++ /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/generic_followups_20261211/work/n12/sch_rate_patched/sch_rate.c	2026-12-11 12:13:20.960712418 +0800
+@@ -171,13 +171,13 @@
+ 
+ 	timer_setup(&q->timer, rate_timer, 0);
+ 
+-	if (opt && nla_len(opt) >= sizeof(u32) + NLA_HDRLEN) {
++	if (opt && nla_len(opt) >= sizeof(u32)) {
+ 		q->rate = *(u32 *)nla_data(opt);
+ 		q->tokens = (s32)q->rate;
+ 	}
+ 	pr_info("sch_rate: init handle=%x opt=%u first=%u rate=%u\n",
+ 		sch->handle, opt ? nla_len(opt) : 0,
+-		(opt && nla_len(opt) >= sizeof(u32) + NLA_HDRLEN) ?
++		(opt && nla_len(opt) >= sizeof(u32)) ?
+ 			*(u32 *)nla_data(opt) : 0, q->rate);
+ 	q->last = ktime_get();
+ 	return 0;

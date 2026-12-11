@@ -1,0 +1,15 @@
+B4 runtime evidence excerpt (from igmp_b234_closure_20261210_work)
+run_b4diag_20261210T152500Z.log:
+  /interface bridge print detail -> 0 R name="br-igmp" ... protocol-mode=none
+      igmp-snooping=yes ... mlag-peer-port=none
+  /interface bridge port print detail -> interface=ether3 bridge=br-igmp ... hw=yes
+  netlink_setsockopt kprobe on bridge2 PID 3848:
+      opt=0xa val=1 (CAP_ACK), opt=0xb val=1 (EXT_ACK)
+      opt=0x1 val=3  (ADD_MEMBERSHIP RTNLGRP_NEIGH)
+      opt=0x1 val=26 (ADD_MEMBERSHIP RTNLGRP_MDB)
+      G34_HITS=0 (no val=0x22)
+run_plain2_20261210T151952Z.log: bridge br-igmp R; same mlag-peer-port=none; br_igmp_notify fires.
+All four B4 topologies (ether3-only, lan3-only, lan3+ether3, warm daemon+ether3) had
+mlag-peer-port=none and never subscribed group 34.
+Board kernel netdev flags observed in run_diag (reference only):
+  eth1_flags=0x1303, br0_flags=0x1003 (upstream 6.18 flags; no vendor private bits).

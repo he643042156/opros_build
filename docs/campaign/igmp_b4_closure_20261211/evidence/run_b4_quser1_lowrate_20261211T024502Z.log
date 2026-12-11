@@ -1,0 +1,655 @@
+LOG=/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b4_closure_20261211_work/logs/run_b4_quser1_lowrate_20261211T024502Z.log
+LOCK_HELD_BY_SESSION_HOLDER
+===== PREFLIGHT 2026-12-11T02:45:02Z =====
+3 packets transmitted, 3 received, 0% packet loss, time 2061ms
+rtt min/avg/max/mdev = 0.323/0.362/0.384/0.027 ms
+### 2026-12-11T02:45:04Z DBGSH: uname -r; echo -n MODULES=; grep -c . /proc/modules; sha256sum /ros/lib/modules/6.18.60/net/bridge/bridge2.ko /ros/nova/bin/bridge2 2>/dev/null; grep -E " br_igmp_notify| br_igmp_add" /proc/kallsyms; echo -n B2PID_PRE=; pidof bridge2; echo -n NETPID=; pidof net; ls -d /sys/class/net/br* 2>/dev/null; echo NONE_BR; echo -n PRE_KPROBE_BYTES=; wc -c < /sys/kernel/tracing/kprobe_events 2>/dev/null; echo
+6.18.60
+MODULES=65
+1ad10cf7a7d46e94e9e9cd6c95b5f0f71cd38fefe1679ba40004061a4a9631d8  /ros/lib/modules/6.18.60/net/bridge/bridge2.ko
+38870f2c054e1b476752a906e939d252795f7443a40af181091a6207a26d08a0  /ros/nova/bin/bridge2
+ffffffc07a8f4b6c t br_igmp_add	[bridge2]
+ffffffc07a8f7a40 t br_igmp_notify	[bridge2]
+B2PID_PRE=NETPID=1016
+NONE_BR
+PRE_KPROBE_BYTES=sh: can't open /sys/kernel/tracing/kprobe_events: no such file
+### dbgsh-rc=0
+TRACE_PRE_MOUNTED=0
+===== TRACE SETUP + SANITY 2026-12-11T02:45:05Z =====
+### 2026-12-11T02:45:05Z DBGSH: mount -t tracefs nodev /sys/kernel/tracing 2>/dev/null; echo 0 > /sys/kernel/tracing/tracing_on; echo 0 > /sys/kernel/tracing/events/kprobes/enable 2>/dev/null; echo > /sys/kernel/tracing/kprobe_events 2>/dev/null; echo "p:ksan vfs_read" >> /sys/kernel/tracing/kprobe_events; echo KSAN_ADD_RC=$?; echo 1 > /sys/kernel/tracing/events/kprobes/enable; echo -n EN_SANITY=; cat /sys/kernel/tracing/events/kprobes/enable; echo 1 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/trace; cat /proc/version >/dev/null; echo 0 > /sys/kernel/tracing/tracing_on; echo -n SANITY_HITS=; grep -c "ksan:" /sys/kernel/tracing/trace; echo 0 > /sys/kernel/tracing/events/kprobes/enable; echo > /sys/kernel/tracing/kprobe_events
+sh: can't create /sys/kernel/tracing/events/kprobes/enable: nonexistent directory
+KSAN_ADD_RC=0
+EN_SANITY=1
+SANITY_HITS=1
+### dbgsh-rc=0
+### 2026-12-11T02:45:05Z DBGSH: echo 0 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/kprobe_events; for p in "p:nls netlink_setsockopt opt=%x2 val=+0(%x3):u32 len=%x4" "p:nlsx netlink_setsockopt opt=%x2 val=+0(%x3):x32" "p:mrcv br_multicast_rcv" "p:igmpn br_igmp_notify" "p:igmpa br_igmp_add"; do echo "$p" >> /sys/kernel/tracing/kprobe_events 2>/dev/null; done; echo "r:nlsr netlink_setsockopt ret=\$retval" >> /sys/kernel/tracing/kprobe_events 2>/dev/null; echo 1 > /sys/kernel/tracing/events/kprobes/enable; echo -n EN_KPROBES=; cat /sys/kernel/tracing/events/kprobes/enable; echo 1 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/trace; echo TRACE_READY; cat /sys/kernel/tracing/kprobe_events
+EN_KPROBES=1
+TRACE_READY
+p:kprobes/nls netlink_setsockopt opt=%x2 val=+0(%x3):u32 len=%x4
+p:kprobes/nlsx netlink_setsockopt opt=%x2 val=+0(%x3):x32
+p:kprobes/mrcv br_multicast_rcv
+p:kprobes/igmpn br_igmp_notify
+p:kprobes/igmpa br_igmp_add
+r10:kprobes/nlsr netlink_setsockopt ret=$retval
+### dbgsh-rc=0
+### 2026-12-11T02:45:05Z DBGSH: echo -n EN_KPROBES_RECHECK=; cat /sys/kernel/tracing/events/kprobes/enable; echo -n TRACING_ON=; cat /sys/kernel/tracing/tracing_on; echo -n BUFSIZE_KB=; cat /sys/kernel/tracing/buffer_size_kb
+EN_KPROBES_RECHECK=1
+TRACING_ON=1
+BUFSIZE_KB=1410
+### dbgsh-rc=0
+===== L1: CREATE BRIDGE (single login) 2026-12-11T02:45:05Z =====
+### LOGIN#1 2026-12-11T02:45:15Z: /interface bridge add name=br-igmp igmp-snooping=yes protocol-mode=none; /interface bridge port add bridge=br-igmp interface=ether3; :delay 5s; /interface bridge print detail; /interface bridge port print detail; /interface print detail where name=ether3 -> /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b4_closure_20261211/evidence/run2_L1_create.txt
+### login rc=0
+Flags: R - RUNNING
+0 R name="br-igmp" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled
+    arp-timeout=auto mac-address=02:DD:57:D4:B6:F8 protocol-mode=none
+    fast-forward=yes igmp-snooping=yes multicast-router=temporary-query
+    multicast-querier=no querier-uses-bridge-address=yes startup-query-count=2
+    last-member-query-count=2 last-member-query-interval=1s
+    membership-interval=4m20s querier-interval=4m15s query-interval=2m5s
+    query-response-interval=10s startup-query-interval=31s250ms igmp-version=2
+    mld-version=1 auto-mac=yes ageing-time=5m vlan-filtering=no
+    dhcp-snooping=no dhcpv6-snooping=no ra-guard=no port-cost-mode=long
+    forward-reserved-addresses=no max-learned-entries=auto mlag-peer-port=none
+    mlag-priority=128 mlag-heartbeat=5s mlag-init-delay=1m
+    mlag-lacp-fallback=yes current-mac=02:DD:57:D4:B6:F8 current-mac-src=2
+
+0  interface=ether3 bridge=br-igmp priority=0x80 edge=auto point-to-point=auto
+   learn=auto horizon=none hw=yes auto-isolate=no restricted-role=no
+   restricted-tcn=no pvid=1 frame-types=admit-all ingress-filtering=yes
+   unknown-unicast-flood=yes unknown-multicast-flood=yes broadcast-flood=yes
+   tag-stacking=no bpdu-guard=no trusted=no trusted-ra=no trusted-dhcpv6=no
+   trusted-arp=no trusted-ipsg=no mvrp-registrar-state=normal
+   mvrp-applicant-state=normal-participant multicast-router=temporary-query
+   fast-leave=no neigh-suppress=no
+
+Flags: R - RUNNING; S - SLAVE
+0 RS name="ether3" default-name="ether2" type="ether" mtu=1500 actual-mtu=1500
+     l2mtu=1600 vrf=main mac-address=02:DD:57:D4:B6:F8
+     status="--LERU-BO----S-p---------"
+     caps=" ARP DHCP USERARP BRIDGE VLAN BOND ONLYHWQUEUE" ifname="eth1"
+     ifindex=9 flags=" UP BROADCAST RUNNING MULTICAST LOWER_UP (0x11043)" id=4
+     bindstr="02:dd:57:d4:b6:f8" last-link-up-time=2026-11-18 12:13:36
+     link-downs=0
+
+### end-login
+L1_RC=0
+### 2026-12-11T02:45:21Z DBGSH: ls -d /sys/class/net/br-igmp; echo -n BR_OPERSTATE=; cat /sys/class/net/br-igmp/operstate 2>/dev/null; echo
+ls: /sys/class/net/br-igmp: No such file or directory
+BR_OPERSTATE=
+### dbgsh-rc=0
+### 2026-12-11T02:45:21Z DBGSH: echo NLINFO_BEFORE; B2=$(pidof bridge2); echo B2=$B2; if [ -n "$B2" ]; then echo -n SOCKETS=; ls -l /proc/$B2/fd 2>/dev/null | grep -c socket; fi; cat /proc/net/netlink
+NLINFO_BEFORE
+B2=2935
+SOCKETS=8
+sk               Eth Pid        Groups   Rmem     Wmem     Dump  Locks    Drops    Inode
+00000000efbd8bbb 0   3532968109 00000000 0        0        0     2        0        379     
+00000000f3ce3240 0   2935       00000000 0        0        0     2        0        1868    
+000000004012025c 0   1045       00000000 0        0        0     2        261932   1130    
+0000000055c69bb5 0   0          00000000 0        0        0     2        0        14      
+0000000021926fba 0   1016       00000001 0        0        0     2        0        445     
+00000000ac24ebd1 0   3367254475 00000104 0        0        0     2        0        3140    
+00000000d64b9647 4   0          00000000 0        0        0     2        0        2377    
+00000000cc281772 5   0          00000000 0        0        0     2        0        242     
+00000000b4b89d99 5   1013       ffffffff 0        0        0     2        0        2909    
+0000000010fb86ea 6   0          00000000 0        0        0     2        0        2379    
+000000008ae24368 10  0          00000000 0        0        0     2        0        1031    
+0000000089b00fc2 12  0          00000000 0        0        0     2        0        2378    
+00000000bc7cbee9 15  0          00000000 0        0        0     2        0        23      
+000000003fd6c4e4 15  1014       ffffffff 0        0        0     2        0        2685    
+000000006be24b41 16  0          00000000 0        0        0     2        0        15      
+0000000019a1c56b 26  0          00000000 0        0        0     2        0        245     
+00000000d54447cc 26  1013       ffffffff 0        0        0     2        0        1090    
+00000000655310b4 27  1012       00000001 0        0        0     2        0        5017    
+0000000065a3fc9c 27  1032       00000001 0        0        0     2        0        6414    
+00000000cb330953 27  1015       00000002 0        0        0     2        0        3216    
+000000004fa9eb73 27  1034       00000001 0        0        0     2        0        3100    
+00000000fa29f3f5 27  0          00000000 0        0        0     2        0        244     
+00000000048808a9 29  1016       ffffffff 0        0        0     2        0        378     
+000000007df5b2f4 29  0          00000000 0        0        0     2        0        243     
+000000004993b404 30  0          00000000 0        0        0     2        0        246     
+0000000092d63b89 31  0          00000000 0        0        0     2        0        247     
+### dbgsh-rc=0
+### 2026-12-11T02:45:21Z DBGSH: echo NLS_BEFORE; echo -n TOTAL_NLS=; grep -c 'nls:' /sys/kernel/tracing/trace; echo -n TOTAL_NLSR=; grep -c 'nlsr:' /sys/kernel/tracing/trace; echo -n G3=; grep -c 'nls:.* val=3 ' /sys/kernel/tracing/trace; echo -n G26=; grep -c 'nls:.* val=26 ' /sys/kernel/tracing/trace; echo -n G34_DEC=; grep -c 'nls:.* val=34 ' /sys/kernel/tracing/trace; echo -n G34_HEX=; grep -c 'nlsx:.* val=0x22' /sys/kernel/tracing/trace; echo -n B2_NLS=; grep 'nls:' /sys/kernel/tracing/trace | grep -c 'bridge2-'; echo -n B2_NLSX=; grep 'nlsx:' /sys/kernel/tracing/trace | grep -c 'bridge2-'; echo NLS_LINES; grep -E 'nls:|nlsx:|nlsr:' /sys/kernel/tracing/trace | tail -80
+NLS_BEFORE
+TOTAL_NLS=2
+TOTAL_NLSR=2
+G3=0
+G26=0
+G34_DEC=0
+G34_HEX=0
+B2_NLS=2
+B2_NLSX=2
+NLS_LINES
+         bridge2-2935    [002] d.... 39439.420811: nlsx: (netlink_setsockopt+0x0/0x408) opt=0xa val=0x1
+         bridge2-2935    [002] d.... 39439.420819: nls: (netlink_setsockopt+0x0/0x408) opt=0xa val=1 len=0x0
+         bridge2-2935    [002] d.... 39439.420826: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-2935    [002] d.... 39439.420829: nlsx: (netlink_setsockopt+0x0/0x408) opt=0xb val=0x1
+         bridge2-2935    [002] d.... 39439.420831: nls: (netlink_setsockopt+0x0/0x408) opt=0xb val=1 len=0x0
+         bridge2-2935    [002] d.... 39439.420833: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+### dbgsh-rc=0
+### 2026-12-11T02:45:21Z DBGSH: echo IGC_BEFORE; echo -n MRCV=; grep -c 'mrcv:' /sys/kernel/tracing/trace; echo -n IGMPN=; grep -c 'igmpn:' /sys/kernel/tracing/trace; echo -n IGMPA=; grep -c 'igmpa:' /sys/kernel/tracing/trace; echo IGMP_LINES; grep -E 'mrcv:|igmpn:|igmpa:' /sys/kernel/tracing/trace | tail -12
+IGC_BEFORE
+MRCV=9
+IGMPN=0
+IGMPA=0
+IGMP_LINES
+     kworker/0:0-9       [000] D.... 39439.653400: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+   kworker/u16:0-12      [000] D.... 39440.243505: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/0:0-9       [000] D.... 39440.643300: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+          <idle>-0       [003] D.s.. 39440.643301: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+   kworker/u16:0-12      [000] D.... 39441.283386: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/0:0-9       [000] D.... 39441.313273: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/1:2-400     [001] D.... 39441.773304: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/1:2-400     [001] D.... 39442.243302: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+           radvd-1036    [001] D.... 39442.445046: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+### dbgsh-rc=0
+### 2026-12-11T02:45:21Z DBGSH: echo MDBK_BEFORE; bridge mdb show 2>/dev/null | head -20; ip maddr show dev br-igmp 2>/dev/null | head -10; cat /sys/class/net/br-igmp/operstate 2>/dev/null; echo END_MDBK
+MDBK_BEFORE
+dev br0 port br0 grp ff02::1:ff00:0 temp
+dev br0 port br0 grp ff02::2 temp
+dev br0 port br0 grp ff02::6a temp
+dev br0 port br0 grp ff02::1:ffd4:b6f8 temp
+END_MDBK
+### dbgsh-rc=0
+===== L2: SET mlag-peer-port=ether3 (single login) 2026-12-11T02:45:21Z =====
+### LOGIN#2 2026-12-11T02:45:36Z: /interface bridge set [find name=br-igmp] mlag-peer-port=ether3; :delay 1s; /interface bridge print detail -> /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b4_closure_20261211/evidence/run2_L2_set.txt
+### login rc=0
+Flags: R - RUNNING
+0 R name="br-igmp" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled
+    arp-timeout=auto mac-address=02:DD:57:D4:B6:F8 protocol-mode=none
+    fast-forward=yes igmp-snooping=yes multicast-router=temporary-query
+    multicast-querier=no querier-uses-bridge-address=yes startup-query-count=2
+    last-member-query-count=2 last-member-query-interval=1s
+    membership-interval=4m20s querier-interval=4m15s query-interval=2m5s
+    query-response-interval=10s startup-query-interval=31s250ms igmp-version=2
+    mld-version=1 auto-mac=yes ageing-time=5m vlan-filtering=no
+    dhcp-snooping=no dhcpv6-snooping=no ra-guard=no port-cost-mode=long
+    forward-reserved-addresses=no max-learned-entries=auto
+    mlag-peer-port=ether3 mlag-priority=128 mlag-heartbeat=5s
+    mlag-init-delay=1m mlag-lacp-fallback=yes current-mac=02:DD:57:D4:B6:F8
+    current-mac-src=2
+
+### end-login
+L2_RC=0
+### 2026-12-11T02:45:37Z DBGSH: echo NLS_AFTER_2S; echo -n TOTAL_NLS=; grep -c 'nls:' /sys/kernel/tracing/trace; echo -n TOTAL_NLSR=; grep -c 'nlsr:' /sys/kernel/tracing/trace; echo -n G3=; grep -c 'nls:.* val=3 ' /sys/kernel/tracing/trace; echo -n G26=; grep -c 'nls:.* val=26 ' /sys/kernel/tracing/trace; echo -n G34_DEC=; grep -c 'nls:.* val=34 ' /sys/kernel/tracing/trace; echo -n G34_HEX=; grep -c 'nlsx:.* val=0x22' /sys/kernel/tracing/trace; echo -n B2_NLS=; grep 'nls:' /sys/kernel/tracing/trace | grep -c 'bridge2-'; echo -n B2_NLSX=; grep 'nlsx:' /sys/kernel/tracing/trace | grep -c 'bridge2-'; echo NLS_LINES; grep -E 'nls:|nlsx:|nlsr:' /sys/kernel/tracing/trace | tail -80
+NLS_AFTER_2S
+TOTAL_NLS=9
+TOTAL_NLSR=9
+G3=0
+G26=1
+G34_DEC=1
+G34_HEX=1
+B2_NLS=4
+B2_NLSX=4
+NLS_LINES
+         bridge2-2935    [002] d.... 39439.420811: nlsx: (netlink_setsockopt+0x0/0x408) opt=0xa val=0x1
+         bridge2-2935    [002] d.... 39439.420819: nls: (netlink_setsockopt+0x0/0x408) opt=0xa val=1 len=0x0
+         bridge2-2935    [002] d.... 39439.420826: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-2935    [002] d.... 39439.420829: nlsx: (netlink_setsockopt+0x0/0x408) opt=0xb val=0x1
+         bridge2-2935    [002] d.... 39439.420831: nls: (netlink_setsockopt+0x0/0x408) opt=0xb val=1 len=0x0
+         bridge2-2935    [002] d.... 39439.420833: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+          bridge-2981    [002] d.... 39445.036150: nlsx: (netlink_setsockopt+0x0/0x408) opt=0xb val=0x1
+          bridge-2981    [002] d.... 39445.036160: nls: (netlink_setsockopt+0x0/0x408) opt=0xb val=1 len=0x0
+          bridge-2981    [002] d.... 39445.036169: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+          bridge-2981    [002] d.... 39445.036195: nlsx: (netlink_setsockopt+0x0/0x408) opt=0xc val=0x1
+          bridge-2981    [002] d.... 39445.036197: nls: (netlink_setsockopt+0x0/0x408) opt=0xc val=1 len=0x0
+          bridge-2981    [002] d.... 39445.036199: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+              ip-2983    [001] d.... 39445.040540: nlsx: (netlink_setsockopt+0x0/0x408) opt=0xb val=0x1
+              ip-2983    [001] d.... 39445.040549: nls: (netlink_setsockopt+0x0/0x408) opt=0xb val=1 len=0x0
+              ip-2983    [001] d.... 39445.040556: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+              ip-2983    [001] d.... 39445.040580: nlsx: (netlink_setsockopt+0x0/0x408) opt=0xc val=0x1
+              ip-2983    [001] d.... 39445.040582: nls: (netlink_setsockopt+0x0/0x408) opt=0xc val=1 len=0x0
+              ip-2983    [001] d.... 39445.040585: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+              ip-2983    [001] d.... 39445.040635: nlsx: (netlink_setsockopt+0x0/0x408) opt=0xb val=0x1
+              ip-2983    [001] d.... 39445.040637: nls: (netlink_setsockopt+0x0/0x408) opt=0xb val=1 len=0x0
+              ip-2983    [001] d.... 39445.040639: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-2935    [001] d.... 39460.298531: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x1a
+         bridge2-2935    [001] d.... 39460.298540: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=26 len=0x0
+         bridge2-2935    [001] d.... 39460.298551: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-2935    [001] d.... 39460.298592: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [001] d.... 39460.298594: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [001] d.... 39460.298597: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+### dbgsh-rc=0
+### 2026-12-11T02:45:38Z DBGSH: echo IGC_AFTER_2S; echo -n MRCV=; grep -c 'mrcv:' /sys/kernel/tracing/trace; echo -n IGMPN=; grep -c 'igmpn:' /sys/kernel/tracing/trace; echo -n IGMPA=; grep -c 'igmpa:' /sys/kernel/tracing/trace; echo IGMP_LINES; grep -E 'mrcv:|igmpn:|igmpa:' /sys/kernel/tracing/trace | tail -12
+IGC_AFTER_2S
+MRCV=9
+IGMPN=0
+IGMPA=0
+IGMP_LINES
+     kworker/0:0-9       [000] D.... 39439.653400: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+   kworker/u16:0-12      [000] D.... 39440.243505: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/0:0-9       [000] D.... 39440.643300: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+          <idle>-0       [003] D.s.. 39440.643301: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+   kworker/u16:0-12      [000] D.... 39441.283386: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/0:0-9       [000] D.... 39441.313273: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/1:2-400     [001] D.... 39441.773304: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/1:2-400     [001] D.... 39442.243302: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+           radvd-1036    [001] D.... 39442.445046: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+### dbgsh-rc=0
+### 2026-12-11T02:45:46Z DBGSH: echo NLS_AFTER_10S; echo -n TOTAL_NLS=; grep -c 'nls:' /sys/kernel/tracing/trace; echo -n TOTAL_NLSR=; grep -c 'nlsr:' /sys/kernel/tracing/trace; echo -n G3=; grep -c 'nls:.* val=3 ' /sys/kernel/tracing/trace; echo -n G26=; grep -c 'nls:.* val=26 ' /sys/kernel/tracing/trace; echo -n G34_DEC=; grep -c 'nls:.* val=34 ' /sys/kernel/tracing/trace; echo -n G34_HEX=; grep -c 'nlsx:.* val=0x22' /sys/kernel/tracing/trace; echo -n B2_NLS=; grep 'nls:' /sys/kernel/tracing/trace | grep -c 'bridge2-'; echo -n B2_NLSX=; grep 'nlsx:' /sys/kernel/tracing/trace | grep -c 'bridge2-'; echo NLS_LINES; grep -E 'nls:|nlsx:|nlsr:' /sys/kernel/tracing/trace | tail -80
+NLS_AFTER_10S
+TOTAL_NLS=10
+TOTAL_NLSR=10
+G3=0
+G26=1
+G34_DEC=2
+G34_HEX=2
+B2_NLS=5
+B2_NLSX=5
+NLS_LINES
+         bridge2-2935    [002] d.... 39439.420811: nlsx: (netlink_setsockopt+0x0/0x408) opt=0xa val=0x1
+         bridge2-2935    [002] d.... 39439.420819: nls: (netlink_setsockopt+0x0/0x408) opt=0xa val=1 len=0x0
+         bridge2-2935    [002] d.... 39439.420826: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-2935    [002] d.... 39439.420829: nlsx: (netlink_setsockopt+0x0/0x408) opt=0xb val=0x1
+         bridge2-2935    [002] d.... 39439.420831: nls: (netlink_setsockopt+0x0/0x408) opt=0xb val=1 len=0x0
+         bridge2-2935    [002] d.... 39439.420833: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+          bridge-2981    [002] d.... 39445.036150: nlsx: (netlink_setsockopt+0x0/0x408) opt=0xb val=0x1
+          bridge-2981    [002] d.... 39445.036160: nls: (netlink_setsockopt+0x0/0x408) opt=0xb val=1 len=0x0
+          bridge-2981    [002] d.... 39445.036169: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+          bridge-2981    [002] d.... 39445.036195: nlsx: (netlink_setsockopt+0x0/0x408) opt=0xc val=0x1
+          bridge-2981    [002] d.... 39445.036197: nls: (netlink_setsockopt+0x0/0x408) opt=0xc val=1 len=0x0
+          bridge-2981    [002] d.... 39445.036199: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+              ip-2983    [001] d.... 39445.040540: nlsx: (netlink_setsockopt+0x0/0x408) opt=0xb val=0x1
+              ip-2983    [001] d.... 39445.040549: nls: (netlink_setsockopt+0x0/0x408) opt=0xb val=1 len=0x0
+              ip-2983    [001] d.... 39445.040556: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+              ip-2983    [001] d.... 39445.040580: nlsx: (netlink_setsockopt+0x0/0x408) opt=0xc val=0x1
+              ip-2983    [001] d.... 39445.040582: nls: (netlink_setsockopt+0x0/0x408) opt=0xc val=1 len=0x0
+              ip-2983    [001] d.... 39445.040585: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+              ip-2983    [001] d.... 39445.040635: nlsx: (netlink_setsockopt+0x0/0x408) opt=0xb val=0x1
+              ip-2983    [001] d.... 39445.040637: nls: (netlink_setsockopt+0x0/0x408) opt=0xb val=1 len=0x0
+              ip-2983    [001] d.... 39445.040639: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-2935    [001] d.... 39460.298531: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x1a
+         bridge2-2935    [001] d.... 39460.298540: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=26 len=0x0
+         bridge2-2935    [001] d.... 39460.298551: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-2935    [001] d.... 39460.298592: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [001] d.... 39460.298594: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [001] d.... 39460.298597: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-2935    [002] d.... 39465.463392: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [002] d.... 39465.463399: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [002] d.... 39465.463409: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+### dbgsh-rc=0
+### 2026-12-11T02:46:06Z DBGSH: echo NLS_AFTER_30S; echo -n TOTAL_NLS=; grep -c 'nls:' /sys/kernel/tracing/trace; echo -n TOTAL_NLSR=; grep -c 'nlsr:' /sys/kernel/tracing/trace; echo -n G3=; grep -c 'nls:.* val=3 ' /sys/kernel/tracing/trace; echo -n G26=; grep -c 'nls:.* val=26 ' /sys/kernel/tracing/trace; echo -n G34_DEC=; grep -c 'nls:.* val=34 ' /sys/kernel/tracing/trace; echo -n G34_HEX=; grep -c 'nlsx:.* val=0x22' /sys/kernel/tracing/trace; echo -n B2_NLS=; grep 'nls:' /sys/kernel/tracing/trace | grep -c 'bridge2-'; echo -n B2_NLSX=; grep 'nlsx:' /sys/kernel/tracing/trace | grep -c 'bridge2-'; echo NLS_LINES; grep -E 'nls:|nlsx:|nlsr:' /sys/kernel/tracing/trace | tail -80
+NLS_AFTER_30S
+TOTAL_NLS=14
+TOTAL_NLSR=14
+G3=0
+G26=1
+G34_DEC=6
+G34_HEX=6
+B2_NLS=9
+B2_NLSX=9
+NLS_LINES
+         bridge2-2935    [002] d.... 39439.420811: nlsx: (netlink_setsockopt+0x0/0x408) opt=0xa val=0x1
+         bridge2-2935    [002] d.... 39439.420819: nls: (netlink_setsockopt+0x0/0x408) opt=0xa val=1 len=0x0
+         bridge2-2935    [002] d.... 39439.420826: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-2935    [002] d.... 39439.420829: nlsx: (netlink_setsockopt+0x0/0x408) opt=0xb val=0x1
+         bridge2-2935    [002] d.... 39439.420831: nls: (netlink_setsockopt+0x0/0x408) opt=0xb val=1 len=0x0
+         bridge2-2935    [002] d.... 39439.420833: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+          bridge-2981    [002] d.... 39445.036150: nlsx: (netlink_setsockopt+0x0/0x408) opt=0xb val=0x1
+          bridge-2981    [002] d.... 39445.036160: nls: (netlink_setsockopt+0x0/0x408) opt=0xb val=1 len=0x0
+          bridge-2981    [002] d.... 39445.036169: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+          bridge-2981    [002] d.... 39445.036195: nlsx: (netlink_setsockopt+0x0/0x408) opt=0xc val=0x1
+          bridge-2981    [002] d.... 39445.036197: nls: (netlink_setsockopt+0x0/0x408) opt=0xc val=1 len=0x0
+          bridge-2981    [002] d.... 39445.036199: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+              ip-2983    [001] d.... 39445.040540: nlsx: (netlink_setsockopt+0x0/0x408) opt=0xb val=0x1
+              ip-2983    [001] d.... 39445.040549: nls: (netlink_setsockopt+0x0/0x408) opt=0xb val=1 len=0x0
+              ip-2983    [001] d.... 39445.040556: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+              ip-2983    [001] d.... 39445.040580: nlsx: (netlink_setsockopt+0x0/0x408) opt=0xc val=0x1
+              ip-2983    [001] d.... 39445.040582: nls: (netlink_setsockopt+0x0/0x408) opt=0xc val=1 len=0x0
+              ip-2983    [001] d.... 39445.040585: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+              ip-2983    [001] d.... 39445.040635: nlsx: (netlink_setsockopt+0x0/0x408) opt=0xb val=0x1
+              ip-2983    [001] d.... 39445.040637: nls: (netlink_setsockopt+0x0/0x408) opt=0xb val=1 len=0x0
+              ip-2983    [001] d.... 39445.040639: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-2935    [001] d.... 39460.298531: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x1a
+         bridge2-2935    [001] d.... 39460.298540: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=26 len=0x0
+         bridge2-2935    [001] d.... 39460.298551: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-2935    [001] d.... 39460.298592: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [001] d.... 39460.298594: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [001] d.... 39460.298597: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-2935    [002] d.... 39465.463392: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [002] d.... 39465.463399: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [002] d.... 39465.463409: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-2935    [002] d.... 39470.623374: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [002] d.... 39470.623380: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [002] d.... 39470.623390: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-2935    [002] d.... 39475.773375: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [002] d.... 39475.773380: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [002] d.... 39475.773389: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-2935    [003] d.... 39480.913393: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [003] d.... 39480.913399: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [003] d.... 39480.913410: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-2935    [002] d.... 39486.023403: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [002] d.... 39486.023411: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [002] d.... 39486.023422: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+### dbgsh-rc=0
+### 2026-12-11T02:46:36Z DBGSH: echo NLS_AFTER_60S; echo -n TOTAL_NLS=; grep -c 'nls:' /sys/kernel/tracing/trace; echo -n TOTAL_NLSR=; grep -c 'nlsr:' /sys/kernel/tracing/trace; echo -n G3=; grep -c 'nls:.* val=3 ' /sys/kernel/tracing/trace; echo -n G26=; grep -c 'nls:.* val=26 ' /sys/kernel/tracing/trace; echo -n G34_DEC=; grep -c 'nls:.* val=34 ' /sys/kernel/tracing/trace; echo -n G34_HEX=; grep -c 'nlsx:.* val=0x22' /sys/kernel/tracing/trace; echo -n B2_NLS=; grep 'nls:' /sys/kernel/tracing/trace | grep -c 'bridge2-'; echo -n B2_NLSX=; grep 'nlsx:' /sys/kernel/tracing/trace | grep -c 'bridge2-'; echo NLS_LINES; grep -E 'nls:|nlsx:|nlsr:' /sys/kernel/tracing/trace | tail -80
+NLS_AFTER_60S
+TOTAL_NLS=20
+TOTAL_NLSR=20
+G3=0
+G26=1
+G34_DEC=12
+G34_HEX=12
+B2_NLS=15
+B2_NLSX=15
+NLS_LINES
+         bridge2-2935    [002] d.... 39439.420811: nlsx: (netlink_setsockopt+0x0/0x408) opt=0xa val=0x1
+         bridge2-2935    [002] d.... 39439.420819: nls: (netlink_setsockopt+0x0/0x408) opt=0xa val=1 len=0x0
+         bridge2-2935    [002] d.... 39439.420826: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-2935    [002] d.... 39439.420829: nlsx: (netlink_setsockopt+0x0/0x408) opt=0xb val=0x1
+         bridge2-2935    [002] d.... 39439.420831: nls: (netlink_setsockopt+0x0/0x408) opt=0xb val=1 len=0x0
+         bridge2-2935    [002] d.... 39439.420833: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+          bridge-2981    [002] d.... 39445.036150: nlsx: (netlink_setsockopt+0x0/0x408) opt=0xb val=0x1
+          bridge-2981    [002] d.... 39445.036160: nls: (netlink_setsockopt+0x0/0x408) opt=0xb val=1 len=0x0
+          bridge-2981    [002] d.... 39445.036169: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+          bridge-2981    [002] d.... 39445.036195: nlsx: (netlink_setsockopt+0x0/0x408) opt=0xc val=0x1
+          bridge-2981    [002] d.... 39445.036197: nls: (netlink_setsockopt+0x0/0x408) opt=0xc val=1 len=0x0
+          bridge-2981    [002] d.... 39445.036199: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+              ip-2983    [001] d.... 39445.040540: nlsx: (netlink_setsockopt+0x0/0x408) opt=0xb val=0x1
+              ip-2983    [001] d.... 39445.040549: nls: (netlink_setsockopt+0x0/0x408) opt=0xb val=1 len=0x0
+              ip-2983    [001] d.... 39445.040556: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+              ip-2983    [001] d.... 39445.040580: nlsx: (netlink_setsockopt+0x0/0x408) opt=0xc val=0x1
+              ip-2983    [001] d.... 39445.040582: nls: (netlink_setsockopt+0x0/0x408) opt=0xc val=1 len=0x0
+              ip-2983    [001] d.... 39445.040585: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+              ip-2983    [001] d.... 39445.040635: nlsx: (netlink_setsockopt+0x0/0x408) opt=0xb val=0x1
+              ip-2983    [001] d.... 39445.040637: nls: (netlink_setsockopt+0x0/0x408) opt=0xb val=1 len=0x0
+              ip-2983    [001] d.... 39445.040639: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-2935    [001] d.... 39460.298531: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x1a
+         bridge2-2935    [001] d.... 39460.298540: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=26 len=0x0
+         bridge2-2935    [001] d.... 39460.298551: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-2935    [001] d.... 39460.298592: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [001] d.... 39460.298594: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [001] d.... 39460.298597: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-2935    [002] d.... 39465.463392: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [002] d.... 39465.463399: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [002] d.... 39465.463409: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-2935    [002] d.... 39470.623374: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [002] d.... 39470.623380: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [002] d.... 39470.623390: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-2935    [002] d.... 39475.773375: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [002] d.... 39475.773380: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [002] d.... 39475.773389: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-2935    [003] d.... 39480.913393: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [003] d.... 39480.913399: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [003] d.... 39480.913410: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-2935    [002] d.... 39486.023403: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [002] d.... 39486.023411: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [002] d.... 39486.023422: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-2935    [002] d.... 39491.203395: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [002] d.... 39491.203404: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [002] d.... 39491.203419: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-2935    [002] d.... 39496.323420: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [002] d.... 39496.323429: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [002] d.... 39496.323444: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-2935    [002] d.... 39501.453418: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [002] d.... 39501.453426: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [002] d.... 39501.453437: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-2935    [001] d.... 39506.633390: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [001] d.... 39506.633398: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [001] d.... 39506.633409: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-2935    [003] d.... 39511.803398: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [003] d.... 39511.803406: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [003] d.... 39511.803418: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+         bridge2-2935    [003] d.... 39516.983409: nlsx: (netlink_setsockopt+0x0/0x408) opt=0x1 val=0x22
+         bridge2-2935    [003] d.... 39516.983417: nls: (netlink_setsockopt+0x0/0x408) opt=0x1 val=34 len=0x0
+         bridge2-2935    [003] d.... 39516.983428: nlsr: (do_sock_setsockopt+0x58/0x10c <- netlink_setsockopt) ret=0x0
+### dbgsh-rc=0
+### 2026-12-11T02:46:36Z DBGSH: echo IGC_AFTER_60S; echo -n MRCV=; grep -c 'mrcv:' /sys/kernel/tracing/trace; echo -n IGMPN=; grep -c 'igmpn:' /sys/kernel/tracing/trace; echo -n IGMPA=; grep -c 'igmpa:' /sys/kernel/tracing/trace; echo IGMP_LINES; grep -E 'mrcv:|igmpn:|igmpa:' /sys/kernel/tracing/trace | tail -12
+IGC_AFTER_60S
+MRCV=32
+IGMPN=0
+IGMPA=0
+IGMP_LINES
+     kworker/2:1-53      [002] D.... 39491.153316: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/2:1-53      [002] D.... 39491.373304: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/1:2-400     [001] D.... 39496.293324: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/1:2-400     [001] D.... 39496.353291: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/2:1-53      [002] D.... 39501.423304: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/2:1-53      [002] D.... 39501.503323: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/2:1-53      [002] D.... 39506.563327: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/2:1-53      [002] D.... 39507.443308: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/1:2-400     [001] D.... 39511.763306: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/1:2-400     [001] D.... 39512.723309: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/0:0-9       [000] D.... 39516.943312: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/1:2-400     [001] D.... 39517.273316: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+### dbgsh-rc=0
+### 2026-12-11T02:46:36Z DBGSH: echo NLINFO_AFTER; B2=$(pidof bridge2); echo B2=$B2; if [ -n "$B2" ]; then echo -n SOCKETS=; ls -l /proc/$B2/fd 2>/dev/null | grep -c socket; fi; cat /proc/net/netlink
+NLINFO_AFTER
+B2=2935
+SOCKETS=9
+sk               Eth Pid        Groups   Rmem     Wmem     Dump  Locks    Drops    Inode
+0000000005023298 0   4085246447 02000000 0        0        0     2        0        5037    
+00000000efbd8bbb 0   3532968109 00000000 0        0        0     2        0        379     
+00000000f3ce3240 0   2935       00000000 0        0        0     2        0        1868    
+000000004012025c 0   1045       00000000 0        0        0     2        261932   1130    
+0000000055c69bb5 0   0          00000000 0        0        0     2        0        14      
+0000000021926fba 0   1016       00000001 0        0        0     2        0        445     
+00000000ac24ebd1 0   3367254475 00000104 0        0        0     2        0        3140    
+00000000d64b9647 4   0          00000000 0        0        0     2        0        2377    
+00000000cc281772 5   0          00000000 0        0        0     2        0        242     
+00000000b4b89d99 5   1013       ffffffff 0        0        0     2        0        2909    
+0000000010fb86ea 6   0          00000000 0        0        0     2        0        2379    
+000000008ae24368 10  0          00000000 0        0        0     2        0        1031    
+0000000089b00fc2 12  0          00000000 0        0        0     2        0        2378    
+00000000bc7cbee9 15  0          00000000 0        0        0     2        0        23      
+000000003fd6c4e4 15  1014       ffffffff 0        0        0     2        0        2685    
+000000006be24b41 16  0          00000000 0        0        0     2        0        15      
+0000000019a1c56b 26  0          00000000 0        0        0     2        0        245     
+00000000d54447cc 26  1013       ffffffff 0        0        0     2        0        1090    
+000000000405a30b 27  1012       00000001 0        0        0     2        0        5041    
+0000000065a3fc9c 27  1032       00000001 0        0        0     2        0        6414    
+00000000cb330953 27  1015       00000002 0        0        0     2        0        3216    
+000000004fa9eb73 27  1034       00000001 0        0        0     2        0        3100    
+00000000fa29f3f5 27  0          00000000 0        0        0     2        0        244     
+00000000048808a9 29  1016       ffffffff 0        0        0     2        0        378     
+000000007df5b2f4 29  0          00000000 0        0        0     2        0        243     
+000000004993b404 30  0          00000000 0        0        0     2        0        246     
+0000000092d63b89 31  0          00000000 0        0        0     2        0        247     
+### dbgsh-rc=0
+### 2026-12-11T02:46:36Z DBGSH: echo MDBK_AFTER; bridge mdb show 2>/dev/null | head -20; ip maddr show dev br-igmp 2>/dev/null | head -10; cat /sys/class/net/br-igmp/operstate 2>/dev/null; echo END_MDBK
+MDBK_AFTER
+dev br0 port br0 grp ff02::1:ff00:0 temp
+dev br0 port br0 grp ff02::2 temp
+dev br0 port br0 grp ff02::6a temp
+dev br0 port br0 grp ff02::1:ffd4:b6f8 temp
+END_MDBK
+### dbgsh-rc=0
+===== OPENWRT SECONDARY 2026-12-11T02:46:36Z =====
+OWRT_CHECK_RC=0
+### 2026-12-11T02:46:51Z DBGSH: echo IGC_C1A; echo -n MRCV=; grep -c 'mrcv:' /sys/kernel/tracing/trace; echo -n IGMPN=; grep -c 'igmpn:' /sys/kernel/tracing/trace; echo -n IGMPA=; grep -c 'igmpa:' /sys/kernel/tracing/trace; echo IGMP_LINES; grep -E 'mrcv:|igmpn:|igmpa:' /sys/kernel/tracing/trace | tail -12
+IGC_C1A
+MRCV=40
+IGMPN=2
+IGMPA=0
+IGMP_LINES
+     kworker/0:0-9       [000] D.... 39516.943312: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/1:2-400     [001] D.... 39517.273316: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/3:3-1128    [003] D.... 39522.113306: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/3:3-1128    [003] D.... 39522.883300: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/3:3-1128    [003] D.... 39527.253304: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/3:3-1128    [003] D.... 39528.003296: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-701     [000] D.... 39532.254630: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-701     [000] D.... 39532.254680: igmpn: (br_igmp_notify+0x0/0x220 [bridge2])
+     kworker/1:2-400     [001] D.... 39532.433318: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/3:3-1128    [003] D.... 39532.713296: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-701     [000] D.... 39533.174487: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-701     [000] D.... 39533.174537: igmpn: (br_igmp_notify+0x0/0x220 [bridge2])
+### dbgsh-rc=0
+### 2026-12-11T02:46:51Z DBGSH: echo MDBK_C1A; bridge mdb show 2>/dev/null | head -20; ip maddr show dev br-igmp 2>/dev/null | head -10; cat /sys/class/net/br-igmp/operstate 2>/dev/null; echo END_MDBK
+MDBK_C1A
+dev br0 port eth1 grp 239.254.0.99 temp
+dev br0 port br0 grp ff02::1:ff00:0 temp
+dev br0 port br0 grp ff02::2 temp
+dev br0 port br0 grp ff02::6a temp
+dev br0 port br0 grp ff02::1:ffd4:b6f8 temp
+END_MDBK
+### dbgsh-rc=0
+SERIAL_RC=0
+HOST_JOIN_SENT 2026-12-11T02:46:49Z
+HOST_LEAVE_SENT 2026-12-11T02:47:06Z
+=====PRE=====
+
+root@OpenWrt:/# =====CYCLE=====
+echo IGMP_B234_BEGIN_plain
+IGMP_B234_BEGIN_plain
+root@OpenWrt:/# kill $(pgrep -f "iperf -s -u -B 239.254.0.99") 2>/dev/null; ip r
+oute del 239.254.0.99/32 dev eth4 2>/dev/null; true
+root@OpenWrt:/# echo CARRIER=$(cat /sys/class/net/eth4/carrier) SPEED=$(cat /sys
+/class/net/eth4/speed)
+CARRIER=1 SPEED=1000
+root@OpenWrt:/# ip route add 239.254.0.99/32 dev eth4; ip route get 239.254.0.99
+multicast 239.254.0.99 dev eth4  src 192.168.50.50 
+    cache <mc> 
+root@OpenWrt:/# iperf -s -u -B 239.254.0.99 -i 1 >/tmp/igmp_join.log 2>&1 & P=$!
+; echo IGMP_PID=$P
+IGMP_PID=5664
+root@OpenWrt:/# echo MEMBERSHIP; cat /proc/net/igmp | grep -A2 eth4
+MEMBERSHIP
+7	eth4      :     2      V3
+				6300FEEF     1 0:00000000		0
+				010000E0     1 0:00000000		0
+root@OpenWrt:/# echo IPERFLOG; head -6 /tmp/igmp_join.log
+IPERFLOG
+------------------------------------------------------------
+Server listening on UDP port 5001
+Binding to local address 239.254.0.99
+Joining multicast group  239.254.0.99
+Receiving 1470 byte datagrams
+UDP buffer size:  160 KByte (default)
+root@OpenWrt:/# echo LEAVE; kill $P 2>/dev/null; sleep 1; cat /proc/net/igmp | g
+rep -A1 eth4
+LEAVE
+ip route del 239.254.0.99/32 dev eth4 2>/dev/null; rm -f /tmp/igmp_join.log; echo IGMP_B234_END_plain
+7	eth4      :     1      V3
+				010000E0     1 0:00000000		0
+[1]+  Done                       iperf -s -u -B 239.254.0.99 -i 1 1>/tmp/igmp_join.log 2>&1
+root@OpenWrt:/# ip route del 239.254.0.99/32 dev eth4 2>/dev/null; rm -f /tmp/ig
+mp_join.log; echo IGMP_B234_END_plain
+IGMP_B234_END_plain
+root@OpenWrt:/# ### 2026-12-11T02:47:14Z DBGSH: echo IGC_C1P1; echo -n MRCV=; grep -c 'mrcv:' /sys/kernel/tracing/trace; echo -n IGMPN=; grep -c 'igmpn:' /sys/kernel/tracing/trace; echo -n IGMPA=; grep -c 'igmpa:' /sys/kernel/tracing/trace; echo IGMP_LINES; grep -E 'mrcv:|igmpn:|igmpa:' /sys/kernel/tracing/trace | tail -12
+IGC_C1P1
+MRCV=50
+IGMPN=4
+IGMPA=0
+IGMP_LINES
+     kworker/2:1-53      [002] D.... 39537.613310: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/0:0-9       [000] D.... 39538.053298: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/0:2-2375    [000] D.... 39542.773377: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/0:2-2375    [000] D.... 39543.683296: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/0:2-2375    [000] D.... 39547.903306: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/0:2-2375    [000] D.... 39548.013311: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-701     [001] D.... 39549.514702: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-701     [001] D.... 39549.514718: igmpn: (br_igmp_notify+0x0/0x220 [bridge2])
+ napi/en7581_qdm-701     [001] D.... 39550.254787: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+ napi/en7581_qdm-701     [001] D.... 39550.254803: igmpn: (br_igmp_notify+0x0/0x220 [bridge2])
+     kworker/0:2-2375    [000] D.... 39553.043312: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+     kworker/0:2-2375    [000] D.... 39553.763302: mrcv: (br_multicast_rcv+0x0/0x1840 [bridge2])
+### dbgsh-rc=0
+### 2026-12-11T02:47:14Z DBGSH: echo MDBK_C1P1; bridge mdb show 2>/dev/null | head -20; ip maddr show dev br-igmp 2>/dev/null | head -10; cat /sys/class/net/br-igmp/operstate 2>/dev/null; echo END_MDBK
+MDBK_C1P1
+dev br0 port br0 grp ff02::1:ff00:0 temp
+dev br0 port br0 grp ff02::2 temp
+dev br0 port br0 grp ff02::6a temp
+dev br0 port br0 grp ff02::1:ffd4:b6f8 temp
+END_MDBK
+### dbgsh-rc=0
+===== L3: CLEANUP (single login) 2026-12-11T02:47:14Z =====
+### LOGIN#3 2026-12-11T02:47:29Z: /interface bridge set [find name=br-igmp] mlag-peer-port=none; /interface bridge port remove [find bridge=br-igmp]; /interface bridge remove [find name=br-igmp]; :delay 2s; /interface bridge print; /interface bridge port print; /interface bridge mdb print -> /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b4_closure_20261211/evidence/run2_L3_cleanup.txt
+### login rc=0
+
+
+
+### end-login
+L3_RC=0
+### 2026-12-11T02:47:32Z DBGSH: echo POST_CLEANUP; ps w | grep -E "nova/bin/(bridge2|net)" | grep -v grep; ls -d /sys/class/net/br* 2>/dev/null; echo NONE; uname -r; echo -n MODULES=; grep -c . /proc/modules; echo -n POST_KPROBE_BYTES=; wc -c < /sys/kernel/tracing/kprobe_events 2>/dev/null; echo
+POST_CLEANUP
+ 1016 root      4004 S    /nova/bin/net
+ 2935 root      2024 S    /nova/bin/bridge2
+NONE
+6.18.60
+MODULES=65
+POST_KPROBE_BYTES=262
+### dbgsh-rc=0
+===== CLEANUP 2026-12-11T02:47:32Z =====
+### 2026-12-11T02:47:32Z DBGSH: echo 0 > /sys/kernel/tracing/tracing_on 2>/dev/null; echo 0 > /sys/kernel/tracing/events/kprobes/enable 2>/dev/null; echo > /sys/kernel/tracing/kprobe_events 2>/dev/null; echo KPROBE_CLEARED; echo -n KPROBE_EVENTS_BYTES=; wc -c < /sys/kernel/tracing/kprobe_events 2>/dev/null; echo -n EN_AFTER=; cat /sys/kernel/tracing/events/kprobes/enable 2>/dev/null; echo
+KPROBE_CLEARED
+KPROBE_EVENTS_BYTES=0
+EN_AFTER=
+### dbgsh-rc=0
+### 2026-12-11T02:47:32Z DBGSH: umount /sys/kernel/tracing 2>/dev/null; echo UMOUNT_RC=$?; echo -n TRACEFS_MOUNTS_AFTER=; grep -c "/sys/kernel/tracing" /proc/mounts 2>/dev/null || echo 0
+UMOUNT_RC=0
+TRACEFS_MOUNTS_AFTER=0
+0
+### dbgsh-rc=0
+CFG_HASH_AFTER=2dc7897d0a2ce0b66d69ddaf365fffe97419993630d08bb11f19662e61ab91f4
+===== L4: FINAL EXPORT (single login) 2026-12-11T02:47:47Z =====
+### LOGIN#4 2026-12-11T02:47:47Z: /export -> /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b4_closure_20261211/evidence/run2_final_export.rsc
+### login rc=0
+# 2026-11-18 23:13:09 by RouterOS 7.26beta7
+# software id = IEMK-2YU4
+#
+# model = xg-040g-md
+# serial number = 
+/ip settings
+set ipv4-high-fragment-thresh=32.0MiB
+/ipv6 settings
+set max-neighbor-entries=16384 min-neighbor-entries=4096 \
+    soft-max-neighbor-entries=8192
+/ip ssh
+set host-key-type=rsa known-hosts-validation=no
+/interface ethernet
+set [ find default-name=ether1 ] name=ether2
+set [ find default-name=ether2 ] name=ether3
+/ip route
+add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+/system identity
+set name=ax3-lab
+/system logging action
+set 1 disk-file-name=flash/log
+#error exporting "/tool/traffic-generator" (timeout)
+/ip address
+add address=10.0.2.15/24 comment=lab interface=*2 network=10.0.2.0
+/system resource irq rps
+add disabled=no interface=*2
+### end-login
+L4_RC=0
+===== L5: FINAL RESOURCE + ROUTERBOARD (single login) 2026-12-11T02:48:05Z =====
+### LOGIN#5 2026-12-11T02:48:05Z: /system resource print; /system routerboard print -> /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b4_closure_20261211/evidence/run2_final_state.txt
+### login rc=0
+                   uptime: 11h9s              
+                  version: 7.26beta7          
+               build-time: 2026-11-19 12:13:35
+              free-memory: 60.8MiB            
+             total-memory: 512.0MiB           
+                      cpu: ARM64              
+                cpu-count: 4                  
+                 cpu-load: 2%                 
+           free-hdd-space: 18.8MiB            
+          total-hdd-space: 153.5MiB           
+  write-sect-since-reboot: 0                  
+         write-sect-total: 0                  
+        architecture-name: arm64              
+               board-name: xg-040g-md         
+                 platform: MikroTik           
+
+       routerboard: yes       
+             model: xg-040g-md
+     serial-number:           
+     firmware-type: ipq4000   
+  minimum-firmware:           
+  current-firmware:           
+  upgrade-firmware:           
+
+### end-login
+L5_RC=0
+EXPORT_BODY_DIFF_RC=0
+/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b4_closure_20261211/evidence/baseline_resource.txt:  write-sect-since-reboot: 0                  
+/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b4_closure_20261211/evidence/baseline_resource.txt:         write-sect-total: 0                  
+/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b4_closure_20261211/evidence/run2_final_state.txt:  write-sect-since-reboot: 0                  
+/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/igmp_b4_closure_20261211/evidence/run2_final_state.txt:         write-sect-total: 0                  
+3 packets transmitted, 3 received, 0% packet loss, time 2037ms
+rtt min/avg/max/mdev = 0.294/0.325/0.342/0.022 ms
+LOGIN_COUNT_TOTAL=5
+RESULT B4_QUSER1_LOWRATE_DONE 2026-12-11T02:48:07Z
+SCRIPT_END

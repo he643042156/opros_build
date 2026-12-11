@@ -1,0 +1,91 @@
+## nova/bin/net (consumer of per-port SIOCETHTOOL/ethtool stats; see S-11 report)
+qsfp28-1-
+qsfp28-2-
+qsfp28-3-
+qsfp28-4-
+qsfp28-5-
+qsfp28-6-
+qsfp28-7-
+qsfp28-8-
+qsfp28-9-
+qsfp28-10-
+qsfp28-11-
+qsfp28-12-
+qsfp28-13-
+qsfp28-14-
+qsfp28-15-
+qsfp28-16-
+sfp-sfpplus
+SIOCETHTOOL ioctl failed
+qsfp28-
+qsfp56-
+qsfpplus
+ETH: failed SLINKSETTINGS ethtool 
+ unknown qsfp channel: "
+initQsfp: 
+
+## nova/bin/led (consumer of /sys/class/leds, all-leds, dark mode)
+/sys/class/leds/group0/trigger
+triggers updated: 
+all-leds
+unknown trigger: 
+update trigger while link not ready: 
+checking triggers
+/ros-trigger
+trigger.cpp
+-late triggers present-
+%s%s/trigger
+trigger: empty
+allow-dark-mode
+Cannot assign interface to trigger! Interface is disabled or this is not a wireless interface!
+This trigger requires interface parameter!
+multiple interface parameters supported only by interface activity, receive, transmit triggers!
+color can be used only with single led trigger
+/nova/store/led_triggers
+/sys/class/leds/
+
+## nova/bin/watchdog (consumer of /dev/watchdog)
+/dev/watchdog
+watchdog cannot ping address 
+/nova/store/watchdog
+System rebooted because of ping watchdog timeout
+it was watchdog's fault
+router was rebooted without proper shutdown by watchdog timer
+failed to enable watchdog timer
+
+## nova/bin/sys2 (consumer of /sys/class/hwmon thermal/voltage/fan)
+/sys/class/hwmon/hwmon%d/temp%d_input
+/sys/class/hwmon/hwmon%d/psu%d_state
+/sys/class/hwmon/hwmon%d/in%d_input
+/sys/class/hwmon/hwmon%d/in%d_min
+/sys/class/hwmon/hwmon%d/in%d_max
+/sys/class/hwmon/hwmon%d/fan%d_input
+/sys/class/hwmon/hwmon%d/curr%d_input
+/sys/class/hwmon/hwmon%d/power%d_input
+/sys/class/hwmon/hwmon%d/power0_input
+/sys/class/hwmon/hwmon%d/fan_state
+/sys/class/hwmon/hwmon%d/power0_max
+/sys/class/hwmon/hwmon%d/%s%d_label
+error while reading pcie switch temperature
+cpu-temperature
+sfp-temperature
+phy-temperature
+pcie-switch-temperature
+wifi-temperature
+board-temperature%d
+psu%d-temperature
+/sys/class/hwmon/hwmon%d/pwm%d_enable
+/sys/class/hwmon/hwmon%d/pwm%d
+/sys/class/hwmon/hwmon%d/detect
+/sys/class/hwmon/hwmon%d/external_temp
+/sys/class/hwmon/hwmon%d/log_event
+temperature: 
+System rebooted because of temperature 
+Last uptime before temperature exception 
+Number of temperature exceptions since last 
+/sys/class/hwmon/hwmon%d/
+
+## S-11 reference (external report, not re-derived here)
+path: work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/ethstats_s11_20261211/ethstats_s11_20261211.md
+net FUN_00036814 @0x36814: ETHTOOL_GSSET_INFO 0x37 + ETHTOOL_GSTATS 0x1d; 0x3f0 block == 126 u64
+order: [flags0, flags1, value0..value123]; count must equal 126

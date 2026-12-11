@@ -1,0 +1,13 @@
+# E03 官方 switch_port_ioctl @0x106800 指令级常量枚举（REA instructions，非 objdump）
+# 命令: rea instructions /home/free/xg-040g-md/fwdfast_rea/work/rootfs/lib/modules/5.6.3/drivers/net/switch.ko 0x106800 --json
+# 结果: 端口 netdev 只处理 0x89fe/0x89fa/0x89f5/0x89f4/0x89f3/0x89f2/0x89f0（及其 default 0x89f1/0x89f6..0x89f9）
+# 0x89f8/0x89f9 **不在** 端口 ioctl 中：原始寄存器批量读/写仅由 master switch0 提供
+
+has 0x89f8: False | has 0x89f9: False | has 0x89f0: True
+"0x106a04: mov w0, #0x89fe",
+"0x106a10: mov w0, #0x89fa",
+"0x106a20: mov w0, #0x89f5",
+"0x106a30: mov w0, #0x89f4",
+"0x106a3c: mov w0, #0x89f3",
+"0x106a48: mov w0, #0x89f2",
+"0x106a54: mov w0, #0x89f0",

@@ -1,0 +1,40 @@
+2561:static inline int deliver_skb(struct sk_buff *skb,
+2562-			      struct packet_type *pt_prev,
+2563-			      struct net_device *orig_dev)
+2564-{
+2565-	if (unlikely(skb_orphan_frags_rx(skb, GFP_ATOMIC)))
+2566-		return -ENOMEM;
+2567-	refcount_inc(&skb->users);
+2568-	return pt_prev->func(skb, skb->dev, pt_prev, orig_dev);
+2569-}
+2570-
+2571:static inline void deliver_ptype_list_skb(struct sk_buff *skb,
+2572-					  struct packet_type **pt,
+2573-					  struct net_device *orig_dev,
+2574-					  __be16 type,
+2575-					  struct list_head *ptype_list)
+2576-{
+2577-	struct packet_type *ptype, *pt_prev = *pt;
+2578-
+2579-	list_for_each_entry_rcu(ptype, ptype_list, list) {
+2580-		if (ptype->type != type)
+2581-			continue;
+--
+2583:			deliver_skb(skb, pt_prev, orig_dev);
+2584-		pt_prev = ptype;
+2585-	}
+2586-	*pt = pt_prev;
+2587-}
+2588-
+2589-static inline bool skb_loop_sk(struct packet_type *ptype, struct sk_buff *skb)
+2590-{
+2591-	if (!ptype->af_packet_priv || !skb->sk)
+2592-		return false;
+2593-
+--
+2644:			deliver_skb(skb2, pt_prev, skb->dev);
+2645-			pt_prev = ptype;
+2646-			continue;
+2647-		}
+2648-
+2649-		/* need to clone skb, done only once */

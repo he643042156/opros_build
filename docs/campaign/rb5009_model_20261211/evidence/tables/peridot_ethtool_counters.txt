@@ -1,0 +1,130 @@
+switch.ko per-port ethtool stats: 126 u64 = 0x3f0 bytes
+order: flags_0, flags_1, then 124 names (PTR table .rodata+0, .rela.rodata 0x0..0x3d8)
+0 flags_0
+1 flags_1
+2 rx broadcast
+3 rx pause
+4 rx multicast
+5 rx fcs err
+6 rx align err
+7 rx too short
+8 rx fragment
+9 rx 64
+10 rx 65-127
+11 rx 128-255
+12 rx 256-511
+13 rx 512-1023
+14 rx 1024-1518
+15 rx 1519-max
+16 rx too long
+17 rx overrun
+18 rx byte
+19 tx broadcast
+20 tx pause
+21 tx multicast
+22 tx underrun
+23 tx 64
+24 tx 65-127
+25 tx 128-255
+26 tx 256-511
+27 tx 512-1023
+28 tx 1024-1518
+29 tx 1519-max
+30 tx too long
+31 tx byte
+32 tx collison
+33 tx excessive col
+34 tx multi col
+35 tx single col
+36 tx excessive deferred
+37 tx deferred
+38 tx late col
+39 tx/rx 64
+40 tx/rx 65-127
+41 tx/rx 128-255
+42 tx/rx 256-511
+43 tx/rx 512-1023
+44 tx/rx 1024-1518
+45 tx/rx 1519-max
+46 rx packet
+47 rx control
+48 rx unknown op
+49 rx length err
+50 rx code err
+51 rx carrier err
+52 rx jabber
+53 rx drop
+54 tx packet
+55 tx total col
+56 tx pause honored
+57 tx drop
+58 tx jabber
+59 tx fcs err
+60 tx control
+61 tx too short
+62 tx fragment
+63 driver rx packet
+64 driver rx byte
+65 driver tx packet
+66 driver tx byte
+67 tx carrier sense err
+68 rx ip hdr csum err
+69 rx tcp csum err
+70 rx udp csum err
+71 tx queue0 packet
+72 tx queue0 byte
+73 tx queue1 packet
+74 tx queue1 byte
+75 tx queue2 packet
+76 tx queue2 byte
+77 tx queue3 packet
+78 tx queue3 byte
+79 tx queue4 packet
+80 tx queue4 byte
+81 tx queue5 packet
+82 tx queue5 byte
+83 tx queue6 packet
+84 tx queue6 byte
+85 tx queue7 packet
+86 tx queue7 byte
+87 tx queue all drop packet
+88 tx queue all drop byte
+89 tx queue custom0 drop packet
+90 tx queue custom0 drop byte
+91 tx queue custom1 drop packet
+92 tx queue custom1 drop byte
+93 policy drop packet
+94 custom drop packet
+95 current learned count
+96 learn failed count
+97 rx unicast
+98 tx unicast
+99 rx error events
+100 tx/rx 1024-max
+101 rx 1024-max
+102 tx 1024-max
+103 rs-fec corrected codeword
+104 rs-fec uncorrected codeword
+105 rs-fec sym err
+106 fc-fec rx block
+107 fc-fec rx block corrected
+108 fc-fec rx block uncorrected
+109 rs-fec correct codeword
+110 tx drop queue0 packet
+111 tx drop queue0 byte
+112 tx drop queue1 packet
+113 tx drop queue1 byte
+114 tx drop queue2 packet
+115 tx drop queue2 byte
+116 tx drop queue3 packet
+117 tx drop queue3 byte
+118 tx drop queue4 packet
+119 tx drop queue4 byte
+120 tx drop queue5 packet
+121 tx drop queue5 byte
+122 tx drop queue6 packet
+123 tx drop queue6 byte
+124 tx drop queue7 packet
+125 tx drop queue7 byte
+
+count_names=124 total=126

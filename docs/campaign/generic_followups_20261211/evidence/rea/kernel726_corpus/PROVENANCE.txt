@@ -1,0 +1,9 @@
+kernel726 corpus provenance
+index_target_sha256=7d6c4071254dc57412d608873dd037d8188bfda438f7668a8fc2b307e5ec6b3e
+provider={"id": "ghidra", "name": "Ghidra", "version": "12.2"}
+analysis_profile_digest=79602b89f8253ac84d6848c27fc714a3c3601db30a96e32605d504127feed1a8
+selection={"name": null, "namespace": null, "address_start": "0x5f0000", "address_end": "0x740000", "limit": null}
+index_sha256=144f435be72bc0260fd7fcae57def2cb7667ca8a1aac804dda73ef884acfb009
+image726_elf_sha256=2c79f464b5857123443de79d5f8914e713441ae3d14deb6a0ffef4dc978baa86
+image726_raw_sha256=fc16f87b40589c153c4b47282efcf4a5b8f11b8c1ade1f693be7a6b6ae8a4afa
+note=corpus target is an older ELF wrapper of the same official Image; text bytes at cited addresses verified equal to current Image726/Image726.elf

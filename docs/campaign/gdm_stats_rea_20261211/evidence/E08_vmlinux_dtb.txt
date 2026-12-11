@@ -1,0 +1,5 @@
+# E08 官方 Image726.elf 内嵌 FDT 扫描（python 字节扫描为 triage；dtc 解析为派生核对）
+# FDT magic 0xd00dfeed 出现 2 次:
+offset 0x9d7880 totalsize 0xe375  -> model 'MA53m', compatible 'qcom,ipq5332\0ma53m'
+offset 0x9e5c00 totalsize 0x1f1e  -> 内核 of unittest 测试用 DTB ('testcase-device')
+# 结论: 镜像自带 DTB 不含 EN7581/EN7523 板级描述；板级 DTB 由 RouterBoot 另行提供（本制品集未包含）。

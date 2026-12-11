@@ -1,0 +1,1196 @@
+===== 2026-12-11 10:53:50 sample 0 =====
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # MemTotal:        2039676 kB
+MemFree:         1838420 kB
+MemAvailable:    1830608 kB
+Buffers:               0 kB
+Cached:           140564 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            140564 kB
+Slab:              18992 kB
+SReclaimable:       3028 kB
+SUnreclaim:        15964 kB
+KernelStack:        1520 kB
+PageTables:         1532 kB
+VmallocUsed:       14808 kB
+Percpu:              520 kB
+M_UPT
+61.90 105.80
+M_CT
+3
+M_CTE
+0
+M_MODS
+64
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 5492 TX 5882
+M_SOCK
+sockets: used 111
+TCP: inuse 3 orphan 0 tw 0 alloc 11 mem 0
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+98
+M_LOAD
+0.07 0.03 0.01 2/96 914
+M_END
+~ # D_END
+
+===== 2026-12-11 10:55:50 sample 1 =====
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # MemTotal:        2039676 kB
+MemFree:         1838804 kB
+MemAvailable:    1830992 kB
+Buffers:               0 kB
+Cached:           140564 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            140564 kB
+Slab:              18996 kB
+SReclaimable:       3028 kB
+SUnreclaim:        15968 kB
+KernelStack:        1504 kB
+PageTables:         1512 kB
+VmallocUsed:       14776 kB
+Percpu:              520 kB
+M_UPT
+181.89 341.85
+M_CT
+2
+M_CTE
+0
+M_MODS
+64
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 10523 TX 11643
+M_SOCK
+sockets: used 111
+TCP: inuse 3 orphan 0 tw 0 alloc 11 mem 0
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+97
+M_LOAD
+0.01 0.02 0.00 1/95 931
+M_END
+~ # D_END
+
+===== 2026-12-11 10:57:50 sample 2 =====
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # MemTotal:        2039676 kB
+MemFree:         1839056 kB
+MemAvailable:    1831248 kB
+Buffers:               0 kB
+Cached:           140564 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            140564 kB
+Slab:              19004 kB
+SReclaimable:       3036 kB
+SUnreclaim:        15968 kB
+KernelStack:        1504 kB
+PageTables:         1512 kB
+VmallocUsed:       14776 kB
+Percpu:              520 kB
+M_UPT
+301.90 578.06
+M_CT
+2
+M_CTE
+0
+M_MODS
+64
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 15664 TX 17406
+M_SOCK
+sockets: used 111
+TCP: inuse 3 orphan 0 tw 0 alloc 11 mem 0
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+97
+M_LOAD
+0.00 0.00 0.00 1/95 948
+M_END
+~ # D_END
+
+===== 2026-12-11 10:59:50 sample 3 =====
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # MemTotal:        2039676 kB
+MemFree:         1838804 kB
+MemAvailable:    1830996 kB
+Buffers:               0 kB
+Cached:           140564 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            140564 kB
+Slab:              19012 kB
+SReclaimable:       3036 kB
+SUnreclaim:        15976 kB
+KernelStack:        1456 kB
+PageTables:         1512 kB
+VmallocUsed:       14744 kB
+Percpu:              520 kB
+M_UPT
+421.90 814.33
+M_CT
+2
+M_CTE
+0
+M_MODS
+64
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 20695 TX 23169
+M_SOCK
+sockets: used 111
+TCP: inuse 3 orphan 0 tw 0 alloc 11 mem 0
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+94
+M_LOAD
+0.00 0.00 0.00 1/92 966
+M_END
+~ # D_END
+
+===== 2026-12-11 11:01:50 sample 4 =====
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # MemTotal:        2039676 kB
+MemFree:         1839084 kB
+MemAvailable:    1831276 kB
+Buffers:               0 kB
+Cached:           140564 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            140564 kB
+Slab:              19020 kB
+SReclaimable:       3036 kB
+SUnreclaim:        15984 kB
+KernelStack:        1456 kB
+PageTables:         1512 kB
+VmallocUsed:       14728 kB
+Percpu:              520 kB
+M_UPT
+541.93 1047.96
+M_CT
+2
+M_CTE
+0
+M_MODS
+64
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 25836 TX 28879
+M_SOCK
+sockets: used 111
+TCP: inuse 3 orphan 0 tw 0 alloc 11 mem 0
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+94
+M_LOAD
+0.07 0.02 0.00 1/92 983
+M_END
+~ # D_END
+
+===== 2026-12-11 11:03:51 sample 5 =====
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # MemTotal:        2039676 kB
+MemFree:         1839588 kB
+MemAvailable:    1831780 kB
+Buffers:               0 kB
+Cached:           140564 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            140564 kB
+Slab:              19060 kB
+SReclaimable:       3040 kB
+SUnreclaim:        16020 kB
+KernelStack:        1440 kB
+PageTables:         1512 kB
+VmallocUsed:       14728 kB
+Percpu:              520 kB
+M_UPT
+662.05 1280.97
+M_CT
+2
+M_CTE
+0
+M_MODS
+64
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 32157 TX 37489
+M_SOCK
+sockets: used 111
+TCP: inuse 3 orphan 0 tw 0 alloc 11 mem 0
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+93
+M_LOAD
+0.01 0.00 0.00 1/91 1005
+M_END
+~ # D_END
+
+===== 2026-12-11 11:05:50 sample 6 =====
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # MemTotal:        2039676 kB
+MemFree:         1839840 kB
+MemAvailable:    1832032 kB
+Buffers:               0 kB
+Cached:           140564 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            140564 kB
+Slab:              19108 kB
+SReclaimable:       3040 kB
+SUnreclaim:        16068 kB
+KernelStack:        1440 kB
+PageTables:         1512 kB
+VmallocUsed:       14728 kB
+Percpu:              520 kB
+M_UPT
+781.92 1516.42
+M_CT
+2
+M_CTE
+0
+M_MODS
+64
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 38436 TX 45601
+M_SOCK
+sockets: used 111
+TCP: inuse 3 orphan 0 tw 0 alloc 11 mem 0
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+93
+M_LOAD
+0.00 0.00 0.00 1/91 1028
+M_END
+~ # D_END
+
+===== 2026-12-11 11:07:50 sample 7 =====
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # MemTotal:        2039676 kB
+MemFree:         1714464 kB
+MemAvailable:    1706656 kB
+Buffers:               0 kB
+Cached:           140564 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            140564 kB
+Slab:             143828 kB
+SReclaimable:       3040 kB
+SUnreclaim:       140788 kB
+KernelStack:        1440 kB
+PageTables:         1516 kB
+VmallocUsed:       14712 kB
+Percpu:              520 kB
+M_UPT
+901.90 1744.71
+M_CT
+2
+M_CTE
+0
+M_MODS
+64
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 7161908 TX 198928982
+M_SOCK
+sockets: used 111
+TCP: inuse 3 orphan 0 tw 0 alloc 11 mem 6
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+93
+M_LOAD
+0.10 0.04 0.01 2/91 1049
+M_END
+~ # D_END
+
+===== 2026-12-11 11:09:50 sample 8 =====
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # MemTotal:        2039676 kB
+MemFree:         1714544 kB
+MemAvailable:    1706736 kB
+Buffers:               0 kB
+Cached:           140564 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            140564 kB
+Slab:             143860 kB
+SReclaimable:       3040 kB
+SUnreclaim:       140820 kB
+KernelStack:        1440 kB
+PageTables:         1516 kB
+VmallocUsed:       14712 kB
+Percpu:              520 kB
+M_UPT
+1021.96 1981.05
+M_CT
+2
+M_CTE
+0
+M_MODS
+64
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 7166939 TX 198934754
+M_SOCK
+sockets: used 111
+TCP: inuse 3 orphan 0 tw 0 alloc 11 mem 6
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+93
+M_LOAD
+0.28 0.09 0.02 1/91 1066
+M_END
+~ # D_END
+
+===== 2026-12-11 11:11:50 sample 9 =====
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # MemTotal:        2039676 kB
+MemFree:         1714140 kB
+MemAvailable:    1706332 kB
+Buffers:               0 kB
+Cached:           140572 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            140572 kB
+Slab:             143964 kB
+SReclaimable:       3040 kB
+SUnreclaim:       140924 kB
+KernelStack:        1472 kB
+PageTables:         1552 kB
+VmallocUsed:       14728 kB
+Percpu:              520 kB
+M_UPT
+1141.92 2180.44
+M_CT
+4
+M_CTE
+0
+M_MODS
+64
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 7175021 TX 216107908
+M_SOCK
+sockets: used 113
+TCP: inuse 4 orphan 0 tw 0 alloc 12 mem 6
+UDP: inuse 1 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+94
+M_LOAD
+0.45 0.16 0.05 2/93 1090
+M_END
+~ # D_END
+
+===== 2026-12-11 11:13:50 sample 10 =====
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # MemTotal:        2039676 kB
+MemFree:         1714140 kB
+MemAvailable:    1706332 kB
+Buffers:               0 kB
+Cached:           140580 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            140580 kB
+Slab:             144000 kB
+SReclaimable:       3040 kB
+SUnreclaim:       140960 kB
+KernelStack:        1496 kB
+PageTables:         1636 kB
+VmallocUsed:       14744 kB
+Percpu:              520 kB
+M_UPT
+1261.93 2339.64
+M_CT
+4
+M_CTE
+0
+M_MODS
+64
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 7180180 TX 252436028
+M_SOCK
+sockets: used 113
+TCP: inuse 4 orphan 0 tw 0 alloc 12 mem 6
+UDP: inuse 1 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+94
+M_LOAD
+0.48 0.28 0.10 1/93 1107
+M_END
+~ # D_END
+
+===== 2026-12-11 11:15:50 sample 11 =====
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # MemTotal:        2039676 kB
+MemFree:         1713888 kB
+MemAvailable:    1706080 kB
+Buffers:               0 kB
+Cached:           140588 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            140588 kB
+Slab:             144020 kB
+SReclaimable:       3040 kB
+SUnreclaim:       140980 kB
+KernelStack:        1472 kB
+PageTables:         1552 kB
+VmallocUsed:       14760 kB
+Percpu:              520 kB
+M_UPT
+1381.91 2494.93
+M_CT
+4
+M_CTE
+0
+M_MODS
+64
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 7185339 TX 288716958
+M_SOCK
+sockets: used 113
+TCP: inuse 4 orphan 0 tw 0 alloc 12 mem 6
+UDP: inuse 1 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+94
+M_LOAD
+0.70 0.44 0.19 2/93 1124
+M_END
+~ # D_END
+
+===== 2026-12-11 11:17:50 sample 12 =====
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # MemTotal:        2039676 kB
+MemFree:         1713912 kB
+MemAvailable:    1706104 kB
+Buffers:               0 kB
+Cached:           140584 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            140584 kB
+Slab:             144056 kB
+SReclaimable:       3040 kB
+SUnreclaim:       141016 kB
+KernelStack:        1440 kB
+PageTables:         1516 kB
+VmallocUsed:       14728 kB
+Percpu:              520 kB
+M_UPT
+1501.95 2728.31
+M_CT
+3
+M_CTE
+0
+M_MODS
+64
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 7191191 TX 289711560
+M_SOCK
+sockets: used 111
+TCP: inuse 3 orphan 0 tw 0 alloc 11 mem 0
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+93
+M_LOAD
+0.10 0.30 0.17 2/91 1141
+M_END
+~ # D_END
+
+===== 2026-12-11 11:19:50 sample 13 =====
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # MemTotal:        2039676 kB
+MemFree:         1714228 kB
+MemAvailable:    1706420 kB
+Buffers:               0 kB
+Cached:           140584 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            140584 kB
+Slab:             144088 kB
+SReclaimable:       3040 kB
+SUnreclaim:       141048 kB
+KernelStack:        1440 kB
+PageTables:         1516 kB
+VmallocUsed:       14712 kB
+Percpu:              520 kB
+M_UPT
+1621.94 2964.12
+M_CT
+2
+M_CTE
+0
+M_MODS
+64
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 7196222 TX 289717332
+M_SOCK
+sockets: used 111
+TCP: inuse 3 orphan 0 tw 0 alloc 11 mem 6
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+93
+M_LOAD
+0.01 0.20 0.14 1/91 1158
+M_END
+~ # D_END
+
+===== 2026-12-11 11:21:50 sample 14 =====
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # MemTotal:        2039676 kB
+MemFree:         1713976 kB
+MemAvailable:    1706168 kB
+Buffers:               0 kB
+Cached:           140584 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            140584 kB
+Slab:             144152 kB
+SReclaimable:       3040 kB
+SUnreclaim:       141112 kB
+KernelStack:        1440 kB
+PageTables:         1520 kB
+VmallocUsed:       14712 kB
+Percpu:              520 kB
+M_UPT
+1741.92 3199.50
+M_CT
+2
+M_CTE
+0
+M_MODS
+64
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 7201363 TX 289723104
+M_SOCK
+sockets: used 111
+TCP: inuse 3 orphan 0 tw 0 alloc 11 mem 6
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+93
+M_LOAD
+0.01 0.14 0.13 1/91 1175
+M_END
+~ # D_END
+
+===== 2026-12-11 11:23:50 sample 15 =====
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # MemTotal:        2039676 kB
+MemFree:         1713976 kB
+MemAvailable:    1706168 kB
+Buffers:               0 kB
+Cached:           140584 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            140584 kB
+Slab:             144172 kB
+SReclaimable:       3040 kB
+SUnreclaim:       141132 kB
+KernelStack:        1440 kB
+PageTables:         1520 kB
+VmallocUsed:       14712 kB
+Percpu:              520 kB
+M_UPT
+1861.93 3434.73
+M_CT
+2
+M_CTE
+0
+M_MODS
+64
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 7206394 TX 289728876
+M_SOCK
+sockets: used 111
+TCP: inuse 3 orphan 0 tw 0 alloc 11 mem 6
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+93
+M_LOAD
+0.00 0.09 0.10 1/91 1192
+M_END
+~ # D_END
+
+===== 2026-12-11 11:25:50 sample 16 =====
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # MemTotal:        2039676 kB
+MemFree:         1713976 kB
+MemAvailable:    1706168 kB
+Buffers:               0 kB
+Cached:           140584 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            140584 kB
+Slab:             144192 kB
+SReclaimable:       3040 kB
+SUnreclaim:       141152 kB
+KernelStack:        1464 kB
+PageTables:         1520 kB
+VmallocUsed:       14728 kB
+Percpu:              520 kB
+M_UPT
+1981.92 3671.06
+M_CT
+2
+M_CTE
+0
+M_MODS
+64
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 7211425 TX 289734648
+M_SOCK
+sockets: used 111
+TCP: inuse 3 orphan 0 tw 0 alloc 11 mem 6
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+93
+M_LOAD
+0.00 0.05 0.08 2/91 1209
+M_END
+~ # D_END
+
+===== 2026-12-11 11:27:50 sample 17 =====
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # MemTotal:        2039676 kB
+MemFree:         1713472 kB
+MemAvailable:    1705664 kB
+Buffers:               0 kB
+Cached:           140588 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            140588 kB
+Slab:             144224 kB
+SReclaimable:       3040 kB
+SUnreclaim:       141184 kB
+KernelStack:        1440 kB
+PageTables:         1520 kB
+VmallocUsed:       14712 kB
+Percpu:              520 kB
+M_UPT
+2101.95 3907.40
+M_CT
+2
+M_CTE
+0
+M_MODS
+64
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 7216566 TX 289740420
+M_SOCK
+sockets: used 111
+TCP: inuse 3 orphan 0 tw 0 alloc 11 mem 6
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+93
+M_LOAD
+0.00 0.03 0.07 2/91 1226
+M_END
+~ # D_END
+
+===== 2026-12-11 11:29:50 sample 18 =====
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # MemTotal:        2039676 kB
+MemFree:         1713476 kB
+MemAvailable:    1705668 kB
+Buffers:               0 kB
+Cached:           140588 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            140588 kB
+Slab:             144268 kB
+SReclaimable:       3040 kB
+SUnreclaim:       141228 kB
+KernelStack:        1440 kB
+PageTables:         1520 kB
+VmallocUsed:       14728 kB
+Percpu:              520 kB
+M_UPT
+2221.92 4143.70
+M_CT
+2
+M_CTE
+0
+M_MODS
+64
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 7221597 TX 289746192
+M_SOCK
+sockets: used 111
+TCP: inuse 3 orphan 0 tw 0 alloc 11 mem 6
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+93
+M_LOAD
+0.00 0.02 0.06 1/91 1243
+M_END
+~ # D_END
+
+===== 2026-12-11 11:31:50 sample 19 =====
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # MemTotal:        2039676 kB
+MemFree:         1713728 kB
+MemAvailable:    1705920 kB
+Buffers:               0 kB
+Cached:           140588 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            140588 kB
+Slab:             144308 kB
+SReclaimable:       3040 kB
+SUnreclaim:       141268 kB
+KernelStack:        1440 kB
+PageTables:         1520 kB
+VmallocUsed:       14712 kB
+Percpu:              520 kB
+M_UPT
+2341.93 4379.75
+M_CT
+2
+M_CTE
+0
+M_MODS
+64
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 7226628 TX 289751964
+M_SOCK
+sockets: used 111
+TCP: inuse 3 orphan 0 tw 0 alloc 11 mem 6
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+93
+M_LOAD
+0.01 0.02 0.06 1/91 1260
+M_END
+~ # D_END
+
+===== 2026-12-11 11:33:51 sample 20 =====
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # MemTotal:        2039676 kB
+MemFree:         1713476 kB
+MemAvailable:    1705668 kB
+Buffers:               0 kB
+Cached:           140588 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            140588 kB
+Slab:             144340 kB
+SReclaimable:       3040 kB
+SUnreclaim:       141300 kB
+KernelStack:        1440 kB
+PageTables:         1524 kB
+VmallocUsed:       14712 kB
+Percpu:              520 kB
+M_UPT
+2462.12 4616.22
+M_CT
+2
+M_CTE
+0
+M_MODS
+64
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 7231769 TX 289757736
+M_SOCK
+sockets: used 111
+TCP: inuse 3 orphan 0 tw 0 alloc 11 mem 6
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+93
+M_LOAD
+0.11 0.05 0.06 1/91 1277
+M_END
+~ # D_END
+
+===== 2026-12-11 11:35:50 sample 21 =====
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # MemTotal:        2039676 kB
+MemFree:         1713476 kB
+MemAvailable:    1705668 kB
+Buffers:               0 kB
+Cached:           140588 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            140588 kB
+Slab:             144392 kB
+SReclaimable:       3040 kB
+SUnreclaim:       141352 kB
+KernelStack:        1440 kB
+PageTables:         1524 kB
+VmallocUsed:       14712 kB
+Percpu:              520 kB
+M_UPT
+2581.92 4851.15
+M_CT
+2
+M_CTE
+0
+M_MODS
+64
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 7236800 TX 289763508
+M_SOCK
+sockets: used 111
+TCP: inuse 3 orphan 0 tw 0 alloc 11 mem 6
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+93
+M_LOAD
+0.01 0.03 0.05 1/91 1294
+M_END
+~ # D_END
+
+===== 2026-12-11 11:37:50 sample 22 =====
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # MemTotal:        2039676 kB
+MemFree:         1713228 kB
+MemAvailable:    1705420 kB
+Buffers:               0 kB
+Cached:           140588 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            140588 kB
+Slab:             144412 kB
+SReclaimable:       3040 kB
+SUnreclaim:       141372 kB
+KernelStack:        1440 kB
+PageTables:         1524 kB
+VmallocUsed:       14728 kB
+Percpu:              520 kB
+M_UPT
+2701.91 5087.69
+M_CT
+2
+M_CTE
+0
+M_MODS
+64
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 7241831 TX 289769280
+M_SOCK
+sockets: used 111
+TCP: inuse 3 orphan 0 tw 0 alloc 11 mem 6
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+93
+M_LOAD
+0.02 0.04 0.05 1/91 1311
+M_END
+~ # D_END
+
+===== 2026-12-11 11:39:50 sample 23 =====
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # MemTotal:        2039676 kB
+MemFree:         1713656 kB
+MemAvailable:    1705848 kB
+Buffers:               0 kB
+Cached:           140588 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            140588 kB
+Slab:             144460 kB
+SReclaimable:       3040 kB
+SUnreclaim:       141420 kB
+KernelStack:        1464 kB
+PageTables:         1608 kB
+VmallocUsed:       14712 kB
+Percpu:              520 kB
+M_UPT
+2821.93 5324.06
+M_CT
+2
+M_CTE
+0
+M_MODS
+64
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 7246972 TX 289775052
+M_SOCK
+sockets: used 111
+TCP: inuse 3 orphan 0 tw 0 alloc 11 mem 6
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+93
+M_LOAD
+0.05 0.04 0.04 1/91 1328
+M_END
+~ # D_END
+
+===== 2026-12-11 11:41:50 sample 24 =====
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # MemTotal:        2039676 kB
+MemFree:         1713404 kB
+MemAvailable:    1705596 kB
+Buffers:               0 kB
+Cached:           140588 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            140588 kB
+Slab:             144504 kB
+SReclaimable:       3040 kB
+SUnreclaim:       141464 kB
+KernelStack:        1440 kB
+PageTables:         1524 kB
+VmallocUsed:       14728 kB
+Percpu:              520 kB
+M_UPT
+2941.93 5559.88
+M_CT
+2
+M_CTE
+0
+M_MODS
+64
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 7252003 TX 289780824
+M_SOCK
+sockets: used 111
+TCP: inuse 3 orphan 0 tw 0 alloc 11 mem 6
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+93
+M_LOAD
+0.00 0.02 0.03 1/91 1345
+M_END
+~ # D_END
+
+===== 2026-12-11 11:43:50 sample 25 =====
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # MemTotal:        2039676 kB
+MemFree:         1713152 kB
+MemAvailable:    1705344 kB
+Buffers:               0 kB
+Cached:           140588 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            140588 kB
+Slab:             144540 kB
+SReclaimable:       3040 kB
+SUnreclaim:       141500 kB
+KernelStack:        1440 kB
+PageTables:         1524 kB
+VmallocUsed:       14728 kB
+Percpu:              520 kB
+M_UPT
+3061.92 5796.15
+M_CT
+2
+M_CTE
+0
+M_MODS
+64
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 7257034 TX 289786596
+M_SOCK
+sockets: used 111
+TCP: inuse 3 orphan 0 tw 0 alloc 11 mem 6
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+93
+M_LOAD
+0.00 0.01 0.02 1/91 1362
+M_END
+~ # D_END
+

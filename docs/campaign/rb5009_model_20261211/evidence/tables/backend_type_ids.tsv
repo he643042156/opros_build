@@ -1,0 +1,10 @@
+type_id_hex	type_id_dec	module	family_or_variant	evidence	note
+0x07	7	ath8327.ko	Ath8327 (IPQ5332/MA53m)	init_module .init.text+0xc; struct .data+0x1c8 id@+0x10	REFERENCE ONLY; not RB5009
+0x10	16	prestera_dx_mac.ko	Prestera AC3	ac3_register .text 0x1a850; struct .data+0x680 id@+0x10	Marvell Prestera DX
+0x11	17	prestera_dx_mac.ko	Prestera BC2	bc2_register .text 0x2fac0; struct .data+0x8d0 id@+0x10	Marvell Prestera DX
+0x16	22	hk_eth.ko	IPQ807x/IPQ60xx NSS ESS	sw_hk_ppe_init .text 0xb5f8; struct .data+0x1338 id@+0x10	REFERENCE ONLY; NOT RB5009
+0x18	24	prestera_dx_mac.ko	Prestera pipe	pipe_register .text 0x782c0; struct .data+0x10e0 id@+0x10	Marvell Prestera DX
+0x1c	28	marvell_amethyst.ko	Amethyst (88E6390 family)	init_module .init.text+0; struct .data+0x1b0 id@+0x10	sibling variant
+0x21	33	marvell_amethyst.ko	MV88E6341 (Topaz)	init_module .init.text+0; struct .data+0x510 id@+0x10	sibling variant
+0x23	35	marvell_amethyst.ko	Peridot (88E6393X, RB5009)	init_module .init.text+0; struct .data+0x360 id@+0x10	RB5009 SELECTED
+0x29	41	alder_eth.ko	IPQ9574 Alder	switch_alder_ppe_init .text 0x11a28; struct .data+0x22f0 id@+0x10	reference

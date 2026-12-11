@@ -1,0 +1,34 @@
+# SHA256SUMS - gdm_stats_rea_20261211 (2026-12-11)
+# 生成命令: sha256sum gdm_stats_rea_20261211.md evidence/* 以及关键官方制品
+c35d09478349ab5fb653807d27cf0b5c189b76867075b8e2dfec2c7c95d064a9  gdm_stats_rea_20261211.md
+e553458f60c23caa2983c11c57df05bdd269aa410dce2f33a2d812f13ac0b9b7  evidence/E01_provenance.txt
+7a0e05ea43c7a73bb52ba8ecc63faa48a642d48fb1ee4752a9b2252ac6e6f4f3  evidence/E02_switch_master_ioctl_0x89f8.md
+37ba7b025c11497e25aa7899afd308ec25af87d53dff03c872fcdc2d2fe3a8a1  evidence/E03_switch_port_ioctl_constants.txt
+287d6d32e77acaacc2127f11fe7a076487a7cc2c5466f08bf9775c2c50fd7f3e  evidence/E04_switch_port_model.md
+4c4ea7318ad2920c54c1e3846a3f1fadf2bc69c3c82535c43d0176cfab9525f0  evidence/E05_switch_compat_table.txt
+f9e03fcb98645014de2f9292b6816ced8372a0576246b811511a9578d76fedd0  evidence/E06_switch_type_registrars.txt
+ffdc7b452f6b1d8f9b044e3b43722e423829dc9b909ccb7dedf8a3d2e796a301  evidence/E08_vmlinux_dtb.txt
+f59931dd89d5667ca721e46c5e86bfbd561eb8a0a9c3e6858434eac87820db65  evidence/E09_official_no_en7581_driver.txt
+fa7044eab2dca57b0f935210ff6c8859dbf2dfb974f7880f981b548c1bb31f97  evidence/E10_net_port_discovery.md
+30cbbfb1f14f4fef9ccc6582797a8ef7170f49762e9d48bf717fb4169b2d3bdf  evidence/E11_net_acl_not_mib.md
+9cd6f315b47a1ae98945247045bc6653b1e4a9f16dc94c04fa8b25d7339dbbb0  evidence/E12_backend_state.md
+3c6e9d4629085d9690cfa9487bfcedf94695efe46bb26648f762cc06d6963267  evidence/E13_upstream_gdm_mib.md
+33486c664c240e68835fe9d635c5f766b9313df4465c0e20db6a6725867fb28a  evidence/REA_vmlinux_FUN_00349824.json.txt
+dd1621d3e6925aefc9997b1191690819e0da2010b2001392056fab5ed56a6660  evidence/REA_vmlinux_search_econet.json.txt
+7d2f93b26710f7a78441a51c744dad4821987bcbd6ae509b9a5638262af5ce8d  evidence/REA_vmlinux_xrefs_econet.json.txt
+# ---- 关键官方制品（绝对路径） ----
+29d3e0c2d0b75b9cf733c1e58f6c8af4588259995eff0c0c2def45e1438196b6  /home/free/xg-040g-md/fwdfast_rea/work/routeros-7.26beta7-arm64.npk
+f933371fb3167aefde9a4c4e0c5b2c35e548ac601c44d26b856f6cc0e45e7054  /home/free/xg-040g-md/fwdfast_rea/work/rootfs/lib/modules/5.6.3/drivers/net/switch.ko
+f933371fb3167aefde9a4c4e0c5b2c35e548ac601c44d26b856f6cc0e45e7054  /home/free/xg-040g-md/fwdfast_rea/work/switch_abi_20261126/sw/switch.ko
+2c79f464b5857123443de79d5f8914e713441ae3d14deb6a0ffef4dc978baa86  /home/free/xg-040g-md/fwdfast_rea/work/kernel726/Image726.elf
+fc16f87b40589c153c4b47282efcf4a5b8f11b8c1ade1f693be7a6b6ae8a4afa  /home/free/xg-040g-md/fwdfast_rea/work/kernel726/Image726
+fc7ab1e5a2ac23ad363a9239bd15ca71440932f12adda264653d894be9029c95  /home/free/xg-040g-md/fwdfast_rea/work/rootfs/nova/bin/net
+# ---- 我方后端源码（引用文件） ----
+93a753bec2487841d0637c0bdd2dba5958107751e22d5f809161b74705254d4c  /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/en7581_fp_work_lag/en7581_switch_ops.c
+0b19e2cffa6aad4441da1bc0deb06d062ffd33ff8ac73ff2e2680e6a66ed1705  /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/en7581_fp_work_lag/en7581_gsw.c
+39c4c897dc5a3d719b972fb70b1fd4a1dc9ab5c4d3c35210cf3319d570ae2dbc  /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/en7581_fp_work_lag/en7581_dp.c
+348ac67000996e54499b525ee71a14640c707ebc39741898b0f9c9d282dcdaa9  /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/en7581_fp_work_lag/en7581_regs.h
+e84b6668b09065ad0156c72c312ce805a265245c8bcde960a3d5dbbb5eeb7ed5  /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/en7581_fp_work_lag/en7581_abi_check.c
+# ---- 上游参考（硬件事实） ----
+0b4829b46dbbd5f734769f12e5e30af9e7067bd7f99a9d77fd9a4c8381c3556a  /home/free/xg-040g-md/fwdfast_rea/ros-kernel/linux-6.18.60/drivers/net/ethernet/airoha/airoha_eth.c
+6738734f58fbd58e6dd1d29cb2908a5940eed8bea4164447ad2eb4b5263acaa1  /home/free/xg-040g-md/fwdfast_rea/ros-kernel/linux-6.18.60/drivers/net/ethernet/airoha/airoha_regs.h

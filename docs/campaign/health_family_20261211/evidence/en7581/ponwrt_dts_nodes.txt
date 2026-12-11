@@ -1,0 +1,161 @@
+== PONWRT an7581.dtsi (include chain: an7581-nokia_xg-040g-md-ubi.dts:3 -> an7581-nokia_xg-040g-md-common.dtsi:7) ==
+--- thermal-zones (lines 305-331) ---
+   305		thermal-zones {
+   306			cpu_thermal: cpu-thermal {
+   307				polling-delay-passive = <0>;
+   308				polling-delay = <0>;
+   309	
+   310				thermal-sensors = <&thermal 0>;
+   311	
+   312				trips {
+   313					cpu_hot: cpu-hot {
+   314						temperature = <95000>;
+   315						hysteresis = <1000>;
+   316						type = "hot";
+   317					};
+   318	
+   319					cpu-critical {
+   320						temperature = <120000>;
+   321						hysteresis = <1000>;
+   322						type = "critical";
+   323					};
+   324				};
+   325	
+   326				cooling-maps {
+   327					map0 {
+   328						trip = <&cpu_hot>;
+   329						cooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
+   330								 <&cpu1 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
+   331								 <&cpu2 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
+--- watchdog@1fbf0100 (lines 392-398) ---
+   392			watchdog@1fbf0100 {
+   393				compatible = "airoha,en7581-wdt";
+   394				reg = <0x0 0x1fbf0100 0x0 0x38>;
+   395	
+   396				clocks = <&scuclk EN7523_CLK_BUS>;
+   397				clock-names = "bus";
+   398			};
+--- thermal sensor (lines 649-656) ---
+   649			thermal: thermal-sensor@1efbd000 {
+   650				compatible = "airoha,en7581-thermal";
+   651				reg = <0x0 0x1efbd000 0x0 0xd5c>;
+   652				interrupts = <GIC_SPI 23 IRQ_TYPE_LEVEL_HIGH>;
+   653				airoha,chip-scu = <&chip_scu>;
+   654	
+   655				#thermal-sensor-cells = <0>;
+   656			};
+--- pwm (lines 675-679) ---
+   675				en7581_pwm: pwm {
+   676					compatible = "airoha,en7581-pwm";
+   677	
+   678					#pwm-cells = <3>;
+   679				};
+
+== PONWRT an7581-nokia_xg-040g-md-common.dtsi ==
+--- includes/header (lines 1-9) ---
+     1	// SPDX-License-Identifier: GPL-2.0-only OR MIT
+     2	
+     3	/dts-v1/;
+     4	#include <dt-bindings/leds/common.h>
+     5	#include <dt-bindings/gpio/gpio.h>
+     6	#include <dt-bindings/input/input.h>
+     7	#include "an7581.dtsi"
+     8	#include "an758x-nokia_xg-040g-common.dtsi"
+     9	
+--- gpio-keys (lines 15-24) ---
+    15		gpio-keys {
+    16			compatible = "gpio-keys";
+    17	
+    18			button-0 {
+    19				label = "reset";
+    20				linux,code = <KEY_RESTART>;
+    21				gpios = <&en7581_pinctrl 0 GPIO_ACTIVE_LOW>;
+    22				debounce-interval = <60>;
+    23			};
+    24		};
+--- gpio-leds (lines 26-75) ---
+    26		leds {
+    27			compatible = "gpio-leds";
+    28	
+    29			led_power_green: led-0 {
+    30				color = <LED_COLOR_ID_GREEN>;
+    31				function = LED_FUNCTION_POWER;
+    32				gpios = <&en7581_pinctrl 17 GPIO_ACTIVE_LOW>;
+    33				panic-indicator;
+    34			};
+    35	
+    36			led-1 {
+    37				color = <LED_COLOR_ID_GREEN>;
+    38				function = LED_FUNCTION_WAN;
+    39				gpios = <&en7581_pinctrl 18 GPIO_ACTIVE_LOW>;
+    40				/* Registration maps O1-O3 to fast blink, O4 to slow blink, and O5 on. */
+    41				linux,default-trigger = "pon0-registration";
+    42			};
+    43	
+    44			led-2 {
+    45				color = <LED_COLOR_ID_RED>;
+    46				function = LED_FUNCTION_WAN;
+    47				gpios = <&en7581_pinctrl 19 GPIO_ACTIVE_LOW>;
+    48				/* The pon0-los trigger drives the LOS LED. */
+    49				linux,default-trigger = "pon0-los";
+    50			};
+    51	
+    52			led-3 {
+    53				color = <LED_COLOR_ID_GREEN>;
+    54				function = LED_FUNCTION_WAN_ONLINE;
+    55				gpios = <&en7581_pinctrl 20 GPIO_ACTIVE_LOW>;
+    56				linux,default-trigger = "pon0-online";
+    57			};
+    58	
+    59			led-4 {
+    60				color = <LED_COLOR_ID_GREEN>;
+    61				function = LED_FUNCTION_USB;
+    62				function-enumerator = <2>;
+    63				gpios = <&en7581_pinctrl 34 GPIO_ACTIVE_LOW>;
+    64				linux,default-trigger = "usbport";
+    65				trigger-sources = <&usb_port2>;
+    66			};
+    67	
+    68			led-5 {
+    69				color = <LED_COLOR_ID_GREEN>;
+    70				function = LED_FUNCTION_USB;
+    71				function-enumerator = <1>;
+    72				gpios = <&en7581_pinctrl 35 GPIO_ACTIVE_LOW>;
+    73				linux,default-trigger = "usbport";
+    74				trigger-sources = <&usb_port1>;
+    75			};
+--- PHY LED pinmux (lines 129-147) ---
+   129		gswp2_led0_pins: gswp2-led0-pins {
+   130			mux {
+   131				function = "phy2_led0";
+   132				pins = "gpio44";
+   133			};
+   134		};
+   135	
+   136		gswp3_led0_pins: gswp3-led0-pins {
+   137			mux {
+   138				function = "phy3_led0";
+   139				pins = "gpio45";
+   140			};
+   141		};
+   142	
+   143		gswp4_led0_pins: gswp4-led0-pins {
+   144			mux {
+   145				function = "phy4_led0";
+   146				pins = "gpio46";
+   147			};
+
+== PONWRT an7581-nokia_xg-040g-md-ubi.dts (lines 1-10) ==
+     1	// SPDX-License-Identifier: GPL-2.0-only OR MIT
+     2	
+     3	#include "an7581-nokia_xg-040g-md-common.dtsi"
+     4	#include "an758x-nokia_xg-040g-ubi-parts.dtsi"
+     5	
+     6	/ {
+     7		model = "Nokia XG-040G-MD (UBI)";
+     8		compatible = "nokia,xg-040g-md-ubi", "airoha,an7581",
+     9			     "airoha,en7581";
+    10	};
+
+== Negative search (fan/adc/voltage/pmic/hwmon in PONWRT XG DTS) ==
+(no matches)

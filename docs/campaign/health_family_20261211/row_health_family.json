@@ -1,0 +1,26 @@
+{
+ "id": "XG040G-HEALTH-FAMILY",
+ "path": "设备健康族：官方用户态消费面（sys2 health/thermal、watchdog、led/ledgroup）x EN7581 PONWRT DTS 能力 x GO/NO-GO；交付独立 ledgroup.ko（S-9）",
+ "action": "服务器端 REA + 设计 + 独立新模块实现（S-9）；未上板、未改 en7581_fp 源码、未 commit",
+ "applicability": "Y",
+ "status": "PASS",
+ "note": "消费面：sys2（sha256 9886fe6d…）health 提供者工厂 FUN_00022a38@0x22a38 在无 /dev/ts、无 PoE 的板走 VoltageGDSS 回退（vtable PTR_FUN_00050aa4），FUN_0002b8ac@0x2b8ac 扫描 /sys/class/hwmon 与 /sys/class/thermal，thermal zone 仅接受 type=cpu-thermal/soc-thermal，FUN_0002b77c@0x2b77c 读 hwmon tempN_input + thermal_zoneN/temp 并按毫摄氏度/1000 取最大，FUN_000273c0@0x273c0 的 cpu-temperature 槽 +0x44 正是该函数（返回值>-273 即显示）；Boot #82 feature 列表含 health health-settings。watchdog（df034b9d…）：FUN_000156bc 置 this+0xb4=400（nova 定时器毫秒；sys2 以 (10ms计数/10)*100 换算可证），FUN_00013fcc open(/dev/watchdog,O_WRONLY)、写 /proc/sys/kernel/{softlockup_panic,hung_task_panic}、addTimer(400) 后写 1B（0x16328=0x53 S），FUN_00013f78 每 400ms 写 1B+fsync 喂狗，禁用写 0x1632a=0x56(V) magic close；open 失败仅打印 failed to enable watchdog timer 后继续（不退出）。QEMU 官方用户态行为：7.319s mode 探针 arm/disarm、12.882s watchdog 服务 RUNNING 后 arm 并保持；真机 Boot#82 roscompat soft watchdog misc_register(10:130) 返回 -EBUSY，反证真实 AIROHA_WDT 已注册 /dev/watchdog。LED：led（f51eeeb8…）FUN_0001e4bc 无条件 loadMany(ledgroup.ko,2)，枚举 FUN_0001d820 要求 class 名含 led 且不以 all-leds/sfp-/:green/:blue 结尾、不以 system-/group 开头、不含 usb/power；FUN_0001c238 写 /sys/class/leds/<name>/trigger，FUN_00016c94 读 group0/trigger；官方 system.x3 无 xg-040g-md/rb5009 条目，本板 DTS LED 无 label 且按 6.18 led_compose_name 生成 green:power 等名，故官方 LED 菜单当前不可达（D3）。能力（PONWRT DTS 权威）：an7581.dtsi:649-655 thermal-sensor airoha,en7581-thermal，:305-331 cpu-thermal 热区（95/120C trips + CPU cooling），:392-397 watchdog airoha,en7581-wdt；XG common dtsi:26-75 六个 gpio-leds；Boot#82 DTB 实际含三节点（wdt/thermal/leds，default-trigger 已改为 eth5-*）；CONFIG_AIROHA_THERMAL=y/AIROHA_WATCHDOG=y/LEDS_GPIO=m。判定：thermal GO（无需实现；运行态 /system health 待 Boot#83 复核）；watchdog GO（已满足；RAM-only 是否保留 24s 硬件看门狗为用户决策 D1）；LED—ledgroup GO 已交付、leds-gpio 为部署缺口（Boot#82 initrd 576 个 .ko 中无 leds-gpio.ko）、官方 LED 菜单受命名/system.x3 约束（D2/D3）；电压/电流/风扇/PoE/SFP 温度 NO-GO（PONWRT DTS 无节点、硬件不具备，S-13 三件套在报告 §7）。模块：ledgroup.ko 从官方 5.6.3 arm64 模块（e96623f5…）REA 恢复（init_module@0x101450 四组 group%u/group%u.%u；ledgroup_set@0x100304 按已挂 trigger 数 N 做 i*255/N 条形图扇出），源码 fwdfast_kmod/ledgroup/，以 toolchain-15f71509c9 对 6.18.60 #151 build151 编译，vermagic 6.18.60 SMP mod_unload aarch64、depends 空、Module.symvers 0-diff，ko sha256 2b5f404e…（45880B）；QEMU virt + build151 Image.gz 最小 initramfs 验证 RESULT=PASS 0 failures（4 classdev、32 trigger、双槽 100/200/0 阈值 0/127、卸载/重载）。未上板、未集成 initrd、未提交。",
+ "failures": [],
+ "ops": 0,
+ "time": "2026-12-11 12:25:00",
+ "diag_absent": [],
+ "soft": [
+  "thermal 运行时证据（/sys/class/thermal/thermal_zone0/{type,temp} 与 /system health 输出）待 Boot #83 复核（D4）",
+  "D1 用户决策：RAM-only 开发启动是否保留官方默认的 EN7581 硬件看门狗（守护进程 400ms 喂狗、24s 超时）",
+  "D2 用户决策/集成：leds-gpio.ko 未进 Boot #82 initrd，当前 6 个 GPIO LED 无 classdev",
+  "D3 用户决策：DTS LED 命名（缺 label，class 名不含 led）与官方 system.x3 无 xg-040g-md 条目，官方 /system leds 菜单当前不可达",
+  "ledgroup.ko 未集成 initrd/未上板复核（S-7 第 4-5 步未做）"
+ ],
+ "cleanup": "未上板、未重启、未改官方 ELF/官方 5.6.3 ledgroup.ko、未改 en7581_fp 源码、未 commit；模块源码与产物在 work/fwdfast_kmod/ledgroup/，证据在 pon_campaign/health_family_20261211/，Module.symvers 构建前后 0-diff；QEMU 临时件 /tmp/health_qemu 保留供复核",
+ "module": "ledgroup",
+ "campaign": "HEALTH-FAMILY",
+ "report": "staging/wp12/pon_campaign/health_family_20261211/health_family_20261211.md",
+ "report_sha256": "02d716ca7324a65d9d6bece0eb464a8537136f3bc220df4b161087b6a5eb0db5",
+ "ko_sha256": "2b5f404e79ad1f4a02e710802d4c1bc87fea0f618fa9fff17ed5d0ad669a3223",
+ "source_sha256": "9cae6955d833eb6947f70367832739e0973773c94c09e96e51fed599a57d014c"
+}

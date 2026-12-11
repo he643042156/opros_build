@@ -1,0 +1,20 @@
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # ~ # skbuff_small_head     69     69    704   23    4 : tunables    0    0    0 : slabdata      3      3      0
+skbuff_head_cache     80     80    256   16    1 : tunables    0    0    0 : slabdata      5      5      0
+~ # MemAvailable:    1833740 kB
+Slab:              24644 kB
+SUnreclaim:        22580 kB
+~ #   eth0:    3306      47    0    0    0     0          0         0     3465      45    0    0    0     0       0          0
+~ # ~ # [ ID] Interval           Transfer     Bitrate         Retr
+[  4]   0.00-5.07   sec  17.1 MBytes  28.3 Mbits/sec    0            sender
+[  4]   0.00-5.12   sec  17.1 MBytes  28.0 Mbits/sec                  receiver
+
+iperf Done.
+~ # skbuff_small_head  12673  12673    704   23    4 : tunables    0    0    0 : slabdata    551    551      0
+skbuff_head_cache  12738  12832    256   16    1 : tunables    0    0    0 : slabdata    802    802      0
+~ # MemAvailable:    1797512 kB
+Slab:              45420 kB
+SUnreclaim:        42588 kB
+~ #   eth0:  672933   12425    0    0    0     0          0         0 18631147   12427    0    0    0     0       0          0
+~ # ~ # ~ # ~ # D_END

@@ -1,0 +1,3 @@
+### /tool traffic-generator stream set [find name=b83s] packet-size=4000
+
+### rc=0

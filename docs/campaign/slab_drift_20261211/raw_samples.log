@@ -1,0 +1,1322 @@
+===== RUN START 2026-12-11 09:27:00 epoch=1796952421 N=15 interval=300s =====
+--- sample 0 ts=2026-12-11 09:27:00 epoch=1796952421 lock_wait=0.0s dur=0.1s retries=0 end_ok=True ---
+MemTotal:         446152 kB
+MemFree:          126848 kB
+MemAvailable:     125880 kB
+Buffers:               0 kB
+Cached:           138212 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            138212 kB
+Slab:             121656 kB
+SReclaimable:       4780 kB
+SUnreclaim:       116876 kB
+KernelStack:        3136 kB
+PageTables:         2076 kB
+VmallocUsed:       16636 kB
+Percpu:             1072 kB
+M_UPT
+34744.17 138674.65
+M_CT
+18
+M_CTE
+0
+M_MODS
+65
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 17094759 TX 61093566
+M_SOCK
+sockets: used 139
+TCP: inuse 3 orphan 0 tw 0 alloc 12 mem 256
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+196
+M_LOAD
+0.00 0.01 0.00 1/195 2149
+M_PERDEV
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+gretap0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+erspan0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+tunnel:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+fp_rps:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+switch0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  eth0:       0       0    0    0    0     0          0         0   765520    4649    0    0    0     0       0          0
+  eth1:       0       0    0    0    0     0          0         0        0       0    0    2    0     0       0          0
+  eth2: 1556170    9291    0    0    0     0          0         0   754064   13941    0    0    0     0       0          0
+  eth3: 1556236    9292    0    0    0     0          0         0   754002   13939    0    0    0     0       0          0
+  eth4: 13982353  126313    0 40828    0     0          0         0 58821159  139952    0    0    0     0       0          0
+  eth5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ tunl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  sit0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6tnl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq1:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq2:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq3:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq4:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq6:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq7:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq8:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq9:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq10:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq11:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq12:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq13:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq14:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq15:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq16:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq17:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq18:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq19:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq20:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq21:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq22:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq23:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ omci0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  oam0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+M_END
+--- sample 1 ts=2026-12-11 09:32:00 epoch=1796952721 lock_wait=0.0s dur=0.1s retries=0 end_ok=True ---
+MemTotal:         446152 kB
+MemFree:          123696 kB
+MemAvailable:     122728 kB
+Buffers:               0 kB
+Cached:           138212 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            138212 kB
+Slab:             125252 kB
+SReclaimable:       4780 kB
+SUnreclaim:       120472 kB
+KernelStack:        3136 kB
+PageTables:         2088 kB
+VmallocUsed:       16620 kB
+Percpu:             1072 kB
+M_UPT
+35044.17 139869.16
+M_CT
+18
+M_CTE
+0
+M_MODS
+65
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 17569154 TX 64321897
+M_SOCK
+sockets: used 139
+TCP: inuse 3 orphan 0 tw 0 alloc 12 mem 256
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+196
+M_LOAD
+0.10 0.06 0.02 1/195 2169
+M_PERDEV
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+gretap0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+erspan0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+tunnel:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+fp_rps:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+switch0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  eth0:       0       0    0    0    0     0          0         0   772120    4689    0    0    0     0       0          0
+  eth1:       0       0    0    0    0     0          0         0        0       0    0    2    0     0       0          0
+  eth2: 1569590    9371    0    0    0     0          0         0   760564   14061    0    0    0     0       0          0
+  eth3: 1569656    9372    0    0    0     0          0         0   760502   14059    0    0    0     0       0          0
+  eth4: 14429908  130411    0 41174    0     0          0         0 62029526  146984    0    0    0     0       0          0
+  eth5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ tunl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  sit0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6tnl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq1:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq2:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq3:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq4:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq6:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq7:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq8:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq9:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq10:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq11:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq12:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq13:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq14:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq15:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq16:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq17:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq18:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq19:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq20:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq21:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq22:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq23:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ omci0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  oam0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+M_END
+--- sample 2 ts=2026-12-11 09:37:00 epoch=1796953021 lock_wait=0.0s dur=0.1s retries=0 end_ok=True ---
+MemTotal:         446152 kB
+MemFree:          119848 kB
+MemAvailable:     118880 kB
+Buffers:               0 kB
+Cached:           138212 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            138212 kB
+Slab:             128744 kB
+SReclaimable:       4780 kB
+SUnreclaim:       123964 kB
+KernelStack:        3152 kB
+PageTables:         2088 kB
+VmallocUsed:       16652 kB
+Percpu:             1072 kB
+M_UPT
+35344.17 141063.67
+M_CT
+19
+M_CTE
+0
+M_MODS
+65
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 18042362 TX 67548706
+M_SOCK
+sockets: used 139
+TCP: inuse 3 orphan 0 tw 0 alloc 12 mem 256
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+197
+M_LOAD
+0.02 0.04 0.00 1/196 2190
+M_PERDEV
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+gretap0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+erspan0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+tunnel:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+fp_rps:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+switch0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  eth0:       0       0    0    0    0     0          0         0   778720    4729    0    0    0     0       0          0
+  eth1:       0       0    0    0    0     0          0         0        0       0    0    2    0     0       0          0
+  eth2: 1583010    9451    0    0    0     0          0         0   767064   14181    0    0    0     0       0          0
+  eth3: 1583076    9452    0    0    0     0          0         0   767002   14179    0    0    0     0       0          0
+  eth4: 14876276  134475    0 41519    0     0          0         0 65236735  154016    0    0    0     0       0          0
+  eth5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ tunl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  sit0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6tnl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq1:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq2:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq3:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq4:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq6:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq7:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq8:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq9:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq10:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq11:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq12:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq13:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq14:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq15:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq16:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq17:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq18:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq19:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq20:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq21:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq22:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq23:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ omci0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  oam0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+M_END
+--- sample 3 ts=2026-12-11 09:42:00 epoch=1796953321 lock_wait=0.0s dur=0.1s retries=0 end_ok=True ---
+MemTotal:         446152 kB
+MemFree:          116492 kB
+MemAvailable:     115524 kB
+Buffers:               0 kB
+Cached:           138212 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            138212 kB
+Slab:             132316 kB
+SReclaimable:       4780 kB
+SUnreclaim:       127536 kB
+KernelStack:        3120 kB
+PageTables:         2088 kB
+VmallocUsed:       16620 kB
+Percpu:             1072 kB
+M_UPT
+35644.17 142258.18
+M_CT
+18
+M_CTE
+0
+M_MODS
+65
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 18521923 TX 70768581
+M_SOCK
+sockets: used 139
+TCP: inuse 3 orphan 0 tw 0 alloc 12 mem 256
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+195
+M_LOAD
+0.05 0.03 0.00 1/194 2209
+M_PERDEV
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+gretap0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+erspan0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+tunnel:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+fp_rps:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+switch0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  eth0:       0       0    0    0    0     0          0         0   785320    4769    0    0    0     0       0          0
+  eth1:       0       0    0    0    0     0          0         0        0       0    0    2    0     0       0          0
+  eth2: 1596430    9531    0    0    0     0          0         0   773564   14301    0    0    0     0       0          0
+  eth3: 1596496    9532    0    0    0     0          0         0   773502   14299    0    0    0     0       0          0
+  eth4: 15328997  138634    0 41868    0     0          0         0 68437010  161030    0    0    0     0       0          0
+  eth5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ tunl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  sit0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6tnl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq1:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq2:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq3:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq4:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq6:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq7:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq8:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq9:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq10:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq11:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq12:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq13:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq14:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq15:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq16:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq17:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq18:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq19:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq20:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq21:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq22:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq23:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ omci0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  oam0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+M_END
+--- sample 4 ts=2026-12-11 09:47:00 epoch=1796953621 lock_wait=0.0s dur=0.1s retries=0 end_ok=True ---
+MemTotal:         446152 kB
+MemFree:          111964 kB
+MemAvailable:     110992 kB
+Buffers:               0 kB
+Cached:           138212 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            138212 kB
+Slab:             135892 kB
+SReclaimable:       4776 kB
+SUnreclaim:       131116 kB
+KernelStack:        3136 kB
+PageTables:         2088 kB
+VmallocUsed:       16620 kB
+Percpu:             1072 kB
+M_UPT
+35944.17 143452.66
+M_CT
+17
+M_CTE
+0
+M_MODS
+65
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 19001454 TX 73996684
+M_SOCK
+sockets: used 139
+TCP: inuse 3 orphan 0 tw 0 alloc 12 mem 256
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+196
+M_LOAD
+0.00 0.00 0.00 1/195 2229
+M_PERDEV
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+gretap0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+erspan0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+tunnel:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+fp_rps:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+switch0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  eth0:       0       0    0    0    0     0          0         0   791920    4809    0    0    0     0       0          0
+  eth1:       0       0    0    0    0     0          0         0        0       0    0    2    0     0       0          0
+  eth2: 1609850    9611    0    0    0     0          0         0   780064   14421    0    0    0     0       0          0
+  eth3: 1609916    9612    0    0    0     0          0         0   780002   14419    0    0    0     0       0          0
+  eth4: 15781688  142791    0 42215    0     0          0         0 71645823  168052    0    0    0     0       0          0
+  eth5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ tunl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  sit0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6tnl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq1:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq2:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq3:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq4:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq6:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq7:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq8:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq9:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq10:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq11:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq12:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq13:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq14:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq15:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq16:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq17:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq18:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq19:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq20:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq21:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq22:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq23:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ omci0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  oam0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+M_END
+--- sample 5 ts=2026-12-11 09:52:00 epoch=1796953921 lock_wait=0.0s dur=0.1s retries=0 end_ok=True ---
+MemTotal:         446152 kB
+MemFree:          108848 kB
+MemAvailable:     107876 kB
+Buffers:               0 kB
+Cached:           138212 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            138212 kB
+Slab:             139316 kB
+SReclaimable:       4776 kB
+SUnreclaim:       134540 kB
+KernelStack:        3136 kB
+PageTables:         2088 kB
+VmallocUsed:       16620 kB
+Percpu:             1072 kB
+M_UPT
+36244.17 144647.17
+M_CT
+18
+M_CTE
+0
+M_MODS
+65
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 19476516 TX 77214915
+M_SOCK
+sockets: used 139
+TCP: inuse 3 orphan 0 tw 0 alloc 12 mem 256
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+196
+M_LOAD
+0.00 0.00 0.00 1/195 2249
+M_PERDEV
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+gretap0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+erspan0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+tunnel:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+fp_rps:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+switch0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  eth0:       0       0    0    0    0     0          0         0   798582    4850    0    0    0     0       0          0
+  eth1:       0       0    0    0    0     0          0         0        0       0    0    2    0     0       0          0
+  eth2: 1623402    9693    0    0    0     0          0         0   786626   14544    0    0    0     0       0          0
+  eth3: 1623468    9694    0    0    0     0          0         0   786564   14542    0    0    0     0       0          0
+  eth4: 16229646  146870    0 42566    0     0          0         0 74843958  175069    0    0    0     0       0          0
+  eth5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ tunl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  sit0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6tnl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq1:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq2:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq3:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq4:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq6:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq7:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq8:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq9:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq10:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq11:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq12:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq13:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq14:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq15:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq16:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq17:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq18:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq19:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq20:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq21:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq22:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq23:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ omci0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  oam0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+M_END
+--- sample 6 ts=2026-12-11 09:57:00 epoch=1796954221 lock_wait=0.0s dur=0.1s retries=0 end_ok=True ---
+MemTotal:         446152 kB
+MemFree:          105184 kB
+MemAvailable:     104212 kB
+Buffers:               0 kB
+Cached:           138212 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            138212 kB
+Slab:             142940 kB
+SReclaimable:       4776 kB
+SUnreclaim:       138164 kB
+KernelStack:        3152 kB
+PageTables:         2088 kB
+VmallocUsed:       16652 kB
+Percpu:             1072 kB
+M_UPT
+36544.17 145841.63
+M_CT
+18
+M_CTE
+0
+M_MODS
+65
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 19957187 TX 80442514
+M_SOCK
+sockets: used 139
+TCP: inuse 3 orphan 0 tw 0 alloc 12 mem 256
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+197
+M_LOAD
+0.00 0.00 0.00 1/196 2270
+M_PERDEV
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+gretap0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+erspan0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+tunnel:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+fp_rps:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+switch0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  eth0:       0       0    0    0    0     0          0         0   805182    4890    0    0    0     0       0          0
+  eth1:       0       0    0    0    0     0          0         0        0       0    0    2    0     0       0          0
+  eth2: 1636822    9773    0    0    0     0          0         0   793126   14664    0    0    0     0       0          0
+  eth3: 1636888    9774    0    0    0     0          0         0   793064   14662    0    0    0     0       0          0
+  eth4: 16683477  151035    0 42916    0     0          0         0 78051957  182087    0    0    0     0       0          0
+  eth5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ tunl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  sit0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6tnl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq1:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq2:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq3:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq4:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq6:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq7:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq8:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq9:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq10:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq11:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq12:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq13:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq14:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq15:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq16:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq17:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq18:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq19:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq20:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq21:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq22:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq23:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ omci0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  oam0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+M_END
+--- sample 7 ts=2026-12-11 10:02:00 epoch=1796954521 lock_wait=0.0s dur=0.1s retries=0 end_ok=True ---
+MemTotal:         446152 kB
+MemFree:          101736 kB
+MemAvailable:     100764 kB
+Buffers:               0 kB
+Cached:           138212 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            138212 kB
+Slab:             146400 kB
+SReclaimable:       4776 kB
+SUnreclaim:       141624 kB
+KernelStack:        3136 kB
+PageTables:         2088 kB
+VmallocUsed:       16620 kB
+Percpu:             1072 kB
+M_UPT
+36844.17 147036.12
+M_CT
+18
+M_CTE
+0
+M_MODS
+65
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 20432882 TX 83670377
+M_SOCK
+sockets: used 139
+TCP: inuse 3 orphan 0 tw 0 alloc 12 mem 256
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+196
+M_LOAD
+0.02 0.01 0.00 1/195 2290
+M_PERDEV
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+gretap0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+erspan0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+tunnel:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+fp_rps:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+switch0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  eth0:       0       0    0    0    0     0          0         0   811782    4930    0    0    0     0       0          0
+  eth1:       0       0    0    0    0     0          0         0        0       0    0    2    0     0       0          0
+  eth2: 1650242    9853    0    0    0     0          0         0   799626   14784    0    0    0     0       0          0
+  eth3: 1650308    9854    0    0    0     0          0         0   799564   14782    0    0    0     0       0          0
+  eth4: 17132332  155137    0 43263    0     0          0         0 81260220  189105    0    0    0     0       0          0
+  eth5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ tunl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  sit0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6tnl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq1:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq2:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq3:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq4:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq6:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq7:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq8:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq9:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq10:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq11:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq12:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq13:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq14:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq15:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq16:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq17:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq18:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq19:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq20:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq21:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq22:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq23:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ omci0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  oam0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+M_END
+--- sample 8 ts=2026-12-11 10:07:00 epoch=1796954821 lock_wait=0.0s dur=0.1s retries=0 end_ok=True ---
+MemTotal:         446152 kB
+MemFree:           97484 kB
+MemAvailable:      96512 kB
+Buffers:               0 kB
+Cached:           138212 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            138212 kB
+Slab:             149896 kB
+SReclaimable:       4776 kB
+SUnreclaim:       145120 kB
+KernelStack:        3104 kB
+PageTables:         2092 kB
+VmallocUsed:       16620 kB
+Percpu:             1072 kB
+M_UPT
+37144.18 148230.63
+M_CT
+18
+M_CTE
+0
+M_MODS
+65
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 20902910 TX 86898042
+M_SOCK
+sockets: used 139
+TCP: inuse 3 orphan 0 tw 0 alloc 12 mem 256
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+194
+M_LOAD
+0.07 0.03 0.01 1/193 2308
+M_PERDEV
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+gretap0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+erspan0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+tunnel:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+fp_rps:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+switch0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  eth0:       0       0    0    0    0     0          0         0   818382    4970    0    0    0     0       0          0
+  eth1:       0       0    0    0    0     0          0         0        0       0    0    2    0     0       0          0
+  eth2: 1663662    9933    0    0    0     0          0         0   806126   14904    0    0    0     0       0          0
+  eth3: 1663728    9934    0    0    0     0          0         0   806064   14902    0    0    0     0       0          0
+  eth4: 17575520  159156    0 43610    0     0          0         0 84468285  196118    0    0    0     0       0          0
+  eth5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ tunl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  sit0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6tnl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq1:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq2:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq3:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq4:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq6:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq7:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq8:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq9:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq10:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq11:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq12:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq13:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq14:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq15:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq16:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq17:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq18:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq19:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq20:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq21:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq22:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq23:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ omci0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  oam0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+M_END
+--- sample 9 ts=2026-12-11 10:12:00 epoch=1796955121 lock_wait=0.0s dur=0.1s retries=0 end_ok=True ---
+MemTotal:         446152 kB
+MemFree:           94280 kB
+MemAvailable:      93308 kB
+Buffers:               0 kB
+Cached:           138212 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            138212 kB
+Slab:             153400 kB
+SReclaimable:       4776 kB
+SUnreclaim:       148624 kB
+KernelStack:        3168 kB
+PageTables:         2100 kB
+VmallocUsed:       16652 kB
+Percpu:             1072 kB
+M_UPT
+37444.18 149425.13
+M_CT
+19
+M_CTE
+0
+M_MODS
+65
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 21379304 TX 90125024
+M_SOCK
+sockets: used 139
+TCP: inuse 3 orphan 0 tw 0 alloc 12 mem 256
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+198
+M_LOAD
+0.00 0.00 0.00 1/197 2332
+M_PERDEV
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+gretap0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+erspan0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+tunnel:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+fp_rps:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+switch0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  eth0:       0       0    0    0    0     0          0         0   824982    5010    0    0    0     0       0          0
+  eth1:       0       0    0    0    0     0          0         0        0       0    0    2    0     0       0          0
+  eth2: 1677082   10013    0    0    0     0          0         0   812626   15024    0    0    0     0       0          0
+  eth3: 1677148   10014    0    0    0     0          0         0   812564   15022    0    0    0     0       0          0
+  eth4: 18025074  163243    0 43959    0     0          0         0 87675667  203173    0    0    0     0       0          0
+  eth5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ tunl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  sit0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6tnl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq1:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq2:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq3:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq4:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq6:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq7:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq8:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq9:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq10:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq11:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq12:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq13:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq14:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq15:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq16:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq17:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq18:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq19:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq20:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq21:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq22:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq23:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ omci0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  oam0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+M_END
+--- sample 10 ts=2026-12-11 10:17:00 epoch=1796955421 lock_wait=0.0s dur=0.1s retries=0 end_ok=True ---
+MemTotal:         446152 kB
+MemFree:           90056 kB
+MemAvailable:      89084 kB
+Buffers:               0 kB
+Cached:           138212 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            138212 kB
+Slab:             156936 kB
+SReclaimable:       4776 kB
+SUnreclaim:       152160 kB
+KernelStack:        3120 kB
+PageTables:         2120 kB
+VmallocUsed:       16620 kB
+Percpu:             1072 kB
+M_UPT
+37744.17 150619.59
+M_CT
+18
+M_CTE
+0
+M_MODS
+65
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 21850637 TX 93352213
+M_SOCK
+sockets: used 139
+TCP: inuse 3 orphan 0 tw 0 alloc 12 mem 256
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+195
+M_LOAD
+0.02 0.03 0.01 1/194 2351
+M_PERDEV
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+gretap0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+erspan0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+tunnel:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+fp_rps:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+switch0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  eth0:       0       0    0    0    0     0          0         0   831582    5050    0    0    0     0       0          0
+  eth1:       0       0    0    0    0     0          0         0        0       0    0    2    0     0       0          0
+  eth2: 1690502   10093    0    0    0     0          0         0   819126   15144    0    0    0     0       0          0
+  eth3: 1690568   10094    0    0    0     0          0         0   819064   15142    0    0    0     0       0          0
+  eth4: 18469567  167282    0 44308    0     0          0         0 90883732  210182    0    0    0     0       0          0
+  eth5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ tunl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  sit0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6tnl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq1:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq2:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq3:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq4:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq6:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq7:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq8:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq9:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq10:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq11:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq12:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq13:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq14:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq15:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq16:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq17:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq18:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq19:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq20:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq21:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq22:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq23:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ omci0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  oam0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+M_END
+--- sample 11 ts=2026-12-11 10:22:00 epoch=1796955721 lock_wait=0.0s dur=0.1s retries=0 end_ok=True ---
+MemTotal:         446152 kB
+MemFree:           87028 kB
+MemAvailable:      86056 kB
+Buffers:               0 kB
+Cached:           138212 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            138212 kB
+Slab:             160524 kB
+SReclaimable:       4776 kB
+SUnreclaim:       155748 kB
+KernelStack:        3120 kB
+PageTables:         2124 kB
+VmallocUsed:       16604 kB
+Percpu:             1072 kB
+M_UPT
+38044.17 151814.03
+M_CT
+17
+M_CTE
+0
+M_MODS
+65
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 22330739 TX 96571798
+M_SOCK
+sockets: used 139
+TCP: inuse 3 orphan 0 tw 0 alloc 12 mem 256
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+195
+M_LOAD
+0.00 0.02 0.00 1/194 2370
+M_PERDEV
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+gretap0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+erspan0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+tunnel:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+fp_rps:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+switch0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  eth0:       0       0    0    0    0     0          0         0   838182    5090    0    0    0     0       0          0
+  eth1:       0       0    0    0    0     0          0         0        0       0    0    2    0     0       0          0
+  eth2: 1703922   10173    0    0    0     0          0         0   825626   15264    0    0    0     0       0          0
+  eth3: 1703988   10174    0    0    0     0          0         0   825564   15262    0    0    0     0       0          0
+  eth4: 18922829  171446    0 44655    0     0          0         0 94083241  217201    0    0    0     0       0          0
+  eth5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ tunl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  sit0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6tnl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq1:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq2:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq3:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq4:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq6:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq7:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq8:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq9:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq10:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq11:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq12:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq13:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq14:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq15:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq16:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq17:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq18:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq19:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq20:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq21:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq22:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq23:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ omci0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  oam0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+M_END
+--- sample 12 ts=2026-12-11 10:27:00 epoch=1796956021 lock_wait=0.0s dur=0.1s retries=0 end_ok=True ---
+MemTotal:         446152 kB
+MemFree:           82924 kB
+MemAvailable:      81952 kB
+Buffers:               0 kB
+Cached:           138212 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            138212 kB
+Slab:             164168 kB
+SReclaimable:       4776 kB
+SUnreclaim:       159392 kB
+KernelStack:        3168 kB
+PageTables:         2124 kB
+VmallocUsed:       16652 kB
+Percpu:             1072 kB
+M_UPT
+38344.17 153008.47
+M_CT
+19
+M_CTE
+0
+M_MODS
+65
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 22816683 TX 99808447
+M_SOCK
+sockets: used 139
+TCP: inuse 3 orphan 0 tw 0 alloc 12 mem 0
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+198
+M_LOAD
+0.00 0.00 0.00 1/197 2392
+M_PERDEV
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+gretap0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+erspan0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+tunnel:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+fp_rps:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+switch0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  eth0:       0       0    0    0    0     0          0         0   844782    5130    0    0    0     0       0          0
+  eth1:       0       0    0    0    0     0          0         0        0       0    0    2    0     0       0          0
+  eth2: 1717342   10253    0    0    0     0          0         0   832126   15384    0    0    0     0       0          0
+  eth3: 1717408   10254    0    0    0     0          0         0   832064   15382    0    0    0     0       0          0
+  eth4: 19381933  175671    0 45002    0     0          0         0 97300288  224247    0    0    0     0       0          0
+  eth5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ tunl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  sit0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6tnl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq1:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq2:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq3:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq4:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq6:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq7:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq8:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq9:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq10:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq11:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq12:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq13:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq14:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq15:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq16:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq17:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq18:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq19:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq20:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq21:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq22:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq23:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ omci0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  oam0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+M_END
+--- sample 13 ts=2026-12-11 10:32:00 epoch=1796956321 lock_wait=0.0s dur=0.1s retries=0 end_ok=True ---
+MemTotal:         446152 kB
+MemFree:           78664 kB
+MemAvailable:      77692 kB
+Buffers:               0 kB
+Cached:           138212 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            138212 kB
+Slab:             167812 kB
+SReclaimable:       4776 kB
+SUnreclaim:       163036 kB
+KernelStack:        3136 kB
+PageTables:         2124 kB
+VmallocUsed:       16636 kB
+Percpu:             1072 kB
+M_UPT
+38644.17 154202.86
+M_CT
+18
+M_CTE
+0
+M_MODS
+65
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 23296615 TX 103030968
+M_SOCK
+sockets: used 139
+TCP: inuse 3 orphan 0 tw 0 alloc 12 mem 0
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+196
+M_LOAD
+0.00 0.00 0.00 1/195 2431
+M_PERDEV
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+gretap0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+erspan0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+tunnel:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+fp_rps:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+switch0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  eth0:       0       0    0    0    0     0          0         0   851382    5170    0    0    0     0       0          0
+  eth1:       0       0    0    0    0     0          0         0        0       0    0    2    0     0       0          0
+  eth2: 1730762   10333    0    0    0     0          0         0   838626   15504    0    0    0     0       0          0
+  eth3: 1730828   10334    0    0    0     0          0         0   838564   15502    0    0    0     0       0          0
+  eth4: 19835025  179837    0 45351    0     0          0         0 100503210  231293    0    0    0     0       0          0
+  eth5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ tunl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  sit0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6tnl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq1:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq2:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq3:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq4:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq6:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq7:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq8:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq9:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq10:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq11:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq12:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq13:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq14:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq15:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq16:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq17:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq18:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq19:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq20:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq21:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq22:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq23:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ omci0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  oam0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+M_END
+--- sample 14 ts=2026-12-11 10:37:00 epoch=1796956621 lock_wait=0.0s dur=0.1s retries=0 end_ok=True ---
+MemTotal:         446152 kB
+MemFree:           75488 kB
+MemAvailable:      74532 kB
+Buffers:               0 kB
+Cached:           138212 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+Shmem:            138212 kB
+Slab:             171292 kB
+SReclaimable:       4808 kB
+SUnreclaim:       166484 kB
+KernelStack:        3152 kB
+PageTables:         2124 kB
+VmallocUsed:       16636 kB
+Percpu:             1072 kB
+M_UPT
+38944.17 155397.33
+M_CT
+18
+M_CTE
+0
+M_MODS
+65
+M_CRASH
+1
+M_CRASH2
+0
+M_DEV
+RX 23774014 TX 106260557
+M_SOCK
+sockets: used 139
+TCP: inuse 3 orphan 0 tw 0 alloc 12 mem 0
+UDP: inuse 0 mem 0
+UDPLITE: inuse 0
+RAW: inuse 0
+FRAG: inuse 0 memory 0
+M_PROCS
+197
+M_LOAD
+0.00 0.00 0.00 1/196 2459
+M_PERDEV
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+gretap0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+erspan0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+tunnel:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+fp_rps:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+switch0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  eth0:       0       0    0    0    0     0          0         0   857982    5210    0    0    0     0       0          0
+  eth1:       0       0    0    0    0     0          0         0        0       0    0    2    0     0       0          0
+  eth2: 1744182   10413    0    0    0     0          0         0   845126   15624    0    0    0     0       0          0
+  eth3: 1744248   10414    0    0    0     0          0         0   845064   15622    0    0    0     0       0          0
+  eth4: 20285584  183933    0 45700    0     0          0         0 103713199  238337    0    0    0     0       0          0
+  eth5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ tunl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  sit0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6tnl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq1:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq2:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq3:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq4:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq6:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq7:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq8:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq9:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq10:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq11:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq12:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq13:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq14:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq15:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq16:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq17:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq18:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq19:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq20:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq21:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq22:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq23:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ omci0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  oam0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+M_END
+===== RUN DONE 2026-12-11 10:37:00 =====

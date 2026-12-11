@@ -1,0 +1,16 @@
+		 * For the time being, just ignore Priority Code Point
+		 */
+		__vlan_hwaccel_clear_tag(skb);
+	}
+
+	/* ROS_FASTPATH_HOOKS_RX: RouterOS rx_handler_hook (Image726 0xBCF758). */
+	if (static_branch_unlikely(&rx_handler_jump) && rx_handler_hook) {
+		if (rx_handler_hook(skb)) {
+			ret = NET_RX_DROP;
+			goto out;
+		}
+	}
+
+	type = skb->protocol;
+
+	/* deliver only exact match when indicated */

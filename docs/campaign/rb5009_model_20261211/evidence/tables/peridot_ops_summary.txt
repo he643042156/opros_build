@@ -1,0 +1,8 @@
+peridot switch_type (marvell_amethyst.ko .data+0x360, id=0x23=35)
+ops slots 0x48..0x1a8: 45 total, 36 filled, 9 NULL
+NULL slots: set_isolation(+0x58), port_xmit(+0x70), link_changed(+0x80),
+            rx(+0x140), dump(+0x180), dump2(+0x188), ioctl(+0x198),
+            reserved_1a0(+0x1a0), reserved_1a8(+0x1a8)
+header/aux pointers: id +0x10, counter_map +0x38, phy_ops +0x40
+ABI note: the three Marvell switch_type structs are 0x1b0 bytes apart;
+          the embedded phy_ops_store (+0x1b0..0x1ff, alder 0x200 layout) is ABSENT here.

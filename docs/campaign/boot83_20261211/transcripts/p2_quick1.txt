@@ -1,0 +1,3 @@
+### /tool traffic-generator quick interface=ether3 packet-size=4000 tx-size=10
+bad parameter tx-size (line 1 column 75)
+### rc=1

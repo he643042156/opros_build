@@ -1,0 +1,56 @@
+== PONWRT vendor driver references (linux-6.18.60) ==
+--- drivers/thermal/airoha_thermal.c ---
+19:#define EN7581_DOUT_TADC			0x2f8
+20:#define   EN7581_DOUT_TADC_MASK			GENMASK(15, 0)
+29:#define EN7581_TEMPMONCTL0			0x800
+372:static int en7581_thermal_get_temp(struct thermal_zone_device *tz, int *temp)
+408:			       RAW_TO_TEMP(priv, FIELD_MAX(EN7581_DOUT_TADC_MASK)));
+420:			      RAW_TO_TEMP(priv, FIELD_MAX(EN7581_DOUT_TADC_MASK)));
+431:		regmap_write(priv->map, EN7581_TEMPMONCTL0, EN7581_SENSE0_EN);
+437:	.get_temp = en7581_thermal_get_temp,
+521:		     priv->scu_adc_res.start + EN7581_DOUT_TADC);
+563:	[AIROHA_THERMAL_DOUT_TADC] = REG_FIELD(EN7581_DOUT_TADC, 0, 15),
+774:		tz = devm_thermal_of_zone_register(dev, i, zone,
+818:	{ .compatible = "airoha,en7581-thermal", .data = &en7581_data },
+827:		.of_match_table = airoha_thermal_match,
+835:MODULE_DESCRIPTION("Airoha thermal driver");
+--- drivers/watchdog/airoha_wdt.c ---
+43:#define WDT_HEARTBEAT			24
+44:static int heartbeat = WDT_HEARTBEAT;
+47:		 __MODULE_STRING(WDT_HEARTBEAT) ")");
+54:static int airoha_wdt_start(struct watchdog_device *wdog_dev)
+80:static int airoha_wdt_ping(struct watchdog_device *wdog_dev)
+98:		return airoha_wdt_start(wdog_dev);
+120:	.start = airoha_wdt_start,
+122:	.ping = airoha_wdt_ping,
+160:	wdog_dev->max_timeout = FIELD_MAX(WDT_TIMER_VAL) / airoha_wdt->wdt_freq;
+167:	ret = devm_watchdog_register_device(dev, wdog_dev);
+190:		airoha_wdt_start(&airoha_wdt->wdog_dev);
+191:		airoha_wdt_ping(&airoha_wdt->wdog_dev);
+196:static const struct of_device_id airoha_wdt_of_match[] = {
+197:	{ .compatible = "airoha,en7581-wdt", },
+201:MODULE_DEVICE_TABLE(of, airoha_wdt_of_match);
+210:		.of_match_table = airoha_wdt_of_match,
+218:MODULE_DESCRIPTION("Airoha EN7581 Watchdog Driver");
+--- drivers/pwm/pwm-airoha.c ---
+602:	{ .compatible = "airoha,en7581-pwm" },
+621:MODULE_DESCRIPTION("Airoha EN7581 PWM driver");
+
+== Our kernel tree roscompat watchdog (soft /dev/watchdog fallback) ==
+8: * magic 'V' keeps the watchdog armed; when the timeout expires the guest is
+25:#define RS_WDT_MINOR		130
+65:	pr_info("roscompat: watchdog armed (%u s)\n", rs_wdt_timeout);
+147:		pr_info("roscompat: watchdog disarmed (magic close)\n");
+168:	.minor	= RS_WDT_MINOR,
+179:	err = misc_register(&rs_wdt_dev);
+181:		/* A real watchdog driver may own 10:130 already. */
+182:		pr_info("roscompat: soft watchdog not registered (%d)\n", err);
+185:	pr_info("roscompat: soft watchdog at 10:%d\n", RS_WDT_MINOR);
+
+== Kernel 6.18.60 LED core API used by ledgroup.ko ==
+/home/free/xg-040g-md/fwdfast_rea/work/kernel149/linux-6.18.60-151-src/drivers/leds/led-class.c:484:int led_classdev_register_ext(struct device *parent,
+/home/free/xg-040g-md/fwdfast_rea/work/kernel149/linux-6.18.60-151-src/drivers/leds/led-class.c:588:EXPORT_SYMBOL_GPL(led_classdev_register_ext);
+/home/free/xg-040g-md/fwdfast_rea/work/kernel149/linux-6.18.60-151-src/drivers/leds/led-triggers.c:318:int led_trigger_register(struct led_trigger *trig)
+/home/free/xg-040g-md/fwdfast_rea/work/kernel149/linux-6.18.60-151-src/drivers/leds/led-triggers.c:352:EXPORT_SYMBOL_GPL(led_trigger_register);
+/home/free/xg-040g-md/fwdfast_rea/work/kernel149/linux-6.18.60-151-src/drivers/leds/led-triggers.c:408:void led_trigger_event(struct led_trigger *trig,
+/home/free/xg-040g-md/fwdfast_rea/work/kernel149/linux-6.18.60-151-src/drivers/leds/led-triggers.c:423:EXPORT_SYMBOL_GPL(led_trigger_event);

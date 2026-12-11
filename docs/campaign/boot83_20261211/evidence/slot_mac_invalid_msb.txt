@@ -1,0 +1,3 @@
+### /interface ethernet set ether3 mac-address=02:1B:83:00:00:83
+failure: could not set mac address (/interface/ethernet/set; line 1)
+### rc=0

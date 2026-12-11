@@ -1,0 +1,5 @@
+grep -A16 "cl:" /sys/kernel/debug/tracing/trace | head -200
+echo ---DEV---
+grep eth0 /proc/net/dev
+echo ---MEM---
+grep -E "^(SUnreclaim|Slab|MemAvailable):" /proc/meminfo

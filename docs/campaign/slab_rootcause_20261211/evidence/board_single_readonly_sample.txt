@@ -1,0 +1,4 @@
+board single read-only sample 2026-12-11 ~10:47 CST
+MemAvailable:      56528 kB
+SUnreclaim:       177456 kB
+/proc/uptime: 39662.98 158248.27

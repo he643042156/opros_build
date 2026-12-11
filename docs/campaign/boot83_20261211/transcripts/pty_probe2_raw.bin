@@ -1,0 +1,18 @@
+
+===== packet-template add name=b83t =====
+/tool traffic-generator packet-template add name=b83t[admin@ax3-lab] > /tool traffic-generator packet-template add name=b83t
+interrupted
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > [admin@ax3-lab] > 
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+===== stream add tx-template= then ? =====
+/tool traffic-generator stream add name=b83s packet-size=4000[admin@ax3-lab] > /tool traffic-generator stream add name=b83s packet-size=400><r stream add name=b83s packet-size=4000                                       <r stream add name=b83s packet-size=4000 tx-template=<r stream add name=b83s packet-size=4000 tx-template=
+tx-template:                                                                   tx-template: ?tx-template: ?
+Script Error: action cancelled
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > [admin@ax3-lab] > 
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 
+===== stream add (no args) interactive =====
+/tool traffic-generator stream add[admin@ax3-lab] > /tool traffic-generator stream add
+tx-template:                                                                   tx-template: tx-template: 
+Script Error: action cancelled
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > [admin@ax3-lab] > 
+[admin@ax3-lab] >                                                              [admin@ax3-lab] > 

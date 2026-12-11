@@ -1,0 +1,19 @@
+== Boot #82: health feature + real WDT evidence ==
+820:Features: system advanced-tools !container !calea !cloud-server !devtools dfstest dhcp !dude !gps hotspot !iot ipv6 !kvm !modemlog ! !netinstall !openflow option ppp !rb-netinstall !rose-storage security !terragraph !tr069-client !training !ups !user-manager !wireless wifi !ww2-testcmd !wipe-vm !zerotier !rbmeta rbswitch notvm smp !lcd !poe !poeattiny !poepwrchg !poesettings !musicswitch switch !multiswitch !chr nochr !sim-slot !modem-antenna-switch !modem-antenna-scan !rb-gps 60ghz oldswitch !crs_prestera !swos !pwrlink !wpssync ptp !gpio !nband !pcie_passthrough switch-mirror1 !switch-mv88e6xxx !switch-mirror-prestera !switch-rate !storage !switch-marvell !wireguard-relay cloud-vpn !ww2-mtktest !uefi !prestera-ac3 !prestera-bc2 !prestera-cpss health health-settings !fix-rb !iot-bt-extra !mode-tainted mode-tainting-enabled mode-scheduler mode-socks mode-fetch mode-pptp mode-l2tp mode-btest !mode-trafgen mode-sniff mode-ipsec mode-romon mode-proxy mode-hotspot mode-smb mode-email mode-zerotier !mode-container !mode-downgrade !mode-partitions !mode-bootloader !poe-4p-power !lora-test !dev-testing !partitions !rb-usb !button-mode !button-wps !ww2-sigmadut !sim-link rps !dev-sfp !ww2-mmtest !cmr app !ww2-be-testcmd !dev-nfc !iot-bt-test !poe-in !usb-hub synce
+523:[    2.553843] roscompat: soft watchdog not registered (-16)
+1231:[   56.853383] airoha-xpon 1fb64000.ethernet: PON LED triggers registered: eth5-registration, eth5-los, eth5-online
+826:Start: mproxy log moduler discover net sys2 upnp dhcpclient route modprobed sermgr diskd pon-provider apptraffic led quickset watchdog cloudpingd ww2 bth mactel bridge2 macping btest radvd cloud
+
+== QEMU official userspace: watchdog arm/disarm/arm ==
+218:[    7.319118] roscompat: watchdog pet #1
+219:[    7.319224] roscompat: watchdog armed (10 s)
+220:[    7.320117] roscompat: watchdog disarmed (magic close)
+524:[   12.881838] roscompat: watchdog armed (10 s)
+
+== Boot #82 initrd module count and leds-gpio absence ==
+ko_count=576
+leds_gpio_entries=0
+
+== system.x3 board entries ==
+xg-040g_hits=0
+rb5009_hits=0

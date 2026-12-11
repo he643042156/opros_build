@@ -1,0 +1,41 @@
+	if (skb->len < 8)
+		return;
+	hdr = (u32 *)skb->data;
+	ifindex = hdr[0];
+	priority = hdr[1];
+	len = skb->len - 8;
+	dev = dev_get_by_index(&init_net, ifindex);
+	if (!dev) {
+		pr_info("packet_hook: inject on nonexisting dev: %u\n", ifindex);
+		return;
+	}
+	if (len > 0) {
+		struct sk_buff *nskb = netdev_alloc_skb(dev, len + NET_SKB_PAD);
+
+		if (nskb) {
+			skb_reserve(nskb, NET_SKB_PAD);
+			skb_copy_bits(skb, 8, skb_put(nskb, len), len);
+			nskb->dev = dev;
+			nskb->priority = priority;
+			if (dev->type == ARPHRD_ETHER && len >= ETH_HLEN) {
+				nskb->protocol =
+					*(__be16 *)(nskb->data + 2 * ETH_ALEN);
+				skb_reset_mac_header(nskb);
+				skb_set_network_header(nskb, ETH_HLEN);
+			} else {
+				nskb->protocol = htons(ETH_P_IP);
+				skb_set_network_header(nskb, 0);
+			}
+			dev_queue_xmit(nskb);
+		}
+	}
+	dev_put(dev);
+}
+
+/* --------------------------------------------------------------------- */
+/* packet_type / fast path entry points                                  */
+
+static void netif_receive_try_fp_func(struct sk_buff *skb);
+
+
+/*

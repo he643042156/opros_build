@@ -1,0 +1,238 @@
+evidence_id: ev_441fd33dae825361d3f351834c6c2a0937c9adf98674e4801eb7ff31e8dd2fac
+operation: analyze_function
+provider: ghidra 12.2
+target_sha256: 84ec3b4b4437d97240d80beba73a12ac8793f9b2063f0ae41960963b6ff83111
+function: 0x114e28 ptp_hook_ptype_rx
+
+ASSEMBLY
+0x114e28: stp x30, x19, [sp, #-0x40]!
+0x114e2c: mov x19, x0
+0x114e30: mrs x2, tpidr_el1
+0x114e34: stp x20, x21, [sp, #0x10]
+0x114e38: ldr x0, 0x115020
+0x114e3c: ldr x20, [x0, x2#0x0]
+0x114e40: cmp x20, #0x0
+0x114e44: csel x20, x20, x1, ne
+0x114e48: ldr w0, [x20, #0x21c]
+0x114e4c: tbz w0, #0x1f, 0x00114e7c
+0x114e50: ldrh w0, [x20, #0xa14]
+0x114e54: add x21, x20, #0x880
+0x114e58: tbz w0, #0x8, 0x00114e7c
+0x114e5c: ldr x0, [x21, #0x2b8]
+0x114e60: cbz x0, 0x00114e7c
+0x114e64: ldr x0, [x0, #0x8]
+0x114e68: cbz x0, 0x00114e7c
+0x114e6c: ldp x0, x1, [x19, #0xc8]
+0x114e70: sub x0, x1, x0
+0x114e74: cmp w0, #0xd
+0x114e78: b.hi 0x00114e94
+0x114e7c: mov x0, x19
+0x114e80: bl 0x001291b0
+0x114e84: mov w0, #0x0
+0x114e88: ldp x20, x21, [sp, #0x10]
+0x114e8c: ldp x30, x19, [sp], #0x40
+0x114e90: ret
+0x114e94: str x22, [sp, #0x20]
+0x114e98: sub x5, x1, #0xe
+0x114e9c: str x5, [x19, #0xd0]
+0x114ea0: ldp w0, w2, [x19, #0x78]
+0x114ea4: add w4, w0, #0xe
+0x114ea8: str w4, [x19, #0x78]
+0x114eac: cmn w0, #0xf
+0x114eb0: b.ls 0x00114ec4
+0x114eb4: str w0, [x19, #0x78]
+0x114eb8: cmp w0, w2
+0x114ebc: b.cs 0x00114ffc
+0x114ec0: brk 0x800
+0x114ec4: ldrh w3, [x5, #0xc]
+0x114ec8: mov w6, #0xf788
+0x114ecc: cmp w3, w6
+0x114ed0: b.ne 0x00114efc
+0x114ed4: cmp w4, #0x2f
+0x114ed8: b.ls 0x00114eb4
+0x114edc: ldrb w3, [x1]
+0x114ee0: str w0, [x19, #0x78]
+0x114ee4: cmp w0, w2
+0x114ee8: b.cc 0x00114ec0
+0x114eec: tst w3, #0xc
+0x114ef0: mov w2, #0x42
+0x114ef4: cset w22, eq
+0x114ef8: b 0x00114f68
+0x114efc: cmp w3, #0x8
+0x114f00: b.ne 0x00114eb4
+0x114f04: cmp w4, #0x21
+0x114f08: b.ls 0x00114eb4
+0x114f0c: ldrb w3, [x1, #0x9]
+0x114f10: cmp w3, #0x11
+0x114f14: b.ne 0x00114eb4
+0x114f18: ldrb w3, [x1]
+0x114f1c: ubfiz w3, w3, #0x2, #0x4
+0x114f20: add w6, w3, #0x38
+0x114f24: cmp w4, w6
+0x114f28: b.cc 0x00114eb4
+0x114f2c: add w3, w3, #0xe
+0x114f30: add x3, x5, w3, UXTW 
+0x114f34: mov w5, #0xffffc0ff
+0x114f38: ldrh w4, [x3, #0x2]
+0x114f3c: add w4, w4, w5
+0x114f40: mov w5, #0xfeff
+0x114f44: tst w4, w5
+0x114f48: b.ne 0x00114eb4
+0x114f4c: ldrb w3, [x3, #0x8]
+0x114f50: str w0, [x19, #0x78]
+0x114f54: cmp w0, w2
+0x114f58: b.cc 0x00114ec0
+0x114f5c: tst w3, #0xc
+0x114f60: mov w2, #0x12
+0x114f64: cset w22, eq
+0x114f68: str x1, [x19, #0xd0]
+0x114f6c: mov w1, #0xa20
+0x114f70: mov x0, x19
+0x114f74: str w2, [sp, #0x3c]
+0x114f78: bl 0x00129548
+0x114f7c: mov x1, x0
+0x114f80: cbz x0, 0x00114fbc
+0x114f84: str x20, [x0, #0x10]
+0x114f88: cbz w22, 0x00114fd8
+0x114f8c: ldr x0, [x21, #0x2b8]
+0x114f90: ldr w2, [sp, #0x3c]
+0x114f94: ldr x3, [x0, #0x8]
+0x114f98: add x0, x20, #0x888
+0x114f9c: blr x3
+0x114fa0: ldr x22, [sp, #0x20]
+0x114fa4: mov x0, x19
+0x114fa8: bl 0x001291b0
+0x114fac: mov w0, #0x0
+0x114fb0: ldp x20, x21, [sp, #0x10]
+0x114fb4: ldp x30, x19, [sp], #0x40
+0x114fb8: ret
+0x114fbc: ldr x22, [sp, #0x20]
+0x114fc0: mov x0, x19
+0x114fc4: bl 0x001291b0
+0x114fc8: mov w0, #0x0
+0x114fcc: ldp x20, x21, [sp, #0x10]
+0x114fd0: ldp x30, x19, [sp], #0x40
+0x114fd4: ret
+0x114fd8: mov x1, #0x0
+0x114fdc: bl 0x00114c80
+0x114fe0: ldr x22, [sp, #0x20]
+0x114fe4: mov x0, x19
+0x114fe8: bl 0x001291b0
+0x114fec: mov w0, #0x0
+0x114ff0: ldp x20, x21, [sp, #0x10]
+0x114ff4: ldp x30, x19, [sp], #0x40
+0x114ff8: ret
+0x114ffc: str x1, [x19, #0xd0]
+0x115000: mov x0, x19
+0x115004: ldr x22, [sp, #0x20]
+0x115008: bl 0x001291b0
+0x11500c: mov w0, #0x0
+0x115010: ldp x20, x21, [sp, #0x10]
+0x115014: ldp x30, x19, [sp], #0x40
+0x115018: ret
+
+PSEUDOCODE
+
+undefined8 ptp_hook_ptype_rx(long param_1,long param_2)
+
+{
+  uint uVar1;
+  long lVar2;
+  uint uVar3;
+  uint uVar4;
+  byte *pbVar5;
+  byte bVar6;
+  int iVar7;
+  code *pcVar8;
+  long lVar9;
+  undefined4 uVar10;
+  byte *pbVar11;
+  
+  lVar9 = tpidr_el1;
+  lVar2 = *(long *)(&per_cpu_port + lVar9);
+  if (*(long *)(&per_cpu_port + lVar9) == 0) {
+    lVar2 = param_2;
+  }
+  if ((((-1 < *(int *)(lVar2 + 0x21c)) || ((*(ushort *)(lVar2 + 0xa14) >> 8 & 1) == 0)) ||
+      (*(long *)(lVar2 + 0xb38) == 0)) ||
+     ((*(long *)(*(long *)(lVar2 + 0xb38) + 8) == 0 ||
+      (pbVar5 = *(byte **)(param_1 + 0xd0),
+      (uint)((int)pbVar5 - (int)*(undefined8 *)(param_1 + 200)) < 0xe)))) {
+    kfree_skb(param_1);
+    return 0;
+  }
+  pbVar11 = pbVar5 + -0xe;
+  *(byte **)(param_1 + 0xd0) = pbVar11;
+  uVar3 = *(uint *)(param_1 + 0x78);
+  uVar4 = *(uint *)(param_1 + 0x7c);
+  uVar1 = uVar3 + 0xe;
+  *(uint *)(param_1 + 0x78) = uVar1;
+  if (uVar3 < 0xfffffff2) {
+    if (*(short *)(pbVar5 + -2) == -0x878) {
+      if (0x2f < uVar1) {
+        bVar6 = *pbVar5;
+        *(uint *)(param_1 + 0x78) = uVar3;
+        if (uVar4 <= uVar3) {
+          uVar10 = 0x42;
+LAB_00114f68:
+          *(byte **)(param_1 + 0xd0) = pbVar5;
+          lVar9 = skb_clone(param_1,0xa20);
+          if (lVar9 == 0) {
+            kfree_skb(param_1,0);
+            return 0;
+          }
+          *(long *)(lVar9 + 0x10) = lVar2;
+          if ((bVar6 & 0xc) == 0) {
+            (**(code **)(*(long *)(lVar2 + 0xb38) + 8))(lVar2 + 0x888,lVar9,uVar10);
+            kfree_skb(param_1);
+            return 0;
+          }
+          ptp_hook_on_rx_tstamp(lVar9,0);
+          kfree_skb(param_1);
+          return 0;
+        }
+        goto LAB_00114ec0;
+      }
+    }
+    else if (((*(short *)(pbVar5 + -2) == 8) && (0x21 < uVar1)) && (pbVar5[9] == 0x11)) {
+      iVar7 = (*pbVar5 & 0xf) * 4;
+      if (iVar7 + 0x38U <= uVar1) {
+        uVar1 = iVar7 + 0xe;
+        if ((*(short *)(pbVar11 + (ulong)uVar1 + 2) + 0xc0ffU & 0xfeff) == 0) {
+          bVar6 = pbVar11[(ulong)uVar1 + 8];
+          *(uint *)(param_1 + 0x78) = uVar3;
+          if (uVar4 <= uVar3) {
+            uVar10 = 0x12;
+            goto LAB_00114f68;
+          }
+          goto LAB_00114ec0;
+        }
+      }
+    }
+  }
+  *(uint *)(param_1 + 0x78) = uVar3;
+  if (uVar4 <= uVar3) {
+    *(byte **)(param_1 + 0xd0) = pbVar5;
+    kfree_skb(param_1);
+    return 0;
+  }
+LAB_00114ec0:
+                    /* WARNING: Does not return */
+  pcVar8 = (code *)SoftwareBreakpoint(0x800,0x114ec4);
+  (*pcVar8)();
+}
+
+
+
+LIMITATIONS
+- The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.
+- Ghidra Program checkpoint mode is disabled: closing discards metadata edits; original executable bytes are unchanged. For stock ELF/PE/Mach-O on Linux/macOS, set REA_GHIDRA_CHECKPOINT_DIR to a private absolute directory before starting REA (restart MCP after changing its startup environment).
+- Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.
+- Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.
+- References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.
+- The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.
+- Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.
+- Synthetic Ghidra entry-point references without actionable memory sources are omitted.
+- The Java bridge serializes one function request per Program. Decompilation runs until completion or caller cancellation unless REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS sets a per-function limit. That limit stops the requested decompile without requesting session closure; caller cancellation requests session closure.
+- Known provider defect ghidra-9996 (jump-table-flow-references-omitted): Ghidra 12.2 can omit jump-table flow references and emit incorrect decompiler output for clang -O0 x86-64 switches whose case labels start above zero. Upstream issue https://github.com/NationalSecurityAgency/ghidra/issues/9996 is closed by c93917a622211349998f641de54cfdbe0e0e5bee, milestone 12.2.1, which is not yet released. This limitation is recorded for parsed 12.2 releases whose patch is below 12.2.1, including a zero patch and a suffix, and clears on 12.2.1. REA's verified switch lane compiles with -O2 and does not cover this shape.
+- Known provider defect ghidra-10154 (jump-table-unrecovered-function-truncated): Ghidra 12.2 leaves an aarch64 switch unrecovered when it is a byte-offset bounded by and-0xff. The function body stops at the indirect branch. Upstream issue https://github.com/NationalSecurityAgency/ghidra/issues/10154 is open and names a Swift -O swift-enum switch; it has no fix commit and no milestone. REA reproduced the unrecovered jump table on the exact 12.2 build with an AArch64 ELF object of that instruction shape. A compare-bounded byte table still recovers. This record stays on every admitted build until a release is known to clear it.

@@ -1,0 +1,105 @@
+== Boot #82 FIT DTB health nodes (extracted from /srv/tftp/xg-md/xg-md-boot82-f1f2.itb member fdt) ==
+    thermal-zones {
+        cpu-thermal {
+            polling-delay-passive = <0x00000000>;
+            polling-delay = <0x00000000>;
+            thermal-sensors = <0x0000001a 0x00000000>;
+            trips {
+                cpu-hot {
+                    temperature = <0x00017318>;
+                    hysteresis = <0x000003e8>;
+                    type = "hot";
+                    phandle = <0x0000001b>;
+                };
+--- watchdog node ---
+        watchdog@1fbf0100 {
+            compatible = "airoha,en7581-wdt";
+            reg = <0x00000000 0x1fbf0100 0x00000000 0x00000038>;
+            clocks = <0x00000021 0x00000002>;
+            clock-names = "bus";
+        };
+--- thermal sensor node ---
+        thermal-sensor@1efbd000 {
+            compatible = "airoha,en7581-thermal";
+            reg = <0x00000000 0x1efbd000 0x00000000 0x00000d5c>;
+            interrupts = <0x00000000 0x00000017 0x00000004>;
+            airoha,chip-scu = <0x00000028>;
+            #thermal-sensor-cells = <0x00000000>;
+            phandle = <0x0000001a>;
+        };
+--- gpio-leds node ---
+    leds {
+        compatible = "gpio-leds";
+        led-0 {
+            color = <0x00000002>;
+            function = "power";
+            gpios = <0x0000001d 0x00000011 0x00000001>;
+            panic-indicator;
+        };
+        led-1 {
+            color = <0x00000002>;
+            function = "wan";
+            gpios = <0x0000001d 0x00000012 0x00000001>;
+            linux,default-trigger = "eth5-registration";
+        };
+        led-2 {
+            color = <0x00000001>;
+            function = "wan";
+            gpios = <0x0000001d 0x00000013 0x00000001>;
+            linux,default-trigger = "eth5-los";
+        };
+        led-3 {
+            color = <0x00000002>;
+            function = "wan-online";
+            gpios = <0x0000001d 0x00000014 0x00000001>;
+            linux,default-trigger = "eth5-online";
+        };
+        led-4 {
+            color = <0x00000002>;
+            function = "usb";
+            function-enumerator = <0x00000002>;
+            gpios = <0x0000001d 0x00000022 0x00000001>;
+            linux,default-trigger = "usbport";
+            trigger-sources = <0x0000001e>;
+        };
+        led-5 {
+            color = <0x00000002>;
+            function = "usb";
+            function-enumerator = <0x00000001>;
+            gpios = <0x0000001d 0x00000023 0x00000001>;
+            linux,default-trigger = "usbport";
+            trigger-sources = <0x0000001f>;
+        };
+    };
+                    leds {
+                        #address-cells = <0x00000001>;
+                        #size-cells = <0x00000000>;
+                        led@0 {
+                            reg = <0x00000000>;
+                            status = "okay";
+                            color = <0x00000002>;
+                            function = "lan";
+                            function-enumerator = <0x00000002>;
+                            active-low;
+                        };
+                        led@1 {
+                            reg = <0x00000001>;
+                            status = "disabled";
+                        };
+                    };
+                };
+                ethernet-phy@b {
+                    compatible = "ethernet-phy-ieee802.3-c22";
+                    reg = <0x0000000b>;
+                    phy-mode = "internal";
+                    #phy-cells = <0x00000000>;
+                    status = "okay";
+                    pinctrl-names = "gbe-led";
+                    pinctrl-0 = <0x0000003c>;
+                    phandle = <0x00000041>;
+                    leds {
+--- pwm node ---
+            pwm {
+                compatible = "airoha,en7581-pwm";
+                #pwm-cells = <0x00000003>;
+            };

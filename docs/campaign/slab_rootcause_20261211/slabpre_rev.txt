@@ -1,0 +1,49 @@
+can't access tty; job control turned off
+~ # D_BEGIN
+~ # MemAvailable:    1738176 kB
+Slab:             104228 kB
+SUnreclaim:       101380 kB
+608.06 1155.88
+M_DEV
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  eth0: 3249721   59935    0    0    0     0          0         0 89726334   59932    0    0    0     0       0          0
+  gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+gretap0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+erspan0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+tunnel:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+fp_rps:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ tunl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  sit0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6tnl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq1:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq2:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq3:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq4:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq5:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq6:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq7:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq8:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  imq9:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq10:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq11:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq12:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq13:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq14:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq15:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq16:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq17:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq18:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq19:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq20:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq21:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq22:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ imq23:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+M_SLAB
+skbuff_small_head  59915  59915    704   23    4 : tunables    0    0    0 : slabdata   2605   2605      0
+skbuff_head_cache  60000  60000    256   16    1 : tunables    0    0    0 : slabdata   3750   3750      0
+kmemleak_object   171935 172416    168   24    1 : tunables    0    0    0 : slabdata   7184   7184      0
+~ # D_END

@@ -1,0 +1,28 @@
+en7581_slots_harness: logic unit tests
+PASS bridge all-zero
+PASS bridge bit16
+PASS bridge bit19 igmp
+PASS bridge policy 20..22
+PASS bridge bit23 bond gate
+PASS bridge userspace shape
+PASS PVC VLAN-unaware value
+PASS vlan range start
+PASS vlan range end
+PASS msti from bond
+PASS msti mask 6 bits
+PASS msti wrap 0x41 -> 1
+PASS poke reg 0
+PASS poke last word
+PASS poke past window
+PASS poke page field
+PASS poke reg field
+PASS mac unicast
+PASS mac multicast rejected
+PASS mac zero rejected
+PASS mac locally-administered
+PASS mac NULL rejected
+PASS VAWD1 add word
+PASS VAWD1 literal 0x50040003
+PASS VAWD2 set tagged port2
+PASS VAWD2 clear port0
+RESULT PASS

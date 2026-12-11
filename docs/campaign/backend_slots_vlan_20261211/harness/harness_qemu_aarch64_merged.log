@@ -1,0 +1,32 @@
+# merged tree: /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/en7581_fp_work_lag
+# en7581_slots_logic.h sha256 1880965f791a20194098800b85fa7e831490344a2c28395e9b2df57e3a6412ca
+# en7581_gsw.c sha256 e740078405aa655522a0866c2e6ec93a557431e0fc1a3e889cdb50168fe85a06
+# date: 2026-12-11T12:08:28+08:00
+en7581_slots_harness: logic unit tests
+PASS bridge all-zero
+PASS bridge bit16
+PASS bridge bit19 igmp
+PASS bridge policy 20..22
+PASS bridge bit23 bond gate
+PASS bridge userspace shape
+PASS PVC VLAN-unaware value
+PASS vlan range start
+PASS vlan range end
+PASS msti from bond
+PASS msti mask 6 bits
+PASS msti wrap 0x41 -> 1
+PASS poke reg 0
+PASS poke last word
+PASS poke past window
+PASS poke page field
+PASS poke reg field
+PASS mac unicast
+PASS mac multicast rejected
+PASS mac zero rejected
+PASS mac locally-administered
+PASS mac NULL rejected
+PASS VAWD1 add word
+PASS VAWD1 literal 0x50040003
+PASS VAWD2 set tagged port2
+PASS VAWD2 clear port0
+RESULT PASS

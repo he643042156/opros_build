@@ -1,0 +1,10 @@
+### /interface bridge host print
+Flags: D - DYNAMIC; L - LOCAL; E - EXTERNAL
+Columns: MAC-ADDRESS, VID, ON-INTERFACE, BRIDGE
+#     MAC-ADDRESS        VID  ON-INTERFACE  BRIDGE
+0 D E 02:DD:57:D4:B6:A2       lan3          b83br 
+1 DL  02:DD:57:D4:B6:A3       lan3          b83br 
+2 D E 02:DD:57:D4:B6:F6       lan3          b83br 
+3 DL  02:DD:57:D4:B6:A3    1  lan3          b83br 
+
+### rc=0

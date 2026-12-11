@@ -1,0 +1,136 @@
+# PKTHOOK-RX-CONSUME - S-1 exemption entry (frozen module amendment)
+# Wave: pkthook_consume_20261211 (RX skb leak fix landing; root cause from
+#       slab_rootcause_20261211 / XG040G-SLABDRIFT-001/002)
+# Base: R-03 historical precedent #1 (packet_hook skb reference balance)
+entries:
+  - id: PH-RX-CONSUME-BALANCE
+    wave: pkthook_consume_20261211
+    date: 2026-12-11
+    module: packet_hook
+    freeze_rules: [R-03, S-1]
+    historical_exemption:
+      ref: "R-03 precedent #1 (AGENT_RULES R-03) / NOTES_WP7_REALDEV section WP10.1 BR-03"
+      wording: "packet_hook 的 skb 引用配平（删除 unmatched consume_skb）"
+      path: "packet_hook/main.c: custom_packet_hook_rx() (bridge2 ownership seam)"
+      action: "removed consume_skb(skb) after skb_to_fp_buf(); vendor takes skb_get and releases it, so the hook must not steal the caller reference"
+      finding: |
+        该历史豁免与本次泄漏不是同一路径，也未造成本次缺失：WP10 删除的是
+        custom_packet_hook_rx() 中无配对 skb_get 的 consume_skb（bridge2 调用方
+        仍持有并释放自己的引用）；本泄漏位于 packet_type 处理函数
+        packet_hook_rx()。逐版本核对（handoff 20261127_083453、20261127_103436、
+        20261128_0642、20261130_0214 以及 wp12s10 pre-image
+        main.c.wp12s10.orig）显示 packet_hook_rx() 从恢复之初就是空的 ETH_P_ALL
+        observer，从未含 consume；2026-12-04 的 wp12s10 补丁才加入
+        fp_packet_hook_udp_tap() 并把 ptype 改为 ETH_P_IP，但未补引用配平。
+        因此本次是“恢复期从未恢复”的缺失，而非早期编辑误删；早期豁免的
+        宽泛措辞易被误读为本路径已配平，特此在案。另注：ETH_P_ALL 在 6.18
+        的 dev_add_pack 会被 ptype_head() 拒绝（该 pti 从未生效），故 wp12s10
+        改为 ETH_P_IP 后泄漏才开始。
+    changed_files:
+      - path: modules/packet_hook/main.c
+        baseline_sha256: 23aa51b2e518ededa0cc0dd908038ac5f20e142da554d961fe80155f9e6c3547
+        amended_sha256: f5a0171f11e7e97e12a954122cd575a4e102b4037e85fb9b414527394da5f0eb
+    reason: |
+      官方 packet_hook.ko (RouterOS 7.26beta7 arm64 5.6.3, sha256
+      84ec3b4b4437d97240d80beba73a12ac8793f9b2063f0ae41960963b6ff83111)
+      packet_hook_rx 0x101488 的 fresh REA 指令序列：
+        stp x30,x19,[sp,#-0x10]! ; mov x19,x0 ;
+        bl custom_packet_hook_rx (0x101148) ;
+        add x0,x19,#0xdc (skb->users) ; b 0x1014c8 ->
+        FUN_00101568(users, 1): ldxr/sub/stlxr 原子减 1 ->
+        FUN_001014d4: 若旧值 < 2 则 refcount_warn_saturate(users, 4=
+        REFCOUNT_DEC_LEAK) -> 返回 0。
+      即官方在 tap 之后对该 packet_type 处理函数持有的一份 users 引用执行
+      refcount_dec(&skb->users)，与 5.6.3 refcount_dec() 语义一致
+      （不相信自己是最后一个引用者；核心仍持原始引用）。
+      vendor 5.6.3 deliver_skb()（net/core/dev.c:2161-2169）无条件
+      refcount_inc(&skb->users) 后才调用 ptype->func，deliver_ptype_list_skb()
+      对非最后一个匹配 ptype 逐项如此；最后一个 ptype 由核心以原始引用直接
+      调用（dev.c:5158-5162/5185-5188）。因此 ptype 处理函数必须消费自己
+      拿到的引用；我方移植的 packet_hook_rx() 在 fp_packet_hook_udp_tap()
+      后直接 return 0，users 保持 2，ip_rcv_core() 的 skb_share_check() 克隆
+      后只释放调用者引用，原 skb（skbuff_head_cache 256 B +
+      skbuff_small_head 704 B = 960 B）悬空泄漏。
+      修复按官方语义在 tap 后消费该引用；我方 tap 是拷贝实现（不取额外引用），
+      故 consume_skb(skb) 恰好丢弃 deliver_skb() 授予的一份；users 在核心仍
+      持有引用时 > 1，不会提前 free。
+    impact: |
+      仅 packet_hook/main.c 的 packet_hook_rx()：tap 后增加一次 consume_skb()，
+      共 +10/-1 行（含说明注释），无导出符号、ABI、配置、netlink/sysfs 或其它
+      模块改动。custom_packet_hook_rx() 明确保持不消费（bridge2 调用方仍持有
+      并释放自己的引用，维持 WP10 BR-03 修复）；PTP 两个 ptype 的 kfree_skb
+      语义未改。导出符号集合与 #151 基线完全一致（65 个 __ksymtab_*）。
+    sweep:
+      official_inventory: |
+        init_module 0x122700 仅 1 次 dev_add_pack：DAT_0011a888.type=8
+        (ETH_P_IP)，DAT_0011a898.func=packet_hook_rx；ptp_hook_inc 0x114d80
+        在 refcnt==1 时注册 2 个 ptype：0x1201b8 ETH_P_IP、0x1201f8
+        ETH_P_1588(0x88f7)，func 均为 ptp_hook_ptype_rx 0x114e28。
+        官方无 ETH_P_IPV6(0x86dd) 注册。
+      result: |
+        1) main.c ph_packet_type (ETH_P_IP) packet_hook_rx：缺失消费 -> 本波修复。
+        2) ptp.c ptp_ptype_ip / ptp_ptype_1588 (ptp_hook_ptype_rx)：官方 0x114e28
+           所有出口 kfree_skb(skb)（REA 汇编 5 处引用）；我方同一函数在 clone
+           后及 drop 标签均 kfree_skb(skb)，已平衡，无需修改。
+        3) custom_packet_hook_rx (bridge2 调用，非 ptype)：官方 0x101148
+           skb_get(0x101550 inc) -> tap -> put；我方拷贝实现不取不还，调用方
+           释放，净零，无需修改。
+        4) IPv6 RX：官方与我方均无 ETH_P_IPV6 ptype；IPv6 skb 不进入
+           packet_hook_rx，引用计数不变。QEMU IPv6 iperf 前/后向 SUnreclaim
+           平坦（见报告），结构性一致。
+        5) MNDP/RoMON/DHCP (dport 5678/20561/67/68)：位于
+           fp_packet_hook_udp_tap()，仅 skb_header_pointer 读取并由
+           packet_hook_send_raw() 分配新 skb 广播，不改变原 skb 引用。
+        6) 同族其它 ptype（proto_agr AGR_ETH_SIMPLE/COMPR）：处理函数均
+           kfree_skb(skb) 后 return 0，已平衡；本波未改动。
+    evidence:
+      ko_sha256_official: 84ec3b4b4437d97240d80beba73a12ac8793f9b2063f0ae41960963b6ff83111
+      rea_functions:
+        - "0x101488 packet_hook_rx (bl custom_packet_hook_rx; add x0,skb,#0xdc; refcount dec tail)"
+        - "0x101568 FUN_00101568 (ldxr/sub w3,w1,w2/stlxr = atomic fetch-sub)"
+        - "0x1014d4 FUN_001014d4 (old < 2 -> refcount_warn_saturate(r,4))"
+        - "0x1291d0 refcount_warn_saturate"
+        - "0x101148 custom_packet_hook_rx (len check -> skb_get -> tap)"
+        - "0x101550 skb_get inc; 0x101480/0x10117c tap dispatch/body"
+        - "0x122700 init_module (single ETH_P_IP ptype)"
+        - "0x114e28 ptp_hook_ptype_rx; 0x114d80 ptp_hook_inc (two ptypes)"
+      rea_evidence_ids:
+        - ev_9231b3280f16b7e350fa222713209abdbf09c42aa78d0040ffd1c8dba1209bb3
+        - ev_3fe7c2379f67da46064ccb905ac899fa3590fd3e98e054bcaf7f72e260eba206
+        - ev_58ac9e9fca52a5e706e711e23e37d9e50280c54e987b1c21a71d8d8ff9f66cdc
+        - ev_fe22e071ee259673200a81b7a4b2c4cce7e1d91a1b5731b9b64174f6987f2a56
+        - ev_83132e43abf9a53ab59b0d3bf5d455fc377b9cc8d11dac1f2372ba2e65c3f3cc
+        - ev_5bae2aa8b80b567ea062b0ad46845d9ed869a50655152406a1f0ac0928b5d175
+        - ev_59a3496608a1c8a917889591a4194e8f07c98ee331d5ebf91bcb3ae6189e9af0
+        - ev_4ca9d0416cbc032d72d7b1d897bba9c6f80c04a60ba414ab69d2c569c6c6acef
+        - ev_d4be92300078f6aa6e38414ed6eab09b2137b8b3339071abc68d8b4d2760dd28
+        - ev_441fd33dae825361d3f351834c6c2a0937c9adf98674e4801eb7ff31e8dd2fac
+        - ev_9ed88a6c69e1af69eb38e9d82f08d9c44b4f469393eb8a44631d5a7a2e580fcd
+        - ev_597db3fc790d976475aa07b26dfe2203741c67a15864c0bea559c38daec1fa54
+        - ev_4a8de70e75bbd9a60e56c1dd62e566b6ea3231bc906d87634f5cf841eab86990
+        - ev_686eef1bc699f8369db48e56c7950688871685ad604e8229d5a9f6324253d2b8
+      rea_corpus: rea/f0x101488.json, f0x101568.json, f0x1014d4.json, f0x1291d0.json, f0x101148.json, f0x101550.json, f0x101480.json, f0x10117c.json, f0x122700.json, f0x114e28.json, f0x114d80.json, f0x1232a0.json, f0x1290a8.json, f0x1291b0.json; text extracts in evidence/rea_*.txt
+      rootcause_wave: slab_rootcause_20261211 (report sha256 25b9cbd1...; ledger XG040G-SLABDRIFT-001/002)
+    verification:
+      build: packet_hook.ko f804fb0350bb7b29771e68f61c6709d47a4cc7a0a5a45712823bf15d523bc456 (1,411,896 B)
+      build_kernel: "6.18.60 #151 (work/kernel149/linux-6.18.60-151-src + build151)"
+      vermagic: "6.18.60 SMP mod_unload aarch64"
+      module_symvers: d2af9a22e33ced2d2ba1e5b3e7fd20851feff35819e6df5268ed16b4cd196530 (0-diff before/after; backup/restore discipline)
+      exports_unchanged: "65 __ksymtab_* symbols identical to #151 baseline"
+      c3_retained: "skb_bin_grow_locked, skb_bin_resize, skb_bin_resize_owner, skb_bin_update_max_len_cpu, skb_bin_max_len_work present; skb_bin.c unchanged 001dce89..."
+      qemu_fixed_151: "full-stack #151: TCP4/TCP6 x forward/reverse ~650 MB, 468k RX skbs -> SUnreclaim 16,084 -> 16,184 kB (+100 kB noise), no crash; taps G1=6/G2=6/G3=12 exact; bridge STP listening 30/30/60; bridge forwarding ping 5/5"
+      qemu_diag_fixed: "#150-diag per-cache: 87.1 MB TCP / 63,069 RX skbs -> skbuff_small_head and skbuff_head_cache 0 growth, SUnreclaim +64 kB"
+      qemu_diag_unfixed: "#150-diag negative control: 17.1 MB / 12,378 RX skbs -> skbuff_small_head +12,604, skbuff_head_cache +12,658, SUnreclaim +20,008 kB"
+      qemu_negative_151: "#151 C3-only 7574042e: 142 MB TCP / 102,043 RX skbs -> SUnreclaim +97,632 kB (~960 B/pkt); reverse +7,716 kB"
+      qemu_grow_suite: "skb_bin grow-bounce suite PASS with combined module (COUNT_GROW_9408=1, COUNT_GROW_16448=1, CLOSE/OPEN/STOP=2, per-CPU 9024/16064, CRASH_LINES=1 false positive = kernel cmdline panic=-1)"
+      board: "PLANNED-BOOT83-PENDING (main agent schedules; no board operation in this wave)"
+    rollback:
+      patch: patches/04_packet_hook_rx_consume_balance.patch
+      patch_sha256: 45a2bd93df89daef02d69305bb78b1d56203a713c9826341c8c6e2c2d2b529b0
+      reverse_apply_verified: true
+      roundtrip: "23aa51b2... -> f5a0171f... -> 23aa51b2... (git apply / git apply -R, byte-verified)"
+      restores_sha256: 23aa51b2e518ededa0cc0dd908038ac5f20e142da554d961fe80155f9e6c3547
+    deviations:
+      - "官方用 refcount_dec(&skb->users)(0x1014c8/0x101568)，我方用 consume_skb(skb)；在核心仍持有原始引用(users>1)时语义等价，且 consume_skb 是内核对 ptype 处理函数消费引用的标准表达；不会提前 free。"
+      - "官方 custom_packet_hook_rx 内部 skb_get+put，我方拷贝实现不取不还；净引用行为等价（R-03/WP10 既有豁免保持）。"
+      - "本波不覆盖板卡实测；Boot #83 由主 agent 调度，按官方二进制行为验收。"

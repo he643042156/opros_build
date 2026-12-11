@@ -1,0 +1,3 @@
+### /tool traffic-generator print
+
+### rc=0

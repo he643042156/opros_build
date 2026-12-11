@@ -1,0 +1,23 @@
+# E01 官方制品来源与哈希（生成命令逐条可复现）
+# 官方 NPK: RouterOS 7.26beta7 arm64 system 包（squashfs 载荷位于文件偏移 0x1000）
+$ sha256sum routeros-7.26beta7-arm64.npk
+29d3e0c2d0b75b9cf733c1e58f6c8af4588259995eff0c0c2def45e1438196b6  routeros-7.26beta7-arm64.npk
+
+# 直接从 NPK 字节流提取 switch.ko 并哈希（证明 rootfs 副本即官方包内文件）
+$ unsquashfs -o 4096 -cat routeros-7.26beta7-arm64.npk 'lib/modules/5.6.3/drivers/net/switch.ko' | sha256sum
+f933371fb3167aefde9a4c4e0c5b2c35e548ac601c44d26b856f6cc0e45e7054  -
+
+# 三个副本逐字节一致：
+f933371fb3167aefde9a4c4e0c5b2c35e548ac601c44d26b856f6cc0e45e7054  rootfs/lib/modules/5.6.3/drivers/net/switch.ko
+f933371fb3167aefde9a4c4e0c5b2c35e548ac601c44d26b856f6cc0e45e7054  switch_abi_20261126/sw/switch.ko
+
+# 官方内核制品（7.26beta7 boot/kernel 经块标签 destuff -> xz -> Image；见 handoff/20261125_100402/HANDOFF.md）
+2c79f464b5857123443de79d5f8914e713441ae3d14deb6a0ffef4dc978baa86  kernel726/Image726.elf
+fc16f87b40589c153c4b47282efcf4a5b8f11b8c1ade1f693be7a6b6ae8a4afa  kernel726/Image726
+ab19fae890378a621faf7f268c63b330c26734b053b5f7c30c80ab2c1d59d4a1  kernel726/kernel726_destuffed.elf
+
+# 官方 net（7.26beta7 rootfs/nova/bin/net；ARM32）
+$ sha256sum rootfs/nova/bin/net
+fc7ab1e5a2ac23ad363a9239bd15ca71440932f12adda264653d894be9029c95  rootfs/nova/bin/net
+
+# 官方 rootfs 模块总数: 295（全部位于 rootfs/lib/modules/5.6.3/ 与 bndl/*/lib/modules/5.6.3/ 下）

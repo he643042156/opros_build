@@ -1,0 +1,5 @@
+filename:       /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/slab_rootcause_20261211/fixtest/packet_hook/packet_hook.ko
+name:           packet_hook
+vermagic:       6.18.60 SMP mod_unload aarch64
+9f697dab73dbe2cbf08d28fb66aa8c9a132f2250c5efd9769872ea28e6ba6ddf  /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/packet_hook/packet_hook.ko
+23aa51b2e518ededa0cc0dd908038ac5f20e142da554d961fe80155f9e6c3547  /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/packet_hook/main.c

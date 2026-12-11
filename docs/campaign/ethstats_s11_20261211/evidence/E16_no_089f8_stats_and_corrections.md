@@ -1,0 +1,200 @@
+# E16 0x89f8/0x89f9 与统计无关；两处旧结论更正（R-10）
+
+## E16.1 net 中 FUN_00060384(0x89f8 单读) 的全部调用点
+
+语料全量扫描（`grep -rn FUN_00060384` 的同源结果，参数摘要）：
+
+| 函数 | 读地址参数 |
+|---|---|
+| 0x174644 | `param_1,(((*(uint *)(param_3 + 4) & 0x7ffffff) >> 0xd) + 0x2010000) * 8)` |
+| 0x174644 | `param_1,((*(uint *)(param_3 + 4) & 0x7ffffff) >> 0xd) * 8 + 0x10080004)` |
+| 0x17bf88 | `*(undefined4 *)(param_1 + 0xc),iVar6 + 0x200000)` |
+| 0x3dc28 | `iVar5,0x1300)` |
+| 0x3dc28 | `iVar5,uVar10)` |
+| 0x3dc28 | `iVar5,uVar12)` |
+| 0x3dc28 | `iVar5,uVar12)` |
+| 0x60384 | `int param_1,undefined4 param_2)` |
+| 0x604e0 | `param_1,param_2)` |
+| 0x61da4 | `*(undefined4 *)(param_3 + 0x11c),0x6110)` |
+| 0x61da4 | `*(undefined4 *)(param_3 + 0x11c),0x6150)` |
+| 0x61da4 | `*(undefined4 *)(param_3 + 0x11c),0x6154)` |
+| 0x61da4 | `*(undefined4 *)(param_3 + 0x11c),0x6158)` |
+| 0x61da4 | `*(undefined4 *)(param_3 + 0x11c),0x615c)` |
+| 0x61da4 | `*(undefined4 *)(param_3 + 0x11c),0x4058)` |
+| 0x61da4 | `*(undefined4 *)(param_3 + 0x11c),0x4050)` |
+| 0x61da4 | `*(undefined4 *)(param_3 + 0x11c),0x4054)` |
+| 0x61da4 | `*(undefined4 *)(param_3 + 0x11c),0x406c)` |
+| 0x61da4 | `*(undefined4 *)(param_3 + 0x11c),0x6004)` |
+| 0x61da4 | `*(undefined4 *)(param_3 + 0x11c),0x6100)` |
+| 0x61da4 | `*(undefined4 *)(param_3 + 0x11c),0x6104)` |
+| 0x61da4 | `*(undefined4 *)(param_3 + 0x11c),0x6110)` |
+| 0x61da4 | `*(undefined4 *)(param_3 + 0x11c),0x6140)` |
+| 0x63e60 | `uVar6,iVar7 * 4 + 0xd100)` |
+| 0x63e60 | `uVar6,iVar7 * 4 + 0xd100)` |
+| 0x666b4 | `uVar2,&LAB_00060020)` |
+| 0x66780 | `*(undefined4 *)(param_1 + 0x38),0x40)` |
+| 0x667a0 | `*(undefined4 *)(param_1 + 0x38),0x614)` |
+| 0x66b44 | `*(undefined4 *)(param_1 + 0x38),0x44)` |
+| 0x66b44 | `*(undefined4 *)(param_1 + 0x38),0x610)` |
+| 0x67fa8 | `*(undefined4 *)(param_1 + 0x4c),0x502)` |
+| 0x67fa8 | `*(undefined4 *)(param_1 + 0x4c),0x60c)` |
+| 0x67fa8 | `*(undefined4 *)(param_1 + 0x4c),0x60c)` |
+| 0x67fa8 | `*(undefined4 *)(param_1 + 0x4c),0x60c)` |
+| 0x68308 | `*(undefined4 *)(param_1 + 0x4c),0x502)` |
+| 0x68308 | `*(undefined4 *)(param_1 + 0x4c),0x80)` |
+| 0x68308 | `*(undefined4 *)(param_1 + 0x4c),0x60c)` |
+| 0x68308 | `*(undefined4 *)(param_1 + 0x4c),0x60c)` |
+| 0x68864 | `*(undefined4 *)(param_1 + 0x38),0x44)` |
+| 0x68864 | `*(undefined4 *)(param_1 + 0x38),0x610)` |
+| 0x6a430 | `iVar12,0x50)` |
+| 0x6a430 | `iVar12,0x54)` |
+| 0x6a430 | `iVar12,0x58)` |
+| 0x6a430 | `iVar12,0x60c)` |
+| 0x6a430 | `iVar12,0x80)` |
+| 0x6a430 | `iVar12,0x84)` |
+| 0x6a430 | `iVar12,0x88)` |
+| 0x6a430 | `iVar12,0x8c)` |
+| 0x6a430 | `iVar12,0x502)` |
+| 0x6a430 | `iVar12,0x502)` |
+| 0x6a430 | `iVar12,iVar8)` |
+| 0x6a430 | `iVar12,&LAB_00060034)` |
+| 0x6a430 | `iVar12,&LAB_00060030)` |
+| 0x6a430 | `iVar12,pcVar15)` |
+| 0x6a430 | `iVar12,0x60c)` |
+| 0x6a430 | `iVar12,0x60c)` |
+| 0x6a430 | `iVar12,0x600)` |
+| 0x6a430 | `iVar12,0x604)` |
+| 0x6a430 | `iVar12,0x608)` |
+| 0x6de58 | `param_2,0x3080)` |
+| 0x6de90 | `param_2,0x3080)` |
+| 0x6e180 | `param_2,0x3000)` |
+| 0x6e180 | `param_2,0x3004)` |
+| 0x6e180 | `param_2,0x3000)` |
+| 0x6e180 | `param_2,0x3004)` |
+| 0x6e4f0 | `param_2,0x3010)` |
+| 0x6e4f0 | `param_2,0x3040)` |
+| 0x6e4f0 | `param_2,0x3040)` |
+| 0x6e4f0 | `param_2,0x3040)` |
+| 0x6e4f0 | `param_2,0x3044)` |
+| 0x6e4f0 | `param_2,0x3044)` |
+| 0x6e4f0 | `param_2,0x3044)` |
+| 0x6e4f0 | `param_2,0x3048)` |
+| 0x6e4f0 | `param_2,0x3048)` |
+| 0x6e4f0 | `param_2,0x3020)` |
+| 0x6e4f0 | `param_2,0x3030)` |
+| 0x6e4f0 | `param_2,0x3020)` |
+| 0x6e4f0 | `param_2,0x3034)` |
+| 0x6e4f0 | `param_2,0x3024)` |
+| 0x6e4f0 | `param_2,0x3034)` |
+| 0x6e4f0 | `param_2,0x3024)` |
+| 0x6e4f0 | `param_2,0x3034)` |
+| 0x6e9d8 | `param_3,iVar2)` |
+| 0x6ea3c | `iVar1,0x3080), (uVar4 & 0x10000) == 0)) \|\|` |
+| 0x6ea3c | `iVar1,(uVar7 + 0xc80) * 4)` |
+| 0x6ea3c | `iVar1,(uVar7 + 0x2a000) * 0x10)` |
+| 0x6f400 | `)` |
+| 0x6f400 | `*(undefined4 *)(param_1 + 0x1c),(*(int *)(param_1 + 0x24) + 0x210) * 0x10)` |
+| 0x6f400 | `*(undefined4 *)(param_1 + 0x1c),(*(int *)(param_1 + 0x24) + 0x420) * 0x10)` |
+| 0x6f400 | `*(undefined4 *)(param_1 + 0x1c),(*(int *)(param_1 + 0x24) + 0x460) * 0x10)` |
+| 0x6f400 | `*(undefined4 *)(param_1 + 0x1c),(*(int *)(param_1 + 0x24) + 0x700) * 0x10)` |
+| 0x6f400 | `*(undefined4 *)(param_1 + 0x1c),*(int *)(param_1 + 0x24) * 0x10 + 0x7004)` |
+| 0x6f400 | `*(undefined4 *)(param_1 + 0x1c),*(int *)(param_1 + 0x24) * 0x10 + 0x7008)` |
+| 0x6f400 | `*(undefined4 *)(param_1 + 0x1c),*(int *)(param_1 + 0x24) * 0x10 + 0x700c)` |
+| 0x6f400 | `*(undefined4 *)(param_1 + 0x1c),(*(int *)(param_1 + 0x24) + 0x880) * 0x10)` |
+| 0x763a8 | `param_2,iVar2)` |
+| 0x763a8 | `param_2,iVar2 + 4)` |
+| 0x763a8 | `param_2,iVar2 + 8)` |
+| 0x78430 | `param_2,0x4060)` |
+| 0x78430 | `param_2,0x4064)` |
+| 0x78430 | `param_2,0x4068)` |
+| 0x7867c | `param_2,uVar8 * 0x10 + 0x110000)` |
+| 0x789a4 | `*(undefined4 *)(param_1 + 0x18),0x6020)` |
+| 0x78ac0 | `param_2,0x6020)` |
+| 0x78ac0 | `param_2,0x6024)` |
+| 0x78ac0 | `param_2,0x6028)` |
+| 0x78ac0 | `param_2,0x602c)` |
+| 0x79034 | `param_2,0x6040)` |
+| 0x79034 | `param_2,0x6044)` |
+| 0x79034 | `param_2,0x6048)` |
+| 0x79034 | `param_2,0x604c)` |
+| 0x79034 | `param_2,0x6050)` |
+| 0x792e8 | `*(undefined4 *)(param_1 + 0x18),0x6040)` |
+| 0x79420 | `param_2,0x6040)` |
+| 0x79420 | `param_2,0x6044)` |
+| 0x79420 | `param_2,0x6048)` |
+| 0x79420 | `param_2,0x604c)` |
+| 0x79420 | `param_2,0x6050)` |
+| 0x798e4 | `param_2,0x6060)` |
+| 0x798e4 | `param_2,0x6064)` |
+| 0x798e4 | `param_2,0x6068)` |
+| 0x79ac8 | `*(undefined4 *)(param_1 + 0x18),0x6060)` |
+| 0x79cc8 | `param_2,0x4060)` |
+| 0x79cc8 | `param_2,0x4064)` |
+| 0x79cc8 | `param_2,0x4068)` |
+| 0x79ee0 | `*(undefined4 *)(param_1 + 0x18),0x4060)` |
+| 0x7a088 | `param_2,iVar2 * 0x10 + 0x110000)` |
+| 0x7a69c | `param_2,0x4030)` |
+| 0x7a69c | `param_2,0x4034)` |
+| 0x7a69c | `param_2,0x4038)` |
+| 0x7a69c | `param_2,0x403c)` |
+| 0x7a8cc | `*(undefined4 *)(param_1 + 0x18),0x4030)` |
+| 0x7a9c4 | `*(undefined4 *)(param_1 + 0x18),0x4030)` |
+| 0x7ab24 | `param_2,0x4070)` |
+| 0x7ab24 | `param_2,0x4074)` |
+| 0x7ad90 | `*(undefined4 *)(param_1 + 0x18),0x4070)` |
+| 0x7b960 | `*(undefined4 *)(param_1 + 0x18),0x4070)` |
+| 0x7bac8 | `*(undefined4 *)(param_1 + 0x18),0x6020)` |
+| 0x7bd10 | `*(undefined4 *)(param_1 + 0x18),0x6040)` |
+| 0x7beb0 | `*(undefined4 *)(param_1 + 0x18),0x6060)` |
+| 0x7c00c | `*(undefined4 *)(param_1 + 0x18),0x4060)` |
+| 0x7d734 | `param_1,(param_2 + 0x810) * 0x10)` |
+| 0x7d734 | `param_1,iVar2 * 0x10)` |
+| 0x7d734 | `param_1,iVar2 * 0x10)` |
+| 0x809a8 | `param_2,iVar3)` |
+| 0x809a8 | `param_2,iVar3 + 4)` |
+| 0x809a8 | `param_2,iVar3 + 8)` |
+| 0x82598 | `iVar1,iVar5 + 4)` |
+| 0x82598 | `iVar1,iVar5 + 8)` |
+| 0x82598 | `iVar1,iVar5 + 0xc)` |
+| 0x826bc | `iVar6,iVar3)` |
+| 0x826bc | `iVar6,iVar3)` |
+| 0x826bc | `iVar6,iVar3)` |
+| 0x826bc | `iVar6,iVar8)` |
+| 0x826bc | `iVar6,iVar8 + 4)` |
+| 0x826bc | `iVar6,iVar8 + 8)` |
+| 0x826bc | `iVar6,iVar8 + 0xc)` |
+| 0x84598 | `param_2,iVar4 * 0x10 + 0x90000)` |
+| 0x84598 | `param_2,iVar4 + -4)` |
+| 0x84598 | `param_2,iVar4)` |
+| 0x8ee84 | `param_1[3],local_20 * *piVar2 + local_1c)` |
+| 0x8efb0 | `*(undefined4 *)(param_1 + 0xc),0x400)` |
+| 0x8f9bc | `uVar5,iVar7)` |
+| 0x8f9bc | `uVar5,iVar7 + 0x108)` |
+| 0x8f9bc | `uVar5,iVar7 + 0x104)` |
+| 0x90ad0 | `param_1[3],(param_1[6] + 0x140) * 8)` |
+| 0x90ad0 | `param_1[3],param_1[6] * 8 + 0xa04)` |
+| 0x95274 | `*(undefined4 *)(param_1 + 0xc))` |
+
+判读：所有地址都属于交换机配置/PHY/SERDES/S17/QoS 窗口（0x50/0x54/
+0x60x/0x30xx/0x40xx/0x61xx/0x110000…），**没有任何 0x4000+port*0x100
+形式的 MT753x 端口 MIB 读取，也没有按端口 id 组地址的循环**。net 的
+`0x89f8` 单读包装仅服务配置路径；官方 net 的统计不经过该通道。
+
+## E16.2 0x89f9 写
+
+统计路径无写操作：FUN_00036814 只发 GSSET_INFO/GSTATS 两个 GET 型
+SIOCETHTOOL；net 未向任何 MIB 清除寄存器写值。故本实现**不做**计数清除
+寄存器写。
+
+## E16.3 更正 1：旧“0x3080/0x3088–0x309c = MT753x MIB 捕获时序”
+
+维持 `gdm_stats_rea_20261211` E11 的更正：该序列是 S17 ACL/队列表装载
+（打印 `rule:`/`mask:`/`acco:`），不是端口 MIB。
+
+## E16.4 更正 2：旧“net 无 GSTATS/GSTRINGS 路径”不成立
+
+旧诊断书（iface_status_diagnosis_20261210 §2.2）以 12/12 SIOCETHTOOL
+站点枚举得出“无 GSTATS(0x1b/0x1d)”，但漏掉了 FUN_00036814@0x36814：
+该函数通过 FUN_0002b154 发 SIOCETHTOOL，**命令字在数据缓冲里**
+（cmd=0x37 / cmd=0x1d），不在外层常量枚举中。因此“统计只能来自
+0x89f8 原始寄存器”的前提不成立；真实统计源就是每接口 ethtool 统计块。

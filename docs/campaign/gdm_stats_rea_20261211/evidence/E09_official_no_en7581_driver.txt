@@ -1,0 +1,31 @@
+# E09 官方制品中 EN7581/EN7523 以太网/交换支持的缺席证据
+
+## A. Image726.elf 全镜像字节计数（python bytes.count；这是字符串级否定证据）
+econet,en7523            count=1 first=0x89e04c
+en7581                   count=0 first=-
+EN7581                   count=0 first=-
+airoha                   count=0 first=-
+Airoha                   count=0 first=-
+mt7530                   count=0 first=-
+mt7531                   count=0 first=-
+GDM                      count=0 first=-
+gdm                      count=0 first=-
+register_switch_type     count=0 first=-
+switch_init_of           count=0 first=-
+switch%d                 count=0 first=-
+rb,switch-mt7531ae       count=0 first=-
+
+## B. 唯一一处 'econet,en7523' @0x89e04c 的引用者（见 REA_vmlinux_xrefs_econet.json.txt / REA_vmlinux_FUN_00349824.json.txt）
+   xrefs = 0x3498b4 / 0x3498d8，均位于 FUN_00349824：PCIe 配置字节 0x3c/0x3d 读写 quirk，与以太网无关。
+
+## C. 官方 295 个 .ko 中 OF compatible 'econet,en7523' 的出现者（triage strings）:
+   ./lib/modules/5.6.3/misc/flash.ko
+   ./lib/modules/5.6.3/misc/rb.ko
+   ./lib/modules/5.6.3/drivers/net/phy_helper.ko
+   ./lib/modules/5.6.3/drivers/net/switch.ko
+   其中无任何以太网/交换驱动（flash/rb/phy_helper/switch 均为平台辅助/框架）。
+
+## D. rootfs 中 lib/modules 之外的 .ko:
+   (无)
+
+## E. 官方 NPK 的 boot/ 目录为空；内核取自 boot/kernel 的 destuff 产物（见 handoff 文档）

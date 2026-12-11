@@ -1,0 +1,3 @@
+### /tool traffic-generator stream add name=b83s2 frame-size=4000 tx-size=10
+bad parameter frame-size (line 1 column 62)
+### rc=1

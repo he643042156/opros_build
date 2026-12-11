@@ -1,0 +1,23 @@
+===== TRACE SETUP + SANITY 2026-12-11T02:45:05Z =====
+### 2026-12-11T02:45:05Z DBGSH: mount -t tracefs nodev /sys/kernel/tracing 2>/dev/null; echo 0 > /sys/kernel/tracing/tracing_on; echo 0 > /sys/kernel/tracing/events/kprobes/enable 2>/dev/null; echo > /sys/kernel/tracing/kprobe_events 2>/dev/null; echo "p:ksan vfs_read" >> /sys/kernel/tracing/kprobe_events; echo KSAN_ADD_RC=$?; echo 1 > /sys/kernel/tracing/events/kprobes/enable; echo -n EN_SANITY=; cat /sys/kernel/tracing/events/kprobes/enable; echo 1 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/trace; cat /proc/version >/dev/null; echo 0 > /sys/kernel/tracing/tracing_on; echo -n SANITY_HITS=; grep -c "ksan:" /sys/kernel/tracing/trace; echo 0 > /sys/kernel/tracing/events/kprobes/enable; echo > /sys/kernel/tracing/kprobe_events
+sh: can't create /sys/kernel/tracing/events/kprobes/enable: nonexistent directory
+KSAN_ADD_RC=0
+EN_SANITY=1
+SANITY_HITS=1
+### dbgsh-rc=0
+### 2026-12-11T02:45:05Z DBGSH: echo 0 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/kprobe_events; for p in "p:nls netlink_setsockopt opt=%x2 val=+0(%x3):u32 len=%x4" "p:nlsx netlink_setsockopt opt=%x2 val=+0(%x3):x32" "p:mrcv br_multicast_rcv" "p:igmpn br_igmp_notify" "p:igmpa br_igmp_add"; do echo "$p" >> /sys/kernel/tracing/kprobe_events 2>/dev/null; done; echo "r:nlsr netlink_setsockopt ret=\$retval" >> /sys/kernel/tracing/kprobe_events 2>/dev/null; echo 1 > /sys/kernel/tracing/events/kprobes/enable; echo -n EN_KPROBES=; cat /sys/kernel/tracing/events/kprobes/enable; echo 1 > /sys/kernel/tracing/tracing_on; echo > /sys/kernel/tracing/trace; echo TRACE_READY; cat /sys/kernel/tracing/kprobe_events
+EN_KPROBES=1
+TRACE_READY
+p:kprobes/nls netlink_setsockopt opt=%x2 val=+0(%x3):u32 len=%x4
+p:kprobes/nlsx netlink_setsockopt opt=%x2 val=+0(%x3):x32
+p:kprobes/mrcv br_multicast_rcv
+p:kprobes/igmpn br_igmp_notify
+p:kprobes/igmpa br_igmp_add
+r10:kprobes/nlsr netlink_setsockopt ret=$retval
+### dbgsh-rc=0
+### 2026-12-11T02:45:05Z DBGSH: echo -n EN_KPROBES_RECHECK=; cat /sys/kernel/tracing/events/kprobes/enable; echo -n TRACING_ON=; cat /sys/kernel/tracing/tracing_on; echo -n BUFSIZE_KB=; cat /sys/kernel/tracing/buffer_size_kb
+EN_KPROBES_RECHECK=1
+TRACING_ON=1
+BUFSIZE_KB=1410
+### dbgsh-rc=0
+===== L1: CREATE BRIDGE (single login) 2026-12-11T02:45:05Z =====

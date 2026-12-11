@@ -1,0 +1,3 @@
+### /interface ethernet get ether3 mtu
+
+### rc=0

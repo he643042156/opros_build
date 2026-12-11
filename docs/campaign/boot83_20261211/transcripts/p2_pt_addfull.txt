@@ -1,0 +1,3 @@
+### full-field template add
+syntax error (line 1 column 268)
+### rc=1

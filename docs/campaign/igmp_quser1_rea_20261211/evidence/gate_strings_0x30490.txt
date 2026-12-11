@@ -1,0 +1,27 @@
+FUN_00030490 (MLAG peer-port gate) literal pool and resolved strings
+target: /nova/bin/bridge2 sha256 38870f2c054e1b476752a906e939d252795f7443a40af181091a6207a26d08a0
+mapping: VA = file offset + 0x10000 (ROS ARM ELF32, first LOAD)
+
+literal pool VA -> string VA -> string
+0x30574 -> 0x52c28 -> "bridge disabled"            (bridge->enabled byte at +0x1c == 0)
+0x30584 -> 0x52c38 -> "no peer port info"          (registry lookup by peer ifindex failed, or flags & 0x82)
+0x30588 -> 0x52c4a -> "peer port not bridged"      (entry+0x48 == 0, no attached port handler)
+0x3057c -> 0x52c60 -> "peer port belongs to different bridge"
+0x30580 -> 0x52c86 -> "bridge not running"         (FUN_00021dfc(bridge entry) == 0)
+0x3058c -> 0x52c99 -> "peer port not running"      (FUN_00021dfc(peer entry) == 0)
+0x30590 -> 0x52caf -> "peer port is an mlag bond"  (entry type == 0x28 && entry+0x68 != 0)
+
+FUN_00021dfc (running predicate):
+0x21dfc: return (~*(uint *)(param_1 + 0x10) & 0x80400) == 0;
+i.e. status flags must have BOTH bit 0x400 and bit 0x80000 set (R-running mask).
+
+Instruction anchors in FUN_00030490:
+0x30498 ldrb r4,[r0,#0x1c]            ; enabled
+0x304ac ldr  r1,[r0,#0xfc]            ; peer port ifindex
+0x304b4 bl   0x215d0                  ; registry lookup
+0x304c4 tst  r3,#0x82                 ; reject deleted/absent flags
+0x304cc ldr  r0,[r6,#0x48]            ; attached port handler
+0x30500 bl   0x21dfc                  ; bridge running
+0x30540 bl   0x21dfc                  ; peer port running
+0x30554 cmp  r3,#0x28                 ; mlag bond type
+0x30564 cmp  r3,#0                    ; type+0x68 must be 0
