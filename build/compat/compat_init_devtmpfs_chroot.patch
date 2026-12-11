@@ -1,0 +1,29 @@
+--- a/compat/compat_init_d1.c
++++ b/compat/compat_init_d1.c
+@@ -2965,6 +2965,26 @@
+ 	install_net_wrapper();
+ 	mount_or_die("/proc", "/ros/proc", "proc", MS_BIND, NULL);
+ 	mount_or_die("/sys", "/ros/sys", "sysfs", MS_BIND, NULL);
++	/*
++	 * Official rootfs ships an empty /dev.  On an official device the
++	 * kernel devtmpfs is mounted at the userspace root, so a misc device
++	 * registered by a module (traffic_gen etc.) gets its /dev node
++	 * automatically; no userspace script or mknod list is involved
++	 * (verified: the shipped rootfs /dev has 0 entries and no rootfs
++	 * binary contains the string "devtmpfs").  Our chroot /ros/dev is a
++	 * plain directory in the rootfs image, so mount the same devtmpfs
++	 * singleton there; dynamic nodes then appear exactly as they do on
++	 * an official device.  Non-fatal: fall back to the mknod mirror.
++	 */
++	if (mount("devtmpfs", "/ros/dev", "devtmpfs", 0, NULL) != 0) {
++		int e = errno;
++
++		msg("compat: devtmpfs at /ros/dev failed: ");
++		msg(strerror(e));
++		msg("\n");
++	} else {
++		msg("compat: devtmpfs mounted at /ros/dev\n");
++	}
+ 	/* D1 (Boot #61): the xpon driver debugfs is the PON provider's only
+ 	 * status source.  Mount it read-only in the chroot view before the
+ 	 * RouterOS loader starts programs.  Non-fatal when the kernel lacks
