@@ -1,0 +1,6 @@
+debugfs on /ros/sys/kernel/debug type debugfs (ro,relatime)
+rc=0
+[  667.322137] en7581_fp: probe read 0x2204 = 0x00480000
+[  667.327256] en7581_fp: probe read 0x2304 = 0x00440000
+[  667.332343] en7581_fp: probe read 0x2214 = 0x0000000a
+[  667.337483] en7581_fp: probe read 0x2314 = 0x00000014

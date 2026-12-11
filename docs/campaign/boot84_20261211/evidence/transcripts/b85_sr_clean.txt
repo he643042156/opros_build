@@ -1,0 +1,7 @@
+### :put "B84SR-D"; /queue simple remove [find name=b84q]; :delay 1s; /queue type remove [find name=b84rate]; :delay 1s; :put "B84SR-E"; /queue simple print brief; /queue type print detail where name=b84rate; :put "B84SR-F"
+B84SR-D
+B84SR-E
+
+
+B84SR-F
+### rc=0

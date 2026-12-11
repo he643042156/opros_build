@@ -1,0 +1,4 @@
+qemu_rc=0
+finished=2026-12-11T13:24:08+08:00
+done_marker=1
+panic_marker=0

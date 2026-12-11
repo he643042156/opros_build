@@ -1,0 +1,3 @@
+### /tool traffic-generator stream add name=b84bc interface=lan2 packet-size=200 tx-size=200 mac-address=FF:FF:FF:FF:FF:FF
+bad parameter interface (line 1 column 61)
+### rc=0

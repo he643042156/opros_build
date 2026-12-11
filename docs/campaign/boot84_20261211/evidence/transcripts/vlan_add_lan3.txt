@@ -1,0 +1,3 @@
+### /interface bridge port add bridge=b84vl interface=lan3 pvid=20
+
+### rc=0

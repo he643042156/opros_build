@@ -1,0 +1,208 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x410fd034]
+[    0.000000] Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-15f71509c9) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #151 SMP Thu Dec 10 23:32:22 CST 2026
+[    0.000000] KASLR enabled
+[    0.000000] random: crng init done
+[    0.000000] Machine model: linux,dummy-virt
+[    0.000000] printk: debug: ignoring loglevel setting.
+[    0.000000] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: Trusted OS migration not required
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] percpu: Embedded 58 pages/cpu s76952 r131072 d29544 u237568
+[    0.000000] pcpu-alloc: s76952 r131072 d29544 u237568 alloc=58*4096
+[    0.000000] pcpu-alloc: [0] 0 
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: kernel page table isolation disabled by kernel configuration
+[    0.000000] CPU features: detected: ARM erratum 843419
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: console=ttyAMA0,115200 ignore_loglevel rdinit=/init panic=0
+[    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.000000] Dentry cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted to 1MB
+[    0.000000] software IO TLB: area num 1.
+[    0.000000] software IO TLB: mapped [mem 0x000000007eb00000-0x000000007ec00000] (1MB)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 262144
+[    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=4 to nr_cpu_ids=1.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.000000] RCU Tasks Trace: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv2m: range[mem 0x08020000-0x08020fff], SPI[80:143]
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.000000] arch_timer: cp15 timer running at 62.50MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+[    0.000084] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+[    0.004563] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=625000)
+[    0.004753] pid_max: default: 32768 minimum: 301
+[    0.012368] Mount-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.012473] Mountpoint-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.063576] rcu: Hierarchical SRCU implementation.
+[    0.063685] rcu: 	Max phase no-delay instances is 1000.
+[    0.073848] smp: Bringing up secondary CPUs ...
+[    0.075344] smp: Brought up 1 node, 1 CPU
+[    0.075444] SMP: Total of 1 processors activated.
+[    0.075500] CPU: All CPU(s) started at EL1
+[    0.075633] CPU features: detected: 32-bit EL0 Support
+[    0.075740] CPU features: detected: CRC32 instructions
+[    0.095718] alternatives: applying system-wide alternatives
+[    0.105353] CPU features: emulated: Privileged Access Never (PAN) using TTBR0_EL1 switching
+[    0.125524] Memory: 980868K/1048576K available (10048K kernel code, 1346K rwdata, 2936K rodata, 26432K init, 322K bss, 64080K reserved, 0K cma-reserved)
+[    0.182068] devtmpfs: initialized
+[    0.217191] posixtimers hash table entries: 512 (order: 1, 8192 bytes, linear)
+[    0.217560] futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+[    0.218209] 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+[    0.218261] 0 pages in range for non-PLT usage
+[    0.218357] 513968 pages in range for PLT usage
+[    0.220029] pinctrl core: initialized pinctrl subsystem
+[    0.242427] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.251820] DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
+[    0.252689] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.252941] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.258959] thermal_sys: Registered thermal governor 'step_wise'
+[    0.261257] ASID allocator initialised with 65536 entries
+[    0.262301] Serial: AMBA PL011 UART driver
+[    0.308215] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
+[    0.310778] printk: console [ttyAMA0] enabled
+[    0.416254] clocksource: Switched to clocksource arch_sys_counter
+[    0.486779] NET: Registered PF_INET protocol family
+[    0.489058] IP idents hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.498403] tcp_listen_portaddr_hash hash table entries: 512 (order: 1, 8192 bytes, linear)
+[    0.498542] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.498654] TCP established hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.501057] TCP bind hash table entries: 8192 (order: 6, 262144 bytes, linear)
+[    0.502376] TCP: Hash tables configured (established 8192 bind 8192)
+[    0.505268] MPTCP token hash table entries: 1024 (order: 3, 24576 bytes, linear)
+[    0.505709] UDP hash table entries: 512 (order: 3, 32768 bytes, linear)
+[    0.506049] UDP-Lite hash table entries: 512 (order: 3, 32768 bytes, linear)
+[    0.508067] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.508896] PCI: CLS 0 bytes, default 64
+[    0.556113] workingset: timestamp_bits=46 max_order=18 bucket_order=0
+[    0.558837] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.558888] jffs2: version 2.2 (NAND) (SUMMARY) (LZMA) (RTIME) (CMODE_PRIORITY) (c) 2001-2006 Red Hat, Inc.
+[    0.746407] pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
+[    0.747373] pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+[    0.748083] pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+[    0.748177] pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
+[    0.748868] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+[    0.749653] pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+[    0.751921] pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
+[    0.752366] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.752537] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[    0.752597] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+[    0.752612] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
+[    0.754138] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[    0.757884] pci 0000:00:01.0: [1af4:1000] type 00 class 0x020000 conventional PCI endpoint
+[    0.758239] pci 0000:00:01.0: BAR 0 [io  0x0000-0x001f]
+[    0.758331] pci 0000:00:01.0: BAR 1 [mem 0x00000000-0x00000fff]
+[    0.758379] pci 0000:00:01.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[    0.758514] pci 0000:00:01.0: ROM [mem 0x00000000-0x0007ffff pref]
+[    0.761598] pci 0000:00:01.0: ROM [mem 0x10000000-0x1007ffff pref]: assigned
+[    0.761887] pci 0000:00:01.0: BAR 4 [mem 0x8000000000-0x8000003fff 64bit pref]: assigned
+[    0.762127] pci 0000:00:01.0: BAR 1 [mem 0x10080000-0x10080fff]: assigned
+[    0.762173] pci 0000:00:01.0: BAR 0 [io  0x1000-0x101f]: assigned
+[    0.762589] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+[    0.762628] pci_bus 0000:00: resource 5 [mem 0x10000000-0x3efeffff]
+[    0.762643] pci_bus 0000:00: resource 6 [mem 0x8000000000-0xffffffffff]
+[    0.808762] virtio-pci 0000:00:01.0: enabling device (0000 -> 0003)
+[    0.820782] Serial: 8250/16550 driver, 5 ports, IRQ sharing enabled
+[    0.945817] i2c_dev: i2c /dev entries driver
+[    0.954560] xt_time: kernel timezone is -0000
+[    0.954931] gre: GRE over IPv4 demultiplexer driver
+[    0.954979] ip_gre: GRE over IPv4 tunneling driver
+[    0.961357] Initializing XFRM netlink socket
+[    0.961625] IPsec XFRM device driver
+[    0.962686] NET: Registered PF_INET6 protocol family
+[    1.019317] Segment Routing with IPv6
+[    1.019580] In-situ OAM (IOAM) with IPv6
+[    1.023895] NET: Registered PF_PACKET protocol family
+[    1.024156] NET: Registered PF_KEY protocol family
+[    1.029195] Unpacking initramfs...
+[    1.036069] Freeing initrd memory: 428K
+[    1.038317] 8021q: 802.1Q VLAN Support v1.8
+[    1.126336] clk: Disabling unused clocks
+[    1.126614] PM: genpd: Disabling unused power domains
+[    1.182222] Freeing unused kernel memory: 26432K
+[    1.190850] Run /init as init process
+[    1.190911]   with arguments:
+[    1.190929]     /init
+[    1.190947]   with environment:
+[    1.190966]     HOME=/
+[    1.190976]     TERM=linux
+
+N12-TEST-BEGIN uname=Linux 6.18.60 #151 SMP Thu Dec 10 23:32:22 CST 2026
+N12 kernel 6.18.60 build151 minimal initramfs
+N12 rtnetlink socket => 0 (ok)
+N12 lo ifindex=1 if_up=0 (done)
+N12 insmod /lib/modules/sch_rate_official_563.ko => ret=-1 errno=8 (Exec format error)
+N12 official-5.6.3 loaded=0 (expect 0 = clean rejection)
+[    1.270633] module sch_rate: .gnu.linkonce.this_module section size must match the kernel's built struct module size at run time
+[    1.280849] sch_rate: loading out-of-tree module taints kernel.
+[    1.290202] sch_rate: registered, ret=0
+N12 insmod /lib/modules/sch_rate_fixed_151.ko => ret=0 errno=0 (ok)
+[staged] /sys/module/sch_rate/refcnt=0
+N12 ---------------- qdisc wash [fixed-a7e787f4] ----------------
+N12 burst[baseline-no-qdisc] sent=50 send_err=0 recv=50 total_ms=5 recv@50ms=0 @200ms=0 @1s=0 @2s=0 @5s=0
+N12 [fixed-a7e787f4] qdisc add kind=rate rate=10000 (4-byte raw TCA_OPTIONS) => 0 (ok)
+[after-add] qdisc dump:
+N12 qdisc kind=rate handle=00010000 parent=ffffffff bytes=0 packets=0 qlen=0 backlog=0 drops=0 overlimits=0
+[    1.330925] sch_rate: init handle=10000 opt=4 first=10000 rate=10000
+[after-add] dump done, 1 object(s)
+[after-add] class dump:
+N12 class handle=00010000 parent=ffffffff info=00000000
+[after-add] dump done, 1 object(s)
+N12 [fixed-a7e787f4] qdisc change rate=20000 => -22 (Invalid argument) [expect -22 EINVAL]
+[    1.344231] sch_rate: change rejected (opt_len=4)
+N12 burst[fixed-a7e787f4] sent=50 send_err=0 recv=50 total_ms=4116 recv@50ms=11 @200ms=12 @1s=20 @2s=29 @5s=0
+[after-burst] qdisc dump:
+N12 qdisc kind=rate handle=00010000 parent=ffffffff bytes=52100 packets=50 qlen=0 backlog=0 drops=0 overlimits=0
+[after-burst] dump done, 1 object(s)
+N12 [fixed-a7e787f4] qdisc del => 0 (ok)
+[after-del] qdisc dump:
+N12 qdisc kind=noqueue handle=00000000 parent=ffffffff bytes=0 packets=0 qlen=0 backlog=0 drops=0 overlimits=0
+[after-del] dump done, 1 object(s)
+N12 [fixed-a7e787f4] SHAPE-VERDICT recv=50 total_ms=4116 at_50ms=11 => SHAPED
+N12 rmmod sch_rate => ok (attempt 1)
+N12 insmod /lib/modules/sch_rate_fresh_151.ko => ret=0 errno=0 (ok)
+[fresh] /sys/module/sch_rate/refcnt=0
+N12 ---------------- qdisc wash [fresh-unpatched] ----------------
+N12 [fresh-unpatched] qdisc add kind=rate rate=10000 (4-byte raw TCA_OPTIONS) => 0 (ok)
+[after-add] qdisc dump:
+N12 qdisc kind=rate handle=00010000 parent=ffffffff bytes=0 packets=0 qlen=0 backlog=0 drops=0 overlimits=0
+[after-add] dump done, 1 object(s)
+[after-add] class dump:
+N12 class handle=00010000 parent=ffffffff info=00000000
+[after-add] dump done, 1 object(s)
+N12 [fresh-unpatched] qdisc change rate=20000 => -22 (Invalid argument) [expect -22 EINVAL]
+[    5.482414] sch_rate: registered, ret=0
+[    5.486001] sch_rate: init handle=10000 opt=4 first=0 rate=0
+[    5.489599] sch_rate: change rejected (opt_len=4)
+N12 burst[fresh-unpatched] sent=50 send_err=0 recv=0 total_ms=12000 recv@50ms=0 @200ms=0 @1s=0 @2s=0 @5s=0
+[after-burst] qdisc dump:
+N12 qdisc kind=rate handle=00010000 parent=ffffffff bytes=52100 packets=50 qlen=0 backlog=0 drops=0 overlimits=0
+[after-burst] dump done, 1 object(s)
+N12 [fresh-unpatched] qdisc del => 0 (ok)
+[after-del] qdisc dump:
+N12 qdisc kind=noqueue handle=00000000 parent=ffffffff bytes=0 packets=0 qlen=0 backlog=0 drops=0 overlimits=0
+[after-del] dump done, 1 object(s)
+N12 [fresh-unpatched] SHAPE-VERDICT recv=0 total_ms=12000 at_50ms=0 => BLACKHOLE(no packet delivered)
+N12 rmmod sch_rate => ok (attempt 1)
+N12-TEST-DONE off=-8 fixed=0 fresh=0 lo=1
+N12-POWEROFF
+[   17.526555] reboot: Power down

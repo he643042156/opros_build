@@ -1,0 +1,3 @@
+### /tool traffic-generator stream stop [find name=b84bc2]
+
+### rc=0

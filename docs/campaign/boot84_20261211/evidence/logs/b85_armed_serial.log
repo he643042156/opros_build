@@ -1,0 +1,1079 @@
+sh: 150: unknown operand
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+static(sshd)local(DEAD)peer(8,ffffffff,,BADID)  run!  started, pid 1515
+static(sshd pid=1515)local(DEAD)peer(8,ffffffff,,BADID)  entering WAITING
+static(sshd pid=1515)local(WAITING)peer(8,ffffffff,,BADID)  entering READY
+static(sshd pid=1515)local(READY)peer(8,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sshd pid=1515)local(READY)peer(8,ffffffff,,BADID)  flushing queue
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+static(sshd pid=1515)local(READY)peer(8,ffffffff,,BADID)  entering RUNNING
+static(sshd pid=1515)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=1515)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+user:1 wr 194
+user:1 wr 223
+static(bridge2)local(DEAD)peer(16,ffffffff,,BADID)  run!  started, pid 1519
+static(bridge2 pid=1519)local(DEAD)peer(16,ffffffff,,BADID)  entering WAITING
+static(bridge2 pid=1519)local(WAITING)peer(16,ffffffff,,BADID)  entering READY
+static(bridge2 pid=1519)local(READY)peer(16,ffffffff,,BADID)  sending READY_CONFIRM message
+static(bridge2 pid=1519)local(READY)peer(16,ffffffff,,BADID)  flushing queue
+static(bridge2 pid=1519)local(READY)peer(16,ffffffff,,BADID)  entering RUNNING
+static(bridge2 pid=1519)local(RUNNING)peer(16,ffffffff,,BADID)  SETUP timeout to:1000
+net/devices:9 wr 472
+static(trafficgen)local(DEAD)peer(119,ffffffff,,BADID)  run!  started, pid 1532
+static(trafficgen pid=1532)local(DEAD)peer(119,ffffffff,,BADID)  entering WAITING
+static(trafficgen pid=1532)local(WAITING)peer(119,ffffffff,,BADID)  entering READY
+static(trafficgen pid=1532)local(READY)peer(119,ffffffff,,BADID)  sending READY_CONFIRM message
+static(trafficgen pid=1532)local(READY)peer(119,ffffffff,,BADID)  flushing queue
+static(bridge2 pid=1519)local(RUNNING)peer(16,ffffffff,,BADID)  SETUP timeout to:0
+static(detnet)local(DEAD)peer(132,ffffffff,,BADID)  run!  started, pid 1533
+static(detnet pid=1533)local(DEAD)peer(132,ffffffff,,BADID)  entering WAITING
+net/devices:9 wr 488
+static(trafficgen pid=1532)local(READY)peer(119,ffffffff,,BADID)  entering RUNNING
+static(trafficgen pid=1532)local(RUNNING)peer(119,ffffffff,,BADID)  SETUP timeout to:1000
+static(detnet pid=1533)local(WAITING)peer(132,ffffffff,,BADID)  entering READY
+static(detnet pid=1533)local(READY)peer(132,ffffffff,,BADID)  sending READY_CONFIRM message
+static(detnet pid=1533)local(READY)peer(132,ffffffff,,BADID)  flushing queue
+static(detnet pid=1533)local(READY)peer(132,ffffffff,,BADID)  entering RUNNING
+static(detnet pid=1533)local(RUNNING)peer(132,ffffffff,,BADID)  SETUP timeout to:100
+static(led)local(DEAD)peer(118,ffffffff,,BADID)  run!  started, pid 1536
+static(led pid=1536)local(DEAD)peer(118,ffffffff,,BADID)  entering WAITING
+static(led pid=1536)local(WAITING)peer(118,ffffffff,,BADID)  entering READY
+static(led pid=1536)local(READY)peer(118,ffffffff,,BADID)  sending READY_CONFIRM message
+static(led pid=1536)local(READY)peer(118,ffffffff,,BADID)  flushing queue
+static(led pid=1536)local(READY)peer(118,ffffffff,,BADID)  entering RUNNING
+static(led pid=1536)local(RUNNING)peer(118,ffffffff,,BADID)  SETUP timeout to:1000
+could not find destination 58
+request to reply with error to NON-REQUEST message [118]->[58, 1]
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+bridg[  657.875694] br0: port 1(eth2) entered blocking state
+ep[  657.880849] br0: port 1(eth2) entered disabled state
+or[  657.886027] eth2: entered allmulticast mode
+ts:[  657.890475] eth2: entered promiscuous mode
+0 w[  657.894775] br0: port 1(eth2) entered blocking state
+r [  657.899908] br0: port 1(eth2) entered listening state
+182
+b[  657.905534] br0: port 1(eth2) entered disabled state
+ridgepo[  657.911077] br0: port 1(eth2) entered blocking state
+rt[  657.916234] br0: port 1(eth2) entered listening state
+s:-2 wr 7
+net/devices:9 wr 488
+[  657.978765] eth2: set isolation from 0 to 1
+brid[  658.922951] br0: port 2(eth3) entered blocking state
+ge[  658.928089] br0: port 2(eth3) entered disabled state
+po[  658.933248] eth3: entered allmulticast mode
+rts[  658.937697] eth3: entered promiscuous mode
+:1[  658.941963] br0: port 2(eth3) entered blocking state
+ w[  658.947047] br0: port 2(eth3) entered listening state
+r 182
+bridgeports:0 wr 205
+[  659.005375] eth3: set isolation from 0 to 1
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  660.963074] eth2: set isolation from 1 to 0
+[  660.967452] eth3: set isolation from 1 to 0
+[  660.972301] eth2: left allmulticast mode
+[  660.976278] br0: port 1(eth2) entered disabled state
+[  660.981531] eth3: left allmulticast mode
+[  660.985491] br0: port 2(eth3) entered disabled state
+[  660.991415] traffic_gen: unregister device: br0
+[  661.055598] br0: port 1(eth2) entered blocking state
+[  661.060615] br0: port 1(eth2) entered disabled state
+net[  661.065703] eth2: entered allmulticast mode
+/dev[  661.070260] br0: port 1(eth2) entered blocking state
+ic[  661.075390] br0: port 1(eth2) entered listening state
+es:9 wr 488
+[  661.086055] br0: port 2(eth3) entered blocking state
+[  661.091056] br0: port 2(eth3) entered disabled state
+[  661.096077] eth3: entered allmulticast mode
+[  661.100470] br0: port 2(eth3) entered blocking state
+[  661.105445] br0: port 2(eth3) entered listening state
+[  661.169964] eth2: set isolation from 0 to 1
+[  661.174429] eth3: set isolation from 0 to 1
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+static(sshd pid=1515)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+login:1 wr 10
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+static(detnet pid=1533)local(RUNNING)peer(132,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(detnet pid=1533)local(RUNNING)peer(132,ffffffff,,BADID)  entering TRYTERM
+static(detnet pid=1533)local(TRYTERM)peer(132,ffffffff,,BADID)  sending TERM message
+static(detnet pid=1533)local(TRYTERM)peer(132,ffffffff,,BADID)  TERMOK, terminating
+read failed (EOF)
+static(detnet pid=1533)local(TRYTERM)peer(132,ffffffff,,BADID)  entering WAITSIG
+static(detnet)local(WAITSIG)peer(132,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(detnet)local(WAITSIG)peer(84,ffffffff,,BADID)  entering DEAD
+[  667.322137] en7581_fp: probe read 0x2204 = 0x00480000
+[  667.327256] en7581_fp: probe read 0x2304 = 0x00440000
+[  667.332343] en7581_fp: probe read 0x2214 = 0x0000000a
+[  667.337483] en7581_fp: probe read 0x2314 = 0x00000014
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+static(sshd pid=1515)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+user:1 wr 194
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+user:1 wr 223
+[  669.628635] eth2: set isolation from 1 to 0
+[  669.633113] eth2: left allmulticast mode
+[  669.637104] br0: port 1(eth2) entered disabled state
+bridgeports:0 wr 0
+bridgepor[  669.644975] eth3: set isolation from 1 to 0
+ts:-2 wr 7
+[  669.651246] eth3: left allmulticast mode
+[  669.655266] br0: port 2(eth3) entered disabled state
+bridgeports:1 wr 0
+bridgeports:-2 wr 10
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  671.665786] traffic_gen: unregister device: br0
+static(detnet)local(DEAD)peer(132,ffffffff,,BADID)  run!  started, pid 1606
+static(detnet pid=1606)local(DEAD)peer(132,ffffffff,,BADID)  entering WAITING
+static(bridge2 pid=1519)local(RUNNING)peer(16,ffffffff,,BADID)  SETUP timeout to:1000
+net/devices:9 wr 0
+static(detnet pid=1606)local(WAITING)peer(132,ffffffff,,BADID)  entering READY
+static(detnet pid=1606)local(READY)peer(132,ffffffff,,BADID)  sending READY_CONFIRM message
+static(detnet pid=1606)local(READY)peer(132,ffffffff,,BADID)  flushing queue
+static(detnet pid=1606)local(READY)peer(132,ffffffff,,BADID)  entering RUNNING
+static(detnet pid=1606)local(RUNNING)peer(132,ffffffff,,BADID)  SETUP timeout to:100
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+static(sshd pid=1515)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+login:1 wr 10
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+static(detnet pid=1606)local(RUNNING)peer(132,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(detnet pid=1606)local(RUNNING)peer(132,ffffffff,,BADID)  entering TRYTERM
+static(detnet pid=1606)local(TRYTERM)peer(132,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(detnet pid=1606)local(TRYTERM)peer(132,ffffffff,,BADID)  entering WAITSIG
+static(detnet)local(WAITSIG)peer(132,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(detnet)local(WAITSIG)peer(84,ffffffff,,BADID)  entering DEAD
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+static(sshd pid=1515)local(RUNNING)peer(8,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(sshd pid=1515)local(RUNNING)peer(8,ffffffff,,BADID)  entering TRYTERM
+static(sshd pid=1515)local(TRYTERM)peer(8,ffffffff,,BADID)  sending TERM message
+static(bridge2 pid=1519)local(RUNNING)peer(16,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(bridge2 pid=1519)local(RUNNING)peer(16,ffffffff,,BADID)  entering TRYTERM
+static(bridge2 pid=1519)local(TRYTERM)peer(16,ffffffff,,BADID)  sending TERM message
+static(led pid=1536)local(RUNNING)peer(118,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(led pid=1536)local(RUNNING)peer(118,ffffffff,,BADID)  entering TRYTERM
+static(led pid=1536)local(TRYTERM)peer(118,ffffffff,,BADID)  sending TERM message
+static(trafficgen pid=1532)local(RUNNING)peer(119,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(trafficgen pid=1532)local(RUNNING)peer(119,ffffffff,,BADID)  entering TRYTERM
+static(trafficgen pid=1532)local(TRYTERM)peer(119,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(bridge2 pid=1519)local(TRYTERM)peer(16,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(trafficgen pid=1532)local(TRYTERM)peer(119,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(led pid=1536)local(TRYTERM)peer(118,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(sshd pid=1515)local(TRYTERM)peer(8,ffffffff,,BADID)  entering WAITSIG
+static(trafficgen)local(WAITSIG)peer(119,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(trafficgen)local(WAITSIG)peer(77,ffffffff,,BADID)  entering DEAD
+static(led)local(WAITSIG)peer(118,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(led)local(WAITSIG)peer(76,ffffffff,,BADID)  entering DEAD
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  entering DEAD
+static(bridge2)local(WAITSIG)peer(16,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(bridge2)local(WAITSIG)peer(10,ffffffff,,BADID)  entering DEAD
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+static(sshd)local(DEAD)peer(8,ffffffff,,BADID)  run!  started, pid 1727
+static(sshd pid=1727)local(DEAD)peer(8,ffffffff,,BADID)  entering WAITING
+static(sshd pid=1727)local(WAITING)peer(8,ffffffff,,BADID)  entering READY
+static(sshd pid=1727)local(READY)peer(8,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sshd pid=1727)local(READY)peer(8,ffffffff,,BADID)  flushing queue
+static(sshd pid=1727)local(READY)peer(8,ffffffff,,BADID)  entering RUNNING
+static(sshd pid=1727)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=1727)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+user:1 wr 194
+user:1 wr 223
+static(bridge2)local(DEAD)peer(16,ffffffff,,BADID)  run!  started, pid 1729
+static(bridge2 pid=1729)local(DEAD)peer(16,ffffffff,,BADID)  entering WAITING
+static(bridge2 pid=1729)local(WAITING)peer(16,ffffffff,,BADID)  entering READY
+static(bridge2 pid=1729)local(READY)peer(16,ffffffff,,BADID)  sending READY_CONFIRM message
+static(bridge2 pid=1729)local(READY)peer(16,ffffffff,,BADID)  flushing queue
+bridgeports:-2 wr 0
+static(bridge2 pid=1729)local(READY)peer(16,ffffffff,,BADID)  entering RUNNING
+static(bridge2 pid=1729)local(RUNNING)peer(16,ffffffff,,BADID)  SETUP timeout to:1000
+net/devices:10 wr 472
+static(trafficgen)local(DEAD)peer(119,ffffffff,,BADID)  run!  started, pid 1743
+static(trafficgen pid=1743)local(DEAD)peer(119,ffffffff,,BADID)  entering WAITING
+static(trafficgen pid=1743)local(WAITING)peer(119,ffffffff,,BADID)  entering READY
+static(trafficgen pid=1743)local(READY)peer(119,ffffffff,,BADID)  sending READY_CONFIRM message
+static(trafficgen pid=1743)local(READY)peer(119,ffffffff,,BADID)  flushing queue
+static(bridge2 pid=1729)local(RUNNING)peer(16,ffffffff,,BADID)  SETUP timeout to:0
+static(detnet)local(DEAD)peer(132,ffffffff,,BADID)  run!  started, pid 1744
+static(detnet pid=1744)local(DEAD)peer(132,ffffffff,,BADID)  entering WAITING
+net/devices:10 wr 488
+static(detnet pid=1744)local(WAITING)peer(132,ffffffff,,BADID)  entering READY
+static(detnet pid=1744)local(READY)peer(132,ffffffff,,BADID)  sending READY_CONFIRM message
+static(detnet pid=1744)local(READY)peer(132,ffffffff,,BADID)  flushing queue
+static(trafficgen pid=1743)local(READY)peer(119,ffffffff,,BADID)  entering RUNNING
+static(trafficgen pid=1743)local(RUNNING)peer(119,ffffffff,,BADID)  SETUP timeout to:1000
+static(detnet pid=1744)local(READY)peer(132,ffffffff,,BADID)  entering RUNNING
+static(detnet pid=1744)local(RUNNING)peer(132,ffffffff,,BADID)  SETUP timeout to:100
+static(led)local(DEAD)peer(118,ffffffff,,BADID)  run!  started, pid 1747
+static(led pid=1747)local(DEAD)peer(118,ffffffff,,BADID)  entering WAITING
+static(led pid=1747)local(WAITING)peer(118,ffffffff,,BADID)  entering READY
+static(led pid=1747)local(READY)peer(118,ffffffff,,BADID)  sending READY_CONFIRM message
+static(led pid=1747)local(READY)peer(118,ffffffff,,BADID)  flushing queue
+static(led pid=1747)local(READY)peer(118,ffffffff,,BADID)  entering RUNNING
+static(led pid=1747)local(RUNNING)peer(118,ffffffff,,BADID)  SETUP timeout to:1000
+could not find destination 58
+request to reply with error to NON-REQUEST message [118]->[58, 1]
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+brid[  777.195390] br0: port 1(eth2) entered blocking state
+ge[  777.200532] br0: port 1(eth2) entered disabled state
+po[  777.205713] eth2: entered allmulticast mode
+rts:[  777.210215] br0: port 1(eth2) entered blocking state
+0 [  777.215327] br0: port 1(eth2) entered listening state
+wr 182[  777.220953] br0: port 1(eth2) entered disabled state
+
+bridg[  777.226488] br0: port 1(eth2) entered blocking state
+ep[  777.231586] br0: port 1(eth2) entered listening state
+orts:-2 wr 7
+net/devices:10 wr 488
+[  777.295532] eth2: set isolation from 0 to 1
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+bridg[  778.231020] br0: port 2(eth3) entered blocking state
+ep[  778.236152] br0: port 2(eth3) entered disabled state
+or[  778.241311] eth3: entered allmulticast mode
+ts:1[  778.245830] br0: port 2(eth3) entered blocking state
+ w[  778.250921] br0: port 2(eth3) entered listening state
+r 182
+bridgeports:0 wr 205
+[  778.309184] eth3: set isolation from 0 to 1
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  780.253747] eth2: set isolation from 1 to 0
+[  780.258342] eth3: set isolation from 1 to 0
+[  780.263222] eth2: left allmulticast mode
+[  780.267204] br0: port 1(eth2) entered disabled state
+[  780.272570] eth3: left allmulticast mode
+[  780.276522] br0: port 2(eth3) entered disabled state
+[  780.283579] traffic_gen: unregister device: br0
+net/de[  780.336980] br0: port 1(eth2) entered blocking state
+vi[  780.342098] br0: port 1(eth2) entered disabled state
+ce[  780.347306] eth2: entered allmulticast mode
+s:10 [  780.351840] br0: port 1(eth2) entered blocking state
+wr[  780.357025] br0: port 1(eth2) entered listening state
+ 488
+[  780.363691] br0: port 2(eth3) entered blocking state
+[  780.368677] br0: port 2(eth3) entered disabled state
+[  780.373692] eth3: entered allmulticast mode
+[  780.378052] br0: port 2(eth3) entered blocking state
+[  780.383021] br0: port 2(eth3) entered listening state
+[  780.446342] eth2: set isolation from 0 to 1
+[  780.450593] eth3: set isolation from 0 to 1
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+static(sshd pid=1727)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+login:1 wr 10
+static(detnet pid=1744)local(RUNNING)peer(132,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(detnet pid=1744)local(RUNNING)peer(132,ffffffff,,BADID)  entering TRYTERM
+static(detnet pid=1744)local(TRYTERM)peer(132,ffffffff,,BADID)  sending TERM message
+static(detnet pid=1744)local(TRYTERM)peer(132,ffffffff,,BADID)  TERMOK, terminating
+read failed (EOF)
+static(detnet pid=1744)local(TRYTERM)peer(132,ffffffff,,BADID)  entering WAITSIG
+static(detnet)local(WAITSIG)peer(132,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(detnet)local(WAITSIG)peer(84,ffffffff,,BADID)  entering DEAD
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  795.363208] br0: port 1(eth2) entered learning state
+static(sshd pid=1727)local(RUNNING)peer(8,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(sshd pid=1727)local(RUNNING)peer(8,ffffffff,,BADID)  entering TRYTERM
+static(sshd pid=1727)local(TRYTERM)peer(8,ffffffff,,BADID)  sending TERM message
+static(led pid=1747)local(RUNNING)peer(118,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(led pid=1747)local(RUNNING)peer(118,ffffffff,,BADID)  entering TRYTERM
+static(led pid=1747)local(TRYTERM)peer(118,ffffffff,,BADID)  sending TERM message
+static(trafficgen pid=1743)local(RUNNING)peer(119,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(trafficgen pid=1743)local(RUNNING)peer(119,ffffffff,,BADID)  entering TRYTERM
+static(trafficgen pid=1743)local(TRYTERM)peer(119,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(led pid=1747)local(TRYTERM)peer(118,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(trafficgen pid=1743)local(TRYTERM)peer(119,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(sshd pid=1727)local(TRYTERM)peer(8,ffffffff,,BADID)  entering WAITSIG
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  entering DEAD
+static(trafficgen)local(WAITSIG)peer(119,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(trafficgen)local(WAITSIG)peer(77,ffffffff,,BADID)  entering DEAD
+static(led)local(WAITSIG)peer(118,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(led)local(WAITSIG)peer(76,ffffffff,,BADID)  entering DEAD
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  796.003205] br0: port 2(eth3) entered learning state
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+static(igmpproxy pid=1121)local(RUNNING)peer(80,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(igmpproxy pid=1121)local(RUNNING)peer(80,ffffffff,,BADID)  entering TRYTERM
+static(igmpproxy pid=1121)local(TRYTERM)peer(80,ffffffff,,BADID)  sending TERM message
+static(igmpproxy pid=1121)local(TRYTERM)peer(80,ffffffff,,BADID)  TERMOK, terminating
+read failed (EOF)
+static(igmpproxy pid=1121)local(TRYTERM)peer(80,ffffffff,,BADID)  entering WAITSIG
+static(igmpproxy)local(WAITSIG)peer(80,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(igmpproxy)local(WAITSIG)peer(50,ffffffff,,BADID)  entering DEAD
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  810.723251] br0: port 1(eth2) entered forwarding state
+[  810.728414] br0: topology change detected, propagating
+[  811.363405] br0: port 2(eth3) entered forwarding state
+[  811.368568] br0: topology change detected, propagating
+[  811.687935] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  811.697930] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  811.707911] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  811.717886] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  811.728097] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  811.738074] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  811.748057] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  811.758033] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  811.768003] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  811.778010] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  812.703257] br_fdb_update: 14402 callbacks suppressed
+static(trafficgen)local(DEAD)peer(119,ffffffff,,BADID)  run!  started, pid 1818
+static(trafficgen pid=1818)local(DEAD)peer(119,ffffffff,,BADID)  entering WAITING
+static(trafficgen pid=1818)local(WAITING)peer(119,ffffffff,,BADID)  entering READY
+static(trafficgen pid=1818)local(READY)peer(119,ffffffff,,BADID)  sending READY_CONFIRM message
+static(trafficgen pid=1818)local(READY)peer(119,ffffffff,,BADID)  flushing queue
+static(trafficgen pid=1818)local(READY)peer(119,ffffffff,,BADID)  entering RUNNING
+static(trafficgen pid=1818)local(RUNNING)peer(119,ffffffff,,BADID)  SETUP timeout to:1000
+[  813.713205] br_fdb_update: 66216 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  814.723220] br_fdb_update: 72561 callbacks suppressed
+[  815.733218] br_fdb_update: 72602 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  816.693202] net_ratelimit: 294764 callbacks suppressed
+[  816.693219] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  816.708293] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  816.718226] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  816.728164] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  816.738088] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  816.748007] br_fdb_update: 68972 callbacks suppressed
+[  816.748017] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  816.762995] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  816.773281] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  816.783210] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  816.793147] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  816.803068] br_fdb_update: 294752 callbacks suppressed
+[  817.753205] br_fdb_update: 67945 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  818.763203] br_fdb_update: 71762 callbacks suppressed
+[  819.773222] br_fdb_update: 71208 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  820.783212] br_fdb_update: 70628 callbacks suppressed
+[  821.703202] net_ratelimit: 345615 callbacks suppressed
+[  821.703219] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  821.718300] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  821.728223] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  821.738148] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  821.748090] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  821.758027] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  821.767964] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  821.777897] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  821.787834] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  821.797747] br_fdb_update: 64061 callbacks suppressed
+[  821.798028] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  821.813037] br_fdb_update: 345603 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  822.803208] br_fdb_update: 68868 callbacks suppressed
+[  823.813219] br_fdb_update: 70442 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  824.823262] br_fdb_update: 70633 callbacks suppressed
+static(trafficgen pid=1818)local(RUNNING)peer(119,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(trafficgen pid=1818)local(RUNNING)peer(119,ffffffff,,BADID)  entering TRYTERM
+static(trafficgen pid=1818)local(TRYTERM)peer(119,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(trafficgen pid=1818)local(TRYTERM)peer(119,ffffffff,,BADID)  entering WAITSIG
+static(trafficgen)local(WAITSIG)peer(119,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(trafficgen)local(WAITSIG)peer(77,ffffffff,,BADID)  entering DEAD
+[  825.833206] br_fdb_update: 70615 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  826.713205] net_ratelimit: 342017 callbacks suppressed
+[  826.713222] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  826.728292] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  826.738226] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  826.748164] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  826.758100] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  826.768035] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  826.777966] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  826.787896] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  826.797832] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  826.807768] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  826.817686] br_fdb_update: 342002 callbacks suppressed
+[  826.843203] br_fdb_update: 62867 callbacks suppressed
+request to reply with error to NON-REQUEST message [2, 262]->[133]
+read failed (EOF)
+read failed (EOF)
+read failed (EOF)
+read failed (EOF)
+request to reply with error to NON-REQUEST message [1047]->[133]
+request to reply with error to NON-REQUEST message [1050]->[133]
+request to reply with error to NON-REQUEST message [1049]->[133]
+request to reply with error to NON-REQUEST message [1048]->[133]
+could not find destination 1047
+queuing error message
+login:1 wr 10
+login:1 wr 10
+login:1 wr 10
+login:1 wr 10
+static(user pid=1117)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd)local(DEAD)peer(8,ffffffff,,BADID)  run!  started, pid 1833
+static(sshd pid=1833)local(DEAD)peer(8,ffffffff,,BADID)  entering WAITING
+static(sshd pid=1833)local(WAITING)peer(8,ffffffff,,BADID)  entering READY
+static(sshd pid=1833)local(READY)peer(8,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sshd pid=1833)local(READY)peer(8,ffffffff,,BADID)  flushing queue
+static(sshd pid=1833)local(READY)peer(8,ffffffff,,BADID)  entering RUNNING
+static(sshd pid=1833)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+[  827.853208] br_fdb_update: 67700 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+could not find destination 1049
+queuing error message
+ (1x, wr 10)
+[  828.863217] br_fdb_update: 64534 callbacks suppressed
+could not find destination 1048
+queuing error message
+[  829.873243] br_fdb_update: 64838 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+could not find destination 1050
+queuing error message
+static(parser pid=1119)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+[  830.883210] br_fdb_update: 64501 callbacks suppressed
+[  831.723208] net_ratelimit: 316490 callbacks suppressed
+[  831.723225] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  831.738296] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  831.748229] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  831.758156] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  831.768350] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  831.778289] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  831.788219] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  831.798148] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  831.808089] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  831.818025] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  831.827939] br_fdb_update: 316474 callbacks suppressed
+[  831.893229] br_fdb_update: 57316 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  832.903212] br_fdb_update: 64292 callbacks suppressed
+[  833.913217] br_fdb_update: 64081 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  834.923218] br_fdb_update: 64099 callbacks suppressed
+[  835.933226] br_fdb_update: 63982 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+static(sshd pid=1833)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+[  836.733232] net_ratelimit: 311028 callbacks suppressed
+[  836.733249] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  836.748322] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  836.758265] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  836.768187] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  836.778114] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  836.788051] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  836.797982] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  836.807911] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  836.817846] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  836.827782] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  836.837695] br_fdb_update: 311012 callbacks suppressed
+[  836.943212] br_fdb_update: 57123 callbacks suppressed
+user:1 wr 223
+static(user pid=1117)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:0
+[  837.953225] br_fdb_update: 64027 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  838.963215] br_fdb_update: 64100 callbacks suppressed
+[  839.973232] br_fdb_update: 64157 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  840.983216] br_fdb_update: 64155 callbacks suppressed
+[  841.743250] net_ratelimit: 311052 callbacks suppressed
+[  841.743267] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  841.758351] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  841.768279] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  841.778207] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  841.788145] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  841.798075] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  841.808009] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  841.817937] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  841.827871] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  841.837808] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  841.847723] br_fdb_update: 311036 callbacks suppressed
+ARMED_VT[  841.993211] br_fdb_update: 57184 callbacks suppressed
+U_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  843.003216] br_fdb_update: 64456 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff [  844.013241] br_fdb_update: 64410 callbacks suppressed
+1 1 0
+[  845.023220] br_fdb_update: 64491 callbacks suppressed
+static(parser pid=1119)local(RUNNING)peer(48,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(parser pid=1119)local(RUNNING)peer(48,ffffffff,,BADID)  entering TRYTERM
+static(parser pid=1119)local(TRYTERM)peer(48,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(parser pid=1119)local(TRYTERM)peer(48,ffffffff,,BADID)  entering WAITSIG
+static(parser)local(WAITSIG)peer(48,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(parser)local(WAITSIG)peer(30,ffffffff,,BADID)  entering DEAD
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  846.033222] br_fdb_update: 64310 callbacks suppressed
+[  846.753211] net_ratelimit: 312485 callbacks suppressed
+[  846.753227] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  846.768304] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  846.778249] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  846.788169] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  846.798098] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  846.808035] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  846.817960] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  846.827945] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  846.837883] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  846.847818] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  846.857738] br_fdb_update: 312469 callbacks suppressed
+[  847.043213] br_fdb_update: 57388 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  848.053214] br_fdb_update: 64593 callbacks suppressed
+[  849.063212] br_fdb_update: 64524 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  850.073218] br_fdb_update: 64350 callbacks suppressed
+[  851.083220] br_fdb_update: 64326 callbacks suppressed
+[  851.763217] net_ratelimit: 312504 callbacks suppressed
+[  851.763232] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  851.778301] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  851.788234] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  851.798170] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  851.808100] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  851.818078] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  851.828018] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  851.837958] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  851.847896] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  851.857837] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  851.867756] br_fdb_update: 312488 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  852.093213] br_fdb_update: 57113 callbacks suppressed
+[  853.103223] br_fdb_update: 64012 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  854.113213] br_fdb_update: 63962 callbacks suppressed
+[  855.123304] br_fdb_update: 64084 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  856.133208] br_fdb_update: 64072 callbacks suppressed
+[  856.773221] net_ratelimit: 310723 callbacks suppressed
+[  856.773241] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  856.788315] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  856.798253] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  856.808183] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  856.818112] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  856.828044] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  856.837986] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  856.847918] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  856.857853] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  856.867785] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  856.877704] br_fdb_update: 310707 callbacks suppressed
+[  857.143218] br_fdb_update: 57200 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  858.153214] br_fdb_update: 62195 callbacks suppressed
+[  859.163217] br_fdb_update: 61506 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  860.173212] br_fdb_update: 61465 callbacks suppressed
+[  861.183214] br_fdb_update: 61597 callbacks suppressed
+[  861.783217] net_ratelimit: 299822 callbacks suppressed
+[  861.783231] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  861.798303] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  861.808238] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  861.818169] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  861.828110] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  861.838039] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  861.847976] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  861.857913] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  861.867854] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  861.877786] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  861.887703] br_fdb_update: 299806 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  862.193220] br_fdb_update: 54809 callbacks suppressed
+[  863.203213] br_fdb_update: 61604 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  864.213213] br_fdb_update: 61579 callbacks suppressed
+[  865.223214] br_fdb_update: 61657 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  866.233206] br_fdb_update: 61568 callbacks suppressed
+static(sshd pid=1833)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+[  866.793210] net_ratelimit: 298869 callbacks suppressed
+[  866.793226] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  866.808309] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  866.818242] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  866.828182] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  866.838163] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  866.848099] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  866.858037] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  866.867975] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  866.877913] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  866.887842] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  866.897757] br_fdb_update: 298853 callbacks suppressed
+[  867.243222] br_fdb_update: 54869 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  868.253211] br_fdb_update: 61381 callbacks suppressed
+[  869.263240] br_fdb_update: 61615 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  870.273203] br_fdb_update: 61595 callbacks suppressed
+[  871.283225] br_fdb_update: 61657 callbacks suppressed
+[  871.803212] net_ratelimit: 298660 callbacks suppressed
+[  871.803221] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  871.818289] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  871.828228] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  871.838165] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  871.848102] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  871.858025] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  871.867951] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  871.877883] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  871.887821] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  871.897754] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  871.907669] br_fdb_update: 298644 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  872.293209] br_fdb_update: 54911 callbacks suppressed
+[  873.303209] br_fdb_update: 61656 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  874.313220] br_fdb_update: 61729 callbacks suppressed
+[  875.323206] br_fdb_update: 61756 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  876.333259] br_fdb_update: 61480 callbacks suppressed
+[  876.813205] net_ratelimit: 299028 callbacks suppressed
+[  876.813218] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  876.828290] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  876.838225] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  876.848156] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  876.858087] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  876.868025] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  876.877944] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  876.887872] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  876.897809] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  876.907739] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  876.917652] br_fdb_update: 299012 callbacks suppressed
+[  877.343204] br_fdb_update: 54715 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  878.353221] br_fdb_update: 61293 callbacks suppressed
+[  879.363221] br_fdb_update: 61466 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  880.373205] br_fdb_update: 62199 callbacks suppressed
+[  881.383216] br_fdb_update: 62677 callbacks suppressed
+[  881.823206] net_ratelimit: 300578 callbacks suppressed
+[  881.823216] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  881.838290] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  881.848230] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  881.858160] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  881.868101] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  881.878076] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  881.888015] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  881.897944] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  881.907878] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  881.917813] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  881.927730] br_fdb_update: 300562 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  882.393211] br_fdb_update: 56042 callbacks suppressed
+[  883.403203] br_fdb_update: 62565 callbacks suppressed
+ARMED_VTU_BEGIN
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+[  884.413208] br_fdb_update: 62086 callbacks suppressed
+[  885.423212] br_fdb_update: 61911 callbacks suppressed
+static(sshd pid=1833)local(RUNNING)peer(8,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(sshd pid=1833)local(RUNNING)peer(8,ffffffff,,BADID)  entering TRYTERM
+static(sshd pid=1833)local(TRYTERM)peer(8,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(sshd pid=1833)local(TRYTERM)peer(8,ffffffff,,BADID)  entering WAITSIG
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  entering DEAD
+[  886.433205] br_fdb_update: 61586 callbacks suppressed
+[  886.833213] net_ratelimit: 301128 callbacks suppressed
+[  886.833226] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  886.848298] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  886.858223] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  886.868151] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  886.878091] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  886.888026] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  886.897960] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  886.907897] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  886.917828] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  886.927753] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  886.937669] br_fdb_update: 301112 callbacks suppressed
+[  887.443209] br_fdb_update: 54798 callbacks suppressed
+[  888.453214] br_fdb_update: 60162 callbacks suppressed
+[  889.463226] br_fdb_update: 60471 callbacks suppressed
+[  890.473211] br_fdb_update: 60533 callbacks suppressed
+[  891.483216] br_fdb_update: 60515 callbacks suppressed
+[  891.843210] net_ratelimit: 293602 callbacks suppressed
+[  891.843222] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  891.858303] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  891.868230] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  891.878171] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  891.888102] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  891.898035] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  891.907974] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  891.917904] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  891.927839] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  891.938036] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  891.947957] br_fdb_update: 293586 callbacks suppressed
+[  892.493218] br_fdb_update: 53876 callbacks suppressed
+[  893.503213] br_fdb_update: 60472 callbacks suppressed
+[  894.513221] br_fdb_update: 60507 callbacks suppressed
+[  895.523204] br_fdb_update: 60849 callbacks suppressed
+static(sshd)local(DEAD)peer(8,ffffffff,,BADID)  run!  started, pid 1904
+static(sshd pid=1904)local(DEAD)peer(8,ffffffff,,BADID)  entering WAITING
+static(sshd pid=1904)local(WAITING)peer(8,ffffffff,,BADID)  entering READY
+static(sshd pid=1904)local(READY)peer(8,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sshd pid=1904)local(READY)peer(8,ffffffff,,BADID)  flushing queue
+static(sshd pid=1904)local(READY)peer(8,ffffffff,,BADID)  entering RUNNING
+static(sshd pid=1904)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=1904)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+[  896.533214] br_fdb_update: 61255 callbacks suppressed
+[  896.853211] net_ratelimit: 294940 callbacks suppressed
+[  896.853221] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  896.868297] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  896.878227] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  896.888207] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  896.898145] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  896.908079] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  896.918018] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  896.927956] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  896.937885] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  896.947820] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  896.957739] br_fdb_update: 294924 callbacks suppressed
+[  897.543205] br_fdb_update: 54932 callbacks suppressed
+request to reply with error to NON-REQUEST message [2, 1286]->[133]
+[  898.553220] br_fdb_update: 60805 callbacks suppressed
+[  899.563254] br_fdb_update: 60406 callbacks suppressed
+[  900.573211] br_fdb_update: 60402 callbacks suppressed
+[  901.583249] br_fdb_update: 60346 callbacks suppressed
+[  901.863217] net_ratelimit: 294162 callbacks suppressed
+[  901.863225] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  901.878299] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  901.888230] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  901.898167] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  901.908104] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  901.918087] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  901.928029] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  901.937967] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  901.947905] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  901.957836] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  901.967756] br_fdb_update: 294146 callbacks suppressed
+[  902.593206] br_fdb_update: 53768 callbacks suppressed
+[  903.603214] br_fdb_update: 60316 callbacks suppressed
+[  904.613215] br_fdb_update: 60340 callbacks suppressed
+[  905.623205] br_fdb_update: 60264 callbacks suppressed
+[  906.633217] br_fdb_update: 60211 callbacks suppressed
+[  906.873245] net_ratelimit: 292434 callbacks suppressed
+[  906.873255] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  906.888332] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  906.898271] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  906.908208] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  906.918152] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  906.928088] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  906.938014] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  906.947941] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  906.957882] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  906.967818] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  906.977731] br_fdb_update: 292418 callbacks suppressed
+[  907.643215] br_fdb_update: 53647 callbacks suppressed
+[  908.653211] br_fdb_update: 60123 callbacks suppressed
+[  909.663213] br_fdb_update: 60160 callbacks suppressed
+[  910.673210] br_fdb_update: 60296 callbacks suppressed
+[  911.683211] br_fdb_update: 60360 callbacks suppressed
+[  911.883211] net_ratelimit: 292222 callbacks suppressed
+[  911.883222] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  911.898300] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  911.908235] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  911.918176] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  911.928113] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  911.938048] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  911.947983] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  911.957914] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  911.967845] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  911.977784] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[  911.987704] br_fdb_update: 292206 callbacks suppressed

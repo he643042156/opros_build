@@ -1,0 +1,8 @@
+--- /home/free/xg-040g-md/fwdfast_rea/git/opros_build/docs/campaign/boot84_20261211/exports/export_boot85.rsc	2026-12-11 15:17:34.518309252 +0800
++++ /home/free/xg-040g-md/fwdfast_rea/git/opros_build/docs/campaign/boot84_20261211/exports/export_final86.rsc	2026-12-11 15:41:51.334201170 +0800
+@@ -1,4 +1,4 @@
+-# 2026-11-18 12:19:03 by RouterOS 7.26beta7
++# 2026-11-18 12:19:36 by RouterOS 7.26beta7
+ # software id = IEMK-2YU4
+ #
+ # model = xg-040g-md

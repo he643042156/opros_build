@@ -1,0 +1,6 @@
+ledgroup 12288 0 - Live 0xffffffc07a920000 (O)
+en7581-gsw:0f:green:lan-1
+group0
+group1
+group2
+group3

@@ -1,0 +1,2 @@
+### /system routerboard print
+### rc=255

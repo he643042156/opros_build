@@ -1,0 +1,6 @@
+### :put "B84VL-F"; /interface bridge port remove [find where bridge=b84vl]; :delay 2s; /interface bridge remove [find where name=b84vl]; :delay 3s; /interface bridge print brief; /interface bridge port print brief; :put "B84VL-G"
+B84VL-F
+
+
+B84VL-G
+### rc=0

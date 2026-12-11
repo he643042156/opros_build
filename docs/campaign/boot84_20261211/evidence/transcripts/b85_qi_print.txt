@@ -1,0 +1,20 @@
+0  interface=ether2 queue=only-hardware-queue default-queue=only-hardware-queue
+   active-queue=only-hardware-queue
+ 
+1  interface=ether3 queue=only-hardware-queue default-queue=only-hardware-queue
+   active-queue=only-hardware-queue
+ 
+2  interface=lan2 queue=only-hardware-queue default-queue=only-hardware-queue
+   active-queue=only-hardware-queue
+ 
+3  interface=lan3 queue=only-hardware-queue default-queue=only-hardware-queue
+   active-queue=only-hardware-queue
+ 
+4  interface=lan4 queue=only-hardware-queue default-queue=only-hardware-queue
+   active-queue=only-hardware-queue
+ 
+5  interface=pon1 queue=only-hardware-queue default-queue=only-hardware-queue
+   active-queue=only-hardware-queue
+ 
+6  interface=lo queue=no-queue default-queue=no-queue active-queue=no-queue
+

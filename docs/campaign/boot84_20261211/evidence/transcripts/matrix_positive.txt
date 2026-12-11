@@ -1,0 +1,23 @@
+MFC=0x4c4c4c00 BC_FFP=0x4c UNM_FFP=0x4c UNU_FFP=0x4c
+port 0: PCR=0xdeadbeef matrix=0xad PMCR=0xdeadbeef PSC=0xdeadbeef PPBV1=0xdeadbeef PVC=0xdeadbeef SSP=0xdeadbeef
+port 1: PCR=0x00000000 matrix=0x00 PMCR=0x00058300 PSC=0x000fff10 PPBV1=0x00010000 PVC=0x810001c0 SSP=0x0000ffff
+port 2: PCR=0x00480000 matrix=0x48 PMCR=0x0005e30b PSC=0x000fff00 PPBV1=0x0000000a PVC=0x810001c0 SSP=0x0000ffff
+port 3: PCR=0x00440000 matrix=0x44 PMCR=0x0005e30b PSC=0x000fff00 PPBV1=0x00000014 PVC=0x810001c0 SSP=0x0000ffff
+port 4: PCR=0x00400000 matrix=0x40 PMCR=0x0005e30b PSC=0x000fff10 PPBV1=0x00010000 PVC=0x810001c0 SSP=0x0000ffff
+port 5: PCR=0xdeadbeef matrix=0xad PMCR=0xdeadbeef PSC=0xdeadbeef PPBV1=0xdeadbeef PVC=0xdeadbeef SSP=0xdeadbeef
+port 6: PCR=0x001c0001 matrix=0x1c PMCR=0x0005e33b PSC=0x000fff10 PPBV1=0x00010000 PVC=0x00000120 SSP=0x0000ffff
+iso group 0: 0x00000000000000000000000000000000
+iso group 1: 0x0000000000000000000000000000000c
+iso group 2: 0x00000000000000000000000000000000
+port 2 (eth2) queue 0: stopped:0 in_transmit:0 trans_start=4294991496
+port 2 (eth2) queue 1: stopped:0 in_transmit:0 trans_start=4294992416
+port 2 (eth2) queue 2: stopped:0 in_transmit:0 trans_start=4294991904
+port 2 (eth2) queue 3: stopped:0 in_transmit:0 trans_start=4294992616
+port 3 (eth3) queue 0: stopped:0 in_transmit:0 trans_start=4294991496
+port 3 (eth3) queue 1: stopped:0 in_transmit:0 trans_start=4294992416
+port 3 (eth3) queue 2: stopped:0 in_transmit:0 trans_start=4294991904
+port 3 (eth3) queue 3: stopped:0 in_transmit:0 trans_start=4294992616
+port 4 (eth4) queue 0: stopped:0 in_transmit:0 trans_start=4294992683
+port 4 (eth4) queue 1: stopped:0 in_transmit:0 trans_start=4294992234
+port 4 (eth4) queue 2: stopped:0 in_transmit:0 trans_start=4294990850
+port 4 (eth4) queue 3: stopped:0 in_transmit:0 trans_start=4294992683

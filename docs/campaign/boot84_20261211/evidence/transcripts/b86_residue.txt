@@ -1,0 +1,9 @@
+### :put "B86-A"; /interface bridge print brief; /interface bridge port print brief; /queue simple print brief; /queue type print detail where name~"b84"; /tool traffic-generator stream print detail; :put "B86-B"
+B86-A
+
+
+
+
+
+B86-B
+### rc=0

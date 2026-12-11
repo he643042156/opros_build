@@ -1,0 +1,10 @@
+### /interface bridge port print
+Flags: H - HW-OFFLOAD
+Columns: INTERFACE, BRIDGE, HW, HORIZON, TRUSTED, TRUSTED-RA, TRUSTED-DHCPV6, 
+         TRUSTED-ARP, TRUSTED-IPSG, FAST-LEAVE, BPDU-GUARD, EDGE, 
+         POINT-TO-POINT, PVID
+#   INTE  BRIDGE  HW   HORI  TR  TR  TR  TR  TR  FA  BP  EDGE  POIN  PVID
+0 H lan2  b84vl   yes  none  no  no  no  no  no  no  no  auto  auto    10
+1 H lan3  b84vl   yes  none  no  no  no  no  no  no  no  auto  auto    20
+
+### rc=0

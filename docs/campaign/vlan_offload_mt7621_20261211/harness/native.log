@@ -1,0 +1,42 @@
+PASS bridge all-zero
+PASS bridge bit16 attached
+PASS bridge bit18 vlan-filtering
+PASS bridge bit21 policy/ACL
+PASS bridge bit23 bond gate
+PASS bridge reserved bits
+PASS bridge userspace shape
+PASS bridge peridot bit19 is reserved
+PASS flag bit1 pvid
+PASS flag bit2 not pvid
+PASS flag bit2 untagged
+PASS flag bit1 not untagged
+PASS flag pvid+untagged
+PASS flag none
+PASS msti 0
+PASS msti 7
+PASS msti 0x1a -> 2
+PASS msti 0x100 -> 0
+PASS fid msti0 -> bridged fid 1
+PASS fid msti1
+PASS fid msti2
+PASS fid msti7
+PASS fid msti9 masked -> 1
+PASS VAWD1 new member 0x04
+PASS VAWD1 preserve S_TAG/FID
+PASS VAWD1 idempotent member
+PASS VAWD1 set FID 3
+PASS VAWD1 clear FID
+PASS VAWD1 base word 0x50000003
+PASS VAWD2 tagged port2
+PASS VAWD2 untagged port2
+PASS VAWD2 untagged port0
+PASS VAWD2 tagged port0
+PASS PCR CHECK mode 2
+PASS PCR MATRIX mode 0
+PASS PVC vlan-aware value 0
+PASS PVC vlan-unaware 0x1c0
+PASS PVID register encoding
+PASS vlan range start
+PASS vlan range end
+PASS vlan range vid 4095
+RESULT PASS

@@ -1,0 +1,9 @@
+make: Entering directory '/home/free/xg-040g-md/fwdfast_rea/work/kernel149/linux-6.18.60-151-src'
+make[1]: Entering directory '/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/en7581_fp_vlan_mtk_build'
+  CC [M]  en7581_gsw.o
+  LD [M]  en7581_fp.o
+  MODPOST Module.symvers
+WARNING: modpost: missing MODULE_DESCRIPTION() in en7581_fp.o
+  LD [M]  en7581_fp.ko
+make[1]: Leaving directory '/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/en7581_fp_vlan_mtk_build'
+make: Leaving directory '/home/free/xg-040g-md/fwdfast_rea/work/kernel149/linux-6.18.60-151-src'

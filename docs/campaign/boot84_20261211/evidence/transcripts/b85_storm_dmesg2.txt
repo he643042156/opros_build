@@ -1,0 +1,31 @@
+[ 1282.623226] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[ 1282.638310] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[ 1282.648245] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[ 1282.658182] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[ 1282.668106] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[ 1282.678037] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[ 1282.687973] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[ 1282.697912] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[ 1282.707847] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[ 1282.717780] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[ 1282.727696] br_fdb_update: 280518 callbacks suppressed
+[ 1283.393212] br_fdb_update: 51499 callbacks suppressed
+[ 1284.403223] br_fdb_update: 57828 callbacks suppressed
+[ 1285.413219] br_fdb_update: 57869 callbacks suppressed
+[ 1286.423220] br_fdb_update: 57819 callbacks suppressed
+[ 1287.433204] br_fdb_update: 57802 callbacks suppressed
+[ 1287.633225] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[ 1287.648310] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[ 1287.658301] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[ 1287.668232] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[ 1287.678169] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[ 1287.688102] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[ 1287.698033] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[ 1287.707965] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[ 1287.717904] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[ 1287.727835] br0: received packet on eth2 with own address as source address (addr:02:dd:57:d4:b6:a2, vlan:10)
+[ 1287.737756] br_fdb_update: 280533 callbacks suppressed
+[ 1288.443216] br_fdb_update: 51481 callbacks suppressed
+[ 1289.453218] br_fdb_update: 57772 callbacks suppressed
+[ 1290.463253] br_fdb_update: 57842 callbacks suppressed
+D_E

@@ -1,0 +1,6 @@
+lan2 tx_packets=cat: can't open '/sys/class/net/lan2/statistics/tx_packets': No such file or directory
+lan2 tx_bytes=cat: can't open '/sys/class/net/lan2/statistics/tx_bytes': No such file or directory
+lan3 tx_packets=cat: can't open '/sys/class/net/lan3/statistics/tx_packets': No such file or directory
+lan3 tx_bytes=cat: can't open '/sys/class/net/lan3/statistics/tx_bytes': No such file or directory
+lan4 tx_packets=cat: can't open '/sys/class/net/lan4/statistics/tx_packets': No such file or directory
+lan4 tx_bytes=cat: can't open '/sys/class/net/lan4/statistics/tx_bytes': No such file or directory

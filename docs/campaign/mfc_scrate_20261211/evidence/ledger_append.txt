@@ -1,0 +1,13 @@
+{
+  "ledger": "/home/free/xg-040g-md/fwdfast_rea/git/opros_build/docs/campaign/ledger/results.jsonl",
+  "appended": [
+    "XG040G-MFC-ABI-FIX",
+    "XG040G-N12-SCRATE-FIX"
+  ],
+  "skipped_existing": [],
+  "lines_before": 1551,
+  "lines_after": 1553,
+  "sha256_before": "603392595ba8763b96e6fe6c4a3b051f84ff16a3ec7e281fb15f7505c30cb6d6",
+  "sha256_after": "adf8e87c634163741a9d6b2f3e43026980b2b555a38478bf47703c0db710ce1a",
+  "at": "2026-12-11T13:34:29+0800"
+}

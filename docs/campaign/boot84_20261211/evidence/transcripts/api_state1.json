@@ -1,0 +1,78 @@
+{
+ "host": "192.168.50.136",
+ "port": 8728,
+ "exchanges": [
+  {
+   "request": "/login (redacted)",
+   "reply": [
+    [
+     "!done"
+    ]
+   ]
+  },
+  {
+   "request": [
+    "/interface/bridge/print"
+   ],
+   "reply": [
+    [
+     "!re",
+     "=.id=*9",
+     "=name=b84vl",
+     "=mtu=auto",
+     "=actual-mtu=1500",
+     "=l2mtu=65535",
+     "=arp=enabled",
+     "=arp-timeout=auto",
+     "=mac-address=02:DD:57:D4:B6:A2",
+     "=protocol-mode=rstp",
+     "=fast-forward=true",
+     "=igmp-snooping=false",
+     "=auto-mac=true",
+     "=ageing-time=5m",
+     "=priority=0x8000",
+     "=max-message-age=20s",
+     "=forward-delay=15s",
+     "=transmit-hold-count=6",
+     "=vlan-filtering=true",
+     "=ether-type=0x8100",
+     "=pvid=1",
+     "=frame-types=admit-all",
+     "=ingress-filtering=true",
+     "=dhcp-snooping=false",
+     "=dhcpv6-snooping=false",
+     "=ra-guard=false",
+     "=port-cost-mode=long",
+     "=mvrp=false",
+     "=max-learned-entries=auto",
+     "=mlag-peer-port=none",
+     "=mlag-priority=128",
+     "=mlag-heartbeat=5s",
+     "=mlag-init-delay=1m",
+     "=mlag-lacp-fallback=true",
+     "=current-mac=02:DD:57:D4:B6:A2",
+     "=current-mac-src=2",
+     "=managed=false",
+     "=dynamic=false",
+     "=running=true",
+     "=disabled=false",
+     "=comment=boot84-vlan"
+    ],
+    [
+     "!done"
+    ]
+   ]
+  },
+  {
+   "request": [
+    "/interface/bridge/port/print"
+   ],
+   "reply": [
+    [
+     "!exception",
+     "timed out"
+    ]
+   ]
+  }
+ ]
+}

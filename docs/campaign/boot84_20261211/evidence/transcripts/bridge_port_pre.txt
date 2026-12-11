@@ -1,0 +1,3 @@
+### /interface bridge port print brief
+
+### rc=0

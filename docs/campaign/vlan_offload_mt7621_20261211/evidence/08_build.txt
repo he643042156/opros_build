@@ -1,0 +1,22 @@
+XG040G-VLANOFFLOAD-MT7621 build record
+date: 2026-12-11T05:52:59Z
+kernel: 6.18.60 #151 (work/kernel149/linux-6.18.60-151-src + O=build151)
+toolchain: /home/free/openwrt-ppe-nss/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.4.0_musl (GCC 14.4.0)
+make: make -C linux-6.18.60-151-src O=build151 M=/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/en7581_fp_vlan_mtk_build ARCH=arm64 CROSS_COMPILE=aarch64-openwrt-linux-musl- KBUILD_EXTRA_SYMBOLS="switch/Module.symvers phy_helper/Module.symvers packet_hook/Module.symvers" modules
+Module.symvers: compared before/after -> unchanged
+warnings: none
+--- module ---
+e52565158c7a22b8e9913e90161a9f7aba4750022c963937e4719b8744aa3c8c  /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/en7581_fp_vlan_mtk_build/en7581_fp.ko
+1649304 bytes
+--- source hashes ---
+e4ff2a76f29f1ee14220366a5cbd0977badb6c4a25cd28a436a2ae8a291481c1  /home/free/xg-040g-md/fwdfast_rea/git/opros_dev/modules/en7581_fp/en7581_gsw.c
+a6845451c755da978dba317a067654c75a65063f095357ef502211f85db28acd  /home/free/xg-040g-md/fwdfast_rea/git/opros_dev/modules/en7581_fp/en7581_slots_logic.h
+387474e47a87ef18bc92a9a302f378a554d13c0ec3819b50834d13472befd242  /home/free/xg-040g-md/fwdfast_rea/git/opros_dev/modules/en7581_fp/en7581_gsw_regs.h
+1be5325aaf8533ba8aebfa0770de991ed3b011f093f0aa20b188c86b568a656c  /home/free/xg-040g-md/fwdfast_rea/git/opros_dev/modules/en7581_fp/en7581_fp.h
+4fda2a43185f936de12bb1983ad9792b5f490a3ab52d58f8897a8940fe6f56d0  /home/free/xg-040g-md/fwdfast_rea/git/opros_dev/modules/en7581_fp/en7581_switch_ops.c
+--- symbols ---
+000000000000b9a0 T en7581_gsw_flush_vlan
+000000000000af00 T en7581_gsw_port_add_vlan
+000000000000b248 T en7581_gsw_port_del_vlan
+000000000000b6a0 T en7581_gsw_set_bridge
+000000000000a800 T en7581_gsw_set_stp

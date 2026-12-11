@@ -1,0 +1,3 @@
+### /interface bridge vlan print detail
+
+### rc=0

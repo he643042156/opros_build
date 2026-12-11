@@ -1,0 +1,5 @@
+MemFree:          218504 kB
+MemAvailable:     217476 kB
+Slab:              44180 kB
+SReclaimable:       4660 kB
+SUnreclaim:        39520 kB

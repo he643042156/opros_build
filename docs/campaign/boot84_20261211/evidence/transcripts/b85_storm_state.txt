@@ -1,0 +1,13 @@
+10: eth2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br0 state UP group default qlen 1000
+    link/ether 02:dd:57:d4:b6:a2 brd ff:ff:ff:ff:ff:ff
+12: eth4: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
+    link/ether 02:dd:57:d4:b6:a4 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.50.136/24 brd 192.168.50.255 scope global eth4
+       valid_lft forever preferred_lft forever
+    inet6 2408:8266:e3a:c852:dd:57ff:fed4:b6a4/64 scope global dynamic mngtmpaddr proto kernel_ra 
+       valid_lft 1297sec preferred_lft 1297sec
+    inet6 fe80::dd:57ff:fed4:b6a4/64 scope link proto kernel_ll 
+       valid_lft forever preferred_lft forever
+1.00 0.80 0.40 2/193 1947
+ 1009 root      1564 S    /nova/bin/loader
+ 1729 root      2088 S    /nova/bin/bridge2

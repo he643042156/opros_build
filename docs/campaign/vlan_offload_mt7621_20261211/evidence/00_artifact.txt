@@ -1,0 +1,40 @@
+XG040G-VLANOFFLOAD-MT7621 artifact record
+========================================
+
+Official same-chip-family reference device: RB750Gr3 (MediaTek MT7621A), mmips.
+
+NPK download
+------------
+URL     : https://download.mikrotik.com/routeros/7.26beta7/routeros-7.26beta7-mmips.npk
+sha256  : 1a78fdb421cdf21e9d441a3d9f3c14e70384c1ef153eb53dde7ab57d1f5919a1
+size    : 10,849,879 bytes
+dest    : /home/free/xg-040g-md/fwdfast_rea/work/mt7621_ref/in/routeros-7.26beta7-mmips.npk
+version : 7.26beta7 (exact match with the project arm64 baseline)
+unpack  : unsquashfs -q -o 4096 -d rootfs in/routeros-7.26beta7-mmips.npk
+          (squashfs magic "hsqs" at file offset 0x1000, same layout as the
+          arm64 package; recipe from work/npk_extract / rootfs)
+
+Extracted artifacts (sha256)
+----------------------------
+63fa1ef19b05284cd047873ee122475e85e2da3e41a2d209f6ba65918817a597
+  rootfs/lib/modules/5.6.3/drivers/net/mediatek_switch.ko   (38,648 B)
+fde800e4d72e7213adb0537ed720df3875bf2f29667925004f9b5c0d07ffc88d
+  rootfs/lib/modules/5.6.3/drivers/net/switch.ko           (64,376 B)
+45a1eafb2adcde93a5db14ef445f4595ab63ad79c204dc62402a04610c6be082
+  rootfs/lib/modules/5.6.3/net/bridge/bridge2.ko           (246,840 B)
+c9c0966164aa51db6083bd4d297fc785e9cb0c60d319ebb08a3d58d11475b38c
+  rootfs/nova/bin/bridge2                                  (324,232 B)
+27151f409b1ac4414aa5e50d5f73c12d18bdb0c1fcdf52ac066a390978621748
+  rootfs/nova/bin/net                                      (1,912,176 B)
+
+Cross-arch note
+---------------
+The arm64 7.26beta7 package (work/routeros-7.26beta7-arm64.npk,
+sha256 29d3e0c2...) contains no mediatek_switch.ko.  The mmips package is the
+only reference package in the corpus with the MediaTek MT753x backend, hence
+the S-14 same-chip-family anchor for this wave.
+
+REA tooling: server-side REA 6.10.1 + Ghidra 12.2 (work/rea/bin + tools/ghidra_tmp),
+mips elf32-rel-o32-arch32r2-standard lane.  Every binary claim in the report is
+from REA pseudocode/evidence; objdump was used only as a marked cross-check for
+two call-argument sets (switch 0x89fe sub 4/5 and mediatek set_bridge ACL calls).

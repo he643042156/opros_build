@@ -1,0 +1,3 @@
+### /interface bridge print brief
+
+### rc=0

@@ -1,0 +1,4 @@
+kernel=/home/free/xg-040g-md/fwdfast_rea/work/mfc_scrate_20261211/kernel/Image.gz.pre_mfc mode=negative
+kernel_sha256=f2bfb3954bd9143f6417cc95068a4f6119e0d91b3dbaa6fb2a98cd2fd41c3063
+initrd_sha256=3e2c9a320441b6dbe8e86c30d19c20f54398bccaaffc9e1e6083ce3b88c92388
+started=2026-12-11T13:22:26+08:00

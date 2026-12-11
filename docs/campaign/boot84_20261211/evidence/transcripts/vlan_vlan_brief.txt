@@ -1,0 +1,12 @@
+### /interface bridge vlan print
+Flags: D - DYNAMIC
+Columns: BRIDGE, VLAN-IDS, CURRENT-UNTAGGED
+#   BRIDGE  VLAN-IDS  CURRENT-UNTAGGED
+;;; added by pvid
+0 D b84vl          1  b84vl           
+;;; added by pvid
+1 D b84vl         10  lan2            
+;;; added by pvid
+2 D b84vl         20  lan3            
+
+### rc=0

@@ -1,0 +1,3 @@
+### :put "B84SR-A"; /queue type add name=b84rate kind=rate rate=10M; :delay 2s; /queue type print detail where name=b84rate; :put "B84SR-B"; /queue simple add name=b84q target=ether3 max-limit=1M/1M queue=b84rate/b84rate; :delay 2s; /queue simple print detail where name=b84q; :put "B84SR-C"
+syntax error (line 1 column 51)
+### rc=1

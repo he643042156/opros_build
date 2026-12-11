@@ -1,0 +1,777 @@
+diff -ruN a/en7581_fp/en7581_fp.h b/en7581_fp/en7581_fp.h
+--- a/en7581_fp/en7581_fp.h	2026-12-11 12:04:34.582945731 +0800
++++ b/en7581_fp/en7581_fp.h	2026-12-11 13:36:20.266730118 +0800
+@@ -382,15 +382,14 @@
+ 	/*
+ 	 * [A] Backend-slot state (backend_slots_vlan_20261211 wave).
+ 	 * sw_mac is the last MAC accepted by type->set_mac_address();
+-	 * bridge_flags/igmp_snoop mirror the last type->set_bridge() word;
+-	 * vid_stid records flush_vlan() VID->MSTI assignments (the EN7581
+-	 * VTU has no SID field, see en7581_gsw_flush_vlan()).  Guarded by
+-	 * gsw_lock.
++	 * bridge_flags/vlan_filtering mirror the last type->set_bridge()
++	 * word (MT753x ABI: bit18 = vlan-filtering); vid_stid records the
++	 * flush_vlan() VID->MSTI (FID) binding.  Guarded by gsw_lock.
+ 	 */
+ 	u8			sw_mac[6];		/* [A] switch MAC (software state) */
+ 	u32			bridge_flags;		/* [A] last set_bridge word */
+ 	u8			vid_stid[4096];		/* [A] VID -> MSTI assignment */
+-	bool			igmp_snoop;		/* [A] bridge bit19 */
++	bool			vlan_filtering;		/* [A] bridge bit18 */
+ 
+ 	struct device_node	*napi_node;	/* [2] dummy napi netdev */
+ };
+diff -ruN a/en7581_fp/en7581_gsw.c b/en7581_fp/en7581_gsw.c
+--- a/en7581_fp/en7581_gsw.c	2026-12-11 11:51:19.666849218 +0800
++++ b/en7581_fp/en7581_gsw.c	2026-12-11 13:47:46.604628686 +0800
+@@ -741,54 +741,6 @@
+ 	return 0;
+ }
+ 
+-/*
+- * gsw_vlan_update - read-modify-write one VTU entry.
+- * @egress: EN7581_GSW_VLAN_EGRESS_* attribute for the port (add only).
+- */
+-static int gsw_vlan_update(struct en7581_fp *fp, u16 vid, u8 port, u8 egress,
+-			   bool add)
+-{
+-	u32 v1 = 0, v2 = 0, members;
+-	int ret;
+-
+-	ret = gsw_vlan_cmd(fp, EN7581_GSW_VTCR_RD_VID, vid);
+-	if (!ret) {
+-		v1 = gsw_rd(fp, MT7530_VAWD1);
+-		v2 = gsw_rd(fp, MT7530_VAWD2);
+-	}
+-	if (!(v1 & VLAN_VALID)) {
+-		v1 = 0;
+-		v2 = 0;
+-	}
+-
+-	members = (v1 >> PORT_MEM_SHFT) & PORT_MEM_MASK;
+-	if (add) {
+-		members |= BIT(port);
+-		v1 = en7581_vtu_vawd1(members, EN7581_GSW_FID_BRIDGED,
+-					    true);
+-		v2 = en7581_vtu_vawd2_member(v2, port, egress);
+-	} else {
+-		members &= ~BIT(port);
+-		if (members) {
+-			v1 = (v1 & ~PORT_MEM(PORT_MEM_MASK)) |
+-			     PORT_MEM(members) | VLAN_VALID;
+-		} else {
+-			v1 = 0;
+-			v2 = 0;
+-		}
+-		v2 = en7581_vtu_vawd2_member(v2, port, 0);
+-	}
+-
+-	gsw_wr(fp, MT7530_VAWD1, v1);
+-	gsw_wr(fp, MT7530_VAWD2, v2);
+-	ret = gsw_vlan_cmd(fp, EN7581_GSW_VTCR_WR_VID, vid);
+-
+-	/* VTU write completion barrier (ffsw m18 barrier).  The poll above
+-	 * already waited for BUSY, so a short settle is enough. */
+-	udelay(50);
+-	return ret;
+-}
+-
+ static int gsw_setup_vlan0(struct en7581_fp *fp)
+ {
+ 	gsw_wr(fp, MT7530_VAWD1,
+@@ -1617,15 +1569,26 @@
+ {
+ 	struct en7581_fp *fp = gsw_fp_for_mac(port->mac);
+ 	unsigned long flags;
+-
+-	(void)mst;
++	unsigned int fid;
+ 
+ 	if (!fp || gsw_port_is_cpu(port))
+ 		return 0;
++	if (mst > EN7581_MSTI_MAX) {
++		pr_info(EN7581_FP_NAME ": max MSTI is %u\n",
++			EN7581_MSTI_MAX);
++		return -EINVAL;
++	}
+ 
++	/*
++	 * Official same-family reference: mediatek_switch.ko mtk_set_stp
++	 * (REA 0x10b40) writes the two-bit STP state of MSTI @mst into the
++	 * per-port SSP register, FID field [2*mst+1:2*mst].  Our bridged
++	 * filtering database is FID 1, so MSTI 0 maps onto it.
++	 */
++	fid = en7581_fid_from_msti(mst);
+ 	spin_lock_irqsave(&fp->gsw_lock, flags);
+-	gsw_rmw(fp, MT7530_SSP_P(port->id & 0x7), FID_PST_MASK(EN7581_GSW_FID_BRIDGED),
+-		FID_PST(EN7581_GSW_FID_BRIDGED, state & 0x3));
++	gsw_rmw(fp, MT7530_SSP_P(port->id & 0x7), FID_PST_MASK(fid),
++		FID_PST(fid, state & 0x3));
+ 	spin_unlock_irqrestore(&fp->gsw_lock, flags);
+ 
+ 	return 0;
+@@ -1756,121 +1719,185 @@
+ 	return ret;
+ }
+ 
++/*
++ * en7581_gsw_port_add_vlan - type->port_add_vlan (+0xb8).
++ *
++ * Official same-family reference: mediatek_switch.ko mtk_port_add_vlan
++ * (REA 0x13714).  switch_ioctl 0x89fe sub 4 carries a VID range and a
++ * per-VLAN flag word (arg >> 24); the frozen core invokes this slot once
++ * per VID with port == NULL (bridge-master form, matching the official
++ * core's a1 = 0).  The MTK backend then:
++ *
++ *   - ORs the member mask into the VTU entry and forces
++ *     IVL_MAC|VTAG_EN|VALID while preserving the existing FID/S_TAG bits;
++ *   - writes the two-bit egress tag per member port in VAWD2
++ *     (0 = untagged, 2 = tagged);
++ *   - when flag bit1 (PVID) is set, writes PPBV1 for every member port.
++ *
++ * The master mask is the bridged port set (all user ports plus the CPU
++ * port, our equivalent of the vendor's mac->port_mask).  Flag bit2 selects
++ * untagged egress.  Unlike the earlier alder-derived code VID 1 is
++ * programmed: the official MTK backend has no VID-1 exception and the
++ * bridge default PVID is 1.  VID 0 stays the permanent catch-all entry
++ * created by gsw_setup_vlan0(); only its PVID request changes state.
++ */
+ int en7581_gsw_port_add_vlan(struct switch_mac *mac, struct switch_port *port,
+ 			     u16 vid, u32 flags)
+ {
+ 	struct en7581_fp *fp = gsw_fp_for_mac(mac);
+-	struct en7581_gsw_port_state *st;
+-	unsigned long flags_l;
+-	bool untagged;
+-	u8 id, egress;
++	unsigned long lflags;
++	u32 mask, v1, v2, members;
++	bool pvid = en7581_vlan_flag_pvid(flags);
++	bool untagged = en7581_vlan_flag_untagged(flags);
++	u8 egress;
++	int i, ret;
+ 
+-	if (!fp || vid > 4094)
++	if (!fp)
++		return -ENODEV;
++	if (vid > 4094)
+ 		return -EINVAL;
+-
+-	if (!port || gsw_port_is_cpu(port))
++	if (port && gsw_port_is_cpu(port))
+ 		return 0;
+ 
+-	/* Official alder/hk semantics (alder 0x110a3c; wp12e_vtu_rea.md
+-	 * §6.2.1): VID 1 is never programmed into the VTU, including the
+-	 * PVID join of a bridge port.
+-	 */
+-	if (vid == 1)
+-		return 0;
++	if (!port)
++		mask = EN7581_GSW_USER_PMAP | BIT(EN7581_GSW_CPU_PORT);
++	else
++		mask = BIT(port->id & 0x7);
+ 
+-	id = port->id & 0x7;
+-	st = &gsw_ports[id];
++	egress = untagged ? EN7581_GSW_VLAN_EGRESS_UNTAG :
++			    EN7581_GSW_VLAN_EGRESS_TAG;
++
++	spin_lock_irqsave(&fp->gsw_lock, lflags);
+ 
+-	/*
+-	 * VID 0 is RouterOS's "unset"/catch-all.  It has a permanent VTU
+-	 * entry created by gsw_setup_vlan0(); only a PVID request changes
+-	 * any state here (ffsw m18 behaviour).
+-	 */
+ 	if (!vid) {
+-		if (flags & EN7581_GSW_VLAN_PVID) {
+-			spin_lock_irqsave(&fp->gsw_lock, flags_l);
+-			st->pvid = 0;
+-			if (st->vlan_filtering)
+-				gsw_rmw(fp, MT7530_PPBV1_P(id),
+-					G0_PORT_VID_MASK, G0_PORT_VID_DEF);
+-			gsw_rmw(fp, MT7530_PVC_P(id), ACC_FRM_MASK,
+-				gsw_acc_frm(st->frame_types));
+-			spin_unlock_irqrestore(&fp->gsw_lock, flags_l);
++		if (pvid) {
++			for (i = 0; i < EN7581_GSW_NUM_PORTS; i++) {
++				if (!(mask & BIT(i)) ||
++				    i == EN7581_GSW_CPU_PORT)
++					continue;
++				gsw_wr(fp, MT7530_PPBV1_P(i), G0_PORT_VID(0));
++				gsw_ports[i].pvid = 0;
++			}
+ 		}
++		spin_unlock_irqrestore(&fp->gsw_lock, lflags);
+ 		return 0;
+ 	}
+ 
+-	/* Official alder/hk semantics (alder 0x110a3c; wp12e_vtu_rea.md
+-	 * §6.2.1): UNTAGGED/FORCE are logged as unimplemented and only a
+-	 * PVID add programs the VTU; a tagged non-PVID add is a no-op.
+-	 * The official member mask contains the calling port only, so the
+-	 * CPU port must not be added automatically.
+-	 */
+-	if (flags & EN7581_GSW_VLAN_UNTAGGED)
+-		pr_info("SW_VLAN_UNTAGGED, WHAT TO DO?\n");
+-	if (flags & EN7581_GSW_VLAN_FORCE)
+-		pr_info("SW_VLAN_FORCE, WHAT TO DO?\n");
+-	if (!(flags & EN7581_GSW_VLAN_PVID))
+-		return 0;
+-	pr_info("SW_VLAN_PVID, WHAT TO DO?\n");
++	/* mtk_port_add_vlan gates the VTU update on the VLAN-filtering
++	 * capability bit (REA 0x13714: mac+0x2e0a & 4); the PVID write below
++	 * is outside that gate. */
++	if (fp->vlan_filtering) {
++		ret = gsw_vlan_cmd(fp, EN7581_GSW_VTCR_RD_VID, vid);
++		if (!ret) {
++			v1 = gsw_rd(fp, MT7530_VAWD1);
++			v2 = gsw_rd(fp, MT7530_VAWD2);
++		} else {
++			v1 = 0;
++			v2 = 0;
++		}
++		if (!(v1 & VLAN_VALID)) {
++			/* New entry: bridged FID, IVL + VLAN-tag
++			 * awareness + valid. */
++			v1 = en7581_vtu_vawd1(0, EN7581_VTU_FID_BRIDGED,
++					      true);
++			v2 = 0;
++		}
++		members = ((v1 >> PORT_MEM_SHFT) & PORT_MEM_MASK) |
++			  (mask & PORT_MEM_MASK);
++		v1 = en7581_vtu_member_vawd1(v1, members);
++		for (i = 0; i < EN7581_GSW_NUM_PORTS; i++) {
++			if (mask & BIT(i))
++				v2 = en7581_vtu_vawd2_member(v2, i, egress);
++		}
++		gsw_wr(fp, MT7530_VAWD1, v1);
++		gsw_wr(fp, MT7530_VAWD2, v2);
++		gsw_vlan_cmd(fp, EN7581_GSW_VTCR_WR_VID, vid);
++		udelay(50);
++	}
+ 
+-	untagged = !!(flags & EN7581_GSW_VLAN_UNTAGGED);
+-	egress = untagged ? EN7581_GSW_VLAN_EGRESS_UNTAG :
+-			    EN7581_GSW_VLAN_EGRESS_TAG;
++	if (pvid) {
++		for (i = 0; i < EN7581_GSW_NUM_PORTS; i++) {
++			if (!(mask & BIT(i)) || i == EN7581_GSW_CPU_PORT)
++				continue;
++			gsw_wr(fp, MT7530_PPBV1_P(i), G0_PORT_VID(vid));
++			gsw_ports[i].pvid = vid;
++		}
++	}
+ 
+-	spin_lock_irqsave(&fp->gsw_lock, flags_l);
+-	gsw_vlan_update(fp, vid, id, egress, true);
+-	st->pvid = vid;
+-	if (st->vlan_filtering)
+-		gsw_rmw(fp, MT7530_PPBV1_P(id), G0_PORT_VID_MASK,
+-			G0_PORT_VID(vid));
+-	gsw_rmw(fp, MT7530_PVC_P(id), ACC_FRM_MASK,
+-		gsw_acc_frm(st->frame_types));
+-	spin_unlock_irqrestore(&fp->gsw_lock, flags_l);
++	spin_unlock_irqrestore(&fp->gsw_lock, lflags);
+ 
++	pr_debug(EN7581_FP_NAME
++		 ": VLAN %u add mask %02x flags %02x (egress %u)\n",
++		 vid, mask, flags, egress);
+ 	return 0;
+ }
+ 
++/*
++ * en7581_gsw_port_del_vlan - type->port_del_vlan (+0xc0).
++ *
++ * Official same-family reference: mediatek_switch.ko mtk_port_del_vlan
++ * (REA 0x139b8): drop the port mask from the VTU member mask, clear the
++ * matching VAWD2 egress-tag fields, and invalidate the entry (VAWD1/VAWD2
++ * zero) once no member remains.  PVID is deliberately not touched, exactly
++ * like the official backend.  The bridge-master form (port == NULL) clears
++ * every bridged port including the CPU port.  VID 0 is the permanent
++ * catch-all and is never invalidated.
++ */
+ int en7581_gsw_port_del_vlan(struct switch_mac *mac, struct switch_port *port,
+ 			     u16 vid)
+ {
+ 	struct en7581_fp *fp = gsw_fp_for_mac(mac);
+-	struct en7581_gsw_port_state *st;
+-	unsigned long flags;
++	unsigned long lflags;
++	u32 mask, v1, v2, members;
++	int i, ret;
+ 
+ 	if (!fp)
+ 		return -ENODEV;
+ 	if (vid > 4094)
+ 		return -EINVAL;
+-
+-	/* A CPU-port or bridge-master delete must not remove CPU membership. */
+-	if (!port || gsw_port_is_cpu(port))
++	if (port && gsw_port_is_cpu(port))
+ 		return 0;
+-	/* VID 0 is the permanent catch-all; never delete it. */
+ 	if (!vid)
+ 		return 0;
+ 
+-	st = &gsw_ports[port->id & 0x7];
+-
+-	/* Official alder/hk semantics (alder 0x110b88; wp12e_vtu_rea.md
+-	 * §6.2.2): drop the port from the member mask.  gsw_vlan_update()
+-	 * writes VAWD1=VAWD2=0 (entry invalidated) once the last member is
+-	 * gone, so no CPU-only residue remains.
+-	 */
+-	spin_lock_irqsave(&fp->gsw_lock, flags);
+-	gsw_vlan_update(fp, vid, port->id & 0x7,
+-			EN7581_GSW_VLAN_EGRESS_UNTAG, false);
++	if (!port)
++		mask = EN7581_GSW_USER_PMAP | BIT(EN7581_GSW_CPU_PORT);
++	else
++		mask = BIT(port->id & 0x7);
+ 
+-	if (st->pvid == vid) {
+-		st->pvid = G0_PORT_VID_DEF;
+-		if (st->vlan_filtering)
+-			gsw_rmw(fp, MT7530_PVC_P(port->id & 0x7),
+-				ACC_FRM_MASK, EN7581_GSW_VLAN_ACC_TAGGED);
+-		gsw_rmw(fp, MT7530_PPBV1_P(port->id & 0x7),
+-			G0_PORT_VID_MASK, G0_PORT_VID_DEF);
++	spin_lock_irqsave(&fp->gsw_lock, lflags);
++	ret = gsw_vlan_cmd(fp, EN7581_GSW_VTCR_RD_VID, vid);
++	if (ret) {
++		spin_unlock_irqrestore(&fp->gsw_lock, lflags);
++		return 0;
+ 	}
+-	spin_unlock_irqrestore(&fp->gsw_lock, flags);
++	v1 = gsw_rd(fp, MT7530_VAWD1);
++	v2 = gsw_rd(fp, MT7530_VAWD2);
++	if (!(v1 & VLAN_VALID)) {
++		spin_unlock_irqrestore(&fp->gsw_lock, lflags);
++		return 0;
++	}
++	members = ((v1 >> PORT_MEM_SHFT) & PORT_MEM_MASK) &
++		  ~mask & PORT_MEM_MASK;
++	if (!members) {
++		v1 = 0;
++		v2 = 0;
++	} else {
++		v1 = en7581_vtu_member_vawd1(v1, members);
++		for (i = 0; i < EN7581_GSW_NUM_PORTS; i++) {
++			if (mask & BIT(i))
++				v2 = en7581_vtu_vawd2_member(v2, i,
++					EN7581_GSW_VLAN_EGRESS_UNTAG);
++		}
++	}
++	gsw_wr(fp, MT7530_VAWD1, v1);
++	gsw_wr(fp, MT7530_VAWD2, v2);
++	gsw_vlan_cmd(fp, EN7581_GSW_VTCR_WR_VID, vid);
++	udelay(50);
++	spin_unlock_irqrestore(&fp->gsw_lock, lflags);
+ 
++	pr_debug(EN7581_FP_NAME ": VLAN %u del mask %02x (members %02x)\n",
++		 vid, mask, members);
+ 	return 0;
+ }
+ 
+@@ -1953,27 +1980,28 @@
+ /*
+  * en7581_gsw_set_bridge - type->set_bridge (+0x98).
+  *
+- * Official reference: mv88e6xxx_set_bridge (REA 0x101e18).  The official
+- * userspace (nova/bin/bridge2 FUN_00029078, called from FUN_0005132c and
+- * FUN_00051388) sends one 32-bit bridge word through switch_ioctl 0x89fe
+- * sub 2; the frozen core stores it in mac->bridge_id and calls this slot.
+- * Official bit semantics, decoded from the Peridot body:
++ * Official same-family reference: mediatek_switch.ko mtk_set_bridge
++ * (REA 0x11858); nova/bin/bridge2 (mmips) FUN_004199b4 builds the word and
++ * sends it through switch_ioctl 0x89fe sub 2.  The frozen core stores it in
++ * mac->bridge_id and calls this slot.
++ *
++ * Backend-consumed bits (see en7581_slots_logic.h):
+  *
+- *   bit16  bridge attached; when clear Peridot resets the port VLAN
+- *          context through its default-port helper.
+- *   bit19  per-port IGMP/MLD snooping (port CTL0 0x400 write).
+- *   bit20..22 6393X L2 policy pointer updates (the 01:80:C2 BPDU
+- *          policy tables; not representable on this GSW).
+- *   bit23  read by the frozen core to gate bond_add/bond_flush.
++ *   bit18  vlan-filtering.  The official backend switches every bridged
++ *          port to PCR PORT_VLAN = CHECK mode, sets PVC.EG_TAG = disabled
++ *          (VTU egress tag then decides), writes the VID 0xfff VTU enable
++ *          entry with the CPU port mask, and programs ACL entries 0..2.
++ *          We reproduce the VLAN-relevant register writes.  The ACL table
++ *          writes and the bit21 ACL entries 3..5 are recorded as a
++ *          follow-up candidate: they implement L2 policy, not VLAN
++ *          membership, and this driver has no ACL model yet.
++ *   bit16/bit23 are consumed by the frozen core (master-event and bond
++ *          gates) and are only mirrored into fp->bridge_flags here.
+  *
+- * EN7581 mapping: bit16 clear restores the VLAN-unaware port defaults
+- * (PCR matrix mode, PVC transparent/consistent/accept-all, PVID 0, cached
+- * PVID/frame types cleared).  Per-port VLAN-aware mode is driven separately
+- * by 0x89fe sub 6 -> port_set_vlan_opts(), exactly as the official Marvell
+- * backend uses port_8021q mode there; this slot must not invent a second
+- * control.  The GSW has no IGMP-snoop enable bit (MDB entries are offloaded
+- * by +0xd8 mdb_set/ATU) and no L2 policy table; bits19..22 are recorded in
+- * fp->bridge_flags for the debug surface and have no register write.
++ * Turning vlan-filtering off returns the ports to PCR matrix mode with the
++ * MT7530 "unaware" PVC (transparent, consistent, accept-all).  PVID state
++ * is preserved, matching the official backend which never clears PVID in
++ * this slot.
+  */
+ int en7581_gsw_set_bridge(struct switch_mac *mac, u32 *bridge)
+ {
+@@ -1991,60 +2019,106 @@
+ 
+ 	spin_lock_irqsave(&fp->gsw_lock, flags);
+ 	fp->bridge_flags = b;
+-	fp->igmp_snoop = d.igmp_snoop;
++	fp->vlan_filtering = d.vlan_filtering;
+ 
+-	if (!d.bridged) {
+-		for (i = 0; i < EN7581_GSW_NUM_PORTS; i++) {
+-			if (!(EN7581_GSW_USER_PMAP & BIT(i)))
+-				continue;
++	for (i = 0; i < EN7581_GSW_NUM_PORTS; i++) {
++		if (!(EN7581_GSW_USER_PMAP & BIT(i)))
++			continue;
++		gsw_ports[i].vlan_filtering = d.vlan_filtering;
++		if (d.vlan_filtering) {
++			gsw_rmw(fp, MT7530_PCR_P(i), PCR_PORT_VLAN_MASK,
++				en7581_port_vlan_mode(true));
++			gsw_rmw(fp, MT7530_PVC_P(i),
++				VLAN_ATTR_MASK | PVC_EG_TAG_MASK |
++				ACC_FRM_MASK,
++				en7581_pvc_vlan_aware());
++		} else if (!d.attached) {
++			/* Bridge word 0 (FUN_004196cc): the port leaves the
++			 * bridge and returns to the standalone unaware
++			 * defaults, including PVID/frame-type reset. */
+ 			gsw_port_vlan_unaware_locked(fp, i);
++		} else {
++			gsw_rmw(fp, MT7530_PCR_P(i), PCR_PORT_VLAN_MASK,
++				en7581_port_vlan_mode(false));
++			gsw_rmw(fp, MT7530_PVC_P(i),
++				VLAN_ATTR_MASK | PVC_EG_TAG_MASK |
++				ACC_FRM_MASK,
++				VLAN_ATTR(EN7581_GSW_VLAN_TRANSPARENT) |
++				PVC_EG_TAG(EN7581_GSW_VLAN_EG_CONSISTENT) |
++				EN7581_GSW_VLAN_ACC_ALL);
+ 		}
+ 	}
++
++	if (d.vlan_filtering) {
++		/*
++		 * Official VTCR write VID 0xfff: VAWD1 carries the FID base
++		 * and the CPU/port mask (0x50000001 low word in the vendor
++		 * build), VAWD2 is zero.
++		 */
++		gsw_wr(fp, MT7530_VAWD1,
++		       en7581_vtu_vawd1(BIT(EN7581_GSW_CPU_PORT),
++					EN7581_VTU_FID_BRIDGED, true));
++		gsw_wr(fp, MT7530_VAWD2, 0);
++		gsw_vlan_cmd(fp, EN7581_GSW_VTCR_WR_VID, 0xfff);
++		udelay(50);
++	}
+ 	spin_unlock_irqrestore(&fp->gsw_lock, flags);
+ 
+ 	pr_debug(EN7581_FP_NAME
+-		 ": bridge flags %08x (bridged=%u igmp=%u policy=%u)\n",
+-		 b, d.bridged, d.igmp_snoop, d.policy_update);
++		 ": bridge %08x (attached=%u vlan-filtering=%u policy=%u)\n",
++		 b, d.attached, d.vlan_filtering, d.policy_acl);
+ 	return 0;
+ }
+ 
+ /*
+  * en7581_gsw_flush_vlan - type->flush_vlan (+0xd0).
+  *
+- * Official reference: mv88e6xxx_msti_set (REA 0x101b40).  It records the
+- * VID -> MSTI byte in the FDB container and, when the VTU entry exists,
+- * writes the six-bit SID (G1 VTU_SID) and commits it with VTU_LOAD_PURGE;
+- * the switch_ioctl 0x89fe sub 7 range loop supplies {start,end,bond} and
+- * calls this slot once per VID with bond = arg >> 24.
+- *
+- * The MT7531-family VTU has no SID/STU field: its per-port STP state is
+- * indexed by FID in MT7530_SSP_P(), not by VLAN (MT7531 RM s2.4.2; FID is
+- * three bits, so re-keying each VLAN to a private FID would also break the
+- * bridged-FID ATU entries).  The backend therefore records the assignment
+- * in fp->vid_stid[] for diagnostics and leaves the VTU entry on the bridged
+- * FID.  No official userspace producer exists for sub 7 (see the campaign
+- * report Part C), so this limitation is not reachable from the official
+- * control plane.
++ * Official same-family reference: mediatek_switch.ko mtk_flush_vlan
++ * (REA 0x10a7c).  switch_ioctl 0x89fe sub 7 supplies {start, end, bond};
++ * the core calls this slot once per VID with bond = arg >> 24.  The
++ * official backend rewrites VAWD1's three-bit FID field to the MSTI value
++ * and commits the VTU entry with VTCR WRITE.  FID 0 is the official
++ * bridged default; our bridged filtering database is FID 1, so MSTI 0 maps
++ * to FID 1 and MSTI 1..7 to their numeric FID (en7581_fid_from_msti()).
++ * The previous record-only implementation claimed the VTU has no SID/STU
++ * field; that Peridot statement does not apply to the MT753x FID-based STP
++ * mechanism.  No official user-space sub-7 producer was found in either
++ * reference package, so the slot stays defensive.
+  */
+ int en7581_gsw_flush_vlan(struct switch_mac *mac, u32 bond, u16 vid)
+ {
+ 	struct en7581_fp *fp = gsw_fp_for_mac(mac);
+ 	unsigned long flags;
+-	u8 stid;
++	unsigned int msti, fid;
++	u32 v1, v2;
++	int ret;
+ 
+ 	if (!fp)
+ 		return -ENODEV;
+ 	if (vid > 4094)
+ 		return -EINVAL;
+ 
+-	stid = en7581_msti_from_bond(bond);
++	msti = en7581_msti_from_bond(bond);
++	fid = en7581_fid_from_msti(msti);
+ 
+ 	spin_lock_irqsave(&fp->gsw_lock, flags);
+-	fp->vid_stid[vid] = stid;
++	fp->vid_stid[vid] = (u8)msti;
++	ret = gsw_vlan_cmd(fp, EN7581_GSW_VTCR_RD_VID, vid);
++	if (!ret) {
++		v1 = gsw_rd(fp, MT7530_VAWD1);
++		v2 = gsw_rd(fp, MT7530_VAWD2);
++		if (v1 & VLAN_VALID) {
++			gsw_wr(fp, MT7530_VAWD1,
++			       en7581_vtu_vawd1_set_fid(v1, fid));
++			gsw_wr(fp, MT7530_VAWD2, v2);
++			gsw_vlan_cmd(fp, EN7581_GSW_VTCR_WR_VID, vid);
++			udelay(50);
++		}
++	}
+ 	spin_unlock_irqrestore(&fp->gsw_lock, flags);
+ 
+-	pr_debug(EN7581_FP_NAME ": vid %u assigned to MSTI %u (recorded only)\n",
+-		 vid, stid);
++	pr_debug(EN7581_FP_NAME ": vid %u -> MSTI %u (FID %u)\n",
++		 vid, msti, fid);
+ 	return 0;
+ }
+ 
+diff -ruN a/en7581_fp/en7581_gsw_regs.h b/en7581_fp/en7581_gsw_regs.h
+--- a/en7581_fp/en7581_gsw_regs.h	2026-12-06 10:34:35.000000000 +0800
++++ b/en7581_fp/en7581_gsw_regs.h	2026-12-11 13:36:20.265730100 +0800
+@@ -290,6 +290,7 @@
+ enum en7581_gsw_port_mode {
+ 	EN7581_GSW_PORT_MATRIX_MODE = PORT_VLAN(0),
+ 	EN7581_GSW_PORT_FALLBACK_MODE = PORT_VLAN(1),
++	EN7581_GSW_PORT_CHECK_MODE = PORT_VLAN(2),
+ 	EN7581_GSW_PORT_SECURITY_MODE = PORT_VLAN(3),
+ };
+ 
+diff -ruN a/en7581_fp/en7581_slots_logic.h b/en7581_fp/en7581_slots_logic.h
+--- a/en7581_fp/en7581_slots_logic.h	2026-12-11 11:49:39.271053819 +0800
++++ b/en7581_fp/en7581_slots_logic.h	2026-12-11 13:41:01.129727320 +0800
+@@ -35,21 +35,38 @@
+ #define _EN7581_SLOTS_LOGIC_H
+ 
+ /* ----------------------------------------------------- set_bridge bits */
+-/* Positions consumed by the official Peridot implementation. */
+-#define EN7581_BRIDGE_BIT_BRIDGED	16	/* 0x00010000 */
+-#define EN7581_BRIDGE_BIT_IGMP_SNOOP	19	/* 0x00080000 */
+-#define EN7581_BRIDGE_BIT_POLICY_LO	20	/* 0x00100000 */
+-#define EN7581_BRIDGE_BIT_POLICY_MID	21	/* 0x00200000 */
+-#define EN7581_BRIDGE_BIT_POLICY_HI	22	/* 0x00400000 */
++/*
++ * MediaTek MT753x bridge word (mediatek_switch.ko, RouterOS 7.26beta7
++ * mmips).  nova/bin/bridge2 (mmips) FUN_004199b4 builds the 32-bit word and
++ * sends it through switch_ioctl 0x89fe sub 2; the frozen core stores it in
++ * mac->bridge_id and calls this slot.  Backend-consumed bits, recovered
++ * from mtk_set_bridge (REA 0x11858) and the user-space builder
++ * (REA 0x4199b4 / FUN_004199b4):
++ *
++ *   bit16  bridge attached (user-space sets it unconditionally)
++ *   bit17  bridge flag at +0x28         - not consumed by the backend
++ *   bit18  vlan-filtering (+0x68)       - PCR CHECK mode, PVC EG_TAG
++ *                                         switch, VTU enable entry
++ *   bit19  bridge flag at +0x32         - not consumed by the backend
++ *   bit20  bridge flag at +0x84         - not consumed by the backend
++ *   bit21  L2 policy / ACL update       - official ACL entries 3..5
++ *   bit22  derived from +0xfa/+0xfb     - not consumed by the backend
++ *   bit23  derived flag; the frozen core also uses it as the bond gate
++ *
++ * The earlier Peridot mapping (bit19 IGMP snoop, bits20..22 policy) belongs
++ * to a different switch family and is not the MT753x ABI.
++ */
++#define EN7581_BRIDGE_BIT_ATTACHED	16	/* 0x00010000 */
++#define EN7581_BRIDGE_BIT_VLAN_FILTERING 18	/* 0x00040000 */
++#define EN7581_BRIDGE_BIT_POLICY_ACL	21	/* 0x00200000 */
+ #define EN7581_BRIDGE_BIT_BOND_GATE	23	/* 0x00800000 (core-only) */
+-#define EN7581_BRIDGE_POLICY_MASK	0x00700000u
+ 
+ struct en7581_bridge_decoded {
+-	bool	bridged;
+-	bool	igmp_snoop;
+-	bool	policy_update;
++	bool	attached;
++	bool	vlan_filtering;
++	bool	policy_acl;
+ 	bool	bond_gated;
+-	unsigned char policy_bits;	/* bits 20..22, diagnostics only */
++	unsigned char reserved_bits;	/* bits 17/19/20/22, diagnostics */
+ };
+ 
+ static inline struct en7581_bridge_decoded
+@@ -57,18 +74,24 @@
+ {
+ 	struct en7581_bridge_decoded d;
+ 
+-	d.bridged = !!(bridge_id & (1u << EN7581_BRIDGE_BIT_BRIDGED));
+-	d.igmp_snoop = !!(bridge_id & (1u << EN7581_BRIDGE_BIT_IGMP_SNOOP));
+-	d.policy_update = !!(bridge_id & EN7581_BRIDGE_POLICY_MASK);
++	d.attached = !!(bridge_id & (1u << EN7581_BRIDGE_BIT_ATTACHED));
++	d.vlan_filtering = !!(bridge_id &
++			      (1u << EN7581_BRIDGE_BIT_VLAN_FILTERING));
++	d.policy_acl = !!(bridge_id & (1u << EN7581_BRIDGE_BIT_POLICY_ACL));
+ 	d.bond_gated = !!(bridge_id & (1u << EN7581_BRIDGE_BIT_BOND_GATE));
+-	d.policy_bits = (unsigned char)((bridge_id >>
+-					 EN7581_BRIDGE_BIT_POLICY_LO) & 0x7);
++	d.reserved_bits = (unsigned char)
++		(((bridge_id >> 17) & 1u) |
++		 (((bridge_id >> 19) & 1u) << 1) |
++		 (((bridge_id >> 20) & 1u) << 2) |
++		 (((bridge_id >> 22) & 1u) << 3));
+ 	return d;
+ }
+ 
+ /*
+  * VLAN-unaware PVC restore value (mt7530_port_set_vlan_unaware()):
+  * VLAN_ATTR = TRANSPARENT (3), EG_TAG = CONSISTENT (1), ACC_FRM = ALL (0).
++ * Used when the bridge word reports a detached bridge (word 0), restoring
++ * the pre-bridge port defaults.
+  */
+ #define EN7581_PVC_VLAN_UNAWARE		((3u << 6) | (1u << 8))
+ 
+@@ -77,13 +100,63 @@
+ 	return EN7581_PVC_VLAN_UNAWARE;
+ }
+ 
++/*
++ * PCR.PORT_VLAN mode selected by the MT753x bridge word bit18
++ * (mtk_set_bridge REA 0x11858): 2 = CHECK mode, 0 = Port Matrix mode.
++ */
++static inline unsigned int en7581_port_vlan_mode(bool vlan_filtering)
++{
++	return vlan_filtering ? 2u : 0u;
++}
++
++/*
++ * PVC value for a VLAN-aware user port: VLAN_ATTR = USER (0),
++ * EG_TAG = disabled (0, the VTU VAWD2 egress tag decides), ACC_FRM = all.
++ */
++static inline unsigned int en7581_pvc_vlan_aware(void)
++{
++	return 0u;
++}
++
+ /* ------------------------------------------------------- flush_vlan arg */
+-/* Marvell VTU SID field is 6 bits; 0x89fe sub 7 carries it in bits 24..31. */
+-#define EN7581_MSTI_MAX			0x3fu
++/*
++ * MT753x binds a VID to a filtering database (FID) so that the per-FID STP
++ * state applies to it.  mtk_flush_vlan (REA 0x10a7c) rewrites VAWD1 bits
++ * [3:1] (FID) to the MSTI value and commits the VTU entry; mtk_set_stp
++ * (REA 0x10b40) rejects MSTI > 7.  0x89fe sub 7 carries the MSTI in
++ * bits 24..31.  Our bridged filtering database is FID 1, so MSTI 0 maps
++ * onto it and MSTI 1..7 use their numeric FID; set_stp() uses the same
++ * mapping so the STP state and the VID binding stay coherent.
++ */
++#define EN7581_MSTI_MAX			7u
++#define EN7581_VTU_FID_BRIDGED		1u	/* our bridged FID */
++
++static inline unsigned int en7581_msti_from_bond(unsigned int bond)
++{
++	return bond & EN7581_MSTI_MAX;
++}
++
++/* 0x89fe sub 4/5 flag word (arg >> 24): bit1 = PVID, bit2 = untagged. */
++static inline bool en7581_vlan_flag_pvid(unsigned int flags)
++{
++	return !!(flags & (1u << 1));
++}
++
++static inline bool en7581_vlan_flag_untagged(unsigned int flags)
++{
++	return !!(flags & (1u << 2));
++}
++
++static inline unsigned int en7581_fid_from_msti(unsigned int msti)
++{
++	msti &= EN7581_MSTI_MAX;
++	return msti ? msti : EN7581_VTU_FID_BRIDGED;
++}
+ 
+-static inline unsigned char en7581_msti_from_bond(unsigned int bond)
++static inline unsigned int
++en7581_vtu_vawd1_set_fid(unsigned int vawd1, unsigned int fid)
+ {
+-	return (unsigned char)(bond & EN7581_MSTI_MAX);
++	return (vawd1 & ~0x0eu) | ((fid & 0x7u) << 1);
+ }
+ 
+ static inline unsigned int en7581_vlan_range_start(unsigned int arg)
+@@ -130,7 +203,7 @@
+  */
+ #define EN7581_VTU_IVL_MAC		(1u << 30)
+ #define EN7581_VTU_VTAG_EN		(1u << 28)
+-#define EN7581_VTU_FID_BRIDGED		1u
++/* EN7581_VTU_FID_BRIDGED is defined with the MSTI helpers above. */
+ 
+ static inline unsigned int
+ en7581_vtu_vawd1(unsigned int members, unsigned int fid, bool valid)
+@@ -140,6 +213,17 @@
+ 	       (valid ? 1u : 0u);
+ }
+ 
++/*
++* MTK add/del VAWD1 composition (mtk_port_add_vlan REA 0x13714): keep
++* S_TAG1/FID/high bits, replace PORT_MEM, force IVL_MAC|VTAG_EN|VALID.
++*/
++static inline unsigned int
++en7581_vtu_member_vawd1(unsigned int vawd1, unsigned int members)
++{
++	return (vawd1 & 0xff00ffffu) | ((members & 0xffu) << 16) |
++	       EN7581_VTU_IVL_MAC | EN7581_VTU_VTAG_EN | 1u;
++}
++
+ /* VAWD2 (0x98): two egress-tag bits per port. */
+ static inline unsigned int
+ en7581_vtu_vawd2_member(unsigned int vawd2, unsigned int port,
+diff -ruN a/en7581_fp/en7581_switch_ops.c b/en7581_fp/en7581_switch_ops.c
+--- a/en7581_fp/en7581_switch_ops.c	2026-12-11 11:51:19.668849254 +0800
++++ b/en7581_fp/en7581_switch_ops.c	2026-12-11 13:36:20.268730155 +0800
+@@ -8,17 +8,20 @@
+  * skeleton (id 51, minimal ops); every slot below is either implemented in
+  * en7581_gsw.c or deliberately left NULL per the design.
+  *
+- * Slots filled by the backend_slots_vlan_20261211 wave (official
+- * Peridot parity: marvell_amethyst.ko type 35 fills the same four):
++ * Slots filled by the backend_slots_vlan_20261211 wave.  S-14
++ * re-anchored set_bridge/flush_vlan on the same-chip-family MT7621
++ * reference (mediatek_switch.ko, mmips 7.26beta7):
+  *   +0x068 set_mac_address   switch-wide MAC state (no GSW MAC register)
+- *   +0x098 set_bridge        0x89fe sub 2 bridge word; bit16 detach resets
+- *                            the port VLAN context
+- *   +0x0d0 flush_vlan        0x89fe sub 7 VID->MSTI record (VTU has no SID)
++ *   +0x098 set_bridge        0x89fe sub 2 MT753x bridge word; bit18
++ *                            vlan-filtering -> PCR CHECK/PVC/VTU
++ *   +0x0d0 flush_vlan        0x89fe sub 7 VID -> VTU FID (MSTI) binding
+  *   +0x190 self_test         ethtool register poke / bounded chip dump
+  *
+  * Deliberate NULL slots (design section 7.2 and official parity):
+- *   set_isolation, ioctl, reserved_1a0, reserved_1a8.  Official Peridot
+- *   also leaves set_isolation and ioctl NULL, so both stay NULL here.
++ *   set_isolation, ioctl, reserved_1a0, reserved_1a8.  The S-14 MT7621
++ *   reference (mediatek_switch.ko) also leaves all four NULL; the core
++ *   schedules +0x1a0/+0x1a8 from NETLINK-31 but a NULL backend is a
++ *   silent no-op, exactly as on the reference device.
+  *   bond_flush/bond_add/bond_set_state are filled by C19 (below).
+  *
+  * Filled after the design baseline (each slot keeps its frozen offset):

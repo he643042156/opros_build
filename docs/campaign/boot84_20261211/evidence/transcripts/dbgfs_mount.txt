@@ -1,0 +1,1 @@
+debugfs on /ros/sys/kernel/debug type debugfs (ro,relatime)
