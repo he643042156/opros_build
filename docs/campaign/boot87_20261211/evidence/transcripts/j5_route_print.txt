@@ -1,0 +1,7 @@
+### /ip route print detail where dst-address=192.168.181.0/24
+Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT
+DAc dst-address=192.168.181.0/24 routing-table=main gateway=b87j
+    immediate-gw=b87j distance=0 scope=10 target-scope=5
+    local-address=192.168.181.1%b87j
+
+### rc=0

@@ -1,0 +1,2 @@
+==== dmesg | grep -E "roscompat|traffic_gen|skb_bin" > /tmp/dmesg_pos.txt; wc -l /tmp/dmesg_pos.txt
+~ # 45 /tmp/dmesg_pos.txt

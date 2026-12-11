@@ -1,0 +1,47 @@
+# group=calea verdict=N-OFFICIAL-PARITY
+# note=official 7.26beta7 build feature list has !calea; CLI reports 'bad command name calea' -> command absent in official binary (parity negative, record-only)
+# export_diff_zero=True
+$ /export terse
+# 2026-11-18 12:38:50 by RouterOS 7.26beta7
+# software id = IEMK-2YU4
+#
+# model = xg-040g-md
+# serial number = 
+/ip ssh set host-key-type=rsa known-hosts-validation=no
+/ip address add address=10.0.2.15/24 comment=lab interface=ether1 network=10.0.2.0
+/ip dns set servers=10.0.2.3
+/ip route add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+/system identity set name=ax3-lab
+/system logging action set 1 disk-file-name=flash/log
+/system resource irq rps add disabled=no interface=ether1
+#error exporting "/tool/traffic-generator" (timeout)
+
+[rc=0]
+
+$ /tool calea print
+bad command name calea (line 1 column 7)
+
+[rc=1]
+
+$ /tool calea add case-name=gg action=sniff
+bad command name calea (line 1 column 7)
+
+[rc=1]
+
+$ /export terse
+# 2026-11-18 12:38:58 by RouterOS 7.26beta7
+# software id = IEMK-2YU4
+#
+# model = xg-040g-md
+# serial number = 
+/ip ssh set host-key-type=rsa known-hosts-validation=no
+/ip address add address=10.0.2.15/24 comment=lab interface=ether1 network=10.0.2.0
+/ip dns set servers=10.0.2.3
+/ip route add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+/system identity set name=ax3-lab
+/system logging action set 1 disk-file-name=flash/log
+/system resource irq rps add disabled=no interface=ether1
+#error exporting "/tool/traffic-generator" (timeout)
+
+[rc=0]
+

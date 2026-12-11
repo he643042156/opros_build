@@ -1,0 +1,574 @@
+# phase2 two-instance transcript
+export_diff_A=[]
+export_diff_B=[]
+$ [37284] /export terse
+# 2026-11-18 12:41:19 by RouterOS 7.26beta7
+# software id = IEMK-2YU4
+#
+# model = xg-040g-md
+# serial number = 
+/ip ssh set host-key-type=rsa known-hosts-validation=no
+/ip address add address=10.0.2.15/24 comment=lab interface=ether1 network=10.0.2.0
+/ip dns set servers=10.0.2.3
+/ip route add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+/system identity set name=ax3-lab
+/system logging action set 1 disk-file-name=flash/log
+/system resource irq rps add disabled=no interface=ether1
+#error exporting "/tool/traffic-generator" (timeout)
+
+[rc=0]
+
+$ [37384] /export terse
+# 2026-11-18 12:17:42 by RouterOS 7.26beta7
+# software id = IEMK-2YU4
+#
+# model = xg-040g-md
+# serial number = 
+/ip ssh set host-key-type=rsa known-hosts-validation=no
+/ip address add address=10.0.2.15/24 comment=lab interface=ether1 network=10.0.2.0
+/ip route add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+/system identity set name=ax3-lab
+/system logging action set 1 disk-file-name=flash/log
+/system resource irq rps add disabled=no interface=ether1
+#error exporting "/tool/traffic-generator" (timeout)
+
+[rc=0]
+
+$ [37284] /interface ethernet print detail
+Flags: R - RUNNING
+0  R name="ether1" default-name="ether1" mtu=1500 l2mtu=65535
+     mac-address=52:54:00:12:34:56 orig-mac-address=52:54:00:12:34:56
+     arp=enabled arp-timeout=auto arp-accept=no loop-protect=default
+     loop-protect-status=off loop-protect-send-interval=5s
+     loop-protect-disable-time=5m auto-negotiation=yes advertise=""
+ 
+1  R name="ether2" default-name="ether2" mtu=1500 l2mtu=65535
+     mac-address=52:54:00:12:34:57 orig-mac-address=52:54:00:12:34:57
+     arp=enabled arp-timeout=auto arp-accept=no loop-protect=default
+     loop-protect-status=off loop-protect-send-interval=5s
+     loop-protect-disable-time=5m auto-negotiation=yes advertise=""
+ 
+2  R name="ether3" default-name="ether3" mtu=1500 l2mtu=65535
+     mac-address=52:54:00:12:34:58 orig-mac-address=52:54:00:12:34:58
+     arp=enabled arp-timeout=auto arp-accept=no loop-protect=default
+     loop-protect-status=off loop-protect-send-interval=5s
+     loop-protect-disable-time=5m auto-negotiation=yes advertise=""
+
+
+[rc=0]
+
+$ [37384] /interface ethernet print detail
+Flags: R - RUNNING
+0  R name="ether1" default-name="ether1" mtu=1500 l2mtu=65535
+     mac-address=52:54:00:12:34:56 orig-mac-address=52:54:00:12:34:56
+     arp=enabled arp-timeout=auto arp-accept=no loop-protect=default
+     loop-protect-status=off loop-protect-send-interval=5s
+     loop-protect-disable-time=5m auto-negotiation=yes advertise=""
+ 
+1  R name="ether2" default-name="ether2" mtu=1500 l2mtu=65535
+     mac-address=52:54:00:12:34:68 orig-mac-address=52:54:00:12:34:68
+     arp=enabled arp-timeout=auto arp-accept=no loop-protect=default
+     loop-protect-status=off loop-protect-send-interval=5s
+     loop-protect-disable-time=5m auto-negotiation=yes advertise=""
+
+
+[rc=0]
+
+LINK IFACES A=ether3 B=ether2
+
+$ [37284] /ip address add address=192.168.99.1/24 interface=ether3
+
+[rc=0]
+
+$ [37384] /ip address add address=192.168.99.2/24 interface=ether2
+
+[rc=0]
+
+$ [37284] /ping 192.168.99.2 count=3
+  SEQ HOST                                     SIZE TTL TIME       STATUS      
+    0 192.168.99.2                               56  64 11ms616us 
+    1 192.168.99.2                               56  64 2ms220us  
+    2 192.168.99.2                               56  64 4ms162us  
+    sent=3 received=3 packet-loss=0% min-rtt=2ms220us avg-rtt=5ms999us 
+   max-rtt=11ms616us 
+
+
+[rc=0]
+
+$ [37384] /ping 192.168.99.1 count=3
+  SEQ HOST                                     SIZE TTL TIME       STATUS      
+    0 192.168.99.1                               56  64 6ms218us  
+    1 192.168.99.1                               56  64 3ms338us  
+    2 192.168.99.1                               56  64 5ms327us  
+    sent=3 received=3 packet-loss=0% min-rtt=3ms338us avg-rtt=4ms961us 
+   max-rtt=6ms218us 
+
+
+[rc=0]
+
+$ [37384] /system ntp server set enabled=yes use-local-clock=yes local-clock-stratum=5
+
+[rc=0]
+
+$ [37284] /system ntp client set enabled=yes servers=192.168.99.2
+
+[rc=0]
+
+$ [37284] /system ntp monitor-peers
+ type="ucast-client" address=192.168.99.2 refid="LOCL" stratum=6 hpoll=6
+ ppoll=6 root-delay=0 ms root-disp=500 ms offset=13.512 ms delay=3.11 ms
+ disp=62.696 ms jitter=3.467 ms
+
+ type="ucast-client" address=192.168.99.2 refid="LOCL" stratum=6 hpoll=6
+ ppoll=6 root-delay=0 ms root-disp=500 ms offset=13.512 ms delay=3.11 ms
+ disp=0.207 ms jitter=3.21 ms
+
+ type="ucast-client" address=192.168.99.2 refid="LOCL" stratum=6 hpoll=6
+ ppoll=6 root-delay=0 ms root-disp=500 ms offset=13.512 ms delay=3.11 ms
+ disp=0.207 ms jitter=3.21 ms
+
+ type="ucast-client" address=192.168.99.2 refid="LOCL" stratum=6 hpoll=6
+ ppoll=6 root-delay=0 ms root-disp=500 ms offset=13.521 ms delay=2.922 ms
+ disp=0.162 ms jitter=3.214 ms
+
+ type="ucast-client" address=192.168.99.2 refid="LOCL" stratum=6 hpoll=6
+ ppoll=6 root-delay=0 ms root-disp=500 ms offset=13.521 ms delay=2.922 ms
+ disp=0.162 ms jitter=3.214 ms
+
+ type="ucast-client" address=192.168.99.2 refid="LOCL" stratum=6 hpoll=6
+ ppoll=6 root-delay=0 ms root-disp=500 ms offset=13.521 ms delay=2.922 ms
+ disp=0.162 ms jitter=3.214 ms
+
+ type="ucast-client" address=192.168.99.2 refid="LOCL" stratum=6 hpoll=6
+ ppoll=6 root-delay=0 ms root-disp=500 ms offset=13.521 ms delay=2.922 ms
+ disp=0.162 ms jitter=3.214 ms
+
+ type="ucast-client" address=192.168.99.2 refid="LOCL" stratum=6 hpoll=6
+ ppoll=6 root-delay=0 ms root-disp=500 ms offset=13.521 ms delay=2.922 ms
+ disp=0.162 ms jitter=3.214 ms
+
+ type="ucast-client" address=192.168.99.2 refid="LOCL" stratum=6 hpoll=6
+ ppoll=6 root-delay=0 ms root-disp=500 ms offset=13.521 ms delay=2.922 ms
+ disp=0.162 ms jitter=3.214 ms
+
+ type="ucast-client" address=192.168.99.2 refid="LOCL" stratum=6 hpoll=6
+ ppoll=6 root-delay=0 ms root-disp=500 ms offset=13.521 ms delay=2.922 ms
+ disp=0.162 ms jitter=3.214 ms
+
+[rc=124]
+
+$ [37284] /system ntp client print
+         enabled: yes         
+            mode: unicast     
+         servers: 192.168.99.2
+             vrf: main        
+      freq-drift: 0 PPM       
+          status: synchronized
+   synced-server: 192.168.99.2
+  synced-stratum: 6           
+   system-offset: 13.521 ms   
+
+
+[rc=0]
+
+$ [37284] /system ntp client set enabled=no
+
+[rc=0]
+
+$ [37284] /system ntp client servers remove [find]
+
+[rc=0]
+
+$ [37384] /system ntp server set enabled=no use-local-clock=no
+
+[rc=0]
+
+$ [37384] /tool bandwidth-server set enabled=yes
+
+[rc=0]
+
+$ [37284] /tool bandwidth-test address=192.168.99.2 duration=4s user=admin password=1
+                status: connecting
+            rx-current: 0bps      
+  rx-10-second-average: 0bps      
+      rx-total-average: 0bps      
+          lost-packets: 0         
+           random-data: no        
+             direction: receive   
+               rx-size: 1500      
+      connection-count: 20        
+
+                status: running
+              duration: 0s     
+            rx-current: 0bps   
+  rx-10-second-average: 0bps   
+      rx-total-average: 0bps   
+          lost-packets: 0      
+           random-data: no     
+             direction: receive
+               rx-size: 1500   
+      connection-count: 20     
+
+                status: disconnected
+              duration: 1s          
+            rx-current: 0bps        
+  rx-10-second-average: 0bps        
+      rx-total-average: 0bps        
+          lost-packets: 0           
+           random-data: no          
+             direction: receive     
+               rx-size: 1500        
+      connection-count: 20          
+
+
+[rc=0]
+
+$ [37384] /tool bandwidth-server set enabled=yes
+
+[rc=0]
+
+$ [37284] /ip ipsec peer add name=ggp address=192.168.99.2/32 exchange-mode=ike2
+
+[rc=0]
+
+$ [37284] /ip ipsec identity add peer=ggp auth-method=pre-shared-key secret=GGb1secret
+
+[rc=0]
+
+$ [37284] /ip ipsec policy add peer=ggp src-address=192.168.99.1/32 dst-address=192.168.99.2/32 protocol=icmp tunnel=yes action=encrypt
+
+[rc=0]
+
+$ [37384] /ip ipsec peer add name=ggp address=192.168.99.1/32 exchange-mode=ike2
+
+[rc=0]
+
+$ [37384] /ip ipsec identity add peer=ggp auth-method=pre-shared-key secret=GGb1secret
+
+[rc=0]
+
+$ [37384] /ip ipsec policy add peer=ggp src-address=192.168.99.2/32 dst-address=192.168.99.1/32 protocol=icmp tunnel=yes action=encrypt
+
+[rc=0]
+
+$ [37284] /ping 192.168.99.2 count=5
+  SEQ HOST                                     SIZE TTL TIME       STATUS      
+    0 192.168.99.2                                                 timeout     
+    1 192.168.99.2                                                 timeout     
+    2 192.168.99.2                                                 timeout     
+    3 192.168.99.2                                                 timeout     
+    4 192.168.99.2                                                 timeout     
+    sent=5 received=0 packet-loss=100% 
+
+
+[rc=0]
+
+$ [37284] /ip ipsec active-peers print detail
+Flags: R - RESPONDER
+0  R id="192.168.99.2" local-address=192.168.99.1 port=4500
+     remote-address=192.168.99.2 port=4500 state=established side=responder
+     uptime=11s last-seen=1s ph2-total=1 spii="f38160e3543ff186"
+     spir="01ee0c5a929c4f1c" spii="f38160e3543ff186" spir="01ee0c5a929c4f1c"
+
+
+[rc=0]
+
+$ [37284] /ip ipsec installed-sa print detail
+Flags: S - SEEN-TRAFFIC; E - ESP
+0   E spi=0xD3883922 src-address=192.168.99.2 dst-address=192.168.99.1
+      state=mature auth-algorithm=sha1 enc-algorithm=aes-cbc enc-key-size=256
+      add-lifetime=24m23s/30m29s replay=128
+ 
+1  SE spi=0xB6A66488 src-address=192.168.99.1 dst-address=192.168.99.2
+      state=mature auth-algorithm=sha1 enc-algorithm=aes-cbc enc-key-size=256
+      addtime=2026-11-18 12:18:40 expires-in=30m20s add-lifetime=24m23s/30m29s
+      current-bytes=280 current-packets=5 replay=128
+
+
+[rc=0]
+
+$ [37284] /ip ipsec statistics print
+                  in-errors: 0
+           in-buffer-errors: 0
+           in-header-errors: 0
+               in-no-states: 0
+   in-state-protocol-errors: 0
+       in-state-mode-errors: 0
+   in-state-sequence-errors: 0
+           in-state-expired: 0
+        in-state-mismatches: 0
+           in-state-invalid: 0
+     in-template-mismatches: 0
+             in-no-policies: 0
+          in-policy-blocked: 0
+           in-policy-errors: 0
+                 out-errors: 0
+          out-bundle-errors: 0
+    out-bundle-check-errors: 0
+              out-no-states: 0
+  out-state-protocol-errors: 0
+      out-state-mode-errors: 0
+  out-state-sequence-errors: 0
+          out-state-expired: 0
+         out-policy-blocked: 0
+            out-policy-dead: 0
+          out-policy-errors: 0
+
+
+[rc=0]
+
+$ [37284] /ping 192.168.99.2 count=3
+  SEQ HOST                                     SIZE TTL TIME       STATUS      
+    0 192.168.99.2                                                 timeout     
+    1 192.168.99.2                                                 timeout     
+    2 192.168.99.2                                                 timeout     
+    sent=3 received=0 packet-loss=100% 
+
+
+[rc=0]
+
+$ [37284] /ip ipsec installed-sa print detail
+Flags: S - SEEN-TRAFFIC; E - ESP
+0   E spi=0xD3883922 src-address=192.168.99.2 dst-address=192.168.99.1
+      state=mature auth-algorithm=sha1 enc-algorithm=aes-cbc enc-key-size=256
+      add-lifetime=24m23s/30m29s replay=128
+ 
+1  SE spi=0xB6A66488 src-address=192.168.99.1 dst-address=192.168.99.2
+      state=mature auth-algorithm=sha1 enc-algorithm=aes-cbc enc-key-size=256
+      addtime=2026-11-18 12:18:40 expires-in=30m15s add-lifetime=24m23s/30m29s
+      current-bytes=448 current-packets=8 replay=128
+
+
+[rc=0]
+
+$ [37284] /ip ipsec policy remove [find peer=ggp]
+
+[rc=0]
+
+$ [37284] /ip ipsec identity remove [find peer=ggp]
+
+[rc=0]
+
+$ [37284] /ip ipsec peer remove [find name=ggp]
+
+[rc=0]
+
+$ [37384] /ip ipsec policy remove [find peer=ggp]
+
+[rc=0]
+
+$ [37384] /ip ipsec identity remove [find peer=ggp]
+
+[rc=0]
+
+$ [37384] /ip ipsec peer remove [find name=ggp]
+
+[rc=0]
+
+$ [37284] /routing bgp instance add name=gbi as=65001 router-id=192.168.99.1
+
+[rc=0]
+
+$ [37284] /routing bgp connection add name=gbc instance=gbi remote.address=192.168.99.2 remote.as=65002 local.address=192.168.99.1 as=65001 connect=yes listen=yes
+Script Error: missing value(s) of argument(s) local.role (/routing/bgp/connection/add; line 1)
+
+[rc=1]
+
+$ [37384] /routing bgp instance add name=gbi as=65002 router-id=192.168.99.2
+
+[rc=0]
+
+$ [37384] /routing bgp connection add name=gbc instance=gbi remote.address=192.168.99.1 remote.as=65001 local.address=192.168.99.2 as=65002 connect=yes listen=yes
+Script Error: missing value(s) of argument(s) local.role (/routing/bgp/connection/add; line 1)
+
+[rc=1]
+
+$ [37284] /routing bgp session print
+
+
+[rc=0]
+
+$ [37284] /routing bgp session print (poll0)
+
+
+
+$ [37284] /routing bgp session print
+
+
+[rc=0]
+
+$ [37284] /routing bgp session print (poll1)
+
+
+
+$ [37284] /routing bgp session print
+
+
+[rc=0]
+
+$ [37284] /routing bgp session print (poll2)
+
+
+
+$ [37284] /routing bgp session print
+
+
+[rc=0]
+
+$ [37284] /routing bgp session print (poll3)
+
+
+
+$ [37284] /routing bgp session print
+
+
+[rc=0]
+
+$ [37284] /routing bgp session print (poll4)
+
+
+
+$ [37284] /routing bgp session print
+
+
+[rc=0]
+
+$ [37284] /routing bgp session print (poll5)
+
+
+
+$ [37284] /routing bgp session print
+
+
+[rc=0]
+
+$ [37284] /routing bgp session print (poll6)
+
+
+
+$ [37284] /routing bgp session print
+
+
+[rc=0]
+
+$ [37284] /routing bgp session print (poll7)
+
+
+
+$ [37284] /routing bgp session print
+
+
+[rc=0]
+
+$ [37284] /routing bgp session print (poll8)
+
+
+
+$ [37284] /routing bgp session print
+
+
+[rc=0]
+
+$ [37284] /routing bgp session print (poll9)
+
+
+
+$ [37284] /routing bgp session print
+
+
+[rc=0]
+
+$ [37284] /routing bgp session print (poll10)
+
+
+
+$ [37284] /routing bgp session print
+
+
+[rc=0]
+
+$ [37284] /routing bgp session print (poll11)
+
+
+
+$ [37384] /routing bgp session print
+
+
+[rc=0]
+
+$ [37284] /routing bgp session print detail
+
+
+[rc=0]
+
+$ [37284] /routing bgp session dump-saved-advertisements save-to=ggbgp.txt
+Script Error: missing value(s) of argument(s) numbers (/routing/bgp/session/dump-saved-advertisements; line 1)
+
+[rc=1]
+
+$ [37284] /file print detail where name~"ggbgp"
+
+
+[rc=0]
+
+$ [37284] /file remove [find name~"ggbgp"]
+
+[rc=0]
+
+$ [37284] /routing bgp connection remove [find name=gbc]
+
+[rc=0]
+
+$ [37284] /routing bgp instance remove [find name=gbi]
+
+[rc=0]
+
+$ [37384] /routing bgp connection remove [find name=gbc]
+
+[rc=0]
+
+$ [37384] /routing bgp instance remove [find name=gbi]
+
+[rc=0]
+
+$ [37284] /ip address remove [find address=192.168.99.1/24]
+
+[rc=0]
+
+$ [37384] /ip address remove [find address=192.168.99.2/24]
+
+[rc=0]
+
+$ [37284] /export terse
+# 2026-11-18 12:19:57 by RouterOS 7.26beta7
+# software id = IEMK-2YU4
+#
+# model = xg-040g-md
+# serial number = 
+/ip ssh set host-key-type=rsa known-hosts-validation=no
+/ip address add address=10.0.2.15/24 comment=lab interface=ether1 network=10.0.2.0
+/ip dns set servers=10.0.2.3
+/ip route add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+/system identity set name=ax3-lab
+/system logging action set 1 disk-file-name=flash/log
+/system resource irq rps add disabled=no interface=ether1
+#error exporting "/tool/traffic-generator" (timeout)
+
+[rc=0]
+
+$ [37384] /export terse
+# 2026-11-18 12:20:05 by RouterOS 7.26beta7
+# software id = IEMK-2YU4
+#
+# model = xg-040g-md
+# serial number = 
+/ip ssh set host-key-type=rsa known-hosts-validation=no
+/ip address add address=10.0.2.15/24 comment=lab interface=ether1 network=10.0.2.0
+/ip route add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+/system identity set name=ax3-lab
+/system logging action set 1 disk-file-name=flash/log
+/system resource irq rps add disabled=no interface=ether1
+#error exporting "/tool/traffic-generator" (timeout)
+
+[rc=0]
+

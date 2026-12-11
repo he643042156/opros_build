@@ -1,0 +1,12 @@
+== XG-040G-MD boot status ==
+2026-12-11 18:55:55 CST
+lock    : FREE  (/home/free/xg-040g-md/fwdfast_rea/work/cli_test_726/.lock)
+[18:55:55] relay C0 01 / console sniff (read-only) ...
+console_bytes=116 console_hex_head=5b20203731322e3137333139385d2062725f6664625f7570646174653a2037313538382063616c6c6261636b7320737570707265737365640d0a5b2020373133
+relay_C001_read1 wrote=2 reply_len=13 hex=c1000000000100000000000000
+relay_C001_read2 wrote=2 reply_len=13 hex=c1000000000100000000000000
+relay   : OK (13 B frame, c0/c1 prefix)
+ping    : FAIL (192.168.50.136 unreachable)
+tcp8291 : CLOSED
+tcp22   : CLOSED
+write-sect: PENDING-CREDENTIALS (no ROS_* credentials; CLI not attempted)

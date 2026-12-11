@@ -1,0 +1,8 @@
+0  name="b87q1" target=lan2 parent=none packet-marks="" priority=8/8
+   queue=b87codel/b87codel limit-at=0/0 max-limit=10M/10M burst-limit=0/0
+   burst-threshold=0/0 burst-time=0s/0s bucket-size=0.1/0.1
+ 
+1  name="b87q2" target=lan2 parent=none packet-marks="" priority=8/8
+   queue=b87cake/b87cake limit-at=0/0 max-limit=10M/10M burst-limit=0/0
+   burst-threshold=0/0 burst-time=0s/0s bucket-size=0.1/0.1
+

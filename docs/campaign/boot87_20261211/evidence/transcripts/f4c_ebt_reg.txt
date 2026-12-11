@@ -1,0 +1,14 @@
+ebt_802_3=1
+ebt_arp=1
+ebt_arpreply=1
+ebt_dnat=1
+ebt_ip=1
+ebt_ip6=1
+ebt_limit=1
+ebt_mark=1
+ebt_mark_m=1
+ebt_pkttype=1
+ebt_redirect=1
+ebt_snat=1
+ebt_stp=1
+ebt_vlan=1

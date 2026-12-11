@@ -1,0 +1,12 @@
+0  name="b87probe" id=0 packet-size=9408 pps=0 mbps=0 packet-count=20
+   cpu-core=0-3 tx-template=b87pt
+
+START_DEFPORT_FAIL
+AFTER_START
+                       running: no   
+                       test-id: 0    
+          measure-out-of-order: no   
+      latency-distribution-max: 100us
+         stats-samples-to-keep: 100  
+  latency-distribution-samples: 64   
+

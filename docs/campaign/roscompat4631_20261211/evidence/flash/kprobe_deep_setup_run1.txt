@@ -1,0 +1,9 @@
+==== cd /; echo 0 > /sys/kernel/tracing/tracing_on 2>/dev/null; echo 0 > /sys/kernel/tracing/events/kprobes/enable 2>/dev/null; umount /sys/kernel/tracing 2>/dev/null; umount /sys/kernel/tracing 2>/dev/null; mount -t tracefs nodev /sys/kernel/tracing 2>/dev/null; cd /sys/kernel/tracing; printf "p:tg tg_ioctl cmd=%x1 arg=%x2\nr:tgr tg_ioctl ret=\$retval\nr:cfgu _inline_copy_from_user flen=+4(\$arg1):u32 len=\$arg2\n" >> kprobe_events; echo ADD_RC=$?; echo KPROBES:; cat kprobe_events; echo 1 > events/kprobes/enable; echo en_rc=$?; echo 1 > tracing_on; echo READY
+~ # sh: invalid number ''
+sh: invalid number ''
+ADD_RC=1
+KPROBES:
+p:kprobes/skbreq skb_bin_request len=%x1
+en_rc=0
+READY
+/sys/kernel/tracing # D_END

@@ -1,0 +1,7 @@
+==== echo ROSDEV; ls -l /ros/dev/traffic_gen /dev/traffic_gen; echo MOUNT; mount | grep "ros/dev"
+~ # ROSDEV
+crw-------    1 root     root       10, 264 Nov 18 12:15 /dev/traffic_gen
+crw-------    1 root     root       10, 264 Nov 18 12:15 /ros/dev/traffic_gen
+MOUNT
+devtmpfs on /ros/dev type devtmpfs (rw,relatime,size=953840k,nr_inodes=238460,mode=755)
+devpts on /ros/dev/pts type devpts (rw,relatime,mode=600,ptmxmode=000)

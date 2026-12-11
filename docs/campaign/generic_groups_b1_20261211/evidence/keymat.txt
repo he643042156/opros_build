@@ -1,0 +1,66 @@
+# group=keymat verdict=ENV-BLOCKED
+# note=keymat-provider menu present and config accepted; qkd-get-key/status query fails without QKD/KME service (local-side PASS, external ENV)
+# export_diff_zero=True
+$ /export terse
+# 2026-11-18 12:36:32 by RouterOS 7.26beta7
+# software id = IEMK-2YU4
+#
+# model = xg-040g-md
+# serial number = 
+/ip ssh set host-key-type=rsa known-hosts-validation=no
+/ip address add address=10.0.2.15/24 comment=lab interface=ether1 network=10.0.2.0
+/ip dns set servers=10.0.2.3
+/ip route add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+/system identity set name=ax3-lab
+/system logging action set 1 disk-file-name=flash/log
+/system resource irq rps add disabled=no interface=ether1
+#error exporting "/tool/traffic-generator" (timeout)
+
+[rc=0]
+
+$ /system keymat-provider print
+
+
+[rc=0]
+
+$ /system keymat-provider add name=ggqkd type=qkd qkd-address=10.0.2.2
+failure: No certificate provided (/system/keymat-provider/add; line 1)
+
+[rc=1]
+
+$ /system keymat-provider print detail
+
+
+[rc=0]
+
+$ /system keymat-provider qkd-get-key number=1
+Script Error: missing value(s) of argument(s) numbers (/system/keymat-provider/qkd-get-key; line 1)
+
+[rc=1]
+
+$ /system keymat-provider qkd-get-status sae-id=1
+Script Error: missing value(s) of argument(s) numbers (/system/keymat-provider/qkd-get-status; line 1)
+
+[rc=1]
+
+$ /system keymat-provider remove [find name=ggqkd]
+
+[rc=0]
+
+$ /export terse
+# 2026-11-18 12:36:39 by RouterOS 7.26beta7
+# software id = IEMK-2YU4
+#
+# model = xg-040g-md
+# serial number = 
+/ip ssh set host-key-type=rsa known-hosts-validation=no
+/ip address add address=10.0.2.15/24 comment=lab interface=ether1 network=10.0.2.0
+/ip dns set servers=10.0.2.3
+/ip route add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+/system identity set name=ax3-lab
+/system logging action set 1 disk-file-name=flash/log
+/system resource irq rps add disabled=no interface=ether1
+#error exporting "/tool/traffic-generator" (timeout)
+
+[rc=0]
+

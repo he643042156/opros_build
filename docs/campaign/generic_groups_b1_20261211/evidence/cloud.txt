@@ -1,0 +1,135 @@
+# group=cloud verdict=PARTIAL
+# note=official CLI ddns-enabled=yes accepted; status stayed 'updating...' (external RouterOS cloud endpoint not returning in lab); force-update accepted; local-side PASS + external ENV
+# export_diff_zero=True
+$ /export terse
+# 2026-11-18 12:34:30 by RouterOS 7.26beta7
+# software id = IEMK-2YU4
+#
+# model = xg-040g-md
+# serial number = 
+/ip ssh set host-key-type=rsa known-hosts-validation=no
+/ip address add address=10.0.2.15/24 comment=lab interface=ether1 network=10.0.2.0
+/ip dns set servers=10.0.2.3
+/ip route add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+/system identity set name=ax3-lab
+/system logging action set 1 disk-file-name=flash/log
+/system resource irq rps add disabled=no interface=ether1
+#error exporting "/tool/traffic-generator" (timeout)
+
+[rc=0]
+
+$ /ip cloud print
+          ddns-enabled: auto                
+  ddns-update-interval: none                
+           update-time: yes                 
+                status: failed to connect   
+      back-to-home-vpn: revoked-and-disabled
+
+
+[rc=0]
+
+$ /ip cloud set ddns-enabled=yes
+
+[rc=0]
+
+$ /ip cloud print
+          ddns-enabled: yes                 
+  ddns-update-interval: none                
+           update-time: yes                 
+                status: updating...         
+      back-to-home-vpn: revoked-and-disabled
+
+
+[rc=0]
+
+$ /ip cloud print
+          ddns-enabled: yes                 
+  ddns-update-interval: none                
+           update-time: yes                 
+                status: updating...         
+      back-to-home-vpn: revoked-and-disabled
+
+
+[rc=0]
+
+$ /ip cloud print
+          ddns-enabled: yes                 
+  ddns-update-interval: none                
+           update-time: yes                 
+                status: updating...         
+      back-to-home-vpn: revoked-and-disabled
+
+
+[rc=0]
+
+$ /ip cloud print
+          ddns-enabled: yes                 
+  ddns-update-interval: none                
+           update-time: yes                 
+                status: updating...         
+      back-to-home-vpn: revoked-and-disabled
+
+
+[rc=0]
+
+$ /ip cloud print
+          ddns-enabled: yes                 
+  ddns-update-interval: none                
+           update-time: yes                 
+                status: updating...         
+      back-to-home-vpn: revoked-and-disabled
+
+
+[rc=0]
+
+$ /ip cloud print
+          ddns-enabled: yes                 
+  ddns-update-interval: none                
+           update-time: yes                 
+                status: updating...         
+      back-to-home-vpn: revoked-and-disabled
+
+
+[rc=0]
+
+$ /ip cloud force-update
+
+[rc=0]
+
+$ /ip cloud print
+          ddns-enabled: yes                 
+  ddns-update-interval: none                
+           update-time: yes                 
+                status: updating...         
+      back-to-home-vpn: revoked-and-disabled
+
+
+[rc=0]
+
+$ /ip cloud advanced print
+  use-local-address: no
+
+
+[rc=0]
+
+$ /ip cloud set ddns-enabled=auto
+
+[rc=0]
+
+$ /export terse
+# 2026-11-18 12:35:29 by RouterOS 7.26beta7
+# software id = IEMK-2YU4
+#
+# model = xg-040g-md
+# serial number = 
+/ip ssh set host-key-type=rsa known-hosts-validation=no
+/ip address add address=10.0.2.15/24 comment=lab interface=ether1 network=10.0.2.0
+/ip dns set servers=10.0.2.3
+/ip route add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+/system identity set name=ax3-lab
+/system logging action set 1 disk-file-name=flash/log
+/system resource irq rps add disabled=no interface=ether1
+#error exporting "/tool/traffic-generator" (timeout)
+
+[rc=0]
+

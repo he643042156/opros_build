@@ -1,0 +1,3 @@
+insmod_rc=0
+1
+[ 1397.858021] sch_rate: registered, ret=0

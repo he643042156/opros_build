@@ -1,0 +1,3 @@
+0  name="b87probe" id=0 packet-size=0 pps=0 mbps=0 packet-count=unlimited
+   cpu-core=0-3 tx-template=b87pt
+

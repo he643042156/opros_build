@@ -1,0 +1,35 @@
+# verdict=PASS
+# note=pre-fix ebt loaded=14 (expected 14: files already at loader-namespace official path)
+$ /interface bridge filter remove [find where chain=input]
+
+[rc=0]
+
+$ /interface bridge remove [find where name=nfbrn]
+
+[rc=0]
+
+$DBG cat /proc/modules | grep -c '^ebt_ip '
+0
+
+$ /interface bridge add name=nfbrn
+
+[rc=0]
+
+$ /interface bridge filter add chain=input mac-protocol=ip ip-protocol=6 action=accept
+
+[rc=0]
+
+$DBG cat /proc/modules | grep '^ebt_' | wc -l
+0
+
+$DBG cat /proc/modules | grep '^ebt_' | wc -l
+14
+
+$ /interface bridge filter remove [find where chain=input]
+
+[rc=0]
+
+$ /interface bridge remove [find where name=nfbrn]
+
+[rc=0]
+

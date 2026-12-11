@@ -1,0 +1,9 @@
+[   12.358289] skb_bin: max frame length 2112
+[  296.804105] traffic_gen: loaded (4 CPUs)
+[  331.880490] traffic_gen: unregister device: br0
+[  342.751210] traffic_gen: unregister device: br0
+[  349.117978] traffic_gen: unregister device: br0
+[  455.687075] traffic_gen: unregister device: br0
+[  500.733537] traffic_gen: unregister device: br0
+[  502.902176] traffic_gen: unregister device: br0
+[  637.576752] traffic_gen: unregister device: br1

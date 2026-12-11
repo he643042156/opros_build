@@ -1,0 +1,4 @@
+started tag=pos2 pid=1597281 ssh=22691 dbgsh=22692
+kernel=c898f2708ffc36f0dbc771f2bbb960f26c48ba77b712b3fa48f087ba4c5f3821
+initrd=d131d2dc250761e1a56a92d6af70bcb08129ca56828db99ecbd89a4277308e40
+append=console=ttyAMA0,115200 ignore_loglevel rdinit=/init mtdram.total_size=8192 mtdparts=mtdram0:64k(boot),64k(p1),-(p2) ros.elf=/nova/bin/loader ros.keepinit=1 ros.bg=/nova/bin/sstore,/nova/bin/mode,/nova/bin/crossfig ros.boardname=xg-040g-md ros.nicup=1 ros.novirtiotest=1 ros.norename=1 ros.ueventinject=1 ros.dbgsh=2222 panic=0 panic_on_warn=0 ros.insmod=/lib/modules/6.18.60/packet_hook.ko ros.flashdisk=1

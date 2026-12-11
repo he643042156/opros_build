@@ -1,0 +1,22 @@
+{
+ "ntp-two-instance": {
+  "verdict": "PASS",
+  "note": "B ntp server enabled use-local-clock; A client servers=192.168.99.2; client synced to remote peer"
+ },
+ "bandwidth-test-two-instance": {
+  "verdict": "PARTIAL",
+  "note": "B bandwidth-server enabled; A client to 192.168.99.2; observed rx-current=['0bps', '0bps', '0bps']"
+ },
+ "ipsec-two-instance": {
+  "verdict": "PARTIAL",
+  "note": "IKE established=False ESP-SA=True bytes>0=False"
+ },
+ "bgp-session-dump": {
+  "verdict": "FAIL",
+  "note": "session established=False; dump rc=1 out='Script Error: missing value(s) of argument(s) numbers (/routing/bgp/session/dump-saved-advertisements; line 1)\\n'"
+ },
+ "cleanup": {
+  "verdict": "PASS",
+  "note": "export diff A=[] B=[]"
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "t0_boot": {
+  "verdict": "PARTIAL",
+  "note": "kernel#153=True net.pid= chroot(/ros)=False modules_view=True",
+  "transcript": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/netfix_mech_20261211/evidence/qemu/t0_boot.txt"
+ },
+ "t1_codel": {
+  "verdict": "PASS",
+  "note": "add_rc=0 loaded=~ # 0\n~ # D_END print_has=True rc2=0 before=~ # 0\n~ # D_END",
+  "transcript": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/netfix_mech_20261211/evidence/qemu/t1_codel.txt"
+ },
+ "t2_cake": {
+  "verdict": "PASS",
+  "note": "add_rc=0 loaded=~ # 0\n~ # D_END print_has=True before=~ # 0\n~ # D_END",
+  "transcript": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/netfix_mech_20261211/evidence/qemu/t2_cake.txt"
+ },
+ "t3_xt": {
+  "verdict": "PARTIAL",
+  "note": "kernel_gates={\"xt_tcpmss\": {\"before\": \"~ # 0\\n~ # D_END\", \"loaded\": \"~ # 1\\n~ # D_END\", \"registered\": false}, \"xt_helper\": {\"before\": \"~ # 0\\n~ # D_END\", \"loaded\": \"~ # 1\\n~ # D_END\", \"registered\": false}, \"xt_realm\": {\"before\": \"~ # 0\\n~ # D_END\", \"loaded\": \"~ # 1\\n~ # D_END\", \"registered\": false}, \"ip6t_NPT\": {\"before\": \"~ # 0\\n~ # D_END\", \"loaded\": \"~ # 1\\n~ # D_END\", \"registered\": true}} cli={\"tcp-mss\": [0, \"\"], \"helper\": [1, \"bad parameter helper (line 1 column 47)\"], \"realm\": [1, \"invalid value 1/1 for realm, an integer required (/ip/firewall/mangle/add (realm); line 1)\"]}",
+  "transcript": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/netfix_mech_20261211/evidence/qemu/t3_xt.txt"
+ },
+ "t4_ebt_mac": {
+  "verdict": "FAIL",
+  "note": "bridge_add_rc=0 filter_rc=1 ebt_count=0 ebt_mods=~ # ~ # D_END mac_rule_rc=0 xt_mac=~ # 1\n~ # D_END",
+  "transcript": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/netfix_mech_20261211/evidence/qemu/t4_ebt_mac.txt"
+ },
+ "t5_gdm_ethtool": {
+  "verdict": "PASS",
+  "note": "loaded=True initrd_sha_match=True (netdev eth0/eth1/eth5 need EN7581 hardware; board gate pending)",
+  "transcript": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/netfix_mech_20261211/evidence/qemu/t5_gdm_ethtool.txt"
+ }
+}

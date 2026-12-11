@@ -1,0 +1,14 @@
+## ping
+PING 192.168.50.136 (192.168.50.136) 56(84) bytes of data.
+64 bytes from 192.168.50.136: icmp_seq=1 ttl=64 time=0.358 ms
+64 bytes from 192.168.50.136: icmp_seq=2 ttl=64 time=0.410 ms
+64 bytes from 192.168.50.136: icmp_seq=3 ttl=64 time=0.410 ms
+
+--- 192.168.50.136 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2047ms
+rtt min/avg/max/mdev = 0.358/0.392/0.410/0.024 ms
+ping_rc=0
+## tcp22
+OPEN
+## tcp8291
+OPEN

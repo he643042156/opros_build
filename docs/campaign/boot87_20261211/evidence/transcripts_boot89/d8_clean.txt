@@ -1,0 +1,6 @@
+### :put "B89VL-L"; /ip address remove [find where comment=b89]; /interface vlan remove [find where name=b89v10]; /interface bridge port remove [find where bridge=b89vl]; /interface bridge remove [find where name=b89vl]; :delay 2s; /interface bridge print brief; /interface vlan print brief; :put "B89VL-M"
+B89VL-L
+
+
+B89VL-M
+### rc=0

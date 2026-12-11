@@ -1,0 +1,3 @@
+### /ip ipsec policy add src-address=10.87.0.1/32 dst-address=10.87.0.2/32 protocol=icmp action=encrypt level=require comment=b87ipsec
+failure: Peer not set! (/ip/ipsec/policy/add; line 1)
+### rc=1

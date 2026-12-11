@@ -1,0 +1,6 @@
+insmod: can't insert '/ros/lib/modules/6.18.60/misc/ulog.ko': Out of memory
+ulog_insmod_rc=12
+0
+[    2.552562] roscompat: NETLINK_NFLOG stub registered
+[  628.693860] ipt_ulog: Unknown symbol ulog_target (err -2)
+[  631.773811] ebt_ulog: Unknown symbol ulog_target (err -2)

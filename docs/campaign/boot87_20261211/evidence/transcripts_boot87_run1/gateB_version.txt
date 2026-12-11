@@ -1,0 +1,2 @@
+Linux OPROS 6.18.60 #155 SMP Fri Dec 11 18:40:35 CST 2026 aarch64 GNU/Linux
+Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-15f71509c9) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #155 SMP Fri Dec 11 18:40:35 CST 2026

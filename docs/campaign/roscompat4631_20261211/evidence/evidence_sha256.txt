@@ -1,0 +1,8 @@
+d74321525e007105a438dc4b2a258df16f74e5dcbd7a690066a60583d3713345  /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/roscompat4631_20261211/evidence/cli/pos_acceptance_sequence.txt
+f5d13728c50301d8c9e0e0a1dba4276e706ecd005b8dca27b1c89b7e481383ba  /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/roscompat4631_20261211/evidence/cli/pos_device_mode.txt
+bc7d34fbdbc3d822e7a7ab2d2f2c2cd88e183d72ee63ed042d204db40441f200  /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/roscompat4631_20261211/evidence/cli/pos_packet_template_print.txt
+1845fe1f1c769a0590a8447f6acf66ffed3990a7966451a508d8804a7c633bf4  /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/roscompat4631_20261211/evidence/cli/pos_stream_print.txt
+58941f1a7a5a84c99c7828870eb0d74d24e061375af0b44a4ada848b7929c30e  /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/roscompat4631_20261211/evidence/qemu/console_main.log
+21137f5311064fdc3d1dad8fb29d74abd1f96e7335dc3dcb7ffa553775593d40  /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/roscompat4631_20261211/evidence/qemu/dbg_dmesg_pos_cmd.txt
+43a0e91d8db60523fdc3595b832d58114d44791ccdd9f38ade5cd78f348e0783  /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/roscompat4631_20261211/evidence/qemu/dmesg_pos_4631.txt
+80427f254f2dfa580190afcea45888c8bf9cb0a0da91f7f86b1cb8bfccce8d9b  /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/roscompat4631_20261211/evidence/qemu/pos_module_device.txt

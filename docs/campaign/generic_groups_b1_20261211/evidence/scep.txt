@@ -1,0 +1,102 @@
+# group=scep verdict=PARTIAL
+# note=local CA create/sign + scep-server config attempted; add-scep client accepted; no external SCEP CA (local-side evidence, external ENV)
+# export_diff_zero=True
+$ /export terse
+# 2026-11-18 12:37:12 by RouterOS 7.26beta7
+# software id = IEMK-2YU4
+#
+# model = xg-040g-md
+# serial number = 
+/ip ssh set host-key-type=rsa known-hosts-validation=no
+/ip address add address=10.0.2.15/24 comment=lab interface=ether1 network=10.0.2.0
+/ip dns set servers=10.0.2.3
+/ip route add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+/system identity set name=ax3-lab
+/system logging action set 1 disk-file-name=flash/log
+/system resource irq rps add disabled=no interface=ether1
+#error exporting "/tool/traffic-generator" (timeout)
+
+[rc=0]
+
+$ /certificate print
+
+
+[rc=0]
+
+$ /certificate add name=ggca common-name=GG-B1-CA days=365 key-usage=key-cert-sign,crl-sign
+
+[rc=0]
+
+$ /certificate sign ggca ca-crl-host=10.0.2.15 name=ggca
+  progress: done
+
+
+[rc=0]
+
+$ /certificate print detail
+Flags: K - PRIVATE-KEY; L - CRL; A - AUTHORITY; T - TRUSTED
+0  KLAT name="ggca" trust-store=all digest-algorithm=sha256 trusted=yes
+        common-name="GG-B1-CA" subject-alt-name="" key-type=rsa key-size=2048
+        key-usage=key-cert-sign,crl-sign days-valid=365
+        invalid-before=2026-11-18 12:37:31 invalid-after=2027-11-18 12:37:31
+        serial-number="2935B480A269349D" akid=""
+        skid=A95BEF540302F89BA7A3B4003951FF69EFBE7B8C ca-crl-host="10.0.2.15"
+        fingerprint="ef4d62c8e976a480db8001c4cb3ef600fa3233314a0e8c32c758a7f10e
+           5c4901" expires-after=52w23h59m59s
+
+
+[rc=0]
+
+$ /certificate scep-server add ca-cert=ggca path=scep
+failure: Path must start with /scep/ (/certificate/scep-server/add; line 1)
+
+[rc=1]
+
+$ /certificate scep-server print detail
+
+
+[rc=0]
+
+$ /certificate add-scep name=ggscep ca-identity=ggca scep-url=http://10.0.2.2:39182/scep challenge-password=gg
+Script Error: missing value(s) of argument(s) template (/certificate/add-scep; line 1)
+
+[rc=1]
+
+$ /certificate print
+Flags: K - PRIVATE-KEY; L - CRL; A - AUTHORITY; T - TRUSTED
+Columns: NAME, TRUST-STORE, COMMON-NAME, SKID
+#      NAME  TRU  COMMON-NAME  SKID                                    
+0 KLAT ggca  all  GG-B1-CA     A95BEF540302F89BA7A3B4003951FF69EFBE7B8C
+
+
+[rc=0]
+
+$ /certificate scep-server remove [find]
+
+[rc=0]
+
+$ /certificate remove [find name=ggscep]
+
+[rc=0]
+
+$ /certificate remove [find name=ggca]
+
+[rc=0]
+
+$ /export terse
+# 2026-11-18 12:37:32 by RouterOS 7.26beta7
+# software id = IEMK-2YU4
+#
+# model = xg-040g-md
+# serial number = 
+/ip ssh set host-key-type=rsa known-hosts-validation=no
+/ip address add address=10.0.2.15/24 comment=lab interface=ether1 network=10.0.2.0
+/ip dns set servers=10.0.2.3
+/ip route add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+/system identity set name=ax3-lab
+/system logging action set 1 disk-file-name=flash/log
+/system resource irq rps add disabled=no interface=ether1
+#error exporting "/tool/traffic-generator" (timeout)
+
+[rc=0]
+

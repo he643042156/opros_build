@@ -1,0 +1,16 @@
+# verdict=PASS
+# note=gate=LOAD_RC=0 | DNPT | SNPT cli_rc=1 cli_out=syntax error (line 1 column 44)
+$DBG insmod /ros/lib/modules/6.18.60/kernel/net/ipv6/netfilter/ip6t_NPT.ko; echo LOAD_RC=$?; grep -E '^(SNPT|DNPT)$' /proc/net/ip6_tables_targets; rmmod ip6t_NPT
+LOAD_RC=0
+DNPT
+SNPT
+
+$ /ipv6 firewall nat add chain=srcnat action=snpt
+syntax error (line 1 column 44)
+
+[rc=1]
+
+$ /ipv6 firewall nat remove [find where action="snpt"]
+
+[rc=0]
+

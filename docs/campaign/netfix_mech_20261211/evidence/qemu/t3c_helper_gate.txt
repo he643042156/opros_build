@@ -1,0 +1,13 @@
+# verdict=PASS
+# note=gate=LOAD_RC=0 | 1 | 1 note=console has no helper matcher; kernel load+register is the gate
+$DBG cat /proc/modules | grep -c '^xt_helper '
+0
+
+$DBG insmod /ros/lib/modules/6.18.60/kernel/net/netfilter/xt_helper.ko; echo LOAD_RC=$?; grep -c '^xt_helper ' /proc/modules; grep -cx helper /proc/net/ip_tables_matches; rmmod xt_helper
+LOAD_RC=0
+1
+1
+
+$DBG cat /proc/modules | grep -c '^xt_helper '
+0
+

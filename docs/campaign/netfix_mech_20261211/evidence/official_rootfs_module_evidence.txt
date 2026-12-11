@@ -1,0 +1,51 @@
+# official rootfs module evidence (RouterOS 7.26beta7 arm64 rootfs)
+## timestamp
+2026-12-11T17:14:40+08:00
+
+## files
+-rw-r--r-- 1 free free 9896 Nov 19 18:33 /home/free/xg-040g-md/fwdfast_rea/work/rootfs/lib/modules/5.6.3/kernel/net/sched/sch_codel.ko
+16f9444126f2e2517312bd90ddb3afc549725941d429f68d048c8abc83692cf9  /home/free/xg-040g-md/fwdfast_rea/work/rootfs/lib/modules/5.6.3/kernel/net/sched/sch_codel.ko
+-rw-r--r-- 1 free free 26200 Nov 19 18:33 /home/free/xg-040g-md/fwdfast_rea/work/rootfs/lib/modules/5.6.3/kernel/net/sched/sch_cake.ko
+8fbbc2887f79ec8c96316ca1eb0f6620bcdf6a56b0229557129d86ac996511f0  /home/free/xg-040g-md/fwdfast_rea/work/rootfs/lib/modules/5.6.3/kernel/net/sched/sch_cake.ko
+-rw-r--r-- 1 free free 4760 Nov 19 18:33 /home/free/xg-040g-md/fwdfast_rea/work/rootfs/lib/modules/5.6.3/kernel/net/bridge/netfilter/ebt_ip.ko
+419dba8de1b87d982d1f7871d92d341603db6009e8bdd1a68ef9b2553074800c  /home/free/xg-040g-md/fwdfast_rea/work/rootfs/lib/modules/5.6.3/kernel/net/bridge/netfilter/ebt_ip.ko
+-rw-r--r-- 1 free free 4264 Nov 19 18:33 /home/free/xg-040g-md/fwdfast_rea/work/rootfs/lib/modules/5.6.3/kernel/net/bridge/netfilter/ebt_vlan.ko
+85f27d019dd0d2db8ad20a228619dd6e59280d2f8658d4e6aaf7ae1985941b0c  /home/free/xg-040g-md/fwdfast_rea/work/rootfs/lib/modules/5.6.3/kernel/net/bridge/netfilter/ebt_vlan.ko
+-rw-r--r-- 1 free free 3824 Nov 19 18:33 /home/free/xg-040g-md/fwdfast_rea/work/rootfs/lib/modules/5.6.3/kernel/net/netfilter/xt_mac.ko
+ea7e9d7102ab6820dcf2fe989f995b4de846b805091312490c73e29412651b48  /home/free/xg-040g-md/fwdfast_rea/work/rootfs/lib/modules/5.6.3/kernel/net/netfilter/xt_mac.ko
+-rw-r--r-- 1 free free 4496 Nov 19 18:33 /home/free/xg-040g-md/fwdfast_rea/work/rootfs/lib/modules/5.6.3/kernel/net/netfilter/xt_tcpmss.ko
+467b917883edcdfc0878df870c4f700834f4ac20ff43d681e8c35e1a09eed7f5  /home/free/xg-040g-md/fwdfast_rea/work/rootfs/lib/modules/5.6.3/kernel/net/netfilter/xt_tcpmss.ko
+-rw-r--r-- 1 free free 5184 Nov 19 18:33 /home/free/xg-040g-md/fwdfast_rea/work/rootfs/lib/modules/5.6.3/kernel/net/netfilter/xt_helper.ko
+a54719d46d48e41a23b3dca1bde46c28630f338b3fa52d1544d4d91f50fb36cb  /home/free/xg-040g-md/fwdfast_rea/work/rootfs/lib/modules/5.6.3/kernel/net/netfilter/xt_helper.ko
+-rw-r--r-- 1 free free 3736 Nov 19 18:33 /home/free/xg-040g-md/fwdfast_rea/work/rootfs/lib/modules/5.6.3/kernel/net/netfilter/xt_realm.ko
+816d92d5b1a3d9e4e58746c1f29c0ad44e369c53d5f843da6df1ee5eb3bccb6a  /home/free/xg-040g-md/fwdfast_rea/work/rootfs/lib/modules/5.6.3/kernel/net/netfilter/xt_realm.ko
+-rw-r--r-- 1 free free 5368 Nov 19 18:33 /home/free/xg-040g-md/fwdfast_rea/work/rootfs/lib/modules/5.6.3/kernel/net/ipv6/netfilter/ip6t_NPT.ko
+1ac46fab2508f9eb8397e29423995323f9bebd08ef88d249b231ef5ddd3d97a5  /home/free/xg-040g-md/fwdfast_rea/work/rootfs/lib/modules/5.6.3/kernel/net/ipv6/netfilter/ip6t_NPT.ko
+
+## modprobe/depmod surface
+ABSENT sbin/modprobe
+ABSENT bin/modprobe
+ABSENT lib/modules/5.6.3/modules.dep
+-rw-r--r-- 1 free free 3254 Nov 19 18:34 /home/free/xg-040g-md/fwdfast_rea/work/rootfs/lib/modules/5.6.3/modules.dep.system
+
+## compat_init chroot (opros_build/build/compat/compat_init.c)
+6: * rootfs) at /ros, bind-mounts the kernel filesystems, chroots into it and
+637: * Mirror a misc device registered by a module into the chroot's /ros/dev.
+638: * devtmpfs does not reliably create the node here (the chroot has a plain
+668: * our /dev but the chroot's /ros/dev is a plain directory.  Mirror whatever the
+699:		char host[64], chroot_path[64];
+/*
+ * Extra modules from the RouterOS rootfs (reference-kernel A/B: the original
+ * 5.6.3 virtio_net.ko and packet_hook.ko).  Runs before chroot(), so relative
+ * paths are resolved inside /ros; loading them before the chroot also lets
+ * mirror_dev_nodes() see the devtmpfs nodes they register.
+ */
+
+	/* patch the console command database while /ros and the initramfs
+	 * root are both reachable (before the chroot) */
+	install_cli_commands();
+	if (chroot("/ros") != 0) {
+		msg("compat: chroot failed\n");
+	}
+	chdir("/");
+	start_pvidsync();

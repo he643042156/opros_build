@@ -1,0 +1,122 @@
+# verdict=PARTIAL
+# note=kernel_gates={"xt_tcpmss": {"before": "~ # 0\n~ # D_END", "loaded": "~ # 1\n~ # D_END", "registered": false}, "xt_helper": {"before": "~ # 0\n~ # D_END", "loaded": "~ # 1\n~ # D_END", "registered": false}, "xt_realm": {"before": "~ # 0\n~ # D_END", "loaded": "~ # 1\n~ # D_END", "registered": false}, "ip6t_NPT": {"before": "~ # 0\n~ # D_END", "loaded": "~ # 1\n~ # D_END", "registered": true}} cli={"tcp-mss": [0, ""], "helper": [1, "bad parameter helper (line 1 column 47)"], "realm": [1, "invalid value 1/1 for realm, an integer required (/ip/firewall/mangle/add (realm); line 1)"]}
+$DBG grep -c '^xt_tcpmss ' /proc/modules 2>/dev/null || true
+
+~ # 0
+~ # D_END
+
+
+$DBG insmod /ros/lib/modules/6.18.60/kernel/net/netfilter/xt_tcpmss.ko 2>&1; echo rc=$?
+
+~ # rc=0
+~ # D_END
+
+
+$DBG grep -c '^xt_tcpmss ' /proc/modules 2>/dev/null || true
+
+~ # 1
+~ # D_END
+
+
+$DBG cat /proc/net/ip_tables_matches | grep -x xt_tcpmss || true
+
+~ # ~ # D_END
+
+
+$DBG grep -c '^xt_helper ' /proc/modules 2>/dev/null || true
+
+~ # 0
+~ # D_END
+
+
+$DBG insmod /ros/lib/modules/6.18.60/kernel/net/netfilter/xt_helper.ko 2>&1; echo rc=$?
+
+~ # rc=0
+~ # D_END
+~ # 
+
+$DBG grep -c '^xt_helper ' /proc/modules 2>/dev/null || true
+
+~ # 1
+~ # D_END
+
+
+$DBG cat /proc/net/ip_tables_matches | grep -x xt_helper || true
+
+~ # ~ # D_END
+
+
+$DBG grep -c '^xt_realm ' /proc/modules 2>/dev/null || true
+
+~ # 0
+~ # D_END
+
+
+$DBG insmod /ros/lib/modules/6.18.60/kernel/net/netfilter/xt_realm.ko 2>&1; echo rc=$?
+
+~ # rc=0
+~ # D_END
+
+
+$DBG grep -c '^xt_realm ' /proc/modules 2>/dev/null || true
+
+~ # 1
+~ # D_END
+
+
+$DBG cat /proc/net/ip_tables_matches | grep -x xt_realm || true
+
+~ # ~ # D_END
+
+
+$DBG grep -c '^ip6t_NPT ' /proc/modules 2>/dev/null || true
+
+~ # 0
+~ # D_END
+
+
+$DBG insmod /ros/lib/modules/6.18.60/kernel/net/ipv6/netfilter/ip6t_NPT.ko 2>&1; echo rc=$?
+
+~ # rc=0
+~ # D_END
+
+
+$DBG grep -c '^ip6t_NPT ' /proc/modules 2>/dev/null || true
+
+~ # 1
+~ # D_END
+
+
+$DBG cat /proc/net/ip6_tables_targets 2>/dev/null | grep -E '^(SNPT|DNPT)$' || true
+
+~ # DNPT
+SNPT
+~ # D_END
+
+
+$ /ip firewall mangle add chain=prerouting protocol=tcp tcp-mss=1400-1500 action=accept
+
+[rc=0]
+
+$ /ip firewall mangle remove [find where chain=prerouting and tcp-mss="1400-1500"]
+
+[rc=0]
+
+$ /ip firewall filter add chain=input helper=ftp action=accept
+bad parameter helper (line 1 column 47)
+
+[rc=1]
+
+$ /ip firewall filter remove [find where helper="ftp"]
+
+[rc=0]
+
+$ /ip firewall mangle add chain=prerouting realm=1/1 action=accept
+invalid value 1/1 for realm, an integer required (/ip/firewall/mangle/add (realm); line 1)
+
+[rc=1]
+
+$ /ip firewall mangle remove [find where chain=prerouting and realm="1/1"]
+
+[rc=0]
+

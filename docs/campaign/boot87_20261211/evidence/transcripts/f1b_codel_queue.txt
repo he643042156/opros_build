@@ -1,0 +1,3 @@
+### /queue simple add name=b87q1 queue=b87codel/b87codel max-limit=10M/10M comment=b87f
+Script Error: missing value(s) of argument(s) target (/queue/simple/add; line 1)
+### rc=1

@@ -1,0 +1,16 @@
+/ros/nf/xt_ein.ko 0644 /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/netfix_vendor_20261211/kos/xt_ein.ko
+/ros/nf/ipt_psd.ko 0644 /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/netfix_vendor_20261211/kos/ipt_psd.ko
+/ros/nf/ipt_ulog.ko 0644 /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/netfix_vendor_20261211/kos/ipt_ulog.ko
+/ros/nf/ulog.ko 0644 /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/netfix_vendor_20261211/kos/ulog.ko
+/ros/nf/ipt_snif.ko 0644 /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/netfix_vendor_20261211/kos/ipt_snif.ko
+/ros/nf/snif.ko 0644 /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/netfix_vendor_20261211/kos/snif.ko
+/ros/nf/ebt_ulog.ko 0644 /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/netfix_vendor_20261211/kos/ebt_ulog.ko
+/ros/nf/ebt_snif.ko 0644 /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/netfix_vendor_20261211/kos/ebt_snif.ko
+/ros/nf/wireguard.ko 0644 /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/netfix_vendor_20261211/kos/wireguard.ko
+/ros/nf/netfix_test.ko 0644 /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/netfix_vendor_20261211/kos/netfix_test.ko
+/ros/nf/l2mtu_test.ko 0644 /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/netfix_vendor_20261211/kos/l2mtu_test.ko
+/ros/nf/ulog_listen 0755 /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/netfix_vendor_20261211/src/testprogs/bin/ulog_listen
+/ros/nf/snif_recv 0755 /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/netfix_vendor_20261211/src/testprogs/bin/snif_recv
+/ros/nf/wglog_test 0755 /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/netfix_vendor_20261211/src/testprogs/bin/wglog_test
+/ros/nf/l2mtu_ioctl 0755 /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/netfix_vendor_20261211/src/testprogs/bin/l2mtu_ioctl
+/ros/nf/l2mtu_ioctl32 0755 /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/netfix_vendor_20261211/src/testprogs/bin/l2mtu_ioctl32

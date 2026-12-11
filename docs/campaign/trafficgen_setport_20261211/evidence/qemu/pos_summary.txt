@@ -1,0 +1,31 @@
+== grow/bounce markers ==
+[  116.602582] sktest0: OPEN-ENTER
+[  116.602784] sktest0: OPEN-AFTER-REQ
+[  116.602803] sktest0: OPEN running=1
+[  116.602852] sktest0: PCPU-open cpu0 bin_max_len=0 count=0
+[  116.602884] sktest0: PCPU-open cpu1 bin_max_len=0 count=0
+[  204.280330] traffic_gen_set_stream: bigger dummy mtu 9000
+[  204.280753] skb_bin: max frame length 9408
+[  204.281384] skb_bin_update_max_len: close sktest0
+[  204.290222] sktest0: STOP
+[  204.313305] skb_bin_update_max_len: open sktest0
+[  204.313643] sktest0: OPEN-ENTER
+[  204.313898] sktest0: OPEN-AFTER-REQ
+[  204.313939] sktest0: OPEN running=1
+[  204.314006] sktest0: PCPU-open cpu0 bin_max_len=9024 count=0
+[  204.314065] sktest0: PCPU-open cpu1 bin_max_len=9024 count=0
+[  204.317220] traffic_gen_set_stream: too big packet for eth0
+[  269.453039] traffic_gen_set_stream: bigger dummy mtu 9200
+[  269.453477] skb_bin: max frame length 9600
+[  269.453629] skb_bin_update_max_len: close sktest0
+[  269.474073] sktest0: STOP
+[  269.489064] skb_bin_update_max_len: open sktest0
+[  269.489143] sktest0: OPEN-ENTER
+[  269.489252] sktest0: OPEN-AFTER-REQ
+[  269.489261] sktest0: OPEN running=1
+[  269.489271] sktest0: PCPU-open cpu0 bin_max_len=9216 count=0
+[  269.489282] sktest0: PCPU-open cpu1 bin_max_len=9216 count=0
+== 65920 count ==
+0
+== crash signature count (excluding cmdline) ==
+0

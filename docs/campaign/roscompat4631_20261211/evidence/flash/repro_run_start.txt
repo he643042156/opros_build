@@ -1,0 +1,5 @@
+started tag=flash pid=1461917 ssh=22661 dbgsh=22662
+kernel=c6f9ccf71ade765cbedec982f59c21faec9722d2916fa8cbf63bcf3d0e970f1f
+initrd=a7aa8ee071316e3e70d677c9b49efc48860cb4a26341ea93a080afedc4f98cbe
+append=console=ttyAMA0,115200 ignore_loglevel rdinit=/init mtdram.total_size=8192 mtdparts=mtdram0:64k(boot),64k(p1),-(p2) ros.elf=/nova/bin/loader ros.keepinit=1 ros.bg=/nova/bin/sstore,/nova/bin/mode,/nova/bin/crossfig ros.boardname=xg-040g-md ros.nicup=1 ros.novirtiotest=1 ros.norename=1 ros.ueventinject=1 ros.dbgsh=2222 panic=0 panic_on_warn=0 ros.insmod=/lib/modules/6.18.60/packet_hook.ko ros.flashdisk=1
+ssh_ok=1

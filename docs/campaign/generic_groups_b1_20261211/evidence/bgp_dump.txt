@@ -1,0 +1,109 @@
+$ [37284] /ip address add address=192.168.99.1/24 interface=ether3
+
+[rc=0]
+
+$ [37384] /ip address add address=192.168.99.2/24 interface=ether2
+
+[rc=0]
+
+$ [37284] /ip address add address=10.99.1.1/24 interface=lo
+
+[rc=0]
+
+$ [37284] /routing bgp instance add name=gbi as=65001 router-id=192.168.99.1
+
+[rc=0]
+
+$ [37284] /routing bgp connection add name=gbc instance=gbi remote.address=192.168.99.2 remote.as=65002 local.address=192.168.99.1 as=65001 local.role=ebgp connect=yes listen=yes output.keep-sent-attributes=yes output.network=10.99.1.0/24
+
+[rc=0]
+
+$ [37384] /routing bgp instance add name=gbi as=65002 router-id=192.168.99.2
+
+[rc=0]
+
+$ [37384] /routing bgp connection add name=gbc instance=gbi remote.address=192.168.99.1 remote.as=65001 local.address=192.168.99.2 as=65002 local.role=ebgp connect=yes listen=yes output.keep-sent-attributes=yes
+
+[rc=0]
+
+$ [37284] /routing bgp session print
+Flags: E - ESTABLISHED
+0  E name="gbc-1" instance=gbi remote.address=192.168.99.2 .as=65002
+     .id=192.168.99.2 .capabilities=mp,rr,enhe,gr,as4 .afi=ip .messages=1
+     .bytes=19 .eor="" local.address=192.168.99.1 .as=65001 .id=192.168.99.1
+     .cluster-id=192.168.99.1 .capabilities=mp,rr,enhe,gr,as4 .afi=ip
+     .messages=1 .bytes=19 .eor="" output.procid=20 .network=10.99.1.0/24
+     .keep-sent-attributes=yes input.procid=20 ebgp hold-time=3m
+     keepalive-time=1m uptime=4s860ms last-started=2026-11-18 12:23:05
+     prefix-count=0
+
+
+[rc=0]
+
+$ [37284] /routing bgp session print detail
+Flags: E - ESTABLISHED
+0  E name="gbc-1" instance=gbi remote.address=192.168.99.2 .as=65002
+     .id=192.168.99.2 .capabilities=mp,rr,enhe,gr,as4 .afi=ip .messages=1
+     .bytes=19 .eor="" local.address=192.168.99.1 .as=65001 .id=192.168.99.1
+     .cluster-id=192.168.99.1 .capabilities=mp,rr,enhe,gr,as4 .afi=ip
+     .messages=1 .bytes=19 .eor="" output.procid=20 .network=10.99.1.0/24
+     .keep-sent-attributes=yes input.procid=20 ebgp hold-time=3m
+     keepalive-time=1m uptime=4s860ms last-started=2026-11-18 12:23:05
+     prefix-count=0
+
+
+[rc=0]
+
+$ [37384] /routing bgp session print detail
+Flags: E - ESTABLISHED
+0  E name="gbc-1" instance=gbi remote.address=192.168.99.1 .as=65001
+     .id=192.168.99.1 .capabilities=mp,rr,enhe,gr,as4 .afi=ip .messages=1
+     .bytes=19 .eor="" local.address=192.168.99.2 .as=65002 .id=192.168.99.2
+     .cluster-id=192.168.99.2 .capabilities=mp,rr,enhe,gr,as4 .afi=ip
+     .messages=1 .bytes=19 .eor="" output.procid=20 .keep-sent-attributes=yes
+     input.procid=20 ebgp hold-time=3m keepalive-time=1m uptime=4s830ms
+     last-started=2026-11-18 12:23:05 prefix-count=0
+
+
+[rc=0]
+
+$ [37284] /routing bgp session dump-saved-advertisements numbers=0 save-to=ggbgp.txt
+
+[rc=0]
+
+$ [37284] /file print detail where name~"ggbgp"
+
+
+[rc=0]
+
+$ [37284] /file remove [find name~"ggbgp"]
+
+[rc=0]
+
+$ [37284] /routing bgp connection remove [find name=gbc]
+
+[rc=0]
+
+$ [37284] /routing bgp instance remove [find name=gbi]
+
+[rc=0]
+
+$ [37384] /routing bgp connection remove [find name=gbc]
+
+[rc=0]
+
+$ [37384] /routing bgp instance remove [find name=gbi]
+
+[rc=0]
+
+$ [37284] /ip address remove [find address=10.99.1.1/24]
+
+[rc=0]
+
+$ [37284] /ip address remove [find address=192.168.99.1/24]
+
+[rc=0]
+
+$ [37384] /ip address remove [find address=192.168.99.2/24]
+
+[rc=0]

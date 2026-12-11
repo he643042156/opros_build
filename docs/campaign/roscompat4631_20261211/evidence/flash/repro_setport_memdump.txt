@@ -1,0 +1,14 @@
+captured_from=/proc/768/mem at SET_PORT arg VA 0x369398 (trafficgen daemon, official CLI start)
+PID=768 ARG=369398
+==== echo MEM48:; dd if=/proc/768/mem bs=1 skip=3576728 count=48 2>/dev/null | /bin/busybox hexdump -C; echo IFINDEX:; dd if=/proc/768/mem bs=1 skip=3576728 count=4 2>/dev/null | /bin/busybox hexdump -C; echo FLEN0X10:; dd if=/proc/768/mem bs=1 skip=3576744 count=4 2>/dev/null | /bin/busybox hexdump -C
+~ # MEM48:
+00000000  01 00 00 00 02 00 00 00  00 00 00 00 60 ea 00 00  |............`...|
+00000010  60 ea 00 00 64 00 00 00  00 00 00 00 00 00 00 00  |`...d...........|
+00000020  00 00 00 00 01 00 00 00  2a 00 00 00 ff ff ff ff  |........*.......|
+00000030
+IFINDEX:
+00000000  01 00 00 00                                       |....|
+00000004
+FLEN0X10:
+00000000  60 ea 00 00                                       |`...|
+00000004

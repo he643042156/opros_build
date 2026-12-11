@@ -1,0 +1,6 @@
+==== cd /; echo 0 > /sys/kernel/tracing/tracing_on 2>/dev/null; echo 0 > /sys/kernel/tracing/events/kprobes/enable 2>/dev/null; umount /sys/kernel/tracing 2>/dev/null; mount -t tracefs nodev /sys/kernel/tracing 2>/dev/null; cd /sys/kernel/tracing; echo "p:tg tg_ioctl cmd=%x1 arg=%x2" >> kprobe_events; cat kprobe_events; echo 1 > events/kprobes/enable; echo 1 > tracing_on; echo READY
+~ # sh: can't create /sys/kernel/tracing/tracing_on: nonexistent directory
+sh: can't create /sys/kernel/tracing/events/kprobes/enable: nonexistent directory
+p:kprobes/tg tg_ioctl cmd=%x1 arg=%x2
+READY
+/sys/kernel/tracing # D_END

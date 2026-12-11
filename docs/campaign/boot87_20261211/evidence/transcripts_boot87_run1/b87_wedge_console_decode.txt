@@ -1,0 +1,2 @@
+[  670.763192] br_fdb_update: 86428 callbacks suppressed
+[  671

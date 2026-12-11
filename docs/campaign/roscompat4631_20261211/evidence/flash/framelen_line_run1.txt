@@ -1,0 +1,2 @@
+==== grep "tg:" /sys/kernel/tracing/trace | grep "43d07802" | tail -1
+~ #       trafficgen-785     [001] d....   895.004248: tg: (tg_ioctl+0x0/0x1658 [traffic_gen]) cmd=0x43d07802 arg=0x1ab47c8

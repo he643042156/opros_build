@@ -1,0 +1,191 @@
+$ /routing bgp instance add name=gginst as=65001 router-id=192.168.99.1
+
+[rc=0]
+
+$ /routing bgp connection add name=ggconn instance=gginst remote.address=192.168.99.2 remote.as=65002 local.address=192.168.99.1 as=65001 local.role=ebgp
+
+[rc=0]
+
+$ /routing bgp connection print detail
+0  name="ggconn" instance=gginst remote.address=192.168.99.2 .as=65002
+   local.address=192.168.99.1 .role=ebgp routing-table=main as=65001
+
+
+[rc=0]
+
+$ /routing bgp session print
+
+
+[rc=0]
+
+$ /routing bgp connection remove [find name=ggconn]
+
+[rc=0]
+
+$ /routing bgp instance remove [find name=gginst]
+
+[rc=0]
+
+$ /system backup save name=ggb1
+Configuration backup saved
+
+[rc=0]
+
+$ /system backup cloud upload-file src-file=ggb1.backup action=upload
+failure: src file must be AES encrypted (/system/backup/cloud/upload-file; line 1)
+
+[rc=1]
+
+$ /system backup cloud upload-file src-file=ggb1.backup action=download
+syntax error (line 1 column 62)
+
+[rc=1]
+
+$ /system backup cloud download-file secret-download-key=FAKESECRET dst-file=gg_dl.backup action=download
+  status: working...
+
+  status: working...
+
+  status: working...
+
+  status: working...
+
+  status: working...
+
+  status: working...
+
+  status: working...
+
+  status: working...
+
+  status: working...
+
+  status: working...
+
+  status: working...
+
+  status: working...
+
+  status: working...
+
+  status: working...
+
+  status: working...
+
+  status: working...
+
+  status: working...
+
+  status: working...
+
+  status: working...
+
+  status: working...
+
+  status: Connection error
+
+failure: Connection error (/system/backup/cloud/download-file; line 1)
+
+[rc=1]
+
+$ /file print detail where name~"ggb1"
+1  name=ggb1.backup type=backup size=23.8KiB last-modified=2026-11-18 12:39:44
+
+
+[rc=0]
+
+$ /file remove [find name=ggb1.backup]
+
+[rc=0]
+
+$ /system keymat-provider add name=ggk type=hkdf hkdf-secret=abcdef hkdf-hash=sha256
+failure: Secret must be at least 32 bytes (/system/keymat-provider/add; line 1)
+
+[rc=1]
+
+$ /system keymat-provider print detail
+
+
+[rc=0]
+
+$ /system keymat-provider qkd-get-key numbers=0
+no such item (/system/keymat-provider/qkd-get-key; line 1)
+
+[rc=1]
+
+$ /system keymat-provider qkd-get-status numbers=0
+no such item (/system/keymat-provider/qkd-get-status; line 1)
+
+[rc=1]
+
+$ /system keymat-provider remove [find name=ggk]
+
+[rc=0]
+
+$ /certificate add name=ggca common-name=GG-B1-CA days=365 key-usage=key-cert-sign,crl-sign
+
+[rc=0]
+
+$ /certificate sign ggca ca-crl-host=10.0.2.15 name=ggca
+  progress: done
+
+
+[rc=0]
+
+$ /certificate scep-server add ca-cert=ggca path=/scep/gg
+input does not match any value of ca-cert (/certificate/scep-server/add (ca-cert); line 1)
+
+[rc=1]
+
+$ /certificate scep-server print detail
+
+
+[rc=0]
+
+$ /certificate add-scep name=ggscep ca-identity=ggca template=ggtemplate scep-url=http://10.0.2.2:39182/scep challenge-password=gg
+input does not match any value of template (/certificate/add-scep (template); line 1)
+
+[rc=1]
+
+$ /certificate print detail
+Flags: K - PRIVATE-KEY; L - CRL; A - AUTHORITY; T - TRUSTED
+0  KLAT name="ggca" trust-store=all digest-algorithm=sha256 trusted=yes
+        common-name="GG-B1-CA" subject-alt-name="" key-type=rsa key-size=2048
+        key-usage=key-cert-sign,crl-sign days-valid=365
+        invalid-before=2026-11-18 12:40:08 invalid-after=2027-11-18 12:40:08
+        serial-number="0FDE0BEDFFC04D11" akid=""
+        skid=B782799A394F2A3105F3B6A9761E2332D7469A44 ca-crl-host="10.0.2.15"
+        fingerprint="58d0a59244d3858b9a1760d4d1c91729bfd3c56e9411e12e5ff13454dc
+           849183" expires-after=52w23h59m59s
+
+
+[rc=0]
+
+$ /certificate scep-server remove [find]
+
+[rc=0]
+
+$ /certificate remove [find name=ggscep]
+
+[rc=0]
+
+$ /certificate remove [find name=ggca]
+
+[rc=0]
+
+$ /export terse
+# 2026-11-18 12:40:09 by RouterOS 7.26beta7
+# software id = IEMK-2YU4
+#
+# model = xg-040g-md
+# serial number = 
+/ip ssh set host-key-type=rsa known-hosts-validation=no
+/ip address add address=10.0.2.15/24 comment=lab interface=ether1 network=10.0.2.0
+/ip dns set servers=10.0.2.3
+/ip route add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+/system identity set name=ax3-lab
+/system logging action set 1 disk-file-name=flash/log
+/system resource irq rps add disabled=no interface=ether1
+#error exporting "/tool/traffic-generator" (timeout)
+
+[rc=0]

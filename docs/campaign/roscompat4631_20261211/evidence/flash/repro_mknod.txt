@@ -1,0 +1,2 @@
+==== mknod /ros/dev/traffic_gen c 10 264; chmod 600 /ros/dev/traffic_gen; ls -l /ros/dev/traffic_gen
+~ # crw-------    1 root     root       10, 264 Nov 18 12:13 /ros/dev/traffic_gen

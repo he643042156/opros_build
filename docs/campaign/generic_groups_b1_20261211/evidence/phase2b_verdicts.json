@@ -1,0 +1,14 @@
+{
+ "ipsec": {
+  "verdict": "PASS",
+  "note": "IKE established=True; SAs A=2 B=2; bytes A=[168] B=[168]"
+ },
+ "bgp": {
+  "verdict": "PARTIAL",
+  "note": "established=True dump_rc=1 files='\\n'"
+ },
+ "cleanup": {
+  "verdict": "PASS",
+  "note": "diffA=[] diffB=[]"
+ }
+}

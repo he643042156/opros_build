@@ -1,0 +1,8 @@
+crw-------    1 root     root       10, 266 Nov 18 12:18 /dev/traffic_gen
+crw-------    1 root     root       10, 266 Nov 18 12:18 /ros/dev/traffic_gen
+1
+[  349.117978] traffic_gen: unregister device: br0
+[  455.687075] traffic_gen: unregister device: br0
+[  500.733537] traffic_gen: unregister device: br0
+[  502.902176] traffic_gen: unregister device: br0
+[  637.576752] traffic_gen: unregister device: br1

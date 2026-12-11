@@ -1,0 +1,10 @@
+PID=785 ARG=1ab47c8
+==== echo MEM8:; dd if=/proc/785/mem bs=1 skip=28002248 count=8 2>/dev/null | od -An -tu4; echo FRAMELEN:; dd if=/proc/785/mem bs=1 skip=28002252 count=4 2>/dev/null | od -An -tu4; echo IFINDEX:; dd if=/proc/785/mem bs=1 skip=28002248 count=4 2>/dev/null | od -An -tu4
+~ # MEM8:
+sh: od: not found
+FRAMELEN:
+sh: od: not found
+IFINDEX:
+sh: od: not found
+==== echo 0 > /sys/kernel/tracing/tracing_on; echo DMESG:; dmesg | grep -iE "skb_bin|max frame|bigger|too big" | tail -10
+~ # DMESG:

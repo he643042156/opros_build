@@ -1,0 +1,5 @@
+Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-15f71509c9) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #155 SMP Fri Dec 11 18:40:35 CST 2026
+1
+Y
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0

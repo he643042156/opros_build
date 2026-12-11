@@ -1,0 +1,6 @@
+initrd=/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/identity_opros_20261211/qemu/initrd-boot2-opros.cpio
+initrd_sha256=f664ae5f4c844cbdaf8af381bde7911988f5c5f7b8f30a62e14e64e6cebf0d74
+kernel_sha256=5402b2baef0a377be21e0d56fc92d52a3ca6ef359882dc9f3978b6ee91f651ea
+dtb_sha256=7c1859f68ea7ea73b70d207f0d8b630ec03554ceec5218d3190d0fdc2e049d14
+disk=/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/identity_opros_20261211/evidence/boot2-storeout.img
+started=2026-12-11T15:49:31+08:00

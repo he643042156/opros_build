@@ -1,0 +1,9 @@
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+  10 0x50040003 0x00000000 0x04 1 1 1
+  20 0x50080003 0x00000000 0x08 1 1 1
+eth2 rx=131
+eth2 tx=254
+eth3 rx=150
+eth3 tx=216
+0

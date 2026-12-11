@@ -1,0 +1,25 @@
+==== echo 0 > /sys/kernel/tracing/tracing_on; cat /sys/kernel/tracing/trace
+~ # # tracer: nop
+#
+# entries-in-buffer/entries-written: 12/12   #P:2
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+      trafficgen-825     [001] d....   269.448392: tg: (tg_ioctl+0x0/0x13b8 [traffic_gen]) cmd=0xc0107804 arg=0xf7a08624
+      trafficgen-825     [001] d....   269.449647: tg: (tg_ioctl+0x0/0x13b8 [traffic_gen]) cmd=0x400c7801 arg=0xffcbff40
+      trafficgen-825     [001] d....   269.452021: tg: (tg_ioctl+0x0/0x13b8 [traffic_gen]) cmd=0x43d07802 arg=0xf7a22948
+      trafficgen-825     [001] d....   269.453216: skbreq: (skb_bin_request+0x0/0x26c [packet_hook]) len=0x23fe arg=0xffffffdaedf99880
+      trafficgen-825     [000] d....   269.489178: skbreq: (skb_bin_request+0x0/0x26c [packet_hook]) len=0x5dc arg=0x27
+      trafficgen-825     [000] d....   269.493543: tg: (tg_ioctl+0x0/0x13b8 [traffic_gen]) cmd=0xc0107804 arg=0xf7a08624
+      trafficgen-825     [000] d....   270.595849: tg: (tg_ioctl+0x0/0x13b8 [traffic_gen]) cmd=0xfd407803 arg=0x1445020
+      trafficgen-825     [000] d....   271.096794: tg: (tg_ioctl+0x0/0x13b8 [traffic_gen]) cmd=0xfd407803 arg=0x1445020
+      trafficgen-825     [000] d....   271.597971: tg: (tg_ioctl+0x0/0x13b8 [traffic_gen]) cmd=0xfd407803 arg=0x1445020
+      trafficgen-825     [000] d....   272.044452: tg: (tg_ioctl+0x0/0x13b8 [traffic_gen]) cmd=0xc0107804 arg=0xf7a08624
+      trafficgen-825     [000] d....   272.044638: tg: (tg_ioctl+0x0/0x13b8 [traffic_gen]) cmd=0x43d07802 arg=0xf7a22948
+      trafficgen-825     [000] d....   272.044791: tg: (tg_ioctl+0x0/0x13b8 [traffic_gen]) cmd=0x400c7801 arg=0xffcbff50

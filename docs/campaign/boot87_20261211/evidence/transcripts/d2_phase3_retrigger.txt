@@ -1,0 +1,12 @@
+B87W-G
+B87W-H
+Flags: D - DYNAMIC
+0 D ;;; added by pvid
+    bridge=b87vl2 vlan-ids=1 tagged="" untagged=b87vl2 mvrp-forbidden=""
+    current-tagged="" current-untagged=b87vl2
+ 
+1 D ;;; added by pvid
+    bridge=b87vl2 vlan-ids=10 tagged="" untagged=lan2 mvrp-forbidden=""
+    current-tagged="" current-untagged=lan2
+
+B87W-I

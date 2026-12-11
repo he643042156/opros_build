@@ -1,0 +1,9 @@
+==== echo MODS; grep -c "" /proc/modules; grep -E "traffic_gen|packet_hook|roscompat" /proc/modules; echo DEV; ls -l /ros/dev/traffic_gen /dev/traffic_gen 2>&1
+~ # MODS
+5
+traffic_gen 53248 0 - Live 0xffffffda95d14000 (O)
+packet_hook 131072 1 traffic_gen, Live 0xffffffda95cf0000 (O)
+roscompat 61440 48 - Live 0xffffffda95cc6000
+DEV
+crw-------    1 root     root       10, 264 Nov 18 12:15 /dev/traffic_gen
+crw-------    1 root     root       10, 264 Nov 18 12:49 /ros/dev/traffic_gen

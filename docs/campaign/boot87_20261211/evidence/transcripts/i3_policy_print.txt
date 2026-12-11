@@ -1,0 +1,3 @@
+### /ip ipsec policy print detail where comment=b87ipsec
+
+### rc=0

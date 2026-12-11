@@ -1,0 +1,35 @@
+# verdict=PASS
+# note=bridge_rc=0 filter_rc=0 before=0 polled_ebt=14 mods=ebt_802_3 ebt_arp ebt_arpreply ebt_dnat ebt_ip ebt_ip6 ebt_limit ebt_mark ebt_mark_m ebt_pkttype ebt_redirect ebt_snat ebt_stp ebt_vlan D_END err=
+$ /interface bridge filter remove [find where chain=input]
+
+[rc=0]
+
+$ /interface bridge remove [find where name=nfbr2]
+
+[rc=0]
+
+$DBG cat /proc/modules | grep -c '^ebt_ip '
+0
+
+$ /interface bridge add name=nfbr2
+
+[rc=0]
+
+$ /interface bridge filter add chain=input mac-protocol=ip ip-protocol=6 action=accept
+
+[rc=0]
+
+$DBG cat /proc/modules | grep '^ebt_' | wc -l
+14
+
+$DBG cat /proc/modules | grep '^ebt_' | awk '{print $1}' | sort | tr '\n' ' '
+ebt_802_3 ebt_arp ebt_arpreply ebt_dnat ebt_ip ebt_ip6 ebt_limit ebt_mark ebt_mark_m ebt_pkttype ebt_redirect ebt_snat ebt_stp ebt_vlan D_END
+
+$ /interface bridge filter remove [find where chain=input]
+
+[rc=0]
+
+$ /interface bridge remove [find where name=nfbr2]
+
+[rc=0]
+

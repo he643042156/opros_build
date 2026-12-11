@@ -1,0 +1,2 @@
+### /tool traffic-generator stream remove [find name=b87big]
+### rc=0

@@ -1,0 +1,10 @@
+== grow/bounce markers (must be empty for the old module) ==
+[  150.649540] sktest0: OPEN-ENTER
+[  150.649756] sktest0: OPEN-AFTER-REQ
+[  150.649772] sktest0: OPEN running=1
+[  150.649829] sktest0: PCPU-open cpu0 bin_max_len=0 count=0
+[  150.649860] sktest0: PCPU-open cpu1 bin_max_len=0 count=0
+== skb_bin_request events in start trace ==
+1
+== tg ioctls in start trace ==
+13

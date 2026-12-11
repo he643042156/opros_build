@@ -1,0 +1,6 @@
+{
+ "/ip address print detail": "Flags: I - INVALID\n0  I ;;; lab\n     address=10.0.2.15/24 network=10.0.2.0 interface=*2 actual-interface=*2\n     vrf=main",
+ "/ip route print detail": "Flags: I - INACTIVE; s - STATIC\n0 Is ;;; lab\n     dst-address=0.0.0.0/0 routing-table=main gateway=10.0.2.2 immediate-gw=\"\"\n     distance=1 scope=30 target-scope=10",
+ "/ip dhcp-client print detail": "",
+ "/system resource irq rps print": "Columns: INTERFACE\n# INTERFACE\n0 *2       "
+}

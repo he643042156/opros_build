@@ -1,0 +1,17 @@
+--- boot1_raw
++++ boot2_raw
+@@ -1,4 +1,4 @@
+-# 2026-11-18 12:16:34 by RouterOS 7.26beta7
++# 2026-11-18 12:13:58 by RouterOS 7.26beta7
+ # software id = IEMK-2YU4
+ #
+ # model = xg-040g-md
+@@ -8,7 +8,7 @@
+ /ip route
+ add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+ /system identity
+-set name=ax3-lab
++set name=OPROS
+ /system logging action
+ set 1 disk-file-name=flash/log
+ #error exporting "/tool/traffic-generator" (timeout)

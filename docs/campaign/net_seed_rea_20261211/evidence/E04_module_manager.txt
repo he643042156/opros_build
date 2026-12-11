@@ -1,0 +1,178 @@
+### FUN_000e7718 loadAll (corpus 0xe7718.c lines 20-80)
+  int iVar5;
+  string *psVar6;
+  int iVar7;
+  string *local_28;
+  string *psStack_24;
+  undefined4 uStack_20;
+  
+  iVar5 = *(int *)(param_1 + 4);
+  iVar7 = *(int *)(param_1 + 8);
+  iVar4 = iVar5;
+  do {
+    if (iVar7 == iVar4) {
+      return 0;
+    }
+    pcVar1 = (char *)(iVar4 + 0x13);
+    iVar4 = iVar4 + 0x14;
+    local_28 = param_1;
+    psStack_24 = param_2;
+    uStack_20 = param_3;
+  } while (*pcVar1 != '\0');
+  do {
+    if (iVar5 == iVar7) {
+      return 0;
+    }
+    if (*(char *)(iVar5 + 0x13) == '\0') {
+      FUN_000e11b8(&local_28,iVar5,*(undefined4 *)(param_1 + 0xc),*(undefined4 *)(param_1 + 0x10));
+      iVar4 = insmod((char *)(local_28 + 4),(char *)(*(int *)(iVar5 + 8) + 4));
+      string::freeptr();
+      if (iVar4 != 0) {
+        poVar3 = (ostream *)FUN_000200ac(cout,param_1);
+        poVar3 = (ostream *)operator<<(poVar3,"loadAll");
+        poVar3 = (ostream *)operator<<(poVar3,": modules failed");
+        endl(poVar3);
+        FUN_000e75fc(param_1);
+        return 0xffffffff;
+      }
+      if (*(uint *)(iVar5 + 0xc) != 0) {
+        sleep(*(uint *)(iVar5 + 0xc));
+      }
+      if (*(char *)(iVar5 + 0x11) != '\0') {
+        FUN_000e7540(&local_28,iVar5);
+        psVar2 = psStack_24;
+        for (psVar6 = local_28; psVar2 != psVar6; psVar6 = psVar6 + 4) {
+          nv::kernelSetTxQueueLen(psVar6,10);
+          nv::kernelModFlags(psVar6,0,1);
+        }
+        FUN_000233c0(&local_28);
+      }
+      *(undefined1 *)(iVar5 + 0x13) = 1;
+    }
+    iVar5 = iVar5 + 0x14;
+  } while( true );
+}
+
+
+### FUN_000e75fc unloadAll (corpus 0xe75fc.c lines 20-70)
+  int iVar5;
+  int iVar6;
+  string *psVar7;
+  int iVar8;
+  undefined4 uVar9;
+  string *local_30;
+  string *local_2c;
+  
+  iVar6 = 0;
+  iVar5 = (*(int *)(param_1 + 8) - *(int *)(param_1 + 4) >> 2) * -0x33333333;
+  while (iVar5 != 0) {
+    iVar5 = iVar5 + -1;
+    iVar8 = iVar5 * 0x14 + *(int *)(param_1 + 4);
+    if (*(char *)(iVar8 + 0x13) != '\0') {
+      uVar4 = *(undefined4 *)(param_1 + 0xc);
+      uVar9 = *(undefined4 *)(param_1 + 0x10);
+      if (*(char *)(iVar8 + 0x11) != '\0') {
+        FUN_000e7540(&local_30,iVar8);
+        psVar1 = local_2c;
+        for (psVar7 = local_30; psVar1 != psVar7; psVar7 = psVar7 + 4) {
+          nv::kernelModFlags(psVar7,1,0);
+        }
+        FUN_000233c0(&local_30);
+      }
+      FUN_000e11b8(&local_30,iVar8,uVar4,uVar9);
+      iVar3 = rmmod((char *)(local_30 + 4));
+      string::freeptr();
+      if (iVar3 == 0) {
+        *(undefined1 *)(iVar8 + 0x13) = 0;
+      }
+      else {
+        iVar6 = iVar6 + 1;
+      }
+    }
+  }
+  if (iVar6 != 0) {
+    poVar2 = (ostream *)FUN_000200ac(cout,param_1);
+    poVar2 = (ostream *)operator<<(poVar2,"unloadAll");
+    poVar2 = (ostream *)operator<<(poVar2,": modules failed");
+    endl(poVar2);
+  }
+  return -iVar6;
+}
+
+
+### FUN_00024cbc main init: module table binding (corpus 0x24cbc.c lines 180-205)
+  FUN_00034d14(pAVar12 + 0x158);
+  *(AOmap **)(this + 0x5d0) = pAVar12;
+  nv::Looper::addHandler((uint)this,(Handler *)0x65);
+  nv::Looper::addHandler((uint)this,(Handler *)0xd);
+  nv::Looper::addHandler((uint)this,(Handler *)0xe);
+  nv::Looper::addHandler((uint)this,(Handler *)0x86);
+  puVar13 = malloc(0x14);
+  *puVar13 = &DAT_001d2a58;
+  puVar13[1] = 0;
+  puVar13[2] = 0;
+  puVar13[3] = 0;
+  puVar13[4] = 0;
+  for (iVar3 = 0; (&DAT_001d2a58)[iVar3 * 5] != -1; iVar3 = iVar3 + 1) {
+  }
+  local_38 = (code *)0x0;
+  FUN_0002a968(puVar13 + 1,iVar3,&local_38);
+  FUN_0002ae58(puVar13 + 3,iVar3);
+  *(undefined4 **)(this + 0x5d4) = puVar13;
+  pNVar14 = malloc(100);
+  local_38 = FUN_0002b62c;
+  local_34 = pNVar14;
+  nv::Netlink::Netlink(pNVar14,0,0,&local_38);
+  FUN_0002165c(&local_38);
+  pNVar14[0x18] = (Netlink)0x0;
+  tree_base::tree_base
+            ((tree_base *)(pNVar14 + 0x1c),(_func_bool_void_ptr_void_ptr_void_ptr *)&LAB_00028a10,
+
+### FUN_0002d9a8 ensure-group (corpus 0x2d9a8.c lines 14-60)
+
+{
+  undefined4 *puVar1;
+  int iVar2;
+  int *piVar3;
+  undefined4 *puVar4;
+  int iVar5;
+  int *piStack_28;
+  int local_24;
+  undefined4 uStack_20;
+  
+  puVar1 = *(undefined4 **)(param_1[1] + param_2 * 4);
+  if (puVar1 == (undefined4 *)0x0) {
+    iVar2 = *param_1;
+    piStack_28 = param_1;
+    local_24 = param_2;
+    uStack_20 = param_3;
+    puVar1 = malloc(0x18);
+    piVar3 = (int *)(iVar2 + param_2 * 0x14 + 4);
+    *puVar1 = &DAT_001a0194;
+    puVar1[1] = 0;
+    puVar1[4] = 0;
+    puVar1[5] = 0;
+    puVar1[2] = param_2;
+    puVar1[3] = param_1;
+    while (piVar3 = piVar3 + 1, *piVar3 != -1) {
+      local_24 = FUN_0002d9a8(param_1);
+      *(int *)(local_24 + 4) = *(int *)(local_24 + 4) + 1;
+      FUN_0002a9a4(puVar1 + 4,&local_24);
+      FUN_00020df8(&local_24);
+    }
+    *(undefined4 **)(param_1[1] + param_2 * 4) = puVar1;
+    iVar2 = *(int *)(*param_1 + param_2 * 0x14 + 4);
+    if (iVar2 != 0) {
+      puVar4 = (undefined4 *)(iVar2 + -4);
+      while( true ) {
+        puVar4 = puVar4 + 1;
+        if ((char *)*puVar4 == (char *)0x0) break;
+        string::string((string *)&local_24,(char *)*puVar4);
+        string::string((string *)&piStack_28);
+        FUN_000293ec(&local_24,&piStack_28);
+        string::freeptr();
+        string::freeptr();
+      }
+    }
+    iVar5 = *(int *)(param_1[3] + param_2 * 8 + 4);
+    for (iVar2 = *(int *)(param_1[3] + param_2 * 8); iVar2 != iVar5; iVar2 = iVar2 + 8) {

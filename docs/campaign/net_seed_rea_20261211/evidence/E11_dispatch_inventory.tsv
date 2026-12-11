@@ -1,0 +1,12 @@
+id	address_range	slots	stride	kind	drive	purpose	consumer_evidence
+T1	0x1d2a58..0x1d2c9b	29	0x14	descriptor-array	data-driven	module group {id,char** paths,dep ids...,-1}	FUN_0002d9a8 0x2d9a8; FUN_00024cbc L187-197
+T2	0x1d2cb0..0x1d2ea7	126	4	string-ptr-array	data-driven	94 distinct .ko paths + NULL gaps	referenced from T1 paths
+T3	0x1c4780..0x1c48e7	11	0x1c	record-array	code+data	NETLINK-31 handler registration	SwitchNetlink::start FUN_0017d788 (F3); bytes rechecked
+T4	0x1af000..0x1af1a0	-	-	vtable-cluster	code-addressed	SwitchOps/port class methods	S-11 E19
+T5	0x1d2eb8..0x1d3047	20	0x14	record-array	data-driven	board name -> model id map	FUN_0002bee0 0x2bee0
+T6	0x1a5a4c..0x1a679c etc	53/35/34/29/23/19	4	string arrays	data-driven	SFP/PHY/port capability name tables	name-match paths
+T7	0x1d200c..0x1d2a50	658	4	PLT/GOT	code-addressed	dynamic linkage	loader
+T8	.rodata 295 arrays	3..658 med 66	4	vtable-like	code-addressed	C++ class method tables (nv::Handler message dispatch)	runtime virtual dispatch
+T9	.rodata 124 arrays	3..42 med 10	4	jump-table	code-addressed	switch() case tables	Ghidra jump tables
+T10	0x1d1e44 (init_array)	2+1	4	code-ptrs	code-addressed	global ctors/dtors (_INIT_1=0x184240)	loader
+RAW	-	1486 code runs / 152 string arrays / 5 struct strides	4	heuristic	-	raw detection volume (not all tables)	work/tables.json

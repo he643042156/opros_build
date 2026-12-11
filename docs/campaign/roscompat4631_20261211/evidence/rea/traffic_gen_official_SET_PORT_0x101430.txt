@@ -1,0 +1,91 @@
+# official traffic_gen_ioctl@0x101430 SET_PORT branch (corpus: work/pseudocode/lib__modules__5.6.3__misc__traffic_gen/functions/0x101430.c; official /lib/modules/5.6.3/misc/traffic_gen.ko)
+    if (param_2 != 0x43d07802) {
+      return -0x19;
+    }
+    __src = (uint *)kmem_cache_alloc(_DAT_001052a8,0xcc0);
+    if (__src == (uint *)0x0) {
+      pcVar11 = "traffic_gen_ioctl: kmalloc(struct traffic_gen_stream_parameters) failed\n";
+LAB_001015cc:
+      printk(pcVar11);
+      return -0xc;
+    }
+    lVar14 = FUN_001006e8(__src,param_3,0x3d0);
+    if (lVar14 != 0) goto LAB_001016a4;
+    lVar14 = FUN_0010080c(*(undefined8 *)(lVar30 + 8),__src[1]);
+    if ((lVar14 != 0) && (uVar9 = __src[2], uVar9 < 0x32)) {
+      lVar32 = (ulong)uVar9 * 0x480;
+      uVar31 = (ulong)uVar9;
+      if (*__src == 0) {
+        plVar17 = (long *)(lVar14 + lVar32 + 0x4b0);
+        *(undefined4 *)(lVar14 + uVar31 * 0x480 + 0x58) = 0;
+        plVar23 = *(long **)(lVar14 + lVar32 + 0x4b0);
+        while (plVar27 = plVar23 + -1, plVar17 != plVar23) {
+          FUN_0010034c(plVar23 + 2);
+          plVar23 = (long *)plVar27[1];
+        }
+        synchronize_net();
+        plVar23 = *(long **)(lVar14 + lVar32 + 0x4b0);
+        plVar27 = (long *)*plVar23;
+        while (plVar7 = plVar27, plVar17 != plVar23) {
+          lVar33 = *plVar23;
+          plVar27 = (long *)plVar23[1];
+          *(long **)(lVar33 + 8) = plVar27;
+          *plVar27 = lVar33;
+          *plVar23 = -0x2152ffffffffff00;
+          plVar23[1] = -0x2152fffffffffede;
+          kfree();
+          plVar27 = (long *)*plVar7;
+          plVar23 = plVar7;
+        }
+        traffic_gen_packet_builder_cleanup(lVar14 + lVar32 + 0x58);
+        goto LAB_0010198c;
+      }
+      if (*(int *)(lVar14 + uVar31 * 0x480 + 0x58) == 0) {
+        lVar33 = *(long *)(lVar14 + 0x38);
+        if (lVar33 != 0) {
+          uVar9 = __src[4];
+          if (*(int *)(lVar33 + 0x22c) == 0) {
+            iVar8 = FUN_001003a0();
+            if ((iVar8 - 0x40U < uVar9) || (*(uint *)(lVar33 + 0x228) + 0xe < uVar9)) {
+              if (DAT_001034a8 < *(uint *)(lVar33 + 0x228)) {
+                rtnl_lock();
+                if (DAT_001034a8 != 0) {
+                  skb_bin_release(s_trafficgen_00103280);
+                }
+                DAT_001034a8 = *(uint *)(lVar33 + 0x228);
+                printk("traffic_gen_set_stream: bigger dummy mtu %u\n");
+                skb_bin_request(s_trafficgen_00103280,DAT_001034a8 + 0xe);
+                rtnl_unlock();
+              }
+              iVar8 = FUN_001003a0();
+              if ((iVar8 - 0x40U < __src[4]) || (*(int *)(lVar33 + 0x228) + 0xeU < __src[4]))
+              goto LAB_00101738;
+            }
+          }
+          else if (*(int *)(lVar33 + 0x22c) + 0xeU < uVar9) {
+LAB_00101738:
+            printk("traffic_gen_set_stream: too big packet for %s\n",lVar33);
+            goto LAB_001016cc;
+          }
+          pvVar15 = memcpy((void *)(lVar14 + lVar32 + 0x58),__src,0x3d0);
+          lVar33 = lVar14 + uVar31 * 0x480;
+          if ((*(int *)(lVar33 + 0x6c) != 0) || (*(int *)(lVar33 + 0x70) != 0)) {
+            lVar3 = lVar14 + lVar32 + 0x40;
+            puVar13 = (undefined8 *)(lVar14 + lVar32 + 0x4a0);
+            traffic_gen_packet_builder_init(pvVar15);
+            puVar24 = &__cpu_online_mask;
+            lVar16 = lVar14 + uVar31 * 0x480;
+            lVar33 = lVar3 + 0x460;
+            lVar29 = 1;
+            *(undefined1 *)(lVar16 + 0x490) = *(undefined1 *)(lVar30 + 0x1c);
+            iVar8 = *(int *)(lVar16 + 100);
+            iVar10 = *(int *)(lVar16 + 0x68);
+            *(undefined1 *)(lVar16 + 0x491) = *(undefined1 *)(lVar30 + 0x1d);
+            uVar34 = *(uint *)(lVar3 + 0x34);
+            *puVar13 = 0;
+            puVar13[1] = 0;
+            for (uVar9 = *(uint *)(lVar3 + 0x38);
+                (uVar9 < 0x80 && (uVar9 <= *(uint *)(lVar3 + 0x3c))); uVar9 = uVar9 + 1) {
+              uVar19 = *(ulong *)(puVar24 + (ulong)(uint)((int)uVar9 >> 6) * 8) >>
+                       ((ulong)uVar9 & 0x3f);
+              if ((uVar19 & 1) != 0) {

@@ -1,0 +1,45 @@
+# verdict=FAIL
+# note=bridge_add_rc=0 filter_rc=1 ebt_count=0 ebt_mods=~ # ~ # D_END mac_rule_rc=0 xt_mac=~ # 1
+~ # D_END
+$DBG lsmod 2>/dev/null | grep -c '^ebt_' || true
+
+~ # 0
+~ # D_END
+
+
+$ /interface bridge add name=nfbr
+
+[rc=0]
+
+$ /interface bridge filter add chain=input ip-protocol=6 action=accept
+failure: ip matchers are valid only when mac-protocol is set to ip or ipv6 (/interface/bridge/filter/add; line 1)
+
+[rc=1]
+
+$DBG cat /proc/modules | grep '^ebt_' | awk '{print $1}' | sort | tr '\n' ' '
+
+~ # ~ # D_END
+
+
+$ /ip firewall filter add chain=input src-mac-address=52:54:00:12:34:56 action=accept
+
+[rc=0]
+
+$DBG grep -c '^xt_mac ' /proc/modules 2>/dev/null || true
+
+~ # 1
+~ # D_END
+
+
+$ /ip firewall filter remove [find where src-mac-address="52:54:00:12:34:56"]
+
+[rc=0]
+
+$ /interface bridge filter remove [find where chain=input]
+
+[rc=0]
+
+$ /interface bridge remove nfbr
+
+[rc=0]
+

@@ -1,0 +1,28 @@
+# verdict=PASS
+# note=cli_rc=0 before=0 polled=1 match_registered=True
+$DBG cat /proc/modules | grep -c '^xt_mac '
+1
+
+$DBG cat /proc/modules | grep -c '^xt_mac '
+1
+
+$DBG cat /proc/modules | grep -c '^xt_mac '
+0
+
+$DBG cat /proc/modules | grep -c '^xt_mac '
+0
+
+$ /ip firewall filter add chain=input src-mac-address=52:54:00:12:34:56 action=accept
+
+[rc=0]
+
+$DBG cat /proc/modules | grep -c '^xt_mac '
+1
+
+$DBG grep -cx mac /proc/net/ip_tables_matches
+1
+
+$ /ip firewall filter remove [find where src-mac-address="52:54:00:12:34:56"]
+
+[rc=0]
+

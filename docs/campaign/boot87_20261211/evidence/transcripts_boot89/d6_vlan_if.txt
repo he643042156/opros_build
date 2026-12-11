@@ -1,0 +1,15 @@
+### :put "B89VL-H"; /interface vlan add name=b89v10 interface=b89vl vlan-id=10; :delay 1s; /ip address add address=192.168.181.1/24 interface=b89v10 comment=b89; :delay 1s; /interface vlan print detail where name=b89v10; /ip address print detail where comment=b89; :put "B89VL-I"
+B89VL-H
+Flags: R - RUNNING
+0  R name="b89v10" mtu=1500 l2mtu=65535 mac-address=02:DD:57:D4:B6:A2
+     arp=enabled arp-timeout=auto arp-accept=no loop-protect=default
+     loop-protect-status=off loop-protect-send-interval=5s
+     loop-protect-disable-time=5m vlan-id=10 interface=b89vl use-service-tag=no
+     mvrp=no
+
+0  ;;; b89
+   address=192.168.181.1/24 network=192.168.181.0 interface=b89v10
+   actual-interface=b89v10 vrf=main
+
+B89VL-I
+### rc=0

@@ -1,0 +1,16 @@
+==== echo 0 > /sys/kernel/tracing/tracing_on; echo DMESG:; dmesg | grep -iE "skb_bin|max frame|bigger|too big|traffic_gen" | tail -10; echo TRACE_TAIL:; grep -E "tg:" /sys/kernel/tracing/trace | head -12
+~ # DMESG:
+[   15.392410] traffic_gen: loaded (2 CPUs)
+TRACE_TAIL:
+      trafficgen-768     [000] d....    19.124539: tg: (tg_ioctl+0x0/0x1658 [traffic_gen]) cmd=0xc0107804 arg=0xf7dd14e4
+      trafficgen-768     [000] d....    19.141595: tg: (tg_ioctl+0x0/0x1658 [traffic_gen]) cmd=0xc0147805 arg=0xffbe7588
+      trafficgen-768     [000] d....    19.143021: tg: (tg_ioctl+0x0/0x1658 [traffic_gen]) cmd=0xc0147805 arg=0xffbe7588
+      trafficgen-768     [000] d....    19.152657: tg: (tg_ioctl+0x0/0x1658 [traffic_gen]) cmd=0xc0147805 arg=0xffbe7588
+      trafficgen-768     [000] d....    19.152820: tg: (tg_ioctl+0x0/0x1658 [traffic_gen]) cmd=0xc0147805 arg=0xffbe7588
+      trafficgen-768     [000] d....    19.156757: tg: (tg_ioctl+0x0/0x1658 [traffic_gen]) cmd=0xc0147805 arg=0xffbe7588
+      trafficgen-768     [000] d....    19.156882: tg: (tg_ioctl+0x0/0x1658 [traffic_gen]) cmd=0xc0147805 arg=0xffbe7588
+      trafficgen-768     [000] d....    19.175118: tg: (tg_ioctl+0x0/0x1658 [traffic_gen]) cmd=0xc0107804 arg=0xf7dd14e4
+      trafficgen-768     [000] d....    19.175587: tg: (tg_ioctl+0x0/0x1658 [traffic_gen]) cmd=0x400c7801 arg=0xffbe7498
+      trafficgen-768     [000] d....    19.210815: tg: (tg_ioctl+0x0/0x1658 [traffic_gen]) cmd=0x43d07802 arg=0x369398
+      trafficgen-768     [001] d....    19.249892: tg: (tg_ioctl+0x0/0x1658 [traffic_gen]) cmd=0xc0107804 arg=0xf7dd14e4
+      trafficgen-768     [001] d....    20.343411: tg: (tg_ioctl+0x0/0x1658 [traffic_gen]) cmd=0xfd407803 arg=0x369770

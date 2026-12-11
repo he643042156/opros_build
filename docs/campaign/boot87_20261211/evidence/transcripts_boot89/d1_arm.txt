@@ -1,0 +1,11 @@
+CREATE_OK p:b89_setbr en7581_gsw_set_bridge word=+0(%x1):u32
+CREATE_OK p:b89_pav en7581_gsw_port_add_vlan port=%x1 vid=%x2 flags=%x3
+CREATE_OK p:b89_pdel en7581_gsw_port_del_vlan port=%x1 vid=%x2
+CREATE_OK p:b89_popt en7581_gsw_port_set_vlan_opts port=%x0 flags=%x1
+CREATE_OK p:b89_flush en7581_gsw_flush_vlan
+---ENABLED---
+b89_flush=1
+b89_pav=1
+b89_pdel=1
+b89_popt=1
+b89_setbr=1

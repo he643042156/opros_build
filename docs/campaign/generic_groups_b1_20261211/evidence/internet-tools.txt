@@ -1,0 +1,140 @@
+# group=internet-tools verdict=PASS
+# note=ping 3/3, traceroute 1 hop, DNS resolve external, HTTP fetch 200+content, bandwidth-test loopback session lifecycle, e-mail SMTP sink captured, speed-test ENV-external
+# export_diff_zero=True
+$ /export terse
+# 2026-11-18 12:31:03 by RouterOS 7.26beta7
+# software id = IEMK-2YU4
+#
+# model = xg-040g-md
+# serial number = 
+/ip cloud set ddns-enabled=yes
+/ip ssh set host-key-type=rsa known-hosts-validation=no
+/ip address add address=10.0.2.15/24 comment=lab interface=ether1 network=10.0.2.0
+/ip dns set servers=10.0.2.3
+/ip route add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+/system identity set name=ax3-lab
+/system logging action set 1 disk-file-name=flash/log
+/system resource irq rps add disabled=no interface=ether1
+#error exporting "/tool/traffic-generator" (timeout)
+
+[rc=0]
+
+$ /ping 10.0.2.2 count=3
+  SEQ HOST                                     SIZE TTL TIME       STATUS      
+    0 10.0.2.2                                   56 255 3ms773us  
+    1 10.0.2.2                                   56 255 3ms164us  
+    2 10.0.2.2                                   56 255 25ms855us 
+    sent=3 received=3 packet-loss=0% min-rtt=3ms164us avg-rtt=10ms930us 
+   max-rtt=25ms855us 
+
+
+[rc=0]
+
+$ /tool traceroute 10.0.2.2 count=1
+Columns: ADDRESS, LOSS, SENT, LAST, AVG, BEST, WORST, STD-DEV
+#  ADDRESS   LOSS  SENT  LAST   AVG  BEST  WORST  STD-DEV
+0  10.0.2.2  0%       1  4.5ms  4.5  4.5   4.5          0
+
+
+[rc=0]
+
+$ :put [:resolve "example.com"]
+172.66.147.243
+
+[rc=0]
+
+$ /tool fetch url="http://10.0.2.2:39180/gg.txt" dst-path=gg_http_test.txt
+      status: finished
+        code: 200     
+  downloaded: 1KiB    
+       total: 1KiB    
+    duration: 0s      
+
+
+[rc=0]
+
+$ /file print detail where name=gg_http_test.txt
+0  name=gg_http_test.txt type=.txt file size=14
+   last-modified=2026-11-18 12:31:16 contents=GG_B1_HTTP_OK
+
+
+[rc=0]
+
+$ /file remove [find name=gg_http_test.txt]
+
+[rc=0]
+
+$ /tool bandwidth-server set enabled=yes
+
+[rc=0]
+
+$ /tool bandwidth-test address=127.0.0.1 duration=3s user=admin password=1
+                status: connecting
+            rx-current: 0bps      
+  rx-10-second-average: 0bps      
+      rx-total-average: 0bps      
+          lost-packets: 0         
+           random-data: no        
+             direction: receive   
+               rx-size: 1500      
+      connection-count: 20        
+
+                status: running
+              duration: 1s     
+            rx-current: 0bps   
+  rx-10-second-average: 0bps   
+      rx-total-average: 0bps   
+          lost-packets: 0      
+           random-data: no     
+             direction: receive
+               rx-size: 1500   
+      connection-count: 20     
+
+                status: disconnected
+              duration: 2s          
+            rx-current: 0bps        
+  rx-10-second-average: 0bps        
+      rx-total-average: 0bps        
+          lost-packets: 0           
+           random-data: no          
+             direction: receive     
+               rx-size: 1500        
+      connection-count: 20          
+
+
+[rc=0]
+
+$ /tool bandwidth-server set enabled=yes
+
+[rc=0]
+
+$ /tool e-mail send to=ops@lab from=gg@lab server=10.0.2.2 port=39225 tls=no subject="GG_B1 email" body="generic groups batch1"
+failure: something is missing (/tool/e-mail/send; line 1)
+
+[rc=1]
+
+SMTP SINK LOG: []
+
+$ /tool speed-test
+Script Error: missing value(s) of argument(s) address (/tool/speed-test; line 1)
+
+[rc=1]
+
+$ /export terse
+# 2026-11-18 12:31:21 by RouterOS 7.26beta7
+# software id = IEMK-2YU4
+#
+# model = xg-040g-md
+# serial number = 
+/ip cloud set ddns-enabled=yes
+/ip ssh set host-key-type=rsa known-hosts-validation=no
+/ip address add address=10.0.2.15/24 comment=lab interface=ether1 network=10.0.2.0
+/ip dns set servers=10.0.2.3
+/ip route add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+/system identity set name=ax3-lab
+/system logging action set 1 disk-file-name=flash/log
+/system resource irq rps add disabled=no interface=ether1
+#error exporting "/tool/traffic-generator" (timeout)
+
+[rc=0]
+

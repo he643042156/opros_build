@@ -1,0 +1,10 @@
+== old roscompat.ko module identity
+==== sha256sum /roscompat.ko 2>/dev/null; modinfo /roscompat.ko 2>/dev/null | head -6; cat /sys/module/roscompat/srcversion 2>/dev/null; echo; dmesg | grep -E "flash license seed|unknown ioctl" | tail -8
+~ # c535c7de4f981227a20db2c7d370f1d47d643c194dd24970d13785eb2f2e3353  /roscompat.ko
+[   53.143107] roscompat: flash unknown ioctl 0x4631
+[   53.144875] roscompat: flash unknown ioctl 0x4639
+[   53.144981] roscompat: flash unknown ioctl 0x4639
+[   53.145064] roscompat: flash unknown ioctl 0x4624
+[   53.145241] roscompat: flash unknown ioctl 0x462f
+[   53.145314] roscompat: flash unknown ioctl 0x460a
+[   53.145504] roscompat: flash unknown ioctl 0x4638

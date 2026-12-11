@@ -1,0 +1,148 @@
+# group=ntp verdict=PARTIAL
+# note=NTP server serves valid mode4 stratum6 reply to host probe; client peer 127.0.0.1 visible but client sync state using-local-clock (remote sync deferred to two-instance B)
+# export_diff_zero=True
+$ /export terse
+# 2026-11-18 12:31:30 by RouterOS 7.26beta7
+# software id = IEMK-2YU4
+#
+# model = xg-040g-md
+# serial number = 
+/ip cloud set ddns-enabled=yes
+/ip ssh set host-key-type=rsa known-hosts-validation=no
+/ip address add address=10.0.2.15/24 comment=lab interface=ether1 network=10.0.2.0
+/ip dns set servers=10.0.2.3
+/ip route add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+/system identity set name=ax3-lab
+/system logging action set 1 disk-file-name=flash/log
+/system resource irq rps add disabled=no interface=ether1
+#error exporting "/tool/traffic-generator" (timeout)
+
+[rc=0]
+
+$ /system ntp server set enabled=yes use-local-clock=yes local-clock-stratum=5
+
+[rc=0]
+
+$ /system ntp client set enabled=yes servers=127.0.0.1
+
+[rc=0]
+
+$ /system ntp monitor-peers
+ type="ucast-client" address=127.127.1.0 refid="" stratum=5 hpoll=3 ppoll=0
+ root-delay=0 ms root-disp=0 ms offset=0 ms delay=0 ms disp=0 ms jitter=0 ms
+ 
+ type="ucast-client" address=127.0.0.1 refid="" stratum=16 hpoll=6 ppoll=10
+ root-delay=0 ms root-disp=0 ms offset=0 ms delay=0 ms disp=15937.5 ms
+ jitter=0.061 ms
+
+ type="ucast-client" address=127.127.1.0 refid="" stratum=5 hpoll=3 ppoll=0
+ root-delay=0 ms root-disp=0 ms offset=0 ms delay=0 ms disp=0 ms jitter=0 ms
+ 
+ type="ucast-client" address=127.0.0.1 refid="" stratum=16 hpoll=6 ppoll=10
+ root-delay=0 ms root-disp=0 ms offset=0 ms delay=0 ms disp=15937.5 ms
+ jitter=0.061 ms
+
+ type="ucast-client" address=127.127.1.0 refid="" stratum=5 hpoll=3 ppoll=0
+ root-delay=0 ms root-disp=0 ms offset=0 ms delay=0 ms disp=0 ms jitter=0 ms
+ 
+ type="ucast-client" address=127.0.0.1 refid="" stratum=16 hpoll=6 ppoll=10
+ root-delay=0 ms root-disp=0 ms offset=0 ms delay=0 ms disp=15937.5 ms
+ jitter=0.061 ms
+
+ type="ucast-client" address=127.127.1.0 refid="" stratum=5 hpoll=3 ppoll=0
+ root-delay=0 ms root-disp=0 ms offset=0 ms delay=0 ms disp=0 ms jitter=0 ms
+ 
+ type="ucast-client" address=127.0.0.1 refid="" stratum=16 hpoll=6 ppoll=10
+ root-delay=0 ms root-disp=0 ms offset=0 ms delay=0 ms disp=15937.5 ms
+ jitter=0.061 ms
+
+ type="ucast-client" address=127.127.1.0 refid="" stratum=5 hpoll=3 ppoll=0
+ root-delay=0 ms root-disp=0 ms offset=0 ms delay=0 ms disp=0 ms jitter=0 ms
+ 
+ type="ucast-client" address=127.0.0.1 refid="" stratum=16 hpoll=6 ppoll=10
+ root-delay=0 ms root-disp=0 ms offset=0 ms delay=0 ms disp=15937.5 ms
+ jitter=0.061 ms
+
+ type="ucast-client" address=127.127.1.0 refid="" stratum=5 hpoll=3 ppoll=0
+ root-delay=0 ms root-disp=0 ms offset=0 ms delay=0 ms disp=0 ms jitter=0 ms
+ 
+ type="ucast-client" address=127.0.0.1 refid="" stratum=16 hpoll=6 ppoll=10
+ root-delay=0 ms root-disp=0 ms offset=0 ms delay=0 ms disp=15937.5 ms
+ jitter=0.061 ms
+
+ type="ucast-client" address=127.127.1.0 refid="" stratum=5 hpoll=3 ppoll=0
+ root-delay=0 ms root-disp=0 ms offset=0 ms delay=0 ms disp=0 ms jitter=0 ms
+ 
+ type="ucast-client" address=127.0.0.1 refid="" stratum=16 hpoll=6 ppoll=10
+ root-delay=0 ms root-disp=0 ms offset=0 ms delay=0 ms disp=15937.5 ms
+ jitter=0.061 ms
+
+ type="ucast-client" address=127.127.1.0 refid="" stratum=5 hpoll=3 ppoll=0
+ root-delay=0 ms root-disp=0 ms offset=0 ms delay=0 ms disp=0 ms jitter=0 ms
+ 
+ type="ucast-client" address=127.0.0.1 refid="" stratum=16 hpoll=6 ppoll=10
+ root-delay=0 ms root-disp=0 ms offset=0 ms delay=0 ms disp=15937.5 ms
+ jitter=0.061 ms
+
+ type="ucast-client" address=127.127.1.0 refid="" stratum=5 hpoll=3 ppoll=0
+ root-delay=0 ms root-disp=0 ms offset=0 ms delay=0 ms disp=0 ms jitter=0 ms
+ 
+ type="ucast-client" address=127.0.0.1 refid="" stratum=16 hpoll=6 ppoll=10
+ root-delay=0 ms root-disp=0 ms offset=0 ms delay=0 ms disp=15937.5 ms
+ jitter=0.061 ms
+
+ type="ucast-client" address=127.127.1.0 refid="" stratum=5 hpoll=3 ppoll=0
+ root-delay=0 ms root-disp=0 ms offset=0 ms delay=0 ms disp=0 ms jitter=0 ms
+ 
+ type="ucast-client" address=127.0.0.1 refid="" stratum=16 hpoll=6 ppoll=10
+ root-delay=0 ms root-disp=0 ms offset=0 ms delay=0 ms disp=15937.5 ms
+ jitter=0.061 ms
+
+[rc=124]
+
+$ /system ntp client print
+         enabled: yes              
+            mode: unicast          
+         servers: 127.0.0.1        
+             vrf: main             
+      freq-drift: 0 PPM            
+          status: using-local-clock
+   synced-server: 127.127.1.0      
+  synced-stratum: 5                
+   system-offset: 0 ms             
+
+
+[rc=0]
+
+HOST NTP PROBE: NTP->37293 len=48 mode=4 stratum=6
+
+$ /system ntp client set enabled=no
+
+[rc=0]
+
+$ /system ntp client servers remove [find]
+
+[rc=0]
+
+$ /system ntp server set enabled=no use-local-clock=no
+
+[rc=0]
+
+$ /export terse
+# 2026-11-18 12:32:00 by RouterOS 7.26beta7
+# software id = IEMK-2YU4
+#
+# model = xg-040g-md
+# serial number = 
+/ip cloud set ddns-enabled=yes
+/ip ssh set host-key-type=rsa known-hosts-validation=no
+/ip address add address=10.0.2.15/24 comment=lab interface=ether1 network=10.0.2.0
+/ip dns set servers=10.0.2.3
+/ip route add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+/system identity set name=ax3-lab
+/system logging action set 1 disk-file-name=flash/log
+/system resource irq rps add disabled=no interface=ether1
+#error exporting "/tool/traffic-generator" (timeout)
+
+[rc=0]
+

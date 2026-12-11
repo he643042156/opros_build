@@ -1,0 +1,20 @@
+TG_START_FAIL
+A1
+                       running: no   
+                       test-id: 0    
+          measure-out-of-order: no   
+      latency-distribution-max: 100us
+         stats-samples-to-keep: 100  
+  latency-distribution-samples: 64   
+
+A2
+A3
+SET_RUN_FAIL
+A4
+                       running: no   
+                       test-id: 0    
+          measure-out-of-order: no   
+      latency-distribution-max: 100us
+         stats-samples-to-keep: 100  
+  latency-distribution-samples: 64   
+

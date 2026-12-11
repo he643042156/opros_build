@@ -1,0 +1,15 @@
+cmd_name	cmd	net_sites	request_field_evidence	our_coverage	status
+GDRVINFO	0x03	0x4a314.c:44; 0x41dd0.c:109	local_e4=3 / local_ec=3	switch/gdm/master via dev_ethtool	COVERED
+GLINK	0x0a	0x3d4f4.c:46; 0x43d08.c:54-55	local_20=10 / local_a4=10	ethtool_op_get_link	COVERED
+GEEPROM	0x0b	0x38f1c.c:34/37; 0x392bc.c:40-43; 0x43a28.c:34-37	word0=0xb	switch_port_get_eeprom (switch_port.c:551)	COVERED-switch; GDM absent
+SEEPROM	0x0c	0x38f1c.c:29/51; 0x4accc.c:354	word0=0xc	switch_port_set_eeprom (switch_port.c:540)	COVERED-switch; GDM absent
+GPAUSEPARAM	0x12	0x410f0.c:288; 0x41dd0.c:401; 0x43d08.c:141	word0=0x12	switch_port_get_pauseparam (switch_port.c:595)	COVERED-switch; GDM absent
+SPAUSEPARAM	0x13	0x410f0.c:288-292	word0=0x13	switch_port_set_pauseparam (switch_port.c:584)	COVERED-switch; GDM absent
+TEST	0x1a	0x4accc.c:264; 0x654e4.c:53	word0=0x1a	switch_self_test (switch_port.c:635; ops table 2347)	COVERED-switch; GDM absent
+GSTATS	0x1d	0x36814.c:42	data word0=0x1d + 0x3f0 block	switch_port_get_ethtool_stats + en7581_ethstats	COVERED
+GSSET_INFO	0x37	0x36814.c:31	local_30=0x37, sset_mask=2	COVERED
+GLINKSETTINGS	0x4c	0x2185c.c:49; 0x410f0.c:172-175; 0x41dd0.c:425; 0x451d0.c:31	word0=0x4c, nwords=3	switch_port_get_settings + en7581_dp link_ksettings (F1/F2 compat)	COVERED
+SLINKSETTINGS	0x4d	0x410f0.c:272-275; repeat 283	word0=0x4d	switch_port_set_settings; GDM4 set_link_ksettings (en7581_dp.c:496)	COVERED
+GFECPARAM	0x50	0x41dd0.c:414; 0x43d08.c:155; 0x451d0.c:49	word0=0x50	switch_port_get_fecparam (switch_port.c:616)	COVERED-switch; GDM EOPNOTSUPP
+SFECPARAM	0x51	0x410f0.c:297-316	word0=0x51	switch_port_set_fecparam (switch_port.c:606)	COVERED-switch; GDM absent
+PRIV-894D	0x894d	0x410f0.c:82; 0x41dd0.c:494	buf word0 = dev->priv field (+0x40/+0xf4)	no handler found in kernel/our modules (see E14)	GAP-CANDIDATE

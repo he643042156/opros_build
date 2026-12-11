@@ -1,0 +1,56 @@
+### /interface ethernet print stats
+                    name:    ether2 ether3   lan2   lan3      lan4 pon1
+          driver-rx-byte:                       0      0         0     
+        driver-rx-packet:                       0      0         0     
+          driver-tx-byte:                   6 516  6 586 3 218 248     
+        driver-tx-packet:                      43     44     3 398     
+                rx-bytes:   406 427 30 976 12 856 12 876   399 878    0
+               rx-packet:     3 805     96     81     81     3 664    0
+            rx-too-short:     2 102      0      0      0         0    0
+                   rx-64:         0      0      0      0     2 091    0
+               rx-65-127:       231      3     24     23       180    0
+              rx-128-255:     1 394      8     57     58     1 295    0
+              rx-256-511:        66     85      0      0        87    0
+             rx-512-1023:         3      0      0      0         3    0
+            rx-1024-1518:         9      0      0      0         8    0
+             rx-1519-max:         0      0                            0
+             rx-too-long:                       0      0         0     
+              rx-unicast:                       0      0     3 195     
+            rx-broadcast:       458     85     18     18       421    0
+                rx-pause:                       0      0         0     
+            rx-multicast:       128     11     63     63        48    0
+         rx-error-events:         0      0                            0
+            rx-fcs-error:         0      0      0      0         0    0
+          rx-align-error:                       0      0         0     
+             rx-fragment:         0      0      0      0         0    0
+             rx-overflow:         0      0                            0
+              rx-control:                       0      0         0     
+         rx-length-error:                      16     16        14     
+               rx-jabber:         0      0      0      0         0    0
+                 rx-drop:         0      0      0      0         0    0
+                tx-bytes: 3 237 902  7 166                            0
+               tx-packet:     3 529     46     81     82     3 414    0
+            tx-too-short:        31      0                            0
+                   tx-64:         0      0      0      0        25    0
+               tx-65-127:       213     14     23     25       178    0
+              tx-128-255:       945     32     58     57       881    0
+              tx-256-511:       454      0      0      0       453    0
+             tx-512-1023:        25      0      0      0        23    0
+            tx-1024-1518:     1 861      0      0      0     1 854    0
+             tx-1519-max:         0      0                            0
+              tx-unicast:                       0      0     3 321     
+            tx-broadcast:        39      9     18     18        21    0
+                tx-pause:                       0      0         0     
+            tx-multicast:       143     37     63     64        72    0
+            tx-collision:                       0      0         0     
+  tx-excessive-collision:                       0      0         0     
+   tx-multiple-collision:                       0      0         0     
+     tx-single-collision:                       0      0         0     
+             tx-deferred:                       0      0         0     
+       tx-late-collision:                       0      0         0     
+                 tx-drop:         0      0      0      0         0    0
+            tx-fcs-error:                       0      0         0     
+      policy-drop-packet:                       0      0         0     
+      custom-drop-packet:                       0      0         0     
+
+### rc=0

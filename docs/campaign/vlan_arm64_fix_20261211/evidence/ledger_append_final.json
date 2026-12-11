@@ -1,0 +1,23 @@
+{
+ "id": "XG040G-VLAN-ARM64-FIX",
+ "pre_sha256": "3b4a25250d270730ec4bb316423b77279882b7acabb079f5e4b3c448c1fdf8a6",
+ "post_sha256": "63d8b4a48bcad9160a069f14079331f39e958f44d8c6ba4e6f14268d93e01f50",
+ "appended_bytes": 1493,
+ "row": {
+  "id": "XG040G-VLAN-ARM64-FIX",
+  "path": "修正行：XG040G-VLAN-ARM64-FIX 终件 .ko 重编（trigger 写入顺序修正）",
+  "action": "内部审查发现 en7581_gsw_port_set_vlan_opts 的 ARM64 触发路径写入顺序问题：replay helper 以官方 aware 值 0 重写 PVC（ACC_ALL），若先写端口 ACC_FRM 再触发，会放宽 admit-only-* 的 frame-types。已改为先执行 helper、后写 ACC_FRM 并重编；终件 en7581_fp.ko sha256 c95d7b4f3077cb58ea1b9f360d9f3f3a101ceb58b4a3da642f9cbb86829de7de（1,657,888 B）；首版 00241ca8e5dd83e5e2b81d79f075c6e60d6d6a09b380f49e8511f153d93456f8 作废。其余 REA 契约、环路判定、槽位映射、harness 39/39 结论不变；Module.symvers 仍 UNCHANGED d2af9a22…；报告已更新（sha256 见新的 SHA256SUMS）。",
+  "applicability": "Y",
+  "status": "PLANNED-BOOT87-PENDING",
+  "note": "append-only 修正行（latest-by-id 以本行为准）。构建 kernel #152；0 compiler warning；证据 evidence/build/{build_en7581_arm64_replay.log,module_sha256.txt,nm.txt,modinfo.txt} 已刷新，patch/arm64_vlan_replay.diff 为最终 +158/-38 与 +106 版本，并附 reorder_accfrm.py。",
+  "failures": [],
+  "ops": 0,
+  "time": "2026-12-11 16:51:15",
+  "diag_absent": [],
+  "soft": [
+   "Boot #87 门按报告 §8；修复落地前禁止板上开启 vlan-filtering",
+   "旧件 e5256515… 与首版 00241ca8… 均不得上板；Boot #87 只装配 c95d7b4f…"
+  ],
+  "cleanup": "未上板、未重启、未 commit；无 flash/saveenv 写入"
+ }
+}

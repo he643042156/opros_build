@@ -1,0 +1,2 @@
+### /ip firewall mangle add chain=prerouting protocol=tcp tcp-mss=1400-1500 action=accept comment=b87tcpmss
+### rc=0

@@ -1,0 +1,7 @@
+==== echo 0 > /sys/kernel/tracing/tracing_on; echo TRACE:; grep -E "tgr:|cfgu:" /sys/kernel/tracing/trace | head -60; echo TGIO:; grep -E "tg:" /sys/kernel/tracing/trace | head -30; echo COUNTS:; echo -n cfgu=; grep -c "cfgu:" /sys/kernel/tracing/trace; echo -n tgr=; grep -c "tgr:" /sys/kernel/tracing/trace; echo DMESG:; dmesg | grep -iE "skb_bin|max frame|traffic_gen|bigger|too big" | tail -20
+~ # TRACE:
+TGIO:
+COUNTS:
+cfgu=0
+tgr=0
+DMESG:

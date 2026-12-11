@@ -1,0 +1,34 @@
+
+=== uname -a
+Linux (none) 6.18.60 #153 SMP Fri Dec 11 17:44:47 CST 2026 aarch64 GNU/Linux
+~ # 
+=== /nf_ulog_listen > /tmp/u4.out 2>&1 & sleep 1; rmmod netfix_test; insmod /nf_netfix_test.ko; sleep 3; cat /tmp/u4.out; dmesg | grep NETFIX | tail -18
+ULOG_LISTEN recv type=111 len=228 payload_len=212
+ULOG_LISTEN prefix=NETFIX type_byte=1 mark=0 flags=0x1
+ULOG_LISTEN PASS
+[  240.122983] NETFIX_TEST RESULT pass=12 fail=0
+[  284.390256] NETFIX_TEST PASS REG psd matchsize=12
+[  284.390355] NETFIX_TEST PASS psd size 12
+[  284.390410] NETFIX_TEST psd checkentry ret=0
+[  284.390434] NETFIX_TEST PASS psd checkentry state init
+[  284.390651] NETFIX_TEST PASS psd scan match on 2nd port
+[  284.390727] NETFIX_TEST PASS REG ULOG targetsize=64
+[  284.390757] NETFIX_TEST PASS ULOG size 64
+[  284.390897] NETFIX_TEST ULOG call ret=4294967295
+[  284.390985] NETFIX_TEST PASS REG SNIF targetsize=16
+[  284.391012] NETFIX_TEST PASS SNIF size 16
+[  284.391061] NETFIX_TEST SNIF checkentry ret=0
+[  284.391082] NETFIX_TEST PASS SNIF checkentry
+[  284.392110] NETFIX_TEST PASS REG EINAT targetsize=20
+[  284.392145] NETFIX_TEST PASS EINAT size 20
+[  284.392267] NETFIX_TEST EINAT checkentry ret=0
+[  284.392291] NETFIX_TEST PASS EINAT checkentry + ctnetlink listener
+[  284.392394] NETFIX_TEST RESULT pass=12 fail=0
+~ # 
+=== /nf_snif_recv > /tmp/s4.out 2>&1 & sleep 1; rmmod netfix_test; insmod /nf_netfix_test.ko; sleep 3; cat /tmp/s4.out
+SNIF_RECV len=63 bytes=01 00 00 01 01
+SNIF_RECV PASS
+~ # 
+=== echo FINAL2_DONE
+FINAL2_DONE
+~ # 

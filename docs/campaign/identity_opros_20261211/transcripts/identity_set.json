@@ -1,0 +1,5 @@
+{
+ "/system identity set OPROS": "bad parameter OPROS (line 1 column 27)",
+ "/system identity print": "  name: ax3-lab",
+ "/export": "# 2026-11-18 12:19:47 by RouterOS 7.26beta7\n# software id = IEMK-2YU4\n#\n# model = xg-040g-md\n# serial number = \n/ip ssh\nset host-key-type=rsa known-hosts-validation=no\n/ip route\nadd comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2\n/system identity\nset name=ax3-lab\n/system logging action\nset 1 disk-file-name=flash/log\n#error exporting \"/tool/traffic-generator\" (timeout)\n/ip address\nadd address=10.0.2.15/24 comment=lab interface=*2 network=10.0.2.0\n/system resource irq rps\nadd disabled=no interface=*2"
+}

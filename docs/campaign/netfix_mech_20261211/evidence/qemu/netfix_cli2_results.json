@@ -1,0 +1,42 @@
+{
+ "t0_boot": {
+  "verdict": "PASS",
+  "note": "kernel153=True netpid=752 root=/ros baseline_counts={\"sch_codel\": 0, \"sch_cake\": 0, \"xt_tcpmss\": 0, \"xt_helper\": 0, \"xt_realm\": 0, \"xt_mac\": 0, \"ebt_ip\": 0}"
+ },
+ "t1_codel": {
+  "verdict": "FAIL",
+  "note": "add_rc=0 before=0 after=0 print_has=True dmesg_mods="
+ },
+ "t2_cake": {
+  "verdict": "FAIL",
+  "note": "add_rc=0 before=0 after=0 print_has=True"
+ },
+ "t3a_tcpmss_cli": {
+  "verdict": "PARTIAL",
+  "note": "cli_rc=0 before=0 after=0 match_registered=True"
+ },
+ "t3b_realm_cli": {
+  "verdict": "PARTIAL",
+  "note": "cli_rc=1 before=1 after=1 match_registered=True cli_out=failure: routing-table matching not possible prerouting chains (/ip/firewall/mangle/add; line 1)"
+ },
+ "t3c_helper_gate": {
+  "verdict": "PASS",
+  "note": "gate=LOAD_RC=0 | 1 | 1 note=console has no helper matcher; kernel load+register is the gate"
+ },
+ "t3d_npt_gate": {
+  "verdict": "PASS",
+  "note": "gate=LOAD_RC=0 | DNPT | SNPT cli_rc=1 cli_out=syntax error (line 1 column 44)"
+ },
+ "t4_ebt_cli": {
+  "verdict": "PASS",
+  "note": "bridge_rc=0 filter_rc=0 ebt_ip_before=0 ebt_count=14 mods=ebt_802_3 ebt_arp ebt_arpreply ebt_dnat ebt_ip ebt_ip6 ebt_limit ebt_mark ebt_mark_m ebt_pkttype ebt_redirect ebt_snat ebt_stp ebt_vlan D_END filter_err="
+ },
+ "t4b_mac_cli": {
+  "verdict": "PARTIAL",
+  "note": "cli_rc=0 before=1 after=0 match_registered=True"
+ },
+ "t5_gdm_ethtool_gate": {
+  "verdict": "PASS",
+  "note": "loaded=True sha_match=True (eth0/eth1/eth5 ethtool callbacks need EN7581 hardware; board gate pending)"
+ }
+}

@@ -1,0 +1,6 @@
+insmod_rc=0
+DNPT
+SNPT
+1
+rmmod_rc=0
+0

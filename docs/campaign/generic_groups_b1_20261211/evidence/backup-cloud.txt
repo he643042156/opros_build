@@ -1,0 +1,66 @@
+# group=backup-cloud verdict=ENV-BLOCKED
+# note=menu commands exist and accept args; upload/download fail without MikroTik cloud account/WAN auth (local-side PASS, external ENV)
+# export_diff_zero=True
+$ /export terse
+# 2026-11-18 12:35:39 by RouterOS 7.26beta7
+# software id = IEMK-2YU4
+#
+# model = xg-040g-md
+# serial number = 
+/ip ssh set host-key-type=rsa known-hosts-validation=no
+/ip address add address=10.0.2.15/24 comment=lab interface=ether1 network=10.0.2.0
+/ip dns set servers=10.0.2.3
+/ip route add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+/system identity set name=ax3-lab
+/system logging action set 1 disk-file-name=flash/log
+/system resource irq rps add disabled=no interface=ether1
+#error exporting "/tool/traffic-generator" (timeout)
+
+[rc=0]
+
+$ /system backup save name=ggb1
+Configuration backup saved
+
+[rc=0]
+
+$ /file print detail where name~"ggb1"
+1  name=ggb1.backup type=backup size=23.7KiB last-modified=2026-11-18 12:35:49
+
+
+[rc=0]
+
+$ /system backup cloud upload-file src-file=ggb1.backup
+Script Error: missing value(s) of argument(s) action (/system/backup/cloud/upload-file; line 1)
+
+[rc=1]
+
+$ /system backup cloud download-file secret-download-key=FAKESECRET dst-file=gg_dl.backup
+Script Error: missing value(s) of argument(s) action (/system/backup/cloud/download-file; line 1)
+
+[rc=1]
+
+$ /file remove [find name=ggb1.backup]
+
+[rc=0]
+
+$ /file remove [find name=gg_dl.backup]
+
+[rc=0]
+
+$ /export terse
+# 2026-11-18 12:35:50 by RouterOS 7.26beta7
+# software id = IEMK-2YU4
+#
+# model = xg-040g-md
+# serial number = 
+/ip ssh set host-key-type=rsa known-hosts-validation=no
+/ip address add address=10.0.2.15/24 comment=lab interface=ether1 network=10.0.2.0
+/ip dns set servers=10.0.2.3
+/ip route add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+/system identity set name=ax3-lab
+/system logging action set 1 disk-file-name=flash/log
+/system resource irq rps add disabled=no interface=ether1
+#error exporting "/tool/traffic-generator" (timeout)
+
+[rc=0]
+

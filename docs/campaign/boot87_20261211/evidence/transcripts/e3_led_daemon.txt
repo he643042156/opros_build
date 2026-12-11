@@ -1,0 +1,22 @@
+ 1020 root      0:00 /nova/bin/led
+---LOGDIRS---
+drwxrwxrwt    6 root     root           420 Nov 18 12:21 .
+drwxrwxr-x   19 1000     1000          3620 Jan  1  1970 ..
+srwxr-xr-x    1 root     root             0 Nov 18 12:13 conssock
+dr-------T    2 root     root            40 Nov 18 12:18 crl
+-rw-rw-rw-    1 root     root             0 Nov 18 12:13 dhcpv6_duid_store.lock
+-rw-r--r--    1 root     root           894 Jan  1  1970 gum.list
+-rw-r-----    1 root     root         65536 Nov 18 12:13 history.console
+-rw-r--r--    1 root     root             0 Nov 18 12:13 ipv6
+srwxr-xr-x    1 root     root             0 Nov 18 12:13 logsocket
+srwxr-xr-x    1 root     root             0 Jan  1  1970 novasock
+drwxr-xr-x    2 root     root           220 Jan  1  1970 pckg
+drw-r--r--    3 root     root            60 Nov 18 12:13 pdb
+-rw-r--r--    1 root     root            50 Nov 18 12:13 pon-parser-table.log
+-rw-r--r--    1 root     root           773 Nov 18 12:14 pon-provider.log
+-rw-------    1 root     root          2299 Nov 18 12:14 pon-selftest.log
+-rw-r--r--    1 root     root           100 Jan  1  1970 pon-table.log
+-rw-------    1 root     root          1151 Nov 18 12:14 pon.conf
+drwxr-xr-x    2 root     root            40 Jan  1  1970 rtrace
+srwxr-xr-x    1 root     root             0 Jan  1  1970 storereg
+-rw-r--r--    1 root     root          2048 Nov 18 12:13 userseq.console

@@ -1,0 +1,2 @@
+### /ip firewall filter add chain=input src-mac-address=02:DD:57:D4:B6:A4 action=accept comment=b87mac
+### rc=0

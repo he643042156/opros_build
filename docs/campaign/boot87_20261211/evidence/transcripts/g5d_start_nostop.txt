@@ -1,0 +1,1 @@
+bad command name start (line 1 column 32)

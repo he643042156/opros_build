@@ -1,0 +1,7 @@
+en7581-gsw:0f:green:lan-1
+group0
+group1
+group2
+group3
+0
+1

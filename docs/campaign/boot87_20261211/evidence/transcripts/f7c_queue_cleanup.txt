@@ -1,0 +1,15 @@
+
+Flags: * - DEFAULT
+Columns: NAME, KIND
+#   NAME                          KIND    
+0 * default                       pfifo   
+1 * ethernet-default              pfifo   
+2 * wireless-default              sfq     
+3 * synchronous-default           red     
+4 * hotspot-default               sfq     
+5 * pcq-upload-default            pcq     
+6 * pcq-download-default          pcq     
+7 * only-hardware-queue           none    
+8 * multi-queue-ethernet-default  mq-pfifo
+9 * default-small                 pfifo   
+

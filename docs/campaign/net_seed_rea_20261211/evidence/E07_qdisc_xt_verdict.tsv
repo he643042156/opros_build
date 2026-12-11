@@ -1,0 +1,96 @@
+group	net_requested_path	config_symbol	config	fit_reachable	fit_resolved	verdict	note
+qdisc	drivers/net/imq.ko	OOT-imq	m	YES	ros/lib/modules/6.18.60/drivers/net/imq.ko	COVERED-MODULE	OOT module
+qdisc	kernel/net/sched/sch_cake.ko	NET_SCH_CAKE	m	NO		GAP	module present at net/sched/sch_cake.ko but no lib alias at requested path
+qdisc	kernel/net/sched/sch_codel.ko	NET_SCH_CODEL	n	NO		GAP	no module anywhere in FIT
+qdisc	kernel/net/sched/sch_fq_codel.ko	NET_SCH_FQ_CODEL	y	NO		COVERED-BUILTIN	built-in
+qdisc	kernel/net/sched/sch_htb.ko	NET_SCH_HTB	m	YES	ros/lib/modules/6.18.60/kernel/net/sched/sch_htb.ko	COVERED-MODULE	
+qdisc	kernel/net/sched/sch_red.ko	NET_SCH_RED	m	YES	ros/lib/modules/6.18.60/kernel/net/sched/sch_red.ko	COVERED-MODULE	
+qdisc	net/sched/cls_fw.ko	OOT-cls_fw	m	YES	ros/lib/modules/6.18.60/net/sched/cls_fw.ko	COVERED-MODULE	OOT module
+qdisc	net/sched/cls_linear.ko	OOT-cls_linear	m	YES	ros/lib/modules/6.18.60/net/sched/cls_linear.ko	COVERED-MODULE	OOT module
+qdisc	net/sched/sch_pcq.ko	OOT-sch_pcq	m	YES	ros/lib/modules/6.18.60/net/sched/sch_pcq.ko	COVERED-MODULE	OOT module
+qdisc	net/sched/sch_rate.ko	OOT-sch_rate	m	YES	lib/modules/6.18.60/net/sched/sch_rate.ko	COVERED-MODULE	#152 rebuild a7e787f4; official CLI kind enum has no rate
+qdisc	net/sched/sch_sfq.ko	NET_SCH_SFQ	m	YES	ros/lib/modules/6.18.60/kernel/net/sched/sch_sfq.ko	COVERED-MODULE	
+xt	kernel/lib/ts_kmp.ko	TEXTSEARCH_KMP	m	YES	ros/lib/modules/6.18.60/kernel/lib/ts_kmp.ko	COVERED-MODULE	
+xt	kernel/net/bridge/netfilter/ebt_802_3.ko	OOT-ebt	m	NO		GAP	
+xt	kernel/net/bridge/netfilter/ebt_arp.ko	OOT-ebt	m	NO		GAP	
+xt	kernel/net/bridge/netfilter/ebt_arpreply.ko	OOT-ebt	m	NO		GAP	
+xt	kernel/net/bridge/netfilter/ebt_dnat.ko	OOT-ebt	m	NO		GAP	
+xt	kernel/net/bridge/netfilter/ebt_ip.ko	OOT-ebt	m	NO		GAP	
+xt	kernel/net/bridge/netfilter/ebt_ip6.ko	OOT-ebt	m	NO		GAP	
+xt	kernel/net/bridge/netfilter/ebt_limit.ko	OOT-ebt	m	NO		GAP	
+xt	kernel/net/bridge/netfilter/ebt_mark.ko	OOT-ebt	m	NO		GAP	
+xt	kernel/net/bridge/netfilter/ebt_mark_m.ko	OOT-ebt	m	NO		GAP	
+xt	kernel/net/bridge/netfilter/ebt_pkttype.ko	OOT-ebt	m	NO		GAP	
+xt	kernel/net/bridge/netfilter/ebt_redirect.ko	OOT-ebt	m	NO		GAP	
+xt	kernel/net/bridge/netfilter/ebt_snat.ko	OOT-ebt	m	NO		GAP	
+xt	kernel/net/bridge/netfilter/ebt_stp.ko	OOT-ebt	m	NO		GAP	
+xt	kernel/net/bridge/netfilter/ebt_vlan.ko	OOT-ebt	m	NO		GAP	
+xt	kernel/net/bridge/netfilter/ebtable_filter.ko	OOT-ebtable_filter	m	YES	ros/lib/modules/6.18.60/kernel/net/bridge/netfilter/ebtable_filter.ko	COVERED-MODULE	
+xt	kernel/net/bridge/netfilter/ebtable_nat.ko	OOT-ebtable_nat	m	YES	ros/lib/modules/6.18.60/kernel/net/bridge/netfilter/ebtable_nat.ko	COVERED-MODULE	
+xt	kernel/net/bridge/netfilter/ebtables.ko	OOT-ebtables	m	YES	ros/lib/modules/6.18.60/kernel/net/bridge/netfilter/ebtables.ko	COVERED-MODULE	
+xt	kernel/net/ipv4/netfilter/ip_tables.ko	IP_NF_IPTABLES	y	NO		COVERED-BUILTIN	
+xt	kernel/net/ipv4/netfilter/ipt_REJECT.ko	IP_NF_TARGET_REJECT	y	NO		COVERED-BUILTIN	
+xt	kernel/net/ipv4/netfilter/iptable_filter.ko	IP_NF_FILTER	y	NO		COVERED-BUILTIN	
+xt	kernel/net/ipv4/netfilter/iptable_mangle.ko	IP_NF_MANGLE	y	NO		COVERED-BUILTIN	
+xt	kernel/net/ipv4/netfilter/iptable_nat.ko	IP_NF_NAT	y	NO		COVERED-BUILTIN	
+xt	kernel/net/ipv4/netfilter/iptable_raw.ko	IP_NF_RAW	y	NO		COVERED-BUILTIN	
+xt	kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko	NF_DEFRAG_IPV4	y	NO		COVERED-BUILTIN	
+xt	kernel/net/ipv4/netfilter/nf_reject_ipv4.ko	NF_REJECT_IPV4	y	NO		COVERED-BUILTIN	
+xt	kernel/net/ipv6/netfilter/ip6_tables.ko	IP6_NF_IPTABLES	y	NO		COVERED-BUILTIN	
+xt	kernel/net/ipv6/netfilter/ip6t_NPT.ko	IP6_NF_TARGET_NPT	n	NO		GAP	no module in FIT; IPv6 NPT target unavailable
+xt	kernel/net/ipv6/netfilter/ip6t_REJECT.ko	IP6_NF_TARGET_REJECT	y	NO		COVERED-BUILTIN	
+xt	kernel/net/ipv6/netfilter/ip6t_eui64.ko	IP6_NF_MATCH_EUI64	y	NO		COVERED-BUILTIN	
+xt	kernel/net/ipv6/netfilter/ip6t_ipv6header.ko	IP6_NF_MATCH_IPV6HEADER	y	NO		COVERED-BUILTIN	
+xt	kernel/net/ipv6/netfilter/ip6table_filter.ko	IP6_NF_FILTER	y	NO		COVERED-BUILTIN	
+xt	kernel/net/ipv6/netfilter/ip6table_mangle.ko	IP6_NF_MANGLE	y	NO		COVERED-BUILTIN	
+xt	kernel/net/ipv6/netfilter/ip6table_nat.ko	IP6_NF_NAT	y	NO		COVERED-BUILTIN	
+xt	kernel/net/ipv6/netfilter/ip6table_raw.ko	IP6_NF_RAW	y	NO		COVERED-BUILTIN	
+xt	kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko	NF_DEFRAG_IPV6	y	NO		COVERED-BUILTIN	
+xt	kernel/net/ipv6/netfilter/nf_reject_ipv6.ko	NF_REJECT_IPV6	y	NO		COVERED-BUILTIN	
+xt	kernel/net/netfilter/nf_conntrack_netlink.ko	NF_CT_NETLINK	y	NO		COVERED-BUILTIN	
+xt	kernel/net/netfilter/nf_nat.ko	NF_NAT	y	NO		COVERED-BUILTIN	
+xt	kernel/net/netfilter/nfnetlink.ko	NETFILTER_NETLINK	y	NO		COVERED-BUILTIN	
+xt	kernel/net/netfilter/x_tables.ko	NETFILTER_XTABLES	y	NO		COVERED-BUILTIN	
+xt	kernel/net/netfilter/xt_CT.ko	NETFILTER_XT_TARGET_CT	y	NO		COVERED-BUILTIN	
+xt	kernel/net/netfilter/xt_DSCP.ko	NETFILTER_XT_TARGET_DSCP	y	NO		COVERED-BUILTIN	
+xt	kernel/net/netfilter/xt_HL.ko	NETFILTER_XT_TARGET_HL	y	NO		COVERED-BUILTIN	
+xt	kernel/net/netfilter/xt_MASQUERADE.ko	NETFILTER_XT_TARGET_MASQUERADE	y	NO		COVERED-BUILTIN	
+xt	kernel/net/netfilter/xt_NETMAP.ko	NETFILTER_XT_TARGET_NETMAP	m	YES	ros/lib/modules/6.18.60/kernel/net/netfilter/xt_NETMAP.ko	COVERED-MODULE	
+xt	kernel/net/netfilter/xt_REDIRECT.ko	NETFILTER_XT_TARGET_REDIRECT	m	YES	ros/lib/modules/6.18.60/kernel/net/netfilter/xt_REDIRECT.ko	COVERED-MODULE	
+xt	kernel/net/netfilter/xt_TCPMSS.ko	NETFILTER_XT_TARGET_TCPMSS	y	NO		COVERED-BUILTIN	target built-in
+xt	kernel/net/netfilter/xt_addrtype.ko	NETFILTER_XT_MATCH_ADDRTYPE	y	NO		COVERED-BUILTIN	
+xt	kernel/net/netfilter/xt_connbytes.ko	NETFILTER_XT_MATCH_CONNBYTES	m	YES	ros/lib/modules/6.18.60/kernel/net/netfilter/xt_connbytes.ko	COVERED-MODULE	
+xt	kernel/net/netfilter/xt_connmark.ko	NETFILTER_XT_MATCH_CONNMARK	y	NO		COVERED-BUILTIN	
+xt	kernel/net/netfilter/xt_conntrack.ko	NETFILTER_XT_MATCH_CONNTRACK	y	NO		COVERED-BUILTIN	
+xt	kernel/net/netfilter/xt_dscp.ko	NETFILTER_XT_MATCH_DSCP	y	NO		COVERED-BUILTIN	
+xt	kernel/net/netfilter/xt_hashlimit.ko	NETFILTER_XT_MATCH_HASHLIMIT	y	NO		COVERED-BUILTIN	
+xt	kernel/net/netfilter/xt_helper.ko	NETFILTER_XT_MATCH_HELPER	n	NO		GAP	absent
+xt	kernel/net/netfilter/xt_hl.ko	NETFILTER_XT_MATCH_HL	y	NO		COVERED-BUILTIN	
+xt	kernel/net/netfilter/xt_length.ko	NETFILTER_XT_MATCH_LENGTH	y	NO		COVERED-BUILTIN	
+xt	kernel/net/netfilter/xt_mac.ko	NETFILTER_XT_MATCH_MAC	m	NO		GAP	module present only at net/netfilter/xt_mac.ko; requested kernel/ path has no alias
+xt	kernel/net/netfilter/xt_mark.ko	NETFILTER_XT_MARK/MATCH_MARK	y	NO		COVERED-BUILTIN	
+xt	kernel/net/netfilter/xt_multiport.ko	NETFILTER_XT_MATCH_MULTIPORT	y	NO		COVERED-BUILTIN	
+xt	kernel/net/netfilter/xt_nat.ko	NETFILTER_XT_NAT	y	NO		COVERED-BUILTIN	SNAT/DNAT targets built-in
+xt	kernel/net/netfilter/xt_physdev.ko	NETFILTER_XT_MATCH_PHYSDEV	m	YES	ros/lib/modules/6.18.60/kernel/net/netfilter/xt_physdev.ko	COVERED-MODULE	
+xt	kernel/net/netfilter/xt_policy.ko	NETFILTER_XT_MATCH_POLICY	y	NO		COVERED-BUILTIN	
+xt	kernel/net/netfilter/xt_realm.ko	NETFILTER_XT_MATCH_REALM	n	NO		GAP	absent
+xt	kernel/net/netfilter/xt_statistic.ko	NETFILTER_XT_MATCH_STATISTIC	m	YES	ros/lib/modules/6.18.60/kernel/net/netfilter/xt_statistic.ko	COVERED-MODULE	
+xt	kernel/net/netfilter/xt_string.ko	NETFILTER_XT_MATCH_STRING	m	YES	ros/lib/modules/6.18.60/kernel/net/netfilter/xt_string.ko	COVERED-MODULE	
+xt	kernel/net/netfilter/xt_tcpmss.ko	NETFILTER_XT_MATCH_TCPMSS	n	NO		GAP	match absent; target is built-in
+xt	kernel/net/netfilter/xt_tcpudp.ko	NETFILTER_XTABLES	y	NO		COVERED-BUILTIN	xt_tcpudp built with x_tables
+xt	misc/appmark.ko	OOT-appmark	m	YES	ros/lib/modules/6.18.60/misc/appmark.ko	COVERED-MODULE	
+xt	misc/snif.ko	OOT-snif	n	NO		GAP	custom sniffer target absent
+xt	misc/ulog.ko	NETFILTER_XT_TARGET_ULOG	n	NO		GAP	legacy ULOG absent
+xt	net/bridge/ebt_snif.ko	OOT-ebt_snif	n	NO		GAP	custom sniffer target absent
+xt	net/bridge/ebt_ulog.ko	BRIDGE_EBT_ULOG	n	NO		GAP	legacy ebt ULOG absent
+xt	net/ipv4/netfilter/ipt_SAME.ko	OOT-ipt_SAME	m	YES	ros/lib/modules/6.18.60/net/ipv4/netfilter/ipt_same.ko	COVERED-MODULE	
+xt	net/ipv4/netfilter/ipt_TARPIT.ko	OOT-xt_tarpit	m	YES	ros/lib/modules/6.18.60/net/ipv4/netfilter/xt_tarpit.ko	COVERED-MODULE	alias to net/ipv4/netfilter/xt_tarpit.ko
+xt	net/ipv4/netfilter/ipt_psd.ko	OOT-ipt_psd	n	NO		GAP	custom vendor module absent
+xt	net/ipv4/netfilter/ipt_snif.ko	OOT-ipt_snif	n	NO		GAP	custom sniffer target absent
+xt	net/ipv4/netfilter/ipt_ulog.ko	NETFILTER_XT_TARGET_ULOG	n	NO		GAP	legacy ULOG absent
+xt	net/netfilter/nf_conntrack_ipv4.ko	NF_CONNTRACK(IPV4)	y	NO		COVERED-BUILTIN	nf_conntrack core built-in
+xt	net/netfilter/nf_conntrack_ipv6.ko	NF_CONNTRACK(IPV6)	y	NO		COVERED-BUILTIN	nf_conntrack core built-in
+xt	net/netfilter/xt_ein.ko	OOT-xt_ein(EINAT)	n	NO		GAP	custom vendor module absent
+xt	net/netfilter/xt_layer7.ko	OOT-xt_layer7	m	YES	ros/lib/modules/6.18.60/net/netfilter/xt_layer7.ko	COVERED-MODULE	
+xt	net/netfilter/xt_misc.ko	OOT-xt_misc	m	YES	ros/lib/modules/6.18.60/net/netfilter/xt_misc.ko	COVERED-MODULE	
+xt	net/netfilter/xt_tls.ko	OOT-xt_tls	m	YES	ros/lib/modules/6.18.60/net/netfilter/xt_tls.ko	COVERED-MODULE	

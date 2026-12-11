@@ -1,0 +1,53 @@
+
+=== uname -a; cat /proc/sys/kernel/tainted
+Linux (none) 6.18.60 #153 SMP Fri Dec 11 17:44:47 CST 2026 aarch64 GNU/Linux
+4096
+~ # 
+=== insmod /nf_ulog.ko; echo ULOG=$?; insmod /nf_ipt_ulog.ko; echo IPT=$?; insmod /nf_ebt_ulog.ko; echo EBT=$?
+ULOG=0
+IPT=0
+EBT=0
+~ # 
+=== insmod /nf_ipt_psd.ko; echo PSD=$?; insmod /nf_snif.ko; echo SNIF=$?; insmod /nf_ipt_snif.ko; echo ISNIF=$?; insmod /nf_ebt_snif.ko; echo ESNIF=$?; insmod /nf_xt_ein.ko; echo EIN=$?
+PSD=0
+SNIF=0
+ISNIF=0
+ESNIF=0
+EIN=0
+~ # 
+=== rmmod netfix_test 2>/dev/null; /nf_ulog_listen > /tmp/ulog.out 2>&1 &
+~ # 
+~ # 
+=== /nf_snif_recv > /tmp/snif.out 2>&1 &
+~ # 
+=== sleep 1; insmod /nf_netfix_test.ko; echo TEST=$?
+TEST=0
+~ # 
+=== sleep 2; echo ==ULOG; cat /tmp/ulog.out; echo ==SNIF; cat /tmp/snif.out
+==ULOG
+ULOG_LISTEN FAIL recv ret=-1 errno=11
+==SNIF
+SNIF_RECV FAIL recv ret=-1 errno=11
+~ # 
+=== dmesg | grep NETFIX | tail -30
+[  160.238114] NETFIX_TEST PASS REG psd matchsize=12
+[  160.238197] NETFIX_TEST PASS psd size 12
+[  160.238442] NETFIX_TEST psd checkentry ret=0
+[  160.238493] NETFIX_TEST PASS psd checkentry state init
+[  160.239295] NETFIX_TEST PASS psd scan match on 2nd port
+[  160.239671] NETFIX_TEST PASS REG ULOG targetsize=64
+[  160.239717] NETFIX_TEST PASS ULOG size 64
+[  160.240590] NETFIX_TEST ULOG call ret=4294967295
+[  160.240732] NETFIX_TEST PASS REG SNIF targetsize=16
+[  160.240773] NETFIX_TEST PASS SNIF size 16
+[  160.241027] NETFIX_TEST SNIF checkentry ret=0
+[  160.241071] NETFIX_TEST PASS SNIF checkentry
+[  160.251346] NETFIX_TEST PASS REG EINAT targetsize=20
+[  160.251402] NETFIX_TEST PASS EINAT size 20
+[  160.254576] NETFIX_TEST EINAT checkentry ret=0
+[  160.254630] NETFIX_TEST PASS EINAT checkentry + ctnetlink listener
+[  160.255228] NETFIX_TEST RESULT pass=12 fail=0
+~ # 
+=== echo FINAL_SMOKE_DONE
+FINAL_SMOKE_DONE
+~ # 

@@ -1,0 +1,18 @@
+0  name="b87probe" id=0 packet-size=9408 pps=0 mbps=0 packet-count=20
+   cpu-core=0-3 tx-template=b87pt
+
+
+Flags: R - RUNNING; S - SLAVE
+Columns: NAME, TYPE, ACTUAL-MTU, L2MTU, MAX-L2MTU, MAC-ADDRESS
+#    NAME    TYPE      ACTUAL-MTU  L2MTU  MAX-L2MTU  MAC-ADDRESS      
+0 R  ether2  ether           1500   1600             02:DD:57:D4:B6:F6
+1 R  ether3  ether           1500   1600             02:DD:57:D4:B6:F8
+2 RS lan2    ether           1500   1500       9198  02:DD:57:D4:B6:A2
+3 R  lan3    ether           1500   1500       9198  02:DD:57:D4:B6:A3
+4 R  lan4    ether           1500   1500       9198  02:DD:57:D4:B6:A4
+5    pon1    ether           1500   1600             02:DD:57:D4:B6:F7
+6 R  b87g    bridge          9000  65535             3A:C2:84:47:F8:D7
+;;; boot87-vlan2
+7 R  b87vl2  bridge          1500  65535             02:DD:57:D4:B6:A2
+8 R  lo      loopback       65536                    00:00:00:00:00:00
+

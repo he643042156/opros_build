@@ -1,0 +1,2 @@
+                  mode: advanced                                               
+           traffic-gen: yes                                                    

@@ -1,0 +1,212 @@
+# group=radius verdict=ENV-BLOCKED
+# note=official CLI radius client + incoming CoA config accepted; monitor shows zero traffic; no RADIUS server in lab (local-side PASS, external ENV)
+# export_diff_zero=True
+$ /export terse
+# 2026-11-18 12:35:58 by RouterOS 7.26beta7
+# software id = IEMK-2YU4
+#
+# model = xg-040g-md
+# serial number = 
+/ip ssh set host-key-type=rsa known-hosts-validation=no
+/ip address add address=10.0.2.15/24 comment=lab interface=ether1 network=10.0.2.0
+/ip dns set servers=10.0.2.3
+/ip route add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+/system identity set name=ax3-lab
+/system logging action set 1 disk-file-name=flash/log
+/system resource irq rps add disabled=no interface=ether1
+#error exporting "/tool/traffic-generator" (timeout)
+
+[rc=0]
+
+$ /radius add service=hotspot address=10.0.2.2 secret=ggsecret authentication-port=1812 accounting-port=1813
+
+[rc=0]
+
+$ /radius print detail
+0  service=hotspot called-id="" domain="" address=10.0.2.2
+   authentication-port=1812 accounting-port=1813 timeout=1s100ms
+   radsec-timeout=3s300ms accounting-backup=no realm="" protocol=udp
+   certificate=none require-message-auth=yes-for-request-resp status=""
+
+
+[rc=0]
+
+$ /radius monitor 0
+               pending: 0  
+              requests: 0  
+               accepts: 0  
+               rejects: 0  
+            challenges: 0  
+  accounting-responses: 0  
+         other-replies: 0  
+               resends: 0  
+              timeouts: 0  
+           bad-replies: 0  
+      last-request-rtt: 0ms
+
+               pending: 1  
+              requests: 1  
+               accepts: 0  
+               rejects: 0  
+            challenges: 0  
+  accounting-responses: 0  
+         other-replies: 0  
+               resends: 0  
+              timeouts: 0  
+           bad-replies: 0  
+      last-request-rtt: 0ms
+
+               pending: 0  
+              requests: 1  
+               accepts: 0  
+               rejects: 0  
+            challenges: 0  
+  accounting-responses: 0  
+         other-replies: 0  
+               resends: 0  
+              timeouts: 1  
+           bad-replies: 0  
+      last-request-rtt: 0ms
+
+               pending: 1  
+              requests: 2  
+               accepts: 0  
+               rejects: 0  
+            challenges: 0  
+  accounting-responses: 0  
+         other-replies: 0  
+               resends: 0  
+              timeouts: 1  
+           bad-replies: 0  
+      last-request-rtt: 0ms
+
+               pending: 0  
+              requests: 2  
+               accepts: 0  
+               rejects: 0  
+            challenges: 0  
+  accounting-responses: 0  
+         other-replies: 0  
+               resends: 0  
+              timeouts: 2  
+           bad-replies: 0  
+      last-request-rtt: 0ms
+
+               pending: 0  
+              requests: 2  
+               accepts: 0  
+               rejects: 0  
+            challenges: 0  
+  accounting-responses: 0  
+         other-replies: 0  
+               resends: 0  
+              timeouts: 2  
+           bad-replies: 0  
+      last-request-rtt: 0ms
+
+               pending: 0  
+              requests: 2  
+               accepts: 0  
+               rejects: 0  
+            challenges: 0  
+  accounting-responses: 0  
+         other-replies: 0  
+               resends: 0  
+              timeouts: 2  
+           bad-replies: 0  
+      last-request-rtt: 0ms
+
+               pending: 1  
+              requests: 3  
+               accepts: 0  
+               rejects: 0  
+            challenges: 0  
+  accounting-responses: 0  
+         other-replies: 0  
+               resends: 0  
+              timeouts: 2  
+           bad-replies: 0  
+      last-request-rtt: 0ms
+
+[rc=124]
+
+$ /radius incoming set accept=yes
+
+[rc=0]
+
+$ /radius incoming print
+  accept: yes 
+    port: 3799
+     vrf: main
+
+
+[rc=0]
+
+$ /radius incoming monitor
+      requests: 0
+  bad-requests: 0
+          acks: 0
+          naks: 0
+
+      requests: 0
+  bad-requests: 0
+          acks: 0
+          naks: 0
+
+      requests: 0
+  bad-requests: 0
+          acks: 0
+          naks: 0
+
+      requests: 0
+  bad-requests: 0
+          acks: 0
+          naks: 0
+
+      requests: 0
+  bad-requests: 0
+          acks: 0
+          naks: 0
+
+      requests: 0
+  bad-requests: 0
+          acks: 0
+          naks: 0
+
+      requests: 0
+  bad-requests: 0
+          acks: 0
+          naks: 0
+
+      requests: 0
+  bad-requests: 0
+          acks: 0
+          naks: 0
+
+[rc=124]
+
+$ /radius remove [find]
+
+[rc=0]
+
+$ /radius incoming set accept=no
+
+[rc=0]
+
+$ /export terse
+# 2026-11-18 12:36:22 by RouterOS 7.26beta7
+# software id = IEMK-2YU4
+#
+# model = xg-040g-md
+# serial number = 
+/ip ssh set host-key-type=rsa known-hosts-validation=no
+/ip address add address=10.0.2.15/24 comment=lab interface=ether1 network=10.0.2.0
+/ip dns set servers=10.0.2.3
+/ip route add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+/system identity set name=ax3-lab
+/system logging action set 1 disk-file-name=flash/log
+/system resource irq rps add disabled=no interface=ether1
+#error exporting "/tool/traffic-generator" (timeout)
+
+[rc=0]
+

@@ -1,0 +1,3 @@
+### echo parameter via dbgsh
+parameter via dbgsh
+### rc=0

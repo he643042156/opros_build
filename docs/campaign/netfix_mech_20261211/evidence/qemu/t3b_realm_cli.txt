@@ -1,0 +1,20 @@
+# verdict=PARTIAL
+# note=cli_rc=1 before=1 after=1 match_registered=True cli_out=failure: routing-table matching not possible prerouting chains (/ip/firewall/mangle/add; line 1)
+$DBG cat /proc/modules | grep -c '^xt_realm '
+1
+
+$ /ip firewall mangle add chain=prerouting realm=1 action=accept
+failure: routing-table matching not possible prerouting chains (/ip/firewall/mangle/add; line 1)
+
+[rc=1]
+
+$DBG cat /proc/modules | grep -c '^xt_realm '
+1
+
+$DBG grep -cx realm /proc/net/ip_tables_matches
+1
+
+$ /ip firewall mangle remove [find where realm=1]
+
+[rc=0]
+

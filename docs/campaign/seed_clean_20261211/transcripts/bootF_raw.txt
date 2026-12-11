@@ -1,0 +1,81 @@
+### /system identity print
+  name: xg
+### rc=0
+### /ip ssh print
+                           ciphers: auto                                       
+                forwarding-enabled: no                                         
+           password-authentication: yes-if-no-key                              
+  publickey-authentication-options: none                                       
+                     strong-crypto: no                                         
+            known-hosts-validation: yes                                        
+       known-hosts-trusted-subnets:                                            
+                     host-key-size: 2048                                       
+                     host-key-type: ed25519                                    
+              host-key-fingerprint: SHA256:vUP2g2LknFbNS66/ahDL9bQZH52U0Veok5TbWJ
+CynDc=
+### rc=0
+### /system logging action print detail
+Flags: * - DEFAULT
+0  * name="memory" target=memory memory-lines=1000 memory-stop-on-full=no
+ 
+1  * name="disk" target=disk disk-file-name="log" disk-lines-per-file=1000
+     disk-file-count=2 disk-stop-on-full=no
+ 
+2  * name="echo" target=echo remember=yes
+ 
+3  * name="remote" target=remote remote=0.0.0.0 remote-port=514
+     src-address=0.0.0.0 remote-log-format=default remote-protocol=udp vrf=main
+### rc=0
+### /system logging print detail
+Flags: * - DEFAULT
+0 * topics=info prefix="" regex="" action=memory
+ 
+1 * topics=error prefix="" regex="" action=memory
+ 
+2 * topics=warning prefix="" regex="" action=memory
+ 
+3 * topics=critical prefix="" regex="" action=echo
+### rc=0
+### /ip address print detail
+
+### rc=0
+### /ip dhcp-client print detail
+
+### rc=0
+### /ip route print detail
+
+### rc=0
+### /system resource print
+                   uptime: 2m27s              
+                  version: 7.26beta7          
+               build-time: 2026-11-19 12:13:35
+              free-memory: 1800.2MiB          
+             total-memory: 2048.0MiB          
+                      cpu: ARM64              
+                cpu-count: 2                  
+                 cpu-load: 19%                
+           free-hdd-space: 801.0MiB           
+          total-hdd-space: 933.0MiB           
+  write-sect-since-reboot: 0                  
+         write-sect-total: 0                  
+        architecture-name: arm64              
+               board-name: xg-040g-md         
+                 platform: MikroTik           
+### rc=0
+### /system routerboard print
+       routerboard: yes       
+             model: xg-040g-md
+     serial-number:           
+     firmware-type: ipq4000   
+  minimum-firmware:           
+  current-firmware:           
+  upgrade-firmware:           
+### rc=0
+### /export
+# 2026-11-18 12:15:47 by RouterOS 7.26beta7
+# software id = IEMK-2YU4
+#
+# model = xg-040g-md
+# serial number = 
+#error exporting "/tool/traffic-generator" (timeout)
+### rc=0

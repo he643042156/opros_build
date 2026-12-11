@@ -1,0 +1,17 @@
+CREATE_OK p:b87_setbr en7581_gsw_set_bridge word=+0(%x1):u32
+CREATE_OK p:b87_pav en7581_gsw_port_add_vlan port=%x1 vid=%x2 flags=%x3
+CREATE_OK p:b87_pdel en7581_gsw_port_del_vlan port=%x1 vid=%x2
+CREATE_OK p:b87_popt en7581_gsw_port_set_vlan_opts port=%x0 flags=%x1
+CREATE_OK p:b87_flush en7581_gsw_flush_vlan
+p:kprobes/b87_setbr en7581_gsw_set_bridge word=+0(%x1):u32
+p:kprobes/b87_pav en7581_gsw_port_add_vlan port=%x1 vid=%x2 flags=%x3
+p:kprobes/b87_pdel en7581_gsw_port_del_vlan port=%x1 vid=%x2
+p:kprobes/b87_popt en7581_gsw_port_set_vlan_opts port=%x0 flags=%x1
+p:kprobes/b87_flush en7581_gsw_flush_vlan
+b87_flush
+b87_pav
+b87_pdel
+b87_popt
+b87_setbr
+enable
+filter

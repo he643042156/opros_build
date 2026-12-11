@@ -1,0 +1,2 @@
+### /interface bridge port remove [find where bridge=b87j]; /interface bridge remove [find where name=b87j]
+### rc=0

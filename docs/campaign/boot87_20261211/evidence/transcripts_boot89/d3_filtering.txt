@@ -1,0 +1,26 @@
+### :put "B89VL-C"; /interface bridge set b89vl vlan-filtering=yes; :delay 4s; :put "B89VL-D"; /interface bridge print detail; /interface bridge vlan print detail; :put "B89VL-E"
+B89VL-C
+B89VL-D
+Flags: R - RUNNING
+0 R ;;; boot89-vlan
+    name="b89vl" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled
+    arp-timeout=auto mac-address=02:DD:57:D4:B6:A2 protocol-mode=rstp
+    fast-forward=yes igmp-snooping=no auto-mac=yes ageing-time=5m
+    priority=0x8000 max-message-age=20s forward-delay=15s transmit-hold-count=6
+    vlan-filtering=yes ether-type=0x8100 pvid=1 frame-types=admit-all
+    ingress-filtering=yes dhcp-snooping=no dhcpv6-snooping=no ra-guard=no
+    port-cost-mode=long mvrp=no max-learned-entries=auto mlag-peer-port=none
+    mlag-priority=128 mlag-heartbeat=5s mlag-init-delay=1m
+    mlag-lacp-fallback=yes current-mac=02:DD:57:D4:B6:A2 current-mac-src=2
+
+Flags: D - DYNAMIC
+0 D ;;; added by pvid
+    bridge=b89vl vlan-ids=1 tagged="" untagged=b89vl mvrp-forbidden=""
+    current-tagged="" current-untagged=b89vl
+ 
+1 D ;;; added by pvid
+    bridge=b89vl vlan-ids=10 tagged="" untagged=lan2 mvrp-forbidden=""
+    current-tagged="" current-untagged=lan2
+
+B89VL-E
+### rc=0

@@ -1,0 +1,91 @@
+
+=== uname -a
+Linux (none) 6.18.60 #153 SMP Fri Dec 11 17:44:47 CST 2026 aarch64 GNU/Linux
+~ # 
+=== ls /nf_ulog.ko /nf_xt_ein.ko
+/nf_ulog.ko
+/nf_xt_ein.ko
+~ # 
+=== insmod /nf_ulog.ko; echo ULOG=$?
+ULOG=0
+~ # 
+=== dmesg | tail -6
+[    1.197326]     TERM=linux
+[    1.302274] 8021q: adding VLAN 0 to HW filter on device eth0
+[    1.327975] /dev/vda: Can't lookup blockdev
+[    1.328543] /dev/vda: Can't lookup blockdev
+[    1.674363] module roscompat: .gnu.linkonce.this_module section size must match the kernel's built struct module size at run time
+[   58.172806] ulog: loading out-of-tree module taints kernel.
+~ # 
+=== insmod /nf_ipt_ulog.ko; echo IPT=$?; insmod /nf_ebt_ulog.ko; echo EBT=$?
+IPT=0
+EBT=0
+~ # 
+=== insmod /nf_ipt_psd.ko; echo PSD=$?; insmod /nf_snif.ko; echo SNIF=$?; insmod /nf_ipt_snif.ko; echo ISNIF=$?; insmod /nf_ebt_snif.ko; echo ESNIF=$?; insmod /nf_xt_ein.ko; echo EIN=$?
+PSD=0
+SNIF=0
+ISNIF=0
+ESNIF=0
+EIN=0
+~ # 
+=== /nf_ulog_listen > /tmp/ulog.out 2>&1 &
+~ # 
+=== /nf_snif_recv > /tmp/snif.out 2>&1 &
+~ # 
+~ # 
+=== sleep 1; insmod /nf_netfix_test.ko; echo TEST=$?
+TEST=0
+~ # 
+=== sleep 2; echo ==ULOG; cat /tmp/ulog.out; echo ==SNIF; cat /tmp/snif.out
+==ULOG
+ULOG_LISTEN FAIL recv ret=-1 errno=11
+==SNIF
+SNIF_RECV len=63 bytes=01 00 00 01 01
+SNIF_RECV PASS
+~ # 
+=== dmesg | grep NETFIX | tail -30
+[   98.078369] NETFIX_TEST PASS REG psd matchsize=12
+[   98.078471] NETFIX_TEST PASS psd size 12
+[   98.078627] NETFIX_TEST psd checkentry ret=0
+[   98.078655] NETFIX_TEST PASS psd checkentry state init
+[   98.079217] NETFIX_TEST PASS psd scan match on 2nd port
+[   98.079454] NETFIX_TEST PASS REG ULOG targetsize=64
+[   98.079487] NETFIX_TEST PASS ULOG size 64
+[   98.080074] NETFIX_TEST ULOG call ret=4294967295
+[   98.080164] NETFIX_TEST PASS REG SNIF targetsize=16
+[   98.080191] NETFIX_TEST PASS SNIF size 16
+[   98.080361] NETFIX_TEST SNIF checkentry ret=0
+[   98.080384] NETFIX_TEST PASS SNIF checkentry
+[   98.083407] NETFIX_TEST PASS REG EINAT targetsize=20
+[   98.083454] NETFIX_TEST PASS EINAT size 20
+[   98.085638] NETFIX_TEST EINAT checkentry ret=0
+[   98.085676] NETFIX_TEST PASS EINAT checkentry + ctnetlink listener
+[   98.086116] NETFIX_TEST RESULT pass=12 fail=0
+~ # 
+=== find /ros -name 'libcurve25519.ko' -o -name 'udp_tunnel.ko' -o -name 'ip6_udp_tunnel.ko' 2>/dev/null | head -6
+/ros/openwrt/ros/lib/modules/6.18.60/kernel/net/ipv6/ip6_udp_tunnel.ko
+/ros/openwrt/ros/lib/modules/6.18.60/kernel/net/ipv4/udp_tunnel.ko
+/ros/openwrt/ros/lib/modules/5.6.3/kernel/net/ipv6/ip6_udp_tunnel.ko
+/ros/openwrt/ros/lib/modules/5.6.3/kernel/net/ipv4/udp_tunnel.ko
+/ros/openwrt/ros/lib/modules/5.6.3/kernel/lib/crypto/libcurve25519.ko
+/ros/openwrt/lib/modules/6.18.60/udp_tunnel.ko
+~ # 
+=== insmod /ros/lib/modules/6.18.60/kernel/lib/crypto/libchacha20poly1305.ko; insmod /ros/lib/modules/6.18.60/kernel/lib/crypto/libcurve25519.ko; insmod /ros/lib/modules/6.18.60/kernel/net/ipv4/udp_tunnel.ko; insmod /ros/lib/modules/6.18.60/kernel/net/ipv6/ip6_udp_tunnel.ko; echo DEPS=$?
+DEPS=255
+~ # 
+=== insmod /nf_wireguard.ko; echo WG=$?; dmesg | tail -4
+WG=255
+[  131.962198] wireguard: Unknown symbol curve25519 (err -2)
+[  131.962226] wireguard: Unknown symbol chacha20poly1305_decrypt (err -2)
+[  131.962251] wireguard: Unknown symbol udp_tunnel_xmit_skb (err -2)
+[  131.962281] wireguard: Unknown symbol curve25519_generate_public (err -2)
+~ # 
+=== /nf_wglog_test; echo WGLOG=$?
+WGLOG_TEST FAIL resolve family ret=-1 fam=0 grp=0
+WGLOG=1
+~ # 
+=== dmesg | grep -E 'wglog|WireGuard' | tail -8
+~ # 
+=== echo WP12_SMOKE_DONE
+WP12_SMOKE_DONE
+~ # 

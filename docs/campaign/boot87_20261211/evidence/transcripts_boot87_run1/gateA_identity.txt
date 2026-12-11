@@ -1,0 +1,4 @@
+### /system identity print
+  name: OPROS
+
+### rc=0

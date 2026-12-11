@@ -1,0 +1,2 @@
+### /ip ipsec policy remove [find where comment=b87ipsec]
+### rc=0

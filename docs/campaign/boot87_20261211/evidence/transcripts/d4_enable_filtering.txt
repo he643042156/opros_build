@@ -1,0 +1,32 @@
+### :put "B87VL-D"; /interface bridge set b87vl vlan-filtering=yes; :delay 4s; :put "B87VL-E"; /interface bridge print detail; /interface bridge port print detail; /interface bridge vlan print detail; :put "B87VL-F"
+B87VL-D
+B87VL-E
+Flags: R - RUNNING
+0 R ;;; boot87-vlan
+    name="b87vl" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled
+    arp-timeout=auto mac-address=02:DD:57:D4:B6:A2 protocol-mode=rstp
+    fast-forward=yes igmp-snooping=no auto-mac=yes ageing-time=5m
+    priority=0x8000 max-message-age=20s forward-delay=15s transmit-hold-count=6
+    vlan-filtering=yes ether-type=0x8100 pvid=1 frame-types=admit-all
+    ingress-filtering=yes dhcp-snooping=no dhcpv6-snooping=no ra-guard=no
+    port-cost-mode=long mvrp=no max-learned-entries=auto mlag-peer-port=none
+    mlag-priority=128 mlag-heartbeat=5s mlag-init-delay=1m
+    mlag-lacp-fallback=yes current-mac=02:DD:57:D4:B6:A2 current-mac-src=2
+
+Flags: I - INACTIVE; H - HW-OFFLOAD
+0  IH interface=lan2 bridge=b87vl priority=0x80 edge=auto point-to-point=auto
+      learn=auto horizon=none hw=yes auto-isolate=no restricted-role=no
+      restricted-tcn=no pvid=10 frame-types=admit-all ingress-filtering=yes
+      unknown-unicast-flood=yes unknown-multicast-flood=yes broadcast-flood=yes
+      tag-stacking=no bpdu-guard=no trusted=no trusted-ra=no trusted-dhcpv6=no
+      trusted-arp=no trusted-ipsg=no mvrp-registrar-state=normal
+      mvrp-applicant-state=normal-participant multicast-router=temporary-query
+      fast-leave=no neigh-suppress=no
+
+Flags: D - DYNAMIC
+0 D ;;; added by pvid
+    bridge=b87vl vlan-ids=1 tagged="" untagged=b87vl mvrp-forbidden=""
+    current-tagged="" current-untagged=b87vl
+
+B87VL-F
+### rc=0

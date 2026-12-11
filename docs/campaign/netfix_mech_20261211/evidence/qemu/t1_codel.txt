@@ -1,0 +1,26 @@
+# verdict=FAIL
+# note=add_rc=0 before=0 after=0 print_has=True dmesg_mods=
+$DBG cat /proc/modules | grep -c '^sch_codel '
+0
+
+$ /queue type add name=nf-codel kind=codel
+
+[rc=0]
+
+$DBG cat /proc/modules | grep -c '^sch_codel '
+0
+
+$DBG grep -E 'sch_codel|sch_cake' /proc/modules
+
+
+$ /queue type print detail where name=nf-codel
+0  name="nf-codel" kind=codel codel-limit=1000 codel-interval=100ms
+   codel-target=5ms codel-ecn=no
+
+
+[rc=0]
+
+$ /queue type remove nf-codel
+
+[rc=0]
+

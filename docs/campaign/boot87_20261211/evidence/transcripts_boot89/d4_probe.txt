@@ -1,0 +1,15 @@
+---PROFILE---
+  b89_setbr                                                  0               0
+  b89_pav                                                    4               0
+  b89_pdel                                                   1               0
+  b89_popt                                                   4               0
+  b89_flush                                                  0               0
+---VTU---
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+  10 0x50040003 0x00000000 0x04 1 1 1
+---DMESG---
+[  284.699531] en7581_fp: arm64 replay: filtering enabled from port2 opts=00000080 cache=1
+---PROBE---
+[  294.076180] en7581_fp: probe read 0x2204 = 0x00400002
+[  294.081282] en7581_fp: probe read 0x2214 = 0x0000000a

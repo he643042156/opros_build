@@ -1,0 +1,4 @@
+0  name="b87big3" default-port=dynamic0 id=0 packet-size=9408 pps=0 mbps=0
+   packet-count=20 cpu-core=0-3 tx-template=b87pt5
+
+bad parameter name (line 1 column 243)

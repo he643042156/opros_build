@@ -1,0 +1,31 @@
+---PROFILE---
+  b89_setbr                                                  0               0
+  b89_pav                                                    6               0
+  b89_pdel                                                   1               0
+  b89_popt                                                   5               0
+  b89_flush                                                  0               0
+---TRACE---
+         bridge2-1202    [002] d....   281.330961: b89_popt: (en7581_gsw_port_set_vlan_opts+0x0/0x1c4 [en7581_fp]) port=0xffffff8005108a80 flags=0x0
+         bridge2-1202    [002] d....   281.330977: b89_pav: (en7581_gsw_port_add_vlan+0x0/0x42c [en7581_fp]) port=0xffffff8005108a80 vid=0x1 flags=0x6
+         bridge2-1202    [002] d....   284.542982: b89_pdel: (en7581_gsw_port_del_vlan+0x0/0x2b4 [en7581_fp]) port=0xffffff8005108a80 vid=0x1
+         bridge2-1202    [002] d....   284.547251: b89_pav: (en7581_gsw_port_add_vlan+0x0/0x42c [en7581_fp]) port=0xffffff8005108a80 vid=0xfff flags=0xe
+         bridge2-1202    [002] d....   284.699417: b89_pav: (en7581_gsw_port_add_vlan+0x0/0x42c [en7581_fp]) port=0xffffff8005108a80 vid=0xa flags=0x4
+         bridge2-1202    [002] d....   284.699433: b89_pav: (en7581_gsw_port_add_vlan+0x0/0x42c [en7581_fp]) port=0xffffff8005108a80 vid=0xa flags=0x6
+         bridge2-1202    [002] d....   284.699472: b89_popt: (en7581_gsw_port_set_vlan_opts+0x0/0x1c4 [en7581_fp]) port=0xffffff8005108a80 flags=0x0
+         bridge2-1202    [001] d....   290.013244: b89_popt: (en7581_gsw_port_set_vlan_opts+0x0/0x1c4 [en7581_fp]) port=0xffffff8005108a80 flags=0x0
+         bridge2-1202    [001] d....   291.017074: b89_popt: (en7581_gsw_port_set_vlan_opts+0x0/0x1c4 [en7581_fp]) port=0xffffff8005108a80 flags=0x0
+         bridge2-1202    [002] d....   294.451017: b89_pav: (en7581_gsw_port_add_vlan+0x0/0x42c [en7581_fp]) port=0xffffff8005118a80 vid=0x14 flags=0x4
+         bridge2-1202    [002] d....   294.451086: b89_pav: (en7581_gsw_port_add_vlan+0x0/0x42c [en7581_fp]) port=0xffffff8005118a80 vid=0x14 flags=0x6
+         bridge2-1202    [002] d....   294.451174: b89_popt: (en7581_gsw_port_set_vlan_opts+0x0/0x1c4 [en7581_fp]) port=0xffffff8005118a80 flags=0x0
+---VTU---
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+  10 0x50040003 0x00000000 0x04 1 1 1
+  20 0x50080003 0x00000000 0x08 1 1 1
+---REG---
+[  298.608685] en7581_fp: probe read 0x2204 = 0x00480002
+[  298.613836] en7581_fp: probe read 0x2304 = 0x00440002
+[  298.618923] en7581_fp: probe read 0x2214 = 0x0000000a
+[  298.624025] en7581_fp: probe read 0x2314 = 0x00000014
+---STORM---
+0

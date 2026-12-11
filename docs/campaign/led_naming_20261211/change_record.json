@@ -1,0 +1,43 @@
+{
+  "file": "nova/etc/leds/system.x3",
+  "format": "RouterOS .x3 binary XML tree (REA-derived: nova/bin/led FUN_0001e4bc/FUN_000184a8/FUN_000169e8; libuxml++.so xml::Document/Attribute/Node accessors)",
+  "original": {
+    "sha256": "e403c97ac1a86915eb31610406e362803394547b8ebb5fad5e3850a2bd958e86",
+    "size": 119044,
+    "board_entries_id_0x121": 139,
+    "source_path": "/home/free/xg-040g-md/fwdfast_rea/work/rootfs/nova/etc/leds/system.x3"
+  },
+  "modified": {
+    "sha256": "0e4c841be93ea3629e3a1b6c977988efb78b943743351a777bcdd3d9ad4afdc8",
+    "size": 119507,
+    "board_entries_id_0x121": 139
+  },
+  "rollback": {
+    "path": "rootfs/rollback/system.x3.orig",
+    "sha256": "e403c97ac1a86915eb31610406e362803394547b8ebb5fad5e3850a2bd958e86"
+  },
+  "editor": "scripts/x3merge_xg040g.py + scripts/x3lib.py (lossless parse/repack)",
+  "reason_for_merge_not_append": "official nova/bin/led asserts bnum == 139 (trigger.cpp:836 loadXmlConfig) before matching; a 140-entry append was observed to SIGABRT (Assertion failed: bnum == 139). Merge keeps the entry count and preserves every official board digest.",
+  "host_entry": {
+    "index": 18,
+    "address_orig": "0x181b",
+    "node_id": "0x121",
+    "original_name_attrs": ["5bbe6bcfbfcdfd9ea84d54c3556c6493df98800c", "4b7f756c15d315b5acae6ecf4e72bd7bb6d4d8dc"],
+    "original_children": ["id=0x120 ifname=wlan60-1 flags=5"]
+  },
+  "changes": [
+    {"op": "append", "object": "board entry attr", "key": 2, "type": 0, "value": "xg-040g-md"},
+    {"op": "append", "object": "child node id=0x120", "ifname": null, "ledname": "user-led", "flags": 11},
+    {"op": "append", "object": "child node id=0x120", "ifname": "eth5", "ledname": "eth5-led", "flags": 4},
+    {"op": "append", "object": "child node id=0x120", "ifname": null, "ledname": "fault-led", "flags": 16},
+    {"op": "append", "object": "child node id=0x120", "ifname": "eth5", "ledname": "eth5-led1", "flags": 1},
+    {"op": "append", "object": "child node id=0x120", "ifname": null, "ledname": "led4", "flags": 11},
+    {"op": "append", "object": "child node id=0x120", "ifname": null, "ledname": "led5", "flags": 11}
+  ],
+  "flag_template_basis": "11=official ('<none>','user-led',(11,)); 4=official interface link LED (ether1/eth-led); 16=official fault-led; 1=official second-port LED (ether1/led2)",
+  "lossless_check": {
+    "original_parse_repack_byte_equal": true,
+    "modified_parse_repack_byte_equal": true,
+    "method": "full node/attribute tree parse, recompute all size/len/attr_size fields, reserialize, byte compare"
+  }
+}

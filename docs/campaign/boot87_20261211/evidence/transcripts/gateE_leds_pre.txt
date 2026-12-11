@@ -1,0 +1,8 @@
+drwxr-xr-x    2 root     root             0 Jan  1  1970 .
+drwxr-xr-x   28 root     root             0 Jan  1  1970 ..
+lrwxrwxrwx    1 root     root             0 Nov 18 12:18 en7581-gsw:0f:green:lan-1 -> ../../devices/platform/soc/1fb50000.ethernet/mdio_bus/en7581-gsw/en7581-gsw:0f/leds/en7581-gsw:0f:green:lan-1
+lrwxrwxrwx    1 root     root             0 Nov 18 12:13 group0 -> ../../devices/virtual/leds/group0
+lrwxrwxrwx    1 root     root             0 Nov 18 12:18 group1 -> ../../devices/virtual/leds/group1
+lrwxrwxrwx    1 root     root             0 Nov 18 12:18 group2 -> ../../devices/virtual/leds/group2
+lrwxrwxrwx    1 root     root             0 Nov 18 12:18 group3 -> ../../devices/virtual/leds/group3
+ledgroup 12288 0 - Live 0xffffffc07a9b5000 (O)

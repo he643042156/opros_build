@@ -1,0 +1,90 @@
+waiting for debug shell...
+dbgsh up after 10s
+ssh up after 20s
+==== mkdir -p /sys/kernel/tracing; mount -t tracefs nodev /sys/kernel/tracing 2>/dev/null; insmod /ros/skbbin_bounce_test.ko; echo INS_RC=$?; dmesg | wc -l > /tmp/n0; cd /sys/kernel/tracing; echo 0 > tracing_on; echo > trace; echo > kprobe_events; echo "p:tg tg_ioctl cmd=%x1 arg=%x2" >> kprobe_events; echo "p:skbreq skb_bin_request len=%x1" >> kprobe_events; echo 1 > events/kprobes/enable; echo 1 > tracing_on
+~ # INS_RC=0
+sh: write error: Invalid argument
+/sys/kernel/tracing # D_END
+==== CASE A mtu=9000 packet-size=9408
+-- interface set mtu=9000
+rc=0
+-- stream set evs1 packet-size=9408
+rc=0
+-- start
+==== dmesg | wc -l > /tmp/nc
+~ # ~ # D_END
+rc=0
+-- stop
+rc=0
+==== N=$(cat /tmp/nc); echo "== dmesg delta =="; dmesg | tail -n +$((N+1)) | grep -E "traffic_gen_set_stream|skb_bin: max frame|skb_bin_update_max_len|sktest0: (STOP|OPEN|PCPU)|too big"; echo "== skbreq count =="; grep -c "skbreq:" /sys/kernel/tracing/trace; echo "== tg ioctl count =="; grep -c "tg:" /sys/kernel/tracing/trace; echo "== trace (last 12) =="; grep -E "tg:|skbreq:" /sys/kernel/tracing/trace | tail -12
+~ # == dmesg delta ==
+[   19.107450] traffic_gen_set_stream: bigger dummy mtu 9000
+[   19.109676] skb_bin: max frame length 9408
+[   19.110283] skb_bin_update_max_len: close sktest0
+[   19.112387] sktest0: STOP
+[   19.120663] skb_bin_update_max_len: open sktest0
+[   19.120742] sktest0: OPEN-ENTER
+[   19.120878] sktest0: OPEN-AFTER-REQ
+[   19.120887] sktest0: OPEN running=1
+[   19.120898] sktest0: PCPU-open cpu0 bin_max_len=9024 count=0
+[   19.120909] sktest0: PCPU-open cpu1 bin_max_len=9024 count=0
+[   19.121562] traffic_gen_set_stream: too big packet for eth0
+== skbreq count ==
+2
+== tg ioctl count ==
+0
+== trace (last 12) ==
+      trafficgen-762     [000] dN...    19.108267: skbreq: (skb_bin_request+0x0/0x26c [packet_hook]) len=0x2336
+      trafficgen-762     [001] d....    19.120785: skbreq: (skb_bin_request+0x0/0x26c [packet_hook]) len=0x5dc
+==== CASE B mtu=9000 packet-size=9000
+-- interface set mtu=9000
+rc=0
+-- stream set evs1 packet-size=9000
+rc=0
+-- start
+==== dmesg | wc -l > /tmp/nc
+~ # ~ # D_END
+rc=0
+-- stop
+rc=0
+==== N=$(cat /tmp/nc); echo "== dmesg delta =="; dmesg | tail -n +$((N+1)) | grep -E "traffic_gen_set_stream|skb_bin: max frame|skb_bin_update_max_len|sktest0: (STOP|OPEN|PCPU)|too big"; echo "== skbreq count =="; grep -c "skbreq:" /sys/kernel/tracing/trace; echo "== tg ioctl count =="; grep -c "tg:" /sys/kernel/tracing/trace; echo "== trace (last 12) =="; grep -E "tg:|skbreq:" /sys/kernel/tracing/trace | tail -12
+~ # == dmesg delta ==
+== skbreq count ==
+2
+== tg ioctl count ==
+0
+== trace (last 12) ==
+      trafficgen-762     [000] dN...    19.108267: skbreq: (skb_bin_request+0x0/0x26c [packet_hook]) len=0x2336
+      trafficgen-762     [001] d....    19.120785: skbreq: (skb_bin_request+0x0/0x26c [packet_hook]) len=0x5dc
+==== CASE C mtu=9200 packet-size=9200
+-- interface set mtu=9200
+rc=0
+-- stream set evs1 packet-size=9200
+rc=0
+-- start
+==== dmesg | wc -l > /tmp/nc
+~ # ~ # D_END
+rc=0
+-- stop
+rc=0
+==== N=$(cat /tmp/nc); echo "== dmesg delta =="; dmesg | tail -n +$((N+1)) | grep -E "traffic_gen_set_stream|skb_bin: max frame|skb_bin_update_max_len|sktest0: (STOP|OPEN|PCPU)|too big"; echo "== skbreq count =="; grep -c "skbreq:" /sys/kernel/tracing/trace; echo "== tg ioctl count =="; grep -c "tg:" /sys/kernel/tracing/trace; echo "== trace (last 12) =="; grep -E "tg:|skbreq:" /sys/kernel/tracing/trace | tail -12
+~ # == dmesg delta ==
+[   35.056259] traffic_gen_set_stream: bigger dummy mtu 9200
+[   35.056699] skb_bin: max frame length 9600
+[   35.056721] skb_bin_update_max_len: close sktest0
+[   35.058163] sktest0: STOP
+[   35.063323] skb_bin_update_max_len: open sktest0
+[   35.063628] sktest0: OPEN-ENTER
+[   35.063743] sktest0: OPEN-AFTER-REQ
+[   35.063779] sktest0: OPEN running=1
+[   35.063793] sktest0: PCPU-open cpu0 bin_max_len=9216 count=0
+[   35.063825] sktest0: PCPU-open cpu1 bin_max_len=9216 count=0
+== skbreq count ==
+4
+== tg ioctl count ==
+0
+== trace (last 12) ==
+      trafficgen-762     [000] dN...    19.108267: skbreq: (skb_bin_request+0x0/0x26c [packet_hook]) len=0x2336
+      trafficgen-762     [001] d....    19.120785: skbreq: (skb_bin_request+0x0/0x26c [packet_hook]) len=0x5dc
+      trafficgen-762     [000] d....    35.056361: skbreq: (skb_bin_request+0x0/0x26c [packet_hook]) len=0x23fe
+      trafficgen-762     [000] dN...    35.063687: skbreq: (skb_bin_request+0x0/0x26c [packet_hook]) len=0x5dc

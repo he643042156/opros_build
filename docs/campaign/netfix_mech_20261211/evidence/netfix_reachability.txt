@@ -1,0 +1,125 @@
+drivers/net/ag7100.ko                          ros:NO     root:NO     
+drivers/net/dpa.ko                             ros:NO     root:NO     
+drivers/net/imq.ko                             ros:YES    root:YES    ros/lib/modules/6.18.60/drivers/net/imq.ko
+drivers/net/qca_rmnet.ko                       ros:NO     root:NO     
+drivers/net/vxlan2.ko                          ros:YES    root:NO     ros/lib/modules/6.18.60/drivers/net/vxlan2.ko
+kernel/arch/arm/crypto/chacha-neon.ko          ros:NO     root:NO     
+kernel/arch/arm/crypto/curve25519-neon.ko      ros:NO     root:NO     
+kernel/arch/arm/crypto/poly1305-arm.ko         ros:NO     root:NO     
+kernel/arch/arm64/crypto/chacha-neon.ko        ros:NO     root:NO     
+kernel/arch/arm64/crypto/poly1305-neon.ko      ros:NO     root:NO     
+kernel/drivers/net/bonding/bonding.ko          ros:YES    root:YES    ros/lib/modules/6.18.60/kernel/drivers/net/bonding/bonding.ko
+kernel/drivers/net/macvlan.ko                  ros:YES    root:NO     ros/lib/modules/6.18.60/kernel/drivers/net/macvlan.ko
+kernel/drivers/net/macvtap.ko                  ros:NO     root:NO     
+kernel/drivers/net/tun.ko                      ros:NO     root:NO     
+kernel/drivers/net/veth.ko                     ros:NO     root:NO     
+kernel/drivers/net/wireguard/wireguard.ko      ros:YES    root:NO     ros/lib/modules/6.18.60/kernel/drivers/net/wireguard/wireguard.ko
+kernel/lib/bitrev.ko                           ros:NO     root:NO     
+kernel/lib/crypto/libblake2s-generic.ko        ros:NO     root:NO     
+kernel/lib/crypto/libblake2s.ko                ros:NO     root:NO     
+kernel/lib/crypto/libchacha.ko                 ros:NO     root:NO     
+kernel/lib/crypto/libchacha20poly1305.ko       ros:YES    root:NO     ros/lib/modules/6.18.60/kernel/lib/crypto/libchacha20poly1305.ko
+kernel/lib/crypto/libcurve25519-generic.ko     ros:NO     root:NO     
+kernel/lib/crypto/libcurve25519.ko             ros:YES    root:NO     ros/lib/modules/6.18.60/kernel/lib/crypto/libcurve25519.ko
+kernel/lib/crypto/libpoly1305.ko               ros:NO     root:NO     
+kernel/lib/ts_kmp.ko                           ros:YES    root:YES    ros/lib/modules/6.18.60/kernel/lib/ts_kmp.ko
+kernel/net/802/mrp.ko                          ros:NO     root:NO     
+kernel/net/8021q/8021q.ko                      ros:NO     root:NO     
+kernel/net/bridge/netfilter/ebt_802_3.ko       ros:YES    root:YES    ros/lib/modules/6.18.60/kernel/net/bridge/netfilter/ebt_802_3.ko
+kernel/net/bridge/netfilter/ebt_arp.ko         ros:YES    root:YES    ros/lib/modules/6.18.60/kernel/net/bridge/netfilter/ebt_arp.ko
+kernel/net/bridge/netfilter/ebt_arpreply.ko    ros:YES    root:YES    ros/lib/modules/6.18.60/kernel/net/bridge/netfilter/ebt_arpreply.ko
+kernel/net/bridge/netfilter/ebt_dnat.ko        ros:YES    root:YES    ros/lib/modules/6.18.60/kernel/net/bridge/netfilter/ebt_dnat.ko
+kernel/net/bridge/netfilter/ebt_ip.ko          ros:YES    root:YES    ros/lib/modules/6.18.60/kernel/net/bridge/netfilter/ebt_ip.ko
+kernel/net/bridge/netfilter/ebt_ip6.ko         ros:YES    root:YES    ros/lib/modules/6.18.60/kernel/net/bridge/netfilter/ebt_ip6.ko
+kernel/net/bridge/netfilter/ebt_limit.ko       ros:YES    root:YES    ros/lib/modules/6.18.60/kernel/net/bridge/netfilter/ebt_limit.ko
+kernel/net/bridge/netfilter/ebt_mark.ko        ros:YES    root:YES    ros/lib/modules/6.18.60/kernel/net/bridge/netfilter/ebt_mark.ko
+kernel/net/bridge/netfilter/ebt_mark_m.ko      ros:YES    root:YES    ros/lib/modules/6.18.60/kernel/net/bridge/netfilter/ebt_mark_m.ko
+kernel/net/bridge/netfilter/ebt_pkttype.ko     ros:YES    root:YES    ros/lib/modules/6.18.60/kernel/net/bridge/netfilter/ebt_pkttype.ko
+kernel/net/bridge/netfilter/ebt_redirect.ko    ros:YES    root:YES    ros/lib/modules/6.18.60/kernel/net/bridge/netfilter/ebt_redirect.ko
+kernel/net/bridge/netfilter/ebt_snat.ko        ros:YES    root:YES    ros/lib/modules/6.18.60/kernel/net/bridge/netfilter/ebt_snat.ko
+kernel/net/bridge/netfilter/ebt_stp.ko         ros:YES    root:YES    ros/lib/modules/6.18.60/kernel/net/bridge/netfilter/ebt_stp.ko
+kernel/net/bridge/netfilter/ebt_vlan.ko        ros:YES    root:YES    ros/lib/modules/6.18.60/kernel/net/bridge/netfilter/ebt_vlan.ko
+kernel/net/bridge/netfilter/ebtable_filter.ko  ros:YES    root:YES    ros/lib/modules/6.18.60/kernel/net/bridge/netfilter/ebtable_filter.ko
+kernel/net/bridge/netfilter/ebtable_nat.ko     ros:YES    root:YES    ros/lib/modules/6.18.60/kernel/net/bridge/netfilter/ebtable_nat.ko
+kernel/net/bridge/netfilter/ebtables.ko        ros:YES    root:YES    ros/lib/modules/6.18.60/kernel/net/bridge/netfilter/ebtables.ko
+kernel/net/ipv4/netfilter/ip_tables.ko         ros:NO     root:NO     
+kernel/net/ipv4/netfilter/ipt_REJECT.ko        ros:NO     root:NO     
+kernel/net/ipv4/netfilter/iptable_filter.ko    ros:NO     root:NO     
+kernel/net/ipv4/netfilter/iptable_mangle.ko    ros:NO     root:NO     
+kernel/net/ipv4/netfilter/iptable_nat.ko       ros:NO     root:NO     
+kernel/net/ipv4/netfilter/iptable_raw.ko       ros:NO     root:NO     
+kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko    ros:NO     root:NO     
+kernel/net/ipv4/netfilter/nf_reject_ipv4.ko    ros:NO     root:NO     
+kernel/net/ipv4/udp_tunnel.ko                  ros:YES    root:NO     ros/lib/modules/6.18.60/kernel/net/ipv4/udp_tunnel.ko
+kernel/net/ipv6/ip6_udp_tunnel.ko              ros:YES    root:NO     ros/lib/modules/6.18.60/kernel/net/ipv6/ip6_udp_tunnel.ko
+kernel/net/ipv6/ipv6.ko                        ros:NO     root:NO     
+kernel/net/ipv6/netfilter/ip6_tables.ko        ros:NO     root:NO     
+kernel/net/ipv6/netfilter/ip6t_NPT.ko          ros:YES    root:YES    ros/lib/modules/6.18.60/kernel/net/ipv6/netfilter/ip6t_NPT.ko
+kernel/net/ipv6/netfilter/ip6t_REJECT.ko       ros:NO     root:NO     
+kernel/net/ipv6/netfilter/ip6t_eui64.ko        ros:NO     root:NO     
+kernel/net/ipv6/netfilter/ip6t_ipv6header.ko   ros:NO     root:NO     
+kernel/net/ipv6/netfilter/ip6table_filter.ko   ros:NO     root:NO     
+kernel/net/ipv6/netfilter/ip6table_mangle.ko   ros:NO     root:NO     
+kernel/net/ipv6/netfilter/ip6table_nat.ko      ros:NO     root:NO     
+kernel/net/ipv6/netfilter/ip6table_raw.ko      ros:NO     root:NO     
+kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko    ros:NO     root:NO     
+kernel/net/ipv6/netfilter/nf_reject_ipv6.ko    ros:NO     root:NO     
+kernel/net/netfilter/nf_conntrack_netlink.ko   ros:NO     root:NO     
+kernel/net/netfilter/nf_nat.ko                 ros:NO     root:NO     
+kernel/net/netfilter/nfnetlink.ko              ros:NO     root:NO     
+kernel/net/netfilter/x_tables.ko               ros:NO     root:NO     
+kernel/net/netfilter/xt_CT.ko                  ros:NO     root:NO     
+kernel/net/netfilter/xt_DSCP.ko                ros:NO     root:NO     
+kernel/net/netfilter/xt_HL.ko                  ros:NO     root:NO     
+kernel/net/netfilter/xt_MASQUERADE.ko          ros:NO     root:NO     
+kernel/net/netfilter/xt_NETMAP.ko              ros:YES    root:YES    ros/lib/modules/6.18.60/kernel/net/netfilter/xt_NETMAP.ko
+kernel/net/netfilter/xt_REDIRECT.ko            ros:YES    root:YES    ros/lib/modules/6.18.60/kernel/net/netfilter/xt_REDIRECT.ko
+kernel/net/netfilter/xt_TCPMSS.ko              ros:NO     root:NO     
+kernel/net/netfilter/xt_addrtype.ko            ros:NO     root:NO     
+kernel/net/netfilter/xt_connbytes.ko           ros:YES    root:YES    ros/lib/modules/6.18.60/kernel/net/netfilter/xt_connbytes.ko
+kernel/net/netfilter/xt_connmark.ko            ros:NO     root:NO     
+kernel/net/netfilter/xt_conntrack.ko           ros:NO     root:NO     
+kernel/net/netfilter/xt_dscp.ko                ros:NO     root:NO     
+kernel/net/netfilter/xt_hashlimit.ko           ros:NO     root:NO     
+kernel/net/netfilter/xt_helper.ko              ros:YES    root:YES    ros/lib/modules/6.18.60/kernel/net/netfilter/xt_helper.ko
+kernel/net/netfilter/xt_hl.ko                  ros:NO     root:NO     
+kernel/net/netfilter/xt_length.ko              ros:NO     root:NO     
+kernel/net/netfilter/xt_mac.ko                 ros:YES    root:YES    ros/lib/modules/6.18.60/net/netfilter/xt_mac.ko
+kernel/net/netfilter/xt_mark.ko                ros:NO     root:NO     
+kernel/net/netfilter/xt_multiport.ko           ros:NO     root:NO     
+kernel/net/netfilter/xt_nat.ko                 ros:NO     root:NO     
+kernel/net/netfilter/xt_physdev.ko             ros:YES    root:YES    ros/lib/modules/6.18.60/kernel/net/netfilter/xt_physdev.ko
+kernel/net/netfilter/xt_policy.ko              ros:NO     root:NO     
+kernel/net/netfilter/xt_realm.ko               ros:YES    root:YES    ros/lib/modules/6.18.60/kernel/net/netfilter/xt_realm.ko
+kernel/net/netfilter/xt_statistic.ko           ros:YES    root:YES    ros/lib/modules/6.18.60/kernel/net/netfilter/xt_statistic.ko
+kernel/net/netfilter/xt_string.ko              ros:YES    root:YES    ros/lib/modules/6.18.60/kernel/net/netfilter/xt_string.ko
+kernel/net/netfilter/xt_tcpmss.ko              ros:YES    root:YES    ros/lib/modules/6.18.60/kernel/net/netfilter/xt_tcpmss.ko
+kernel/net/netfilter/xt_tcpudp.ko              ros:NO     root:NO     
+kernel/net/sched/sch_cake.ko                   ros:YES    root:YES    ros/lib/modules/6.18.60/net/sched/sch_cake.ko
+kernel/net/sched/sch_codel.ko                  ros:YES    root:YES    ros/lib/modules/6.18.60/kernel/net/sched/sch_codel.ko
+kernel/net/sched/sch_fq_codel.ko               ros:NO     root:NO     
+kernel/net/sched/sch_htb.ko                    ros:YES    root:YES    ros/lib/modules/6.18.60/kernel/net/sched/sch_htb.ko
+kernel/net/sched/sch_red.ko                    ros:YES    root:YES    ros/lib/modules/6.18.60/kernel/net/sched/sch_red.ko
+kernel/net/xfrm/xfrm_interface.ko              ros:NO     root:NO     
+misc/appmark.ko                                ros:YES    root:YES    ros/lib/modules/6.18.60/misc/appmark.ko
+misc/poe_simple.ko                             ros:NO     root:NO     
+misc/snif.ko                                   ros:NO     root:NO     
+misc/ulog.ko                                   ros:NO     root:NO     
+net/bridge/ebt_snif.ko                         ros:NO     root:NO     
+net/bridge/ebt_ulog.ko                         ros:NO     root:NO     
+net/ipv4/netfilter/ipt_SAME.ko                 ros:YES    root:YES    ros/lib/modules/6.18.60/net/ipv4/netfilter/ipt_same.ko
+net/ipv4/netfilter/ipt_TARPIT.ko               ros:YES    root:YES    ros/lib/modules/6.18.60/net/ipv4/netfilter/xt_tarpit.ko
+net/ipv4/netfilter/ipt_psd.ko                  ros:NO     root:NO     
+net/ipv4/netfilter/ipt_snif.ko                 ros:NO     root:NO     
+net/ipv4/netfilter/ipt_ulog.ko                 ros:NO     root:NO     
+net/netfilter/nf_conntrack_ipv4.ko             ros:NO     root:NO     
+net/netfilter/nf_conntrack_ipv6.ko             ros:NO     root:NO     
+net/netfilter/xt_ein.ko                        ros:NO     root:NO     
+net/netfilter/xt_layer7.ko                     ros:YES    root:YES    ros/lib/modules/6.18.60/net/netfilter/xt_layer7.ko
+net/netfilter/xt_misc.ko                       ros:YES    root:YES    ros/lib/modules/6.18.60/net/netfilter/xt_misc.ko
+net/netfilter/xt_tls.ko                        ros:YES    root:YES    ros/lib/modules/6.18.60/net/netfilter/xt_tls.ko
+net/sched/cls_fw.ko                            ros:YES    root:YES    ros/lib/modules/6.18.60/net/sched/cls_fw.ko
+net/sched/cls_linear.ko                        ros:YES    root:YES    ros/lib/modules/6.18.60/net/sched/cls_linear.ko
+net/sched/sch_pcq.ko                           ros:YES    root:YES    ros/lib/modules/6.18.60/net/sched/sch_pcq.ko
+net/sched/sch_rate.ko                          ros:YES    root:YES    ros/lib/modules/6.18.60/net/sched/sch_rate.ko
+net/sched/sch_sfq.ko                           ros:YES    root:YES    ros/lib/modules/6.18.60/kernel/net/sched/sch_sfq.ko

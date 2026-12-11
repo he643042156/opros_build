@@ -1,0 +1,13 @@
+  SEQ HOST                                     SIZE TTL TIME       STATUS      
+    0 192.168.181.2                                                timeout     
+    1 192.168.181.2                                                timeout     
+    2 192.168.181.2                                                timeout     
+    3 192.168.181.1                              84  64 79ms823us  host unre...
+    4 192.168.181.2                                                timeout     
+    5 192.168.181.2                                                timeout     
+    6 192.168.181.2                                                timeout     
+    7 192.168.181.1                              84  64 152ms687us host unre...
+    8 192.168.181.2                                                timeout     
+    9 192.168.181.2                                                timeout     
+    sent=10 received=0 packet-loss=100% 
+

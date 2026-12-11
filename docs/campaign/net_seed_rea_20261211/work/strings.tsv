@@ -1,0 +1,4821 @@
+0x10134	.interp	/lib/libc.so
+0x186848	.rodata	item
+0x18684d	.rodata	address list name
+0x18685f	.rodata	bad packet mark
+0x18686f	.rodata	bad new packet mark
+0x186883	.rodata	disabling 
+0x18688e	.rodata	 for 10min due to high module temperature
+0x1868b8	.rodata	 high temperature warning!
+0x1868d3	.rodata	 Please, improve module cooling/placement or use different type of modules for this solution
+0x186930	.rodata	/nova/etc/net-remote
+0x186945	.rodata	registering remote provider: 
+0x186963	.rodata	 ustring:
+0x18696d	.rodata	 lnameprefix:
+0x18697b	.rodata	 defqueue:
+0x186986	.rodata	 addable:
+0x186990	.rodata	 status:
+0x186999	.rodata	rebuild general 
+0x1869ad	.rodata	sim_settings
+0x1869ba	.rodata	/sys/firmware/devicetree/base/leds/sim-link/links/
+0x1869ed	.rodata	modem slot info: 
+0x1869ff	.rodata	modem slot links: 
+0x186a12	.rodata	/dev/flash
+0x186a1d	.rodata	inactive time
+0x186a2b	.rodata	next firewall rebuild: 
+0x186a43	.rodata	time changed, schedule rebuild
+0x186a62	.rodata	modem shutdown
+0x186a71	.rodata	shutdown done
+0x186a7f	.rodata	sizeof(nv::Handler): 
+0x186a95	.rodata	sizeof(nv::Looper): 
+0x186aaa	.rodata	sizeof(Iface): 
+0x186aba	.rodata	sizeof(Arp): 
+0x186ac8	.rodata	sizeof(Device): 
+0x186ad9	.rodata	sizeof(LinuxDevice): 
+0x186aef	.rodata	sizeof(EtherDev): 
+0x186b02	.rodata	sizeof(struct ifreq): 
+0x186b19	.rodata	offsetof(struct ifreq, ifr_ifru): 
+0x186b3c	.rodata	sizeof(AddrListEntry): 
+0x186b54	.rodata	sizeof(AddrListEntry::Key): 
+0x186b71	.rodata	no-mark
+0x186b79	.rodata	_prmark
+0x186b81	.rodata	/nova/store/net/vrf
+0x186b95	.rodata	/nova/store/net/devlist-member
+0x186bb4	.rodata	/dev/util
+0x186bbe	.rodata	DevListEntries: cannot open /dev/util: 
+0x186be6	.rodata	/nova/store/traffic-scripts
+0x186c02	.rodata	/nova/store/net/arp
+0x186c16	.rodata	/nova/store/net/neigh6
+0x186c2d	.rodata	/nova/store/net/ndproxy6
+0x186c46	.rodata	/nova/store/net/switch-config
+0x186c64	.rodata	/nova/store/net/switch-macs
+0x186c80	.rodata	/nova/store/net/switch-vlans
+0x186c9d	.rodata	/nova/store/net/switch-acl-entries
+0x186cc0	.rodata	/nova/store/net/switch-ports
+0x186cdd	.rodata	bond
+0x186ce2	.rodata	eoip
+0x186cea	.rodata	eoipv6-
+0x186cf2	.rodata	eoip6-
+0x186cf9	.rodata	gre-tunnel
+0x186d04	.rodata	greip4-
+0x186d0c	.rodata	gre6-tunnel
+0x186d18	.rodata	greip6-
+0x186d20	.rodata	ipip-tunnel
+0x186d2c	.rodata	ip4ip4-
+0x186d34	.rodata	6to4-tunnel
+0x186d40	.rodata	ip6ip4-
+0x186d48	.rodata	ipipv6-tunnel
+0x186d56	.rodata	ipip6-
+0x186d5d	.rodata	macvlan
+0x186d65	.rodata	macvtap
+0x186d6d	.rodata	xfrm
+0x186d72	.rodata	loopback
+0x186d7e	.rodata	lte
+0x186d82	.rodata	vxlan
+0x186d88	.rodata	/nova/store/net/vxlan/vteps
+0x186da4	.rodata	prerouting
+0x186daf	.rodata	output
+0x186db6	.rodata	ebt
+0x186dba	.rodata	dstnat
+0x186dc1	.rodata	srcnat
+0x186dc8	.rodata	/nova/store/net/raw
+0x186ddc	.rodata	/nova/store/net/wireguard
+0x186df6	.rodata	run
+0x186dfa	.rodata	kernel/net/sched/sch_cake.ko
+0x186e17	.rodata	kernel/net/sched/sch_fq_codel.ko
+0x186e38	.rodata	kernel/net/sched/sch_codel.ko
+0x186e56	.rodata	kernel/net/netfilter/x_tables.ko
+0x186e77	.rodata	kernel/net/ipv6/netfilter/ip6_tables.ko
+0x186e9f	.rodata	net/sched/sch_pcq.ko
+0x186eb4	.rodata	kernel/net/sched/sch_red.ko
+0x186ed0	.rodata	net/sched/sch_sfq.ko
+0x186ee5	.rodata	net/sched/cls_linear.ko
+0x186efd	.rodata	drivers/net/imq.ko
+0x186f10	.rodata	kernel/net/sched/sch_htb.ko
+0x186f2c	.rodata	net/sched/cls_fw.ko
+0x186f40	.rodata	kernel/net/bridge/netfilter/ebtable_filter.ko
+0x186f6e	.rodata	kernel/net/bridge/netfilter/ebtable_nat.ko
+0x186f99	.rodata	misc/ulog.ko
+0x186fa6	.rodata	net/bridge/ebt_ulog.ko
+0x186fbd	.rodata	kernel/net/bridge/netfilter/ebtables.ko
+0x186fe5	.rodata	kernel/net/bridge/netfilter/ebt_802_3.ko
+0x18700e	.rodata	kernel/net/bridge/netfilter/ebt_arp.ko
+0x187035	.rodata	kernel/net/bridge/netfilter/ebt_arpreply.ko
+0x187061	.rodata	kernel/net/bridge/netfilter/ebt_dnat.ko
+0x187089	.rodata	kernel/net/bridge/netfilter/ebt_ip.ko
+0x1870af	.rodata	kernel/net/bridge/netfilter/ebt_ip6.ko
+0x1870d6	.rodata	kernel/net/bridge/netfilter/ebt_limit.ko
+0x1870ff	.rodata	kernel/net/bridge/netfilter/ebt_mark.ko
+0x187127	.rodata	kernel/net/bridge/netfilter/ebt_mark_m.ko
+0x187151	.rodata	kernel/net/bridge/netfilter/ebt_pkttype.ko
+0x18717c	.rodata	kernel/net/bridge/netfilter/ebt_redirect.ko
+0x1871a8	.rodata	kernel/net/bridge/netfilter/ebt_snat.ko
+0x1871d0	.rodata	kernel/net/bridge/netfilter/ebt_stp.ko
+0x1871f7	.rodata	kernel/net/bridge/netfilter/ebt_vlan.ko
+0x18721f	.rodata	misc/snif.ko
+0x18722c	.rodata	net/bridge/ebt_snif.ko
+0x187243	.rodata	kernel/net/ipv6/netfilter/ip6table_filter.ko
+0x187270	.rodata	kernel/net/ipv6/netfilter/nf_reject_ipv6.ko
+0x18729c	.rodata	kernel/net/ipv6/netfilter/ip6t_REJECT.ko
+0x1872c5	.rodata	kernel/net/ipv6/netfilter/ip6t_ipv6header.ko
+0x1872f2	.rodata	kernel/net/ipv6/netfilter/ip6t_eui64.ko
+0x18731a	.rodata	kernel/net/ipv4/netfilter/iptable_filter.ko
+0x187346	.rodata	kernel/net/ipv4/netfilter/nf_reject_ipv4.ko
+0x187372	.rodata	kernel/net/ipv4/netfilter/ipt_REJECT.ko
+0x18739a	.rodata	net/ipv4/netfilter/ipt_TARPIT.ko
+0x1873bb	.rodata	kernel/net/netfilter/nf_nat.ko
+0x1873da	.rodata	kernel/net/ipv6/netfilter/ip6table_nat.ko
+0x187404	.rodata	kernel/net/ipv4/netfilter/iptable_nat.ko
+0x18742d	.rodata	kernel/net/netfilter/xt_nat.ko
+0x18744c	.rodata	kernel/net/netfilter/xt_MASQUERADE.ko
+0x187472	.rodata	kernel/net/netfilter/xt_REDIRECT.ko
+0x187496	.rodata	kernel/net/netfilter/xt_NETMAP.ko
+0x1874b8	.rodata	net/ipv4/netfilter/ipt_SAME.ko
+0x1874d7	.rodata	net/netfilter/xt_ein.ko
+0x1874ef	.rodata	kernel/net/ipv6/netfilter/ip6table_mangle.ko
+0x18751c	.rodata	kernel/net/ipv6/netfilter/ip6t_NPT.ko
+0x187542	.rodata	kernel/net/ipv4/netfilter/iptable_mangle.ko
+0x18756e	.rodata	kernel/net/ipv6/netfilter/ip6table_raw.ko
+0x187598	.rodata	kernel/net/ipv4/netfilter/iptable_raw.ko
+0x1875c1	.rodata	kernel/net/ipv4/netfilter/ip_tables.ko
+0x1875e8	.rodata	net/ipv4/netfilter/ipt_psd.ko
+0x187606	.rodata	net/ipv4/netfilter/ipt_ulog.ko
+0x187625	.rodata	net/netfilter/xt_misc.ko
+0x18763e	.rodata	kernel/lib/ts_kmp.ko
+0x187653	.rodata	kernel/net/netfilter/xt_tcpudp.ko
+0x187675	.rodata	kernel/net/netfilter/xt_mac.ko
+0x187694	.rodata	kernel/net/netfilter/xt_mark.ko
+0x1876b4	.rodata	kernel/net/netfilter/xt_multiport.ko
+0x1876d9	.rodata	kernel/net/netfilter/xt_conntrack.ko
+0x1876fe	.rodata	kernel/net/netfilter/xt_connmark.ko
+0x187722	.rodata	kernel/net/netfilter/xt_string.ko
+0x187744	.rodata	kernel/net/netfilter/xt_statistic.ko
+0x187769	.rodata	kernel/net/netfilter/xt_hashlimit.ko
+0x18778e	.rodata	kernel/net/netfilter/xt_dscp.ko
+0x1877ae	.rodata	kernel/net/netfilter/xt_tcpmss.ko
+0x1877d0	.rodata	kernel/net/netfilter/xt_helper.ko
+0x1877f2	.rodata	kernel/net/netfilter/xt_connbytes.ko
+0x187817	.rodata	kernel/net/netfilter/xt_length.ko
+0x187839	.rodata	kernel/net/netfilter/xt_physdev.ko
+0x18785c	.rodata	kernel/net/netfilter/xt_realm.ko
+0x18787d	.rodata	kernel/net/netfilter/xt_hl.ko
+0x18789b	.rodata	kernel/net/netfilter/xt_addrtype.ko
+0x1878bf	.rodata	kernel/net/netfilter/xt_policy.ko
+0x1878e1	.rodata	kernel/net/netfilter/xt_CT.ko
+0x1878ff	.rodata	kernel/net/netfilter/xt_TCPMSS.ko
+0x187921	.rodata	kernel/net/netfilter/xt_DSCP.ko
+0x187941	.rodata	kernel/net/netfilter/xt_HL.ko
+0x18795f	.rodata	net/netfilter/xt_layer7.ko
+0x18797a	.rodata	net/netfilter/xt_tls.ko
+0x187992	.rodata	net/ipv4/netfilter/ipt_snif.ko
+0x1879b1	.rodata	misc/appmark.ko
+0x1879c1	.rodata	net/netfilter/nf_conntrack_ipv6.ko
+0x1879e4	.rodata	net/netfilter/nf_conntrack_ipv4.ko
+0x187a07	.rodata	kernel/net/netfilter/nfnetlink.ko
+0x187a29	.rodata	kernel/net/netfilter/nf_conntrack_netlink.ko
+0x187a56	.rodata	kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko
+0x187a82	.rodata	kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko
+0x187aae	.rodata	usb
+0x187ab2	.rodata	/nova/store/net/queuetypes
+0x187acd	.rodata	/nova/store/irq
+0x187add	.rodata	/nova/store/rps
+0x187aed	.rodata	net/modem_aux
+0x187afb	.rodata	net/apn
+0x187b03	.rodata	/nova/store/sms-config
+0x187b1a	.rodata	/nova/store/net/layer7protos
+0x187b37	.rodata	/nova/store/net/ebt-calea
+0x187b51	.rodata	/nova/store/mplsmangle
+0x187b6a	.rodata	BLINK: sendto error: 
+0x187b80	.rodata	service port
+0x187b8d	.rodata	load module: 
+0x187b9b	.rodata	kernel/net/netfilter/
+0x187bb1	.rodata	kernel/net/ipv4/netfilter/
+0x187bcc	.rodata	 is built-in and cannot be individually disabled
+0x187bfd	.rodata	 is needed by 
+0x187c0c	.rodata	 needs 
+0x187c14	.rodata	%c%u
+0x187c19	.rodata	 sip_direct_media=%d sip_timeout=%d
+0x187c3d	.rodata	(%s#%u)
+0x187c45	.rodata	ifaces: 
+0x187c4e	.rodata	 name conflicts with 
+0x187c64	.rodata	 index conflicts with 
+0x187c7b	.rodata	on netlink ENOBUFS
+0x187c8e	.rodata	Ifaces: iface nlmsg_error: 
+0x187caa	.rodata	reopen netlink with notifs
+0x187cc5	.rodata	increase netlink recv buffer to 
+0x187ce6	.rodata	kb)
+0x187cea	.rodata	removing doomed: 
+0x187cfc	.rodata	netlink unhandled: 
+0x187d10	.rodata	NULL
+0x187d15	.rodata	%s#%d(%s#%d)
+0x187d22	.rodata	arp_cache
+0x187d2c	.rodata	not under 
+0x187d37	.rodata	*%u
+0x187d3b	.rodata	cannot be parent of self
+0x187d54	.rodata	 -> 
+0x187d59	.rodata	 config loop
+0x187d66	.rodata	nf_conntrack_ftp
+0x187d77	.rodata	nf_nat_ftp
+0x187d82	.rodata	nf_conntrack_tftp
+0x187d94	.rodata	nf_nat_tftp
+0x187da0	.rodata	nf_conntrack_irc
+0x187db1	.rodata	nf_nat_irc
+0x187dbc	.rodata	nf_conntrack_h323
+0x187dce	.rodata	nf_nat_h323
+0x187dda	.rodata	nf_conntrack_sip
+0x187deb	.rodata	nf_nat_sip
+0x187df6	.rodata	nf_conntrack_pptp
+0x187e08	.rodata	nf_nat_pptp
+0x187e14	.rodata	nf_conntrack_rtsp
+0x187e26	.rodata	nf_nat_rtsp
+0x187e32	.rodata	udplite
+0x187e3a	.rodata	NameHandlerGeneric::get 
+0x187e53	.rodata	 alloc empty
+0x187e60	.rodata	%s%d
+0x187e65	.rodata	blocked by stp
+0x187e74	.rodata	blocked by dot1x
+0x187e85	.rodata	MTU > L2MTU
+0x187e91	.rodata	same mac-address as 
+0x187ea6	.rodata	 ARP
+0x187eab	.rodata	 DHCP
+0x187eb1	.rodata	 USERARP
+0x187eba	.rodata	 BRIDGE
+0x187ec2	.rodata	 DYNAMIC
+0x187ecb	.rodata	 VLAN
+0x187ed1	.rodata	 VAP
+0x187ed6	.rodata	 WDS
+0x187edb	.rodata	 NITRO
+0x187ee2	.rodata	 BOND
+0x187ee8	.rodata	 PPP
+0x187eed	.rodata	 IS_BRIDGE
+0x187ef8	.rodata	 MESH
+0x187efe	.rodata	 L2MTUCHANGE
+0x187f0b	.rodata	 ONLYHWQUEUE
+0x187f18	.rodata	 HAS_POE_OUT
+0x187f25	.rodata	 HAS_POE_IN
+0x187f31	.rodata	 SWITCHPORT
+0x187f3d	.rodata	somebody is trying to update device that does not belong to him:
+0x187f7e	.rodata	cmd update get config
+0x187f94	.rodata	updateCloudLicense 
+0x187fa8	.rodata	already have interface with name 
+0x187fca	.rodata	already have interface list with name 
+0x187ff1	.rodata	do set
+0x187ff8	.rodata	Devices::endTrans error: not in transaction
+0x188024	.rodata	device added
+0x188031	.rodata	device changed
+0x188040	.rodata	device reset
+0x18804d	.rodata	device removed
+0x18805c	.rodata	r8125
+0x188062	.rodata	000d:03:00.0
+0x18806f	.rodata	al_eth
+0x188076	.rodata	0000:00:01.0
+0x188083	.rodata	mgmt
+0x188088	.rodata	qca_nss_gmac
+0x188095	.rodata	NSS0
+0x18809a	.rodata	NSS1
+0x18809f	.rodata	0 7
+0x1880a3	.rodata	0 6
+0x1880a7	.rodata	0 5
+0x1880ab	.rodata	0 4
+0x1880af	.rodata	0 3
+0x1880b3	.rodata	0 2
+0x1880b7	.rodata	0 1
+0x1880bb	.rodata	0 10
+0x1880c0	.rodata	sfp
+0x1880c4	.rodata	ECONET
+0x1880cb	.rodata	ecnt1
+0x1880d1	.rodata	0000:00:03.0
+0x1880de	.rodata	0 36
+0x1880e3	.rodata	qsfp28-1-
+0x1880ed	.rodata	0 37
+0x1880f2	.rodata	0 38
+0x1880f7	.rodata	0 39
+0x1880fc	.rodata	0 40
+0x188101	.rodata	qsfp28-2-
+0x18810b	.rodata	0 41
+0x188110	.rodata	0 42
+0x188115	.rodata	0 43
+0x18811a	.rodata	0 44
+0x18811f	.rodata	qsfp28-3-
+0x188129	.rodata	0 45
+0x18812e	.rodata	0 46
+0x188133	.rodata	0 47
+0x188138	.rodata	0 48
+0x18813d	.rodata	qsfp28-4-
+0x188147	.rodata	0 49
+0x18814c	.rodata	0 50
+0x188151	.rodata	0 51
+0x188156	.rodata	0 52
+0x18815b	.rodata	qsfp28-5-
+0x188165	.rodata	0 53
+0x18816a	.rodata	0 54
+0x18816f	.rodata	0 55
+0x188174	.rodata	0 64
+0x188179	.rodata	qsfp28-6-
+0x188183	.rodata	0 65
+0x188188	.rodata	0 66
+0x18818d	.rodata	0 67
+0x188192	.rodata	0 68
+0x188197	.rodata	qsfp28-7-
+0x1881a1	.rodata	0 69
+0x1881a6	.rodata	0 70
+0x1881ab	.rodata	0 71
+0x1881b0	.rodata	0 72
+0x1881b5	.rodata	qsfp28-8-
+0x1881bf	.rodata	0 73
+0x1881c4	.rodata	0 74
+0x1881c9	.rodata	0 75
+0x1881ce	.rodata	0 76
+0x1881d3	.rodata	qsfp28-9-
+0x1881dd	.rodata	0 77
+0x1881e2	.rodata	0 78
+0x1881e7	.rodata	0 79
+0x1881ec	.rodata	0 32
+0x1881f1	.rodata	qsfp28-10-
+0x1881fc	.rodata	0 33
+0x188201	.rodata	0 34
+0x188206	.rodata	0 35
+0x18820b	.rodata	0 28
+0x188210	.rodata	qsfp28-11-
+0x18821b	.rodata	0 29
+0x188220	.rodata	0 30
+0x188225	.rodata	0 31
+0x18822a	.rodata	0 24
+0x18822f	.rodata	qsfp28-12-
+0x18823a	.rodata	0 25
+0x18823f	.rodata	0 26
+0x188244	.rodata	0 27
+0x188249	.rodata	0 20
+0x18824e	.rodata	qsfp28-13-
+0x188259	.rodata	0 21
+0x18825e	.rodata	0 22
+0x188263	.rodata	0 23
+0x188268	.rodata	0 16
+0x18826d	.rodata	qsfp28-14-
+0x188278	.rodata	0 17
+0x18827d	.rodata	0 18
+0x188282	.rodata	0 19
+0x188287	.rodata	0 12
+0x18828c	.rodata	qsfp28-15-
+0x188297	.rodata	0 13
+0x18829c	.rodata	0 14
+0x1882a1	.rodata	0 15
+0x1882a6	.rodata	0 8
+0x1882aa	.rodata	qsfp28-16-
+0x1882b5	.rodata	0 9
+0x1882b9	.rodata	0 11
+0x1882be	.rodata	nss_dp
+0x1882c5	.rodata	sfp-sfpplus
+0x1882d1	.rodata	al_pcie_ep
+0x1882dc	.rodata	pf0
+0x1882e0	.rodata	ether-pcie
+0x1882eb	.rodata	pf1
+0x1882ef	.rodata	pf2
+0x1882f3	.rodata	pf3
+0x1882f7	.rodata	0000:00:02.0
+0x188304	.rodata	0000:00:00.0
+0x188311	.rodata	1 1
+0x188315	.rodata	1 3
+0x188319	.rodata	1 4
+0x18831d	.rodata	1 5
+0x188321	.rodata	1 6
+0x188325	.rodata	1 7
+0x188329	.rodata	1 8
+0x18832d	.rodata	atl1c
+0x188333	.rodata	0002:01:00.0
+0x188340	.rodata	0001:01:00.0
+0x18834d	.rodata	1 0
+0x188351	.rodata	2 0
+0x188355	.rodata	2 1
+0x188359	.rodata	2 2
+0x18835d	.rodata	can not set empty name
+0x188374	.rodata	interface down, cannot blink
+0x188391	.rodata	unknown type
+0x18839e	.rodata	unsupported device type
+0x1883b6	.rodata	only-hardware-queue not supported for this interface
+0x1883eb	.rodata	this interface has to have some queue
+0x188411	.rodata	non rate limit queues are useless on this interface
+0x188445	.rodata	can not change managed interface
+0x188466	.rodata	can not change dynamic interface
+0x188487	.rodata	can not reset managed interface
+0x1884a7	.rodata	can not reset dynamic interface
+0x1884c7	.rodata	can not remove managed interface
+0x1884e8	.rodata	RB1100x4
+0x1884f1	.rodata	RB4011
+0x1884f8	.rodata	RB1100Dx4
+0x188502	.rodata	CCR2004-2G-2S+2XS-60ayD
+0x18851a	.rodata	CCR2004-16G-2S+
+0x18852a	.rodata	CCR2004-1G-2XS-PCIe
+0x18853e	.rodata	CCR2004-1G-12S+2XS
+0x188551	.rodata	CCR2116-12G-4S+
+0x188561	.rodata	CCR2216-1G-12XS-2XQ
+0x188575	.rodata	CRS310-8G+2S+
+0x188583	.rodata	CRS418
+0x18858a	.rodata	CRS520-4XS
+0x188595	.rodata	l24
+0x188599	.rodata	e50
+0x18859d	.rodata	e60
+0x1885a1	.rodata	e62
+0x1885a5	.rodata	l009
+0x1885aa	.rodata	wapr-ax
+0x1885b2	.rodata	gdss
+0x1885b7	.rodata	CCR3232-16XG-4DS-2DQ
+0x1885cc	.rodata	name does not exist
+0x1885e0	.rodata	/nova/store/net/ctmodule
+0x1885f9	.rodata	interface list
+0x188608	.rodata	interface list member
+0x18861e	.rodata	 link down
+0x188629	.rodata	UTIL_IOCTL_SET_NETDEV_LISTS failed 
+0x18864d	.rodata	ppp
+0x188651	.rodata	set failed: 
+0x18865e	.rodata	%s devices are not removeable
+0x18867c	.rodata	remove failed: 
+0x18868c	.rodata	%s%u
+0x188691	.rodata	: add failed: 
+0x1886a0	.rodata	%s devices are not addable
+0x1886bb	.rodata	current license allows only %u %s interfaces
+0x1886e8	.rodata	SIOCETHTOOL ioctl failed
+0x188701	.rodata	LoopProtect: 
+0x18870f	.rodata	send: 
+0x188716	.rodata	send
+0x18871b	.rodata	PLC-%s: 
+0x188724	.rodata	onPibWritten
+0x188731	.rodata	onLinkStatus timeout
+0x188746	.rodata	too small msg LinkStatusConfirm: 
+0x188768	.rodata	link status bad mstatus: 
+0x188782	.rodata	onSimpleConnect 
+0x188793	.rodata	too small msg SimpleConnectConfirm: 
+0x1887b8	.rodata	plc packet on bad iface 
+0x1887d4	.rodata	not for my mac 
+0x1887e4	.rodata	unsolicited msg 
+0x1887f5	.rodata	onReset 
+0x1887fe	.rodata	apply
+0x188804	.rodata	on upgrade
+0x18880f	.rodata	onReadModule timeout
+0x188824	.rodata	onReadModule too small 
+0x18883c	.rodata	onReadModule bad status 
+0x188855	.rodata	onReadModule bad data len 
+0x188870	.rodata	onReadModule bad data offset 
+0x18888e	.rodata	 != 
+0x188893	.rodata	send commit module 
+0x1888a7	.rodata	upgr delayed
+0x1888b4	.rodata	onNetworkInfo timeout
+0x1888ca	.rodata	too small msg NetInfoConfirm: 
+0x1888e9	.rodata	too many avlns: 
+0x1888fa	.rodata	too small for sta infos: 
+0x188958	.rodata	onDeviceAttributes timeout
+0x188973	.rodata	too small msg DeviceAttrsConfirm: 
+0x188996	.rodata	bad rtype: 
+0x1889a2	.rodata	bad cookie: 
+0x1889af	.rodata	bad size: 
+0x1889ba	.rodata	%u.%u.%u(%u-%s-%s)
+0x1889cd	.rodata	do simple connect 
+0x1889e0	.rodata	modify pib
+0x1889eb	.rodata	password 2 nmk 
+0x1889fb	.rodata	new network key: 
+0x188a16	.rodata	read pib done 
+0x188a25	.rodata	bad header csum
+0x188a35	.rodata	bad image csum
+0x188a44	.rodata	pib too small 
+0x188a53	.rodata	getall resp too big, stopping at 
+0x188a75	.rodata	/nova/store/net/devlist
+0x188a8d	.rodata	contains all interfaces
+0x188aa5	.rodata	contains no interfaces
+0x188abc	.rodata	none
+0x188ac1	.rodata	contains dynamic interfaces
+0x188add	.rodata	contains static interfaces
+0x188af8	.rodata	static
+0x188aff	.rodata	could not read pib, reset
+0x188b19	.rodata	DevListEntry %u %s(%x):%s: 
+0x188b35	.rodata	DevListEntries::match - warning: rlimit reached 
+0x188b66	.rodata	handle update has STAT_LINK, but cannot find Iface 
+0x188b9a	.rodata	added iface manually 
+0x188bb0	.rodata	stealing Iface from 
+0x188bc5	.rodata	 link up (
+0x188bd0	.rodata	socket: 
+0x188bd9	.rodata	socket
+0x188be0	.rodata	addIface
+0x188be9	.rodata	linuxdev.cpp
+0x188bf6	.rodata	ifindex != -1u
+0x188c05	.rodata	ifaceNew renew 
+0x188c15	.rodata	%Y.%m.%d-%H:%M:%S
+0x188c27	.rodata	%s: received loop protect packet originated from %s (%s)
+0x188c60	.rodata	 received loop protect packet originated from 
+0x188c8f	.rodata	DEV: with bad id 
+0x188ca1	.rodata	DEV: init unknown type 
+0x188cb9	.rodata	notify devlist members: 
+0x188cd2	.rodata	<%u>
+0x188cd7	.rodata	doAdd
+0x188cdd	.rodata	doSet
+0x188ce3	.rodata	doRemove
+0x188cec	.rodata	interface initializing
+0x188d03	.rodata	interface disabled
+0x188d16	.rodata	could not set mac address
+0x188d30	.rodata	already have such entry
+0x188d48	.rodata	cannot add to builtin list
+0x188d63	.rodata	cannot remove builtin
+0x188d79	.rodata	cannot change builtin
+0x188d8f	.rodata	bad list id in excludes
+0x188da7	.rodata	bad list id in includes
+0x188dbf	.rodata	list dependency loop
+0x188dd4	.rodata	already have interface list with such name
+0x188dff	.rodata	already have interface with such name
+0x188e25	.rodata	Device does not exist any more!
+0x188e45	.rodata	could not set mtu
+0x188e57	.rodata	/nova/store/net/devices
+0x188e6f	.rodata	: phy id 
+0x188e79	.rodata	re-enabling 
+0x188e86	.rodata	 (previously disabled due to high temperature)
+0x188eb5	.rodata	dd-
+0x188eb9	.rodata	qsfp28-
+0x188ec1	.rodata	qsfp56-
+0x188ec9	.rodata	qsfpplus
+0x188ed2	.rodata	combo
+0x188ed8	.rodata	pwr-line
+0x188ee1	.rodata	nband
+0x188ee7	.rodata	123456789
+0x188ef1	.rodata	mikrotik
+0x188efa	.rodata	s-rj01
+0x188f01	.rodata	S-GPON-ONU
+0x188f1a	.rodata	korina
+0x188f21	.rodata	5009
+0x188f26	.rodata	disabled due to high temperature
+0x188f47	.rodata	unsupported speed
+0x188f59	.rodata	cannot set mtu bigger than l2mtu (%u > %u)
+0x188f84	.rodata	cannot set l2mtu bigger than maximum supported (%u > %u)
+0x188fbd	.rodata	 flashdev 
+0x188fc8	.rodata	ETH: failed SLINKSETTINGS ethtool 
+0x188feb	.rodata	natsemi
+0x188ff3	.rodata	ioctl POE_SET_CHANEL_MODE failed 
+0x189015	.rodata	ioctl POE_SET_PORT_PRIORITY failed 
+0x189039	.rodata	changed mac 
+0x189046	.rodata	00:00:00:00:00:00
+0x189058	.rodata	N/A
+0x18905c	.rodata	admtek
+0x189063	.rodata	rb616
+0x189069	.rodata	vmxnet3
+0x189071	.rodata	virtio_net
+0x18907c	.rodata	vif
+0x189080	.rodata	hv_netvsc
+0x18908a	.rodata	 unknown qsfp channel: "
+0x1890a3	.rodata	initQsfp: 
+0x1890ae	.rodata	 base 
+0x1890b5	.rodata	 chan 
+0x1890bc	.rodata	 cannot find base port!!!!
+0x1890d7	.rodata	ether-pcie1
+0x1890e3	.rodata	sfp28-1
+0x1890eb	.rodata	ether-pcie2
+0x1890f7	.rodata	sfp28-2
+0x1890ff	.rodata	board
+0x189105	.rodata	ltap-hb
+0x18910d	.rodata	/proc/bus/pci/00/00.0
+0x189123	.rodata	00:0b.0
+0x18912b	.rodata	00:0c.0
+0x189133	.rodata	tilegx
+0x18913a	.rodata	misc/poe_simple.ko
+0x18914d	.rodata	/dev/poe
+0x189156	.rodata	/dev/poe0
+0x189160	.rodata	/dev/poe1
+0x18916a	.rodata	/dev/poe2
+0x189174	.rodata	/dev/poe3
+0x18917e	.rodata	/dev/poe4
+0x189188	.rodata	/dev/poe5
+0x189192	.rodata	ether%d
+0x18919a	.rodata	gpio
+0x18919f	.rodata	attiny
+0x1891a6	.rodata	proxy-tps
+0x1891b0	.rodata	proxy-
+0x1891b7	.rodata	/dev/poe_in
+0x1891c3	.rodata	/dev/poe%d
+0x1891ce	.rodata	PON@%s 
+0x1891d6	.rodata	MKTK
+0x1891db	.rodata	v7.99
+0x1891e1	.rodata	v1.0
+0x1891e6	.rodata	/pckg/pon/nova/bin/omcimain
+0x189202	.rodata	OmciClient::
+0x18920f	.rodata	/proc/trex/
+0x18921b	.rodata	Proc::
+0x189222	.rodata	QCOM
+0x189227	.rodata	v1.1
+0x18922c	.rodata	NULLSTR
+0x189234	.rodata	drivers/
+0x18923d	.rodata	trex
+0x189242	.rodata	omciibc_devname=%s
+0x189255	.rodata	omciibc
+0x18925d	.rodata	trex_cpuid=%u,%u,%u
+0x189271	.rodata	PonTrex
+0x18927c	.rodata	S+RJ10
+0x189283	.rodata	 module auto-initialization failed, try forced-mode
+0x1892b7	.rodata	MikroTik
+0x1892c0	.rodata	S+RJ02
+0x1892c7	.rodata	phy%d
+0x1892cd	.rodata	%02x:%04x
+0x1892d7	.rodata	half
+0x1892dc	.rodata	.%d
+0x1892e0	.rodata	speed %d%sG, %s duplex
+0x1892f7	.rodata	speed %dM, %s duplex
+0x18930c	.rodata	Port does not support poe-out mode change
+0x189336	.rodata	Port does not support selected poe-out mode
+0x189362	.rodata	This model does not support poe-out auto-on mode
+0x189393	.rodata	poe ping address is missing
+0x1893af	.rodata	cannot set passthrough interface
+0x1893d0	.rodata	already a slave
+0x1893e0	.rodata	failed to change l2mtu
+0x1893f7	.rodata	invalid mac address
+0x18940b	.rodata	pon
+0x18940f	.rodata	 excessive or late collision, link duplex mismatch?
+0x189443	.rodata	 fcs error on link
+0x189456	.rodata	excessive broadcasts on: 
+0x189470	.rodata	 threshold: 
+0x18947d	.rodata	 received broadcasts: 
+0x189494	.rodata	 excessive broadcasts detected
+0x1894b3	.rodata	on start session 
+0x1894c5	.rodata	on commit rep 
+0x1894d4	.rodata	TAP: unable to open /dev/net/tun
+0x1894f5	.rodata	 failed TUNSETIFF: 
+0x189509	.rodata	TAP: failed to set persist: 
+0x189526	.rodata	 TAP: 
+0x18952d	.rodata	kernel/lib/bitrev.ko
+0x189542	.rodata	kernel/drivers/net/tun.ko
+0x18955c	.rodata	bitrev
+0x189563	.rodata	 use 
+0x189569	.rodata	 restore the original MTU 
+0x189584	.rodata	 all MTU set attempts FAILED!
+0x1895a2	.rodata	vlans not supported on %s
+0x1895bc	.rodata	setup fail
+0x1895c7	.rodata	nv::kernelSetMacAddr - 
+0x1895df	.rodata	setup
+0x1895e5	.rodata	kernel/net/802/mrp.ko
+0x1895fb	.rodata	kernel/net/8021q/8021q.ko
+0x189615	.rodata	parent valid:
+0x189623	.rodata	parent linkok:
+0x189632	.rodata	parent macaddr 
+0x189642	.rodata	/sys/bus/pci/devices/
+0x189658	.rodata	pcie watchdog: EVENT 
+0x18966e	.rodata	pcie watchdog: 
+0x18967e	.rodata	 recoveries failed on 
+0x189695	.rodata	, re-running init
+0x1896a7	.rodata	pcie watchdog: pcie recovery on 
+0x1896c8	.rodata	pcie watchdog: removing pcie function 
+0x1896ef	.rodata	/remove
+0x1896f7	.rodata	/sys/bus/pci/rescan
+0x18970b	.rodata	.0/config
+0x189715	.rodata	short config read
+0x189727	.rodata	pcie watchdog: Device restart on 
+0x189749	.rodata	pcie watchdog: Device link down on 
+0x18976d	.rodata	BAR diverged
+0x18977a	.rodata	cmd reset
+0x189784	.rodata	iftables default-name: 
+0x18979c	.rodata	/sys/class/net/
+0x1897ac	.rodata	/of_node/ros-name
+0x1897be	.rodata	dt default-name: 
+0x1897d0	.rodata	%u-%u
+0x1897d6	.rodata	pcie watchdog: armed for slot 
+0x1897f5	.rodata	 functions)
+0x189801	.rodata	pcie watchdog: skipping single-function atl1c at 
+0x189833	.rodata	 (likely onboard)
+0x189845	.rodata	devs.size():
+0x189852	.rodata	names.size():
+0x189860	.rodata	A=%d.%dW and B=%d.%dW pair
+0x18987b	.rodata	%d.%dW port
+0x189887	.rodata	 LLDP 
+0x18988e	.rodata	received %s
+0x18989a	.rodata	/var/pckg/
+0x1898a5	.rodata	upgrade pib: 
+0x1898b3	.rodata	upgrade fw: 
+0x1898c0	.rodata	upgr immediate
+0x1898cf	.rodata	cannot set both network-key and network-password
+0x189900	.rodata	network-key must contain hex string
+0x189924	.rodata	network-key must be 16 bytes (32 hex chars)
+0x189950	.rodata	VLAN interface can not be set on slave interface
+0x189999	.rodata	System priority: %hu
+0x1899ee	.rodata	has no active aggregator
+0x189ad1	.rodata	802.3ad mode must use mii link-monitoring
+0x189afb	.rodata	ad_actor_system
+0x189b0b	.rodata	setup: 
+0x189b13	.rodata	miimon
+0x189b1a	.rodata	arp_interval
+0x189b27	.rodata	arp_ip_target
+0x189b35	.rodata	use_carrier
+0x189b41	.rodata	updelay
+0x189b49	.rodata	downdelay
+0x189b53	.rodata	lacp_active
+0x189b5f	.rodata	lacp_rate
+0x189b69	.rodata	lacp_strict
+0x189b75	.rodata	ad_user_port_key
+0x189b86	.rodata	ad_actor_sys_prio
+0x189b98	.rodata	xmit_hash_policy
+0x189ba9	.rodata	min_links
+0x189bb3	.rodata	adaptive load balancing
+0x189bcb	.rodata	transmit load balancing
+0x189be3	.rodata	IEEE 802.3ad Dynamic link aggregation
+0x189c09	.rodata	fault-tolerance (broadcast)
+0x189c25	.rodata	load balancing (xor)
+0x189c3a	.rodata	fault-tolerance (active-backup)
+0x189c5a	.rodata	load balancing (round-robin)
+0x189c77	.rodata	Down Delay
+0x189c82	.rodata	Active Aggregator Info
+0x189c99	.rodata	Slave queue ID
+0x189ca8	.rodata	details actor lacp pdu:
+0x189cc0	.rodata	details partner lacp pdu:
+0x189cda	.rodata	already have such vlan
+0x189cf1	.rodata	mvrp is not supported on service vlans
+0x189d18	.rodata	vlan-id bad
+0x189d24	.rodata	invalid forced-mac-address value
+0x189d45	.rodata	original
+0x189d4e	.rodata	fallback
+0x189d57	.rodata	reduced
+0x189d5f	.rodata	failed to remove tunnel
+0x189d77	.rodata	failed to add tunnel
+0x189d8c	.rodata	failed to set tunnel
+0x189da1	.rodata	already have such tunnel
+0x189dba	.rodata	tunnel-id too big
+0x189dcc	.rodata	please specify firmware file or pib file or both
+0x189dfd	.rodata	could not read firmware file
+0x189e1a	.rodata	could not read pib file
+0x189e32	.rodata	no-parent
+0x189e3c	.rodata	arp entry
+0x189e46	.rodata	poe errno==
+0x189e52	.rodata	 fstat file 
+0x189e5f	.rodata	poe fw bad file size
+0x189e74	.rodata	 read file
+0x189e7f	.rodata	ctrl version=
+0x189e8d	.rodata	cannot read ctrl version!
+0x189ea7	.rodata	power-limiting port
+0x189ebb	.rodata	arp %s %s %s X:%u K:%u H:%u A:%u V:%u: P:%u
+0x189ee7	.rodata	crs320-ac
+0x189ef1	.rodata	/etc/pse-ch8-CRS112.samd20
+0x189f0c	.rodata	/etc/pse-ch8-CRS328.samd20
+0x189f27	.rodata	/etc/pse-ch8-RB5009.samd20
+0x189f42	.rodata	/etc/poe-pse-proxy.stm32
+0x189f5b	.rodata	/etc/pse-8bt.stm32
+0x189f6e	.rodata	/etc/pse-ch4-SUOUT_PSUCTRL.samd20
+0x189f90	.rodata	/etc/pse-ch4-RB960.samd20
+0x189faa	.rodata	Failed to read poe fw model
+0x189fc6	.rodata	Unexpected fw model 
+0x189fdb	.rodata	Unexpected ch count 
+0x189ff0	.rodata	poe-power-cycle 
+0x18a001	.rodata	 === reqDiscoverUpdate
+0x18a018	.rodata	/tmp/poe-dev-fw.stm32
+0x18a02e	.rodata	fw upgrade process fork failed
+0x18a04d	.rodata	/proc/net/arpn
+0x18a05c	.rodata	ARP: bad /proc/net/arp
+0x18a086	.rodata	/nova/store/net/addrs
+0x18a09c	.rodata	interface down
+0x18a0ab	.rodata	arp 
+0x18a0b0	.rodata	poe 
+0x18a0b5	.rodata	 OK
+0x18a0b9	.rodata	poe ping 
+0x18a0c3	.rodata	 FAILED
+0x18a0cb	.rodata	INCOMPLETE
+0x18a0d6	.rodata	REACHABLE
+0x18a0e0	.rodata	STALE
+0x18a0e6	.rodata	DELAY
+0x18a0ec	.rodata	PROBE
+0x18a0f2	.rodata	NOARP
+0x18a0f8	.rodata	PERMANENT
+0x18a102	.rodata	Warning - published entry on interface with "reply-only" arp mode
+0x18a144	.rodata	poe-in-voltage
+0x18a153	.rodata	stopBond
+0x18a15c	.rodata	bond with MLAG ID %u already exists
+0x18a180	.rodata	 does not support bonding
+0x18a19a	.rodata	 already in 
+0x18a1a7	.rodata	add slave 
+0x18a1b2	.rodata	primary
+0x18a1ba	.rodata	add slaves 
+0x18a1c6	.rodata	remove slave 
+0x18a1d4	.rodata	remove slaves 
+0x18a1e3	.rodata	MLAG ID 
+0x18a1ec	.rodata	 unblocked
+0x18a1f7	.rodata	tx_queues=1 devname=
+0x18a20c	.rodata	kernel/drivers/net/bonding/bonding.ko
+0x18a232	.rodata	bonding_masters
+0x18a242	.rodata	cmd-failed
+0x18a24d	.rodata	no power
+0x18a256	.rodata	%s LLDP %d.%dW 
+0x18a266	.rodata	%s pair
+0x18a26e	.rodata	demoted to %d.%dW (%s), 
+0x18a287	.rodata	hw-limit
+0x18a290	.rodata	class-limit
+0x18a29c	.rodata	denied : 
+0x18a2a6	.rodata	approved
+0x18a2af	.rodata	/proc/net/bonding/
+0x18a2c2	.rodata	: update ARPD 
+0x18a2d1	.rodata	addDevFile
+0x18a2dc	.rodata	 poe found @
+0x18a2e9	.rodata	Failed to upgrade poe FW on 
+0x18a306	.rodata	, diag code 
+0x18a313	.rodata	 detected poe-out status: 
+0x18a32e	.rodata	PoE-out functionality disabled, use dedicated power source. For more information see the device manual.
+0x18a396	.rodata	 skipped 
+0x18a3a0	.rodata	 repeated 
+0x18a3ab	.rodata	 events
+0x18a3b3	.rodata	 will filter repeated POE 
+0x18a3ce	.rodata	 PoE-out functionality
+0x18a3e5	.rodata	 disabled due to insufficient LLDP budget
+0x18a40f	.rodata	can not change dynamic entry
+0x18a42c	.rodata	already have such arp
+0x18a442	.rodata	target device does not support arp
+0x18a465	.rodata	can not change dynamic address
+0x18a484	.rodata	already have such address
+0x18a49e	.rodata	netmask cannot be /0
+0x18a4b3	.rodata	local address cannot be 0.0.0.0
+0x18a4d3	.rodata	waiting
+0x18a4db	.rodata	low-voltage
+0x18a4e7	.rodata	waiting_for_load
+0x18a4f8	.rodata	powered_on
+0x18a503	.rodata	overload
+0x18a50c	.rodata	short_circuit
+0x18a51a	.rodata	current_too_low
+0x18a52a	.rodata	power_reset
+0x18a536	.rodata	voltage_too_high
+0x18a547	.rodata	controller_error
+0x18a558	.rodata	controller_upgrade
+0x18a56b	.rodata	voltage_on_poe-in
+0x18a57d	.rodata	no_valid_psu
+0x18a58a	.rodata	controller_init
+0x18a59a	.rodata	low_voltage_too_low
+0x18a5ae	.rodata	lldp_power_off
+0x18a5bd	.rodata	low_voltage_pd_detected
+0x18a5d5	.rodata	al660
+0x18a5db	.rodata	al6006
+0x18a5e2	.rodata	crs328-ac5
+0x18a5ed	.rodata	crs354
+0x18a5f4	.rodata	crs816-ac5
+0x18a5ff	.rodata	crs830
+0x18a606	.rodata	crs852-ac5
+0x18a611	.rodata	crs610-ac5
+0x18a61c	.rodata	s009-ac5
+0x18a625	.rodata	crs310-ac
+0x18a62f	.rodata	crs310-ac5
+0x18a63a	.rodata	crs328p-ac
+0x18a645	.rodata	crs419-hk
+0x18a64f	.rodata	crs419w-hk
+0x18a65a	.rodata	ccs112
+0x18a661	.rodata	crs112
+0x18a668	.rodata	ccs112r4
+0x18a671	.rodata	crs112r4
+0x18a67a	.rodata	invalid lacp-system-id
+0x18a691	.rodata	min-links supported only in 802.3ad mode
+0x18a6ba	.rodata	mii link monitoring requires mii-interval to be set
+0x18a6ee	.rodata	arp link monitoring requires at least one arp target
+0x18a723	.rodata	arp link monitoring requires arp-interval to be set
+0x18a757	.rodata	primary must be one of slaves
+0x18a775	.rodata	primary interface setting is valid only in active-backup, balance-tlb, balance-alb mode
+0x18a7cd	.rodata	cannot enslave one interface more than one time
+0x18a7fd	.rodata	need at least one slave interface
+0x18a81f	.rodata	IPv6 address
+0x18a82c	.rodata	IPv6 neighbor
+0x18a83a	.rodata	postpone another reget because in progress
+0x18a865	.rodata	start reget
+0x18a871	.rodata	Ipv6Neighbors: install error - could not get ifindex for dev 
+0x18a8af	.rodata	Ipv6Neighbors: uninstall error - could not get ifindex for dev 
+0x18a8ef	.rodata	VRF: 
+0x18a8f5	.rodata	 old: 
+0x18a8fc	.rodata	 cur: 
+0x18a903	.rodata	VRF: failed to add kernel interface 
+0x18a928	.rodata	, device 
+0x18a932	.rodata	vrf dbg: %s: 
+0x18a940	.rodata	duplicate address detected
+0x18a95b	.rodata	interface must have mtu >= %d to support ipv6
+0x18a989	.rodata	address pool error: 
+0x18a99e	.rodata	vrf already exists 
+0x18a9b2	.rodata	device with the same name already exists 
+0x18a9dc	.rodata	ipv6 remove 
+0x18a9e9	.rodata	ipv6 add 
+0x18a9f3	.rodata	kernel addr disappearing 
+0x18aa0d	.rodata	%p*%u %s@%s %s: 
+0x18aa1e	.rodata	UTIL_IOCTL_SET_IPV6 failed 
+0x18aa3a	.rodata	Ipv6Addresses: 
+0x18aa4a	.rodata	warning - received netlink response with error code 
+0x18aa7f	.rodata	ENOBUFS: incr netlink recv buffer to 
+0x18aaa5	.rodata	ENOBUFS: max netling recv buffer size reached 
+0x18aad4	.rodata	onNeigh ifindex==1
+0x18aae7	.rodata	onNeigh addrlen:
+0x18aaf8	.rodata	Ipv6Addresses::onAddr invalid h->nlmsg_type, bug?
+0x18ab2a	.rodata	onNetlink: unexpected nlmsg_type: 
+0x18ab4d	.rodata	VRF: warning - could not change vrf for 
+0x18ab76	.rodata	 (no vrf)
+0x18ab80	.rodata	 (no iface)
+0x18ab8c	.rodata	VRF: removing redundant vrf device 
+0x18abb0	.rodata	SLAVE
+0x18abb6	.rodata	FREE
+0x18abbb	.rodata	VrfHandler::deviceNotify 
+0x18abd5	.rodata	 => 
+0x18abda	.rodata	 LINK 
+0x18abe1	.rodata	only 
+0x18abe7	.rodata	 vrf's supported
+0x18abf8	.rodata	vrf already exists: 
+0x18ac0d	.rodata	device with the same name already exists: 
+0x18ac38	.rodata	VRF: could not add vrf dev 
+0x18ac54	.rodata	, a device with the same name already exists
+0x18ac81	.rodata	VRF: doAdd warn - replaced duplicate vrf name with 
+0x18acb5	.rodata	VRF: doSet warn - replaced duplicate vrf name with 
+0x18ace9	.rodata	/nova/store/net/addrs6
+0x18ad00	.rodata	Cannot change vrf device directly
+0x18ad22	.rodata	vrf devices cannot be removed directly
+0x18ad49	.rodata	vrf devices cannot be changed directly
+0x18ad70	.rodata	connot move main vrf
+0x18ad85	.rodata	cannot remove main vrf
+0x18ad9c	.rodata	cannot change main vrf
+0x18adb3	.rodata	vrf name already exists
+0x18adcb	.rodata	interfaces must be specified
+0x18ade8	.rodata	name must be specified
+0x18adff	.rodata	failed to create device
+0x18ae17	.rodata	can not change dynamic ipv6 neighbor
+0x18ae3c	.rodata	neighbor with same address and device already exists
+0x18ae71	.rodata	device is not set
+0x18ae83	.rodata	mac address is not set
+0x18ae9a	.rodata	can not remove dynamic address on loopback interface
+0x18aecf	.rodata	selected address is not link local
+0x18aef2	.rodata	address or pool should be specified
+0x18af16	.rodata	cannot advertise address with prefix length not equal to 64 (use advertise=no)
+0x18af65	.rodata	eui64 address should have prefix length <= 64
+0x18af93	.rodata	append
+0x18af9a	.rodata	../include/umsg/netlink.h
+0x18afb4	.rodata	last >= buf && last <= buf + buflen
+0x18afd8	.rodata	switch port
+0x18afe4	.rodata	RB450G
+0x18afeb	.rodata	RB435G
+0x18aff2	.rodata	RB433UL
+0x18affa	.rodata	RB433L
+0x18b001	.rodata	SWITCH: change port layout 
+0x18b01d	.rodata	alternative_port_map=%u
+0x18b035	.rodata	drivers/net/ag7100.ko
+0x18b04b	.rodata	drivers/net/dpa.ko
+0x18b05e	.rodata	music config set 
+0x18b070	.rodata	L3HW init error(%d)
+0x18b084	.rodata	wait timeout
+0x18b091	.rodata	-cpu
+0x18b096	.rodata	Loop Protect
+0x18b0a3	.rodata	SWITCHES: 
+0x18b0ae	.rodata	: add LP rule
+0x18b0bc	.rodata	: del LP rule
+0x18b0ca	.rodata	port %s does not belong to %s
+0x18b0e8	.rodata	%s not supported
+0x18b0f9	.rodata	trunk %s does not belong to %s
+0x18b118	.rodata	port %s multiple times
+0x18b12f	.rodata	cpu-port(%x-%u)
+0x18b13f	.rodata	port(%s-%u)
+0x18b14b	.rodata	Switch capabilities:
+0x18b160	.rodata	1100
+0x18b165	.rodata	switch1
+0x18b16d	.rodata	switch2
+0x18b175	.rodata	switch%u
+0x18b17e	.rodata	handle switch change
+0x18b193	.rodata	add new port 
+0x18b1a1	.rodata	init miscCfg:%08x vlan:%08x egVlan:%08x lrn0:%08x lrn1:%08x inMirr:%08x inSampling:%08x egMirr:%08x sampling:%08x qos:%08x
+0x18b21c	.rodata	handle switch change 2
+0x18b233	.rodata	L3HW is not running
+0x18b247	.rodata	QoS-HW is not running
+0x18b25d	.rodata	QoS HW offloading not supported
+0x18b27d	.rodata	L3HW Offloading not supported
+0x18b29b	.rodata	rspan is not supported on cpu port
+0x18b2be	.rodata	rspan is not supported
+0x18b2d5	.rodata	mirror-egress-target does not belong to switch
+0x18b304	.rodata	mirror-source cannot be same as mirror-target
+0x18b332	.rodata	mirror-target does not belong to switch
+0x18b35a	.rodata	mirror-source does not belong to switch
+0x18b382	.rodata	port mirroring not supported
+0x18b39f	.rodata	Requires qos-hw-offloading=yes
+0x18b3be	.rodata	RB850
+0x18b3c4	.rodata	all not supported
+0x18b3d6	.rodata	at least one port required
+0x18b3f1	.rodata	switch mac
+0x18b3fc	.rodata	switch vlan
+0x18b408	.rodata	switch acl rule
+0x18b418	.rodata	phy_
+0x18b41d	.rodata	/sys/devices/virtual/net/%s/ros_%sprbs
+0x18b444	.rodata	vlan table s16: 
+0x18b455	.rodata	vlan entry 
+0x18b461	.rodata	vlan table s27: 
+0x18b472	.rodata	resetRules
+0x18b47d	.rodata	 not implemented!
+0x18b48f	.rodata	clearRule
+0x18b499	.rodata	setRule
+0x18b4a1	.rodata	t:%ds err:%llu bits:%llu ber:%e
+0x18b4c1	.rodata	new-qos-profile requires qos-hw-enabled=yes
+0x18b4ed	.rodata	new-vlan-priority is a legacy option. Use new-qos-profile instead.
+0x18b530	.rodata	only %d entries supported
+0x18b54a	.rodata	only %u rules supported
+0x18b562	.rodata	Running ports must not use offline QoS Tx Manager!
+0x18b595	.rodata	PFC Rx requires egress-rate-queue
+0x18b5b7	.rodata	CPU port must not use offline QoS Tx Manager!
+0x18b5e5	.rodata	cannot use ipv4 and ipv6 specific matchers in same rule
+0x18b61d	.rodata	cpu-high-priority requires copy-to-cpu=yes or redirect-to-cpu=yes
+0x18b65f	.rodata	new-qos-profile and new-vlan-priority are mutually exclusive
+0x18b69c	.rodata	the switch does not support QoS Profiles
+0x18b6c5	.rodata	no such switch
+0x18b6d4	.rodata	only 16 entries supported
+0x18b6ee	.rodata	already have such vid
+0x18b704	.rodata	already have such mac
+0x18b71a	.rodata	PFC not supported on this port
+0x18b739	.rodata	default-vlan-id=auto not supported
+0x18b75c	.rodata	port isolation not supported on cpu port
+0x18b785	.rodata	interface list does not exist
+0x18b7a3	.rodata	mirror-target must be different port
+0x18b7c8	.rodata	mirror settings not supported on cpu port
+0x18b7f2	.rodata	port mirror not supported
+0x18b80c	.rodata	storm rate not supported
+0x18b825	.rodata	rate limiting not supported on queues
+0x18b84b	.rodata	rate limiting not supported
+0x18b867	.rodata	default vlan-id not supported
+0x18b885	.rodata	vlan header mode not supported
+0x18b8a4	.rodata	vlan mode not supported
+0x18b8bc	.rodata	QoS request failure
+0x18b8d0	.rodata	music port: 
+0x18b8dd	.rodata	switch policy
+0x18b8eb	.rodata	op failed
+0x18b8f5	.rodata	op timeout
+0x18b900	.rodata	 %08x
+0x18b906	.rodata	   
+0x18b90a	.rodata	ext ctrl:
+0x18b914	.rodata	, mdst:
+0x18b91c	.rodata	rule: 
+0x18b923	.rodata	mask: 
+0x18b92a	.rodata	acco: 
+0x18b931	.rodata	dump done
+0x18b93b	.rodata	%s config: vlanLookup:%08x one2one:%08x l2:%08x analyzerSel:%08x protFltr:%08x %08x %08x %08x %08x mirrFmt:%08x mirrRatio:%08x egSampling:%08x: 
+0x18b9cc	.rodata	music port %s-%s: 
+0x18b9df	.rodata	remove dead
+0x18b9eb	.rodata	put tpid: underflow
+0x18b9ff	.rodata	get tpid 
+0x18ba09	.rodata	write tpid switch:%s type:%u idx:%u tpid:%04x
+0x18ba37	.rodata	per-queue-scheduling must contain %u entries
+0x18ba64	.rodata	loaded 
+0x18ba6c	.rodata	 rules
+0x18ba73	.rodata	MUSIC 
+0x18ba7a	.rodata	qos-scheme-precedence must contain 1..8 entries
+0x18baaa	.rodata	can not change dynamic
+0x18bac1	.rodata	music policy %s-%s: 
+0x18bad6	.rodata	switch ufdb entry
+0x18bae8	.rodata	switch mfdb entry
+0x18bafa	.rodata	switch rfdb entry
+0x18bb0c	.rodata	switch vlan entry
+0x18bb1e	.rodata	switch egress vlan tag entry
+0x18bb3b	.rodata	switch vlan translation
+0x18bb53	.rodata	switch mac based vlan entry
+0x18bb6f	.rodata	switch one 2 one vlan entry
+0x18bb8b	.rodata	switch protocol based vlan entry
+0x18bbac	.rodata	switch qos dscp map entry
+0x18bbc6	.rodata	switch qos group
+0x18bbd7	.rodata	switch shaper entry
+0x18bbeb	.rodata	switch isolation/leakage profile
+0x18bc0c	.rodata	switch trunk
+0x18bc19	.rodata	switch policer
+0x18bc28	.rodata	switch policer qos map
+0x18bc3f	.rodata	no switch
+0x18bc49	.rodata	not loaded into hw
+0x18bc5c	.rodata	invalid qos-group
+0x18bc6e	.rodata	load table 
+0x18bc7a	.rodata	MUSIC ufdb: %s %s vid:%u svl:%u dev:%s: 
+0x18bd32	.rodata	purge - 
+0x18bd3b	.rodata	break op result
+0x18bd4b	.rodata	add dynamic idx:
+0x18bd5c	.rodata	update idx:
+0x18bd68	.rodata	MUSIC mfdb: %s %s vid:%u svl:%u dev:%s: 
+0x18bd91	.rodata	%s   valid:%u vlan_leaky_en:%u addr_type:%u ivl_svl:%u qos_cmd:%u qos_group:%u: 
+0x18bde2	.rodata	 idx: 
+0x18bde9	.rodata	MUSIC rfdb: %s %s: 
+0x18be5d	.rodata	MUSIC vlan: %s %u %s: 
+0x18bf0f	.rodata	MUSIC egvlantag: %s %u %s: 
+0x18bf2b	.rodata	%s   valid:%u tagged_port_map:%x: 
+0x18bf4e	.rodata	loaded
+0x18bf55	.rodata	purged
+0x18bf5c	.rodata	MUSIC vlan trans: %s %s: 
+0x18bf76	.rodata	add dynamic
+0x18bf82	.rodata	MUSIC vlan mac based: %s %s svid:%u cvid:%u: 
+0x18bfb0	.rodata	dump out
+0x18bfb9	.rodata	load - 
+0x18bfc1	.rodata	 index: 
+0x18bfca	.rodata	MUSIC vlan one2one: %s svid:%u cvid:%u %s: 
+0x18bff6	.rodata	MUSIC vlan-proto-based: %s frameFormat:%u proto:%04x %s: dei_chg:%u pcp_chg:%u dsc_chg:%u qos_cmd:%u-%u svid:%u-%u cvid:%u-%u: 
+0x18c076	.rodata	put l2: nonexistant
+0x18c08a	.rodata	put l2: underflow
+0x18c09c	.rodata	put l2 
+0x18c0a4	.rodata	 refs:
+0x18c0ab	.rodata	only %u unique policers allowed in ingress table
+0x18c0dc	.rodata	only %u unique policers allowed in egress table
+0x18c10c	.rodata	dec
+0x18c110	.rodata	switchmusic.cpp
+0x18c120	.rodata	refcnt
+0x18c127	.rodata	get l2: overflow
+0x18c138	.rodata	get l2 
+0x18c140	.rodata	dump 
+0x18c1e8	.rodata	setting special vid for new customer/service vid and regular vid for other new vid is not supported
+0x18c24c	.rodata	vlan-id must be 0 when svl=yes
+0x18c26b	.rodata	cannot remove dynamic
+0x18c281	.rodata	cannot change dynamic
+0x18c297	.rodata	same policer can be used only in ingress or egress tables
+0x18c2d1	.rodata	unknown policer
+0x18c2e1	.rodata	custom-field offset must be less than 127
+0x18c30b	.rodata	custom-field offset must be even value
+0x18c439	.rodata	flow-id matcher allowed only in egress table
+0x18c466	.rodata	actions send-to-new-dst-ports, route, cross-vlan-bridging, oam-loopback allowed only in ingress table
+0x18c4cc	.rodata	src-l3-port, dst-l3-port matchers can be usedonly for tcp,udp,udp-lite ip-protocol
+0x18c51f	.rodata	ipv6-dst, ipv6-src matchers can be used only for ipv6 mac-protocol
+0x18c562	.rodata	ip-dst, ip-src matchers can be used only for ip mac-protocol
+0x18c59f	.rodata	fragmented, first-fragment matchers can be used only for ip mac-protocol
+0x18c5e8	.rodata	ip-protocol, ttl, dscp, ecn, lookup-vid matchers can be used only for ip or ipv6 mac-protocol
+0x18c646	.rodata	cannot match customer-vid when customer-tag=priority-tagged
+0x18c682	.rodata	cannot match customer-vid, customer-pcp, customer-dei when customer-tag unspecified or customer-tag=untagged
+0x18c6ef	.rodata	cannot match service-vid when service-tag=priority-tagged
+0x18c729	.rodata	cannot match service-vid, service-pcp, service-dei when service-tag unspecified or service-tag=untagged
+0x18c791	.rodata	priority, drop-precedence, dst-addr-registered, routed, mac-isolation-profile, source-guard-state, src-mac-addr-state matchers allowed only in egress table
+0x18c82d	.rodata	dst-ports matcher allowed only in egress table
+0x18c85c	.rodata	policy rules are not supported on this switch chip
+0x18c88f	.rodata	write idx:
+0x18c89a	.rodata	music qos group: %s %s num:%d qosGroup:%08x: 
+0x18c8c8	.rodata	MUSIC trunk: 
+0x18c8d6	.rodata	MUSIC policers: 
+0x18c8e7	.rodata	no more than %u active qos groups allowed
+0x18c911	.rodata	music qos groups: 
+0x18c924	.rodata	alloc num:
+0x18c92f	.rodata	%u nums:%x
+0x18c93a	.rodata	free num:
+0x18c944	.rodata	pps
+0x18c948	.rodata	bps
+0x18c94c	.rodata	MUSIC port policer: %s rate:%llu burst:%llu %s len:%u exceed_cmd:%u dei:%u:%u pcp:%u:%u dscp:%u:%u packetTypes:%x: 
+0x18c9c0	.rodata	  skip time_slot:
+0x18c9d2	.rodata	, token_unit:
+0x18c9e0	.rodata	 - cir:
+0x18c9e8	.rodata	, cbs:
+0x18c9ef	.rodata	  ok   time_slot:
+0x18ca01	.rodata	could not select token_cycle/token_unit
+0x18ca29	.rodata	purge
+0x18ca2f	.rodata	trunk%u
+0x18ca37	.rodata	trunk can have maximum %u members
+0x18ca59	.rodata	ports %s already in %s
+0x18ca70	.rodata	write l2 
+0x18ca7a	.rodata	load 
+0x18ca80	.rodata	group%u
+0x18ca88	.rodata	packet
+0x18ca8f	.rodata	bit
+0x18ca93	.rodata	MUSIC shaper: %s %s tg:%u %s rate:%llu burst:%llu: 
+0x18cac7	.rodata	load time_slot:
+0x18cad7	.rodata	, meter_unit:
+0x18cae5	.rodata	, cir:
+0x18caec	.rodata	MUSIC isol: %s %s: 
+0x18cb00	.rodata	MUSIC trunk: %s %s %s: 
+0x18cb18	.rodata	MUSIC policer %s: committed:%llu/%llu excess:%llu/%llu %s type:%d num:%d: 
+0x18cb63	.rodata	 - eir:
+0x18cb6b	.rodata	, ebs:
+0x18cb72	.rodata	policer%u
+0x18cb7c	.rodata	write
+0x18cb82	.rodata	inc
+0x18cb86	.rodata	inc 2
+0x18cb8c	.rodata	inc f
+0x18cb92	.rodata	MUSIC port policers: 
+0x18cba8	.rodata	reload
+0x18cbaf	.rodata	, disabled:
+0x18cbbb	.rodata	load at 
+0x18cbc4	.rodata	%s %08x %08x %08x %08x: 
+0x18cbdd	.rodata	done add
+0x18cbe6	.rodata	done set
+0x18cbef	.rodata	done remove
+0x18cbfb	.rodata	only %u unique protocol matches possible
+0x18ccd7	.rodata	l2:%u valid:%u frameFormat:%u proto:%04x
+0x18cd00	.rodata	l2:
+0x18cd04	.rodata	/nova/store/net/music/
+0x18cd1b	.rodata	/nova/store/net/music/qos-group
+0x18cd3b	.rodata	/nova/store/net/music/qos-dscp-map
+0x18cd5e	.rodata	ufdb
+0x18cd63	.rodata	mfdb
+0x18cd68	.rodata	rfdb
+0x18cd6d	.rodata	vlan-egress-tag
+0x18cd7d	.rodata	vlan-ingress-trans
+0x18cd90	.rodata	vlan-egress-trans
+0x18cda2	.rodata	vlan-mac-based
+0x18cdb1	.rodata	vlan-one2one
+0x18cdbe	.rodata	vlan-proto-based
+0x18cdcf	.rodata	shaper
+0x18cdd6	.rodata	port-isolation
+0x18cde5	.rodata	port-leakage
+0x18cdf2	.rodata	/nova/store/net/music/port-policer
+0x18ce15	.rodata	/nova/store/net/music/policer-qos-map
+0x18ce3b	.rodata	cannot mix remap and specific numbers in same policer for new dscp/pcp/dei
+0x18ce86	.rodata	burst is too big for selected rate
+0x18cea9	.rodata	max packet burst is 100K
+0x18cec2	.rodata	min packet rate is 10
+0x18ced8	.rodata	max packet rate is 15M
+0x18ceef	.rodata	max bit burst is 100M
+0x18cf05	.rodata	min bit rate is 10K
+0x18cf19	.rodata	max bit rate is 10G
+0x18cf2d	.rodata	cannot mix remap and specific numbers in same policer for new red dscp/pcp/dei
+0x18cf7c	.rodata	cannot mix remap and specific numbers in same policer for new yellow dscp/pcp/dei
+0x18cfce	.rodata	red rate must be greater than yellow-rate
+0x18cff8	.rodata	min yellow bit rate is 10K
+0x18d013	.rodata	already have policer with such name
+0x18d037	.rodata	trunk must have at least 2 members
+0x18d05a	.rodata	already have qos-group with such name
+0x18d080	.rodata	ports for same frame-format/protocol cannot overlap with other entry
+0x18d0c5	.rodata	already have such %s
+0x18d0da	.rodata	setCpuFlowControl
+0x18d0ec	.rodata	setL3hw
+0x18d0f4	.rodata	setQoS
+0x18d0fb	.rodata	setRspan
+0x18d104	.rodata	Too many conditions
+0x18d118	.rodata	queue type
+0x18d123	.rodata	apply s17 
+0x18d12e	.rodata	 rule hw usage: 
+0x18d13f	.rodata	 / 
+0x18d143	.rodata	apply s27 id:
+0x18d151	.rodata	 portnum:
+0x18d15b	.rodata	 ver:
+0x18d161	.rodata	rate limit (32) reached
+0x18d179	.rodata	rateLimit: 
+0x18d185	.rodata	, bw: 
+0x18d18c	.rodata	, burst: 
+0x18d196	.rodata	install rate 
+0x18d1a4	.rodata	force l3 mode 
+0x18d1b3	.rodata	internalPriority 
+0x18d1c5	.rodata	 rule hw capacity exceded. HW index=
+0x18d1ea	.rodata	, size=
+0x18d1f2	.rodata	, capacity=
+0x18d1fe	.rodata	, required 
+0x18d20a	.rodata	, pad: 
+0x18d212	.rodata	SwitchFactory: unknown port switch type: 
+0x18d23c	.rodata	SwitchFactory: switch type 
+0x18d258	.rodata	ICPlus175DSwitchOps
+0x18d26c	.rodata	ICPlus175C178CSwitchOps
+0x18d284	.rodata	S16SwitchOps
+0x18d291	.rodata	S17SwitchOps
+0x18d29e	.rodata	S27NewSwitchOps
+0x18d2ae	.rodata	S27SwitchOps
+0x18d2bb	.rodata	MediatekSwitchOps
+0x18d2cd	.rodata	RealtekSwitchOps
+0x18d2de	.rodata	MusicSwitchOps
+0x18d2ed	.rodata	PPESwitchOps
+0x18d2fa	.rodata	AlleyCat3SwitchOps
+0x18d30d	.rodata	BobCat2SwitchOps
+0x18d31e	.rodata	Unsupported switch type (
+0x18d33b	.rodata	Amth61SwitchOps
+0x18d34b	.rodata	Amth63SwitchOps
+0x18d35b	.rodata	CpssSwitchOps
+0x18d369	.rodata	SwitchFactory: unknown switch type: 
+0x18d38e	.rodata	pfifo
+0x18d394	.rodata	fq_codel
+0x18d39d	.rodata	cake
+0x18d3a2	.rodata	noqueue
+0x18d3aa	.rodata	bfifo
+0x18d3b0	.rodata	htb
+0x18d3b4	.rodata	agr
+0x18d3b8	.rodata	sfq
+0x18d3bc	.rodata	pcq
+0x18d3c0	.rodata	required matches 
+0x18d3d2	.rodata	new-vlan-id not supported for this switch
+0x18d3fc	.rodata	rate not supported for this switch
+0x18d41f	.rodata	rate limiting not supported on cpu port
+0x18d447	.rodata	ingress rate limiting not supported on this switch
+0x18d47a	.rodata	max bit rate is 400G
+0x18d48f	.rodata	max egress bit rate is 1G
+0x18d4a9	.rodata	max ingress bit rate is 1G
+0x18d4c4	.rodata	rate must be set in steps on given range: 1kbps (1-100kbps), 10kbps (10-1000kbps), 100kbps (100-10000kbps), 1mbps (1-100mbps), 10mbps (10-1000mbps)
+0x18d558	.rodata	min 32k supported
+0x18d56a	.rodata	max 1000M supported
+0x18d57e	.rodata	max 8M supported
+0x18d58f	.rodata	simple queue
+0x18d59c	.rodata	default-small
+0x18d5aa	.rodata	wireless-default
+0x18d5bb	.rodata	synchronous-default
+0x18d5cf	.rodata	hotspot-default
+0x18d5df	.rodata	multi-queue-ethernet-default
+0x18d5fc	.rodata	only-hardware-queue
+0x18d610	.rodata	pcq-download-default
+0x18d625	.rodata	pcq-upload-default
+0x18d638	.rodata	getNodeForFlag
+0x18d647	.rodata	simplequeue.cpp
+0x18d657	.rodata	getHelper
+0x18d661	.rodata	p->imqHash != -1u
+0x18d673	.rodata	getIfindex
+0x18d67e	.rodata	queuemanager.cpp
+0x18d68f	.rodata	imq%u
+0x18d695	.rodata	CAKE type with bandwidth in tree queue (name=
+0x18d6c3	.rodata	), configure traffic limits within queue itself
+0x18d6f3	.rodata	CAKE type with bandwidth setting detected, configure traffic limits within queue itself
+0x18d74b	.rodata	CAKE type with bandwidth in simple queue (name=
+0x18d77b	.rodata	decInstallableChildren
+0x18d792	.rodata	node->installableChildren
+0x18d7ac	.rodata	unexpected overhead scheme
+0x18d7c7	.rodata	unexpected rtt scheme
+0x18d7dd	.rodata	-max-limit less than 
+0x18d7f3	.rodata	-burst-limit less than 
+0x18d80b	.rodata	-max-limit
+0x18d816	.rodata	-burst-time
+0x18d822	.rodata	-burst-threshold greater than 
+0x18d841	.rodata	-burst-limit
+0x18d84e	.rodata	-queue kind=none not allowed
+0x18d86b	.rodata	-queue kind=mq-pfifo not allowed
+0x18d88c	.rodata	addHTBNode
+0x18d897	.rodata	!node->classID
+0x18d8a6	.rodata	failed to open /proc/net/psched
+0x18d8c6	.rodata	%x %x
+0x18d8cc	.rodata	failed to read /proc/net/psched
+0x18d8ec	.rodata	net/sched/sch_rate.ko
+0x18d902	.rodata	could not load sch_rate
+0x18d91a	.rodata	queue manager: 
+0x18d92a	.rodata	on netlink err 
+0x18d93a	.rodata	on netlink unexpected msg type: 
+0x18d95b	.rodata	on netlink unknown ifindex: 
+0x18d978	.rodata	/nova/store/net/queuetree
+0x18d992	.rodata	sizeof(QueueNode): 
+0x18d9a6	.rodata	/ram/syscap/
+0x18d9b3	.rodata	imq
+0x18d9b7	.rodata	cls_fw
+0x18d9be	.rodata	cls_linear
+0x18d9c9	.rodata	current license allows only %d queues
+0x18d9ef	.rodata	queue%u
+0x18d9f7	.rodata	upload
+0x18d9fe	.rodata	total
+0x18da04	.rodata	parent %s is dynamic
+0x18da19	.rodata	Maximum %d number of allowed queues exceeded
+0x18da46	.rodata	/nova/store/net/simplequeues
+0x18da63	.rodata	sizeof(HTBNode): 
+0x18da75	.rodata	sizeof(SimpleQueue): 
+0x18da8b	.rodata	parent can not be our child
+0x18daa7	.rodata	cannot be parent for self
+0x18dac1	.rodata	too many packet marks in system
+0x18dae1	.rodata	cannot have duplicate flows
+0x18dafd	.rodata	cannot have more than 128 packet marks
+0x18db24	.rodata	cannot have more than 128 targets
+0x18db46	.rodata	already have such name
+0x18db5d	.rodata	can not be parent for self
+0x18db78	.rodata	parent dynamic
+0x18db87	.rodata	shell
+0x18db8d	.rodata	can not delete builtin
+0x18dba4	.rodata	can not change name for builtin
+0x18dbc4	.rodata	pcq-burst-threshold greater than pcq-burst-rate
+0x18dbf4	.rodata	pcq-burst-time zero
+0x18dc08	.rodata	pcq-burst-rate less than pcq-rate
+0x18dc2a	.rodata	RED burst smaller than min threshold
+0x18dc4f	.rodata	RED max threshold smaller than min threshold
+0x18dc7c	.rodata	RED limit smaller that max threshold
+0x18dca1	.rodata	name already used
+0x18dcb3	.rodata	RULE: addTarget BUG
+0x18dcc7	.rodata	EBTREPLACE: in entry no entry
+0x18dce5	.rodata	ebt rule
+0x18dcee	.rodata	bridge calea rule
+0x18dd00	.rodata	bridge filter rule
+0x18dd13	.rodata	bridge nat rule
+0x18dd23	.rodata	no interface
+0x18dd30	.rodata	%s not ready
+0x18dd3d	.rodata	in/out-interface matcher not possible when interface (%s) is slave - use master instead (%s)
+0x18dd9a	.rodata	in/out-bridge-port matcher not possible when interface (%s) is not slave
+0x18dde3	.rodata	EBTREPLACE: counter socket failed
+0x18de05	.rodata	EBTREPLACE: getsockopt failed: 
+0x18de25	.rodata	EBTREPLACE: getcounters get_entries failed
+0x18de57	.rodata	CHAIN: deleting unexisting caller
+0x18de79	.rodata	CHAIN: deleting unexisting callee
+0x18de9b	.rodata	standard
+0x18dea4	.rodata	snat
+0x18dea9	.rodata	dnat
+0x18deae	.rodata	ebt_devlist
+0x18deba	.rodata	ip6
+0x18debe	.rodata	802_3
+0x18dec4	.rodata	mark_m
+0x18decb	.rodata	pkttype
+0x18ded3	.rodata	ingress_priority
+0x18dee4	.rodata	tls
+0x18dee8	.rodata	ulog
+0x18deed	.rodata	ULOG
+0x18def2	.rodata	redirect
+0x18defb	.rodata	arpreply
+0x18df04	.rodata	ebt_SETPRIO
+0x18df10	.rodata	SNIF
+0x18df15	.rodata	EBT: unknown target
+0x18df29	.rodata	EBTREPLACE: socket failed
+0x18df43	.rodata	EBTREPLACE: setsockopt2 failed: 
+0x18df64	.rodata	/nova/store/net/
+0x18df75	.rodata	calea-
+0x18df7c	.rodata	packet loops possible
+0x18df92	.rodata	cannot jump to self
+0x18dfa6	.rodata	jumps to builtin chains not allowed
+0x18dfca	.rodata	no target chain specified
+0x18dfe4	.rodata	no chain specified
+0x18dff7	.rodata	tls host matcher is valid only for tcp
+0x18e01e	.rodata	cannot return from builtin chain
+0x18e03f	.rodata	arp-reply action is valid only when mac-protocol is set to arp
+0x18e07e	.rodata	bad destination port range
+0x18e099	.rodata	bad source port range
+0x18e0af	.rodata	bad destination
+0x18e0bf	.rodata	bad source
+0x18e0ca	.rodata	stp matchers are valid only when dst-mac-address is set to 01:80:C2:00:00:00/FF:FF:FF:FF:FF:FF
+0x18e129	.rodata	802.3 matchers are valid only when mac-protocol is set to 'length'
+0x18e16c	.rodata	vlan matchers are valid only when mac-protocol is set to vlan or service-vlan (0x8100 or 0x88a8)
+0x18e1cd	.rodata	arp matchers are valid only when mac-protocol is set to arp or rarp
+0x18e211	.rodata	ports can be specified only when ip-protocol is tcp or udp
+0x18e24c	.rodata	ip matchers are valid only when mac-protocol is set to ip or ipv6
+0x18e28e	.rodata	ipv6 matchers are valid only when mac-protocol is set to ipv6
+0x18e2cc	.rodata	ip matchers are valid only when mac-protocol is set to ip
+0x18e306	.rodata	cannot move builtin
+0x18e31a	.rodata	outgoing interface matching not possible in input and dstnat chains
+0x18e35e	.rodata	ingoing interface matching not possible in output and srcnat chains
+0x18e3a2	.rodata	arp-reply action not allowed in srcnat chain
+0x18e3cf	.rodata	redirect action not allowed in srcnat chain
+0x18e3fb	.rodata	dnat action not allowed in srcnat chain
+0x18e423	.rodata	snat action not allowed in dstnat chain
+0x18e44b	.rodata	sniff-target-port required
+0x18e466	.rodata	sniff-target required
+0x18e47c	.rodata	finalizeEntry
+0x18e48a	.rodata	iptreplace.cpp
+0x18e499	.rodata	entryOffs
+0x18e4a3	.rodata	include/iptreplace.h
+0x18e4b8	.rodata	matchOffs
+0x18e4c2	.rodata	multiport
+0x18e4cc	.rodata	connmark
+0x18e4d5	.rodata	appmark
+0x18e4dd	.rodata	conntrack
+0x18e4e7	.rodata	addrtype
+0x18e4f0	.rodata	dscp
+0x18e4f5	.rodata	statistic
+0x18e4ff	.rodata	every: 
+0x18e507	.rodata	, count: 
+0x18e511	.rodata	tcpmss
+0x18e518	.rodata	connbytes
+0x18e522	.rodata	length
+0x18e529	.rodata	per_connection_classifier
+0x18e543	.rodata	connrate
+0x18e54c	.rodata	helper
+0x18e553	.rodata	IPTREPLACE: socket failed
+0x18e56d	.rodata	IPT6REPLACE: socket failed
+0x18e588	.rodata	ipt rule
+0x18e591	.rodata	ip6t rule
+0x18e59b	.rodata	filter6 rule
+0x18e5a8	.rodata	IPT_SO_GET_INFO
+0x18e5b8	.rodata	IP6T_SO_GET_INFO
+0x18e5c9	.rodata	addrlist
+0x18e5d2	.rodata	IPT_SO_SET_REPLACE
+0x18e5e5	.rodata	IP6T_SO_SET_REPLACE
+0x18e5f9	.rodata	physdev
+0x18e601	.rodata	kmp
+0x18e605	.rodata	connlimit
+0x18e60f	.rodata	hashlimit
+0x18e619	.rodata	%06x%x
+0x18e620	.rodata	iprange
+0x18e628	.rodata	ttl
+0x18e62c	.rodata	ipv4options
+0x18e638	.rodata	realm
+0x18e63e	.rodata	psd
+0x18e642	.rodata	layer7
+0x18e649	.rodata	in/out-interface matcher not possible when interface (%s) belongs to vrf - use '%s' interface instead
+0x18e6af	.rodata	bad connection mark
+0x18e6c3	.rodata	bad application mark
+0x18e6d8	.rodata	 matcher not possible when connection tracking is disabled
+0x18e713	.rodata	connection bytes
+0x18e724	.rodata	connection limit
+0x18e735	.rodata	connection rate
+0x18e745	.rodata	connection state
+0x18e756	.rodata	connection nat state
+0x18e76b	.rodata	connection type
+0x18e77b	.rodata	out-bridge-port
+0x18e78b	.rodata	 matcher not possible when bridge use-ip-firewall is disabled
+0x18e7c9	.rodata	remainder value must be lower than divider
+0x18e7f4	.rodata	p2p matcher is obsolete please use layer7 matcher instead
+0x18e82e	.rodata	layer7 protocol
+0x18e83e	.rodata	targetOffs
+0x18e849	.rodata	XTREPLACE: startChain, id 
+0x18e864	.rodata	, offs 
+0x18e86c	.rodata	finalize
+0x18e875	.rodata	offs
+0x18e87a	.rodata	IPT_SO_GET_ENTRIES
+0x18e88d	.rodata	IP6T_SO_GET_ENTRIES
+0x18e8a1	.rodata	PASSTHR
+0x18e8a9	.rodata	ADDRLIST
+0x18e8b2	.rodata	FASTPATHCONN
+0x18e8bf	.rodata	create dummy rule 
+0x18e8d2	.rodata	postrouting
+0x18e8de	.rodata	FASTPATHCONN6
+0x18e8ec	.rodata	REJECT
+0x18e8f3	.rodata	TARPIT
+0x18e8fd	.rodata	ipv6header
+0x18e908	.rodata	icmp6
+0x18e90e	.rodata	tls host matcher valid only for tcp
+0x18e932	.rodata	limit time cannot be zero
+0x18e94c	.rodata	dst-limit expire cannot be zero
+0x18e96c	.rodata	connection-rate from bigger than to
+0x18e990	.rodata	invalid content length (1..128
+0x18e9af	.rodata	tcp-flags works only with tcp
+0x18e9cd	.rodata	tcp-mss works only with tcp
+0x18e9e9	.rodata	nth_packet must be <= nth_every
+0x18ea09	.rodata	nth_every and nth_packet must be > 0
+0x18ea2e	.rodata	ip protocol must be in range (0..255)
+0x18ea54	.rodata	dscp must be in range 0-63
+0x18ea6f	.rodata	no more than 15 distinct numbers in port 
+0x18ea99	.rodata	no more than 15 distinct numbers in dst-port 
+0x18eac7	.rodata	no more than 15 distinct numbers in src-port 
+0x18eaf5	.rodata	icmp-options can be specified if protocol is icmp
+0x18eb27	.rodata	ports can be specified if protocol is tcp,udp,udp-lite,dccp,sctp
+0x18eb68	.rodata	ipsec-policy in policy not possible in prerouting and local-in chains
+0x18ebae	.rodata	ipsec-policy out policy not possible in postrouting and local-out chains
+0x18ebf7	.rodata	routing-table matching not possible prerouting chains
+0x18ec2d	.rodata	source mac address matching not possible in output and postrouting chains
+0x18ec77	.rodata	outgoing interface matching not possible in input and prerouting chains
+0x18ecbf	.rodata	incoming interface matching not possible in output chain
+0x18ecf8	.rodata	echo reply is not supported
+0x18ed14	.rodata	can do reject with tcp reset only on tcp protocol
+0x18ed46	.rodata	output chain can not contain tarpit actions
+0x18ed72	.rodata	tarpit valid only for tcp
+0x18ed8c	.rodata	failed to get socksify port for socksify id 0x
+0x18edbb	.rodata	socksify service id 0x
+0x18edd2	.rodata	CONNMARK
+0x18eddb	.rodata	TCPMSS
+0x18ede2	.rodata	DSCP
+0x18ede7	.rodata	IPV4OPTSSTRIP
+0x18edf5	.rodata	TTL
+0x18edfc	.rodata	CLEARDF
+0x18ee04	.rodata	ROUTE
+0x18ee0a	.rodata	DNPT
+0x18ee0f	.rodata	SNPT
+0x18ee14	.rodata	MASQUERADE
+0x18ee1f	.rodata	REDIRECT
+0x18ee28	.rodata	SNAT
+0x18ee2d	.rodata	DNAT
+0x18ee32	.rodata	NETMAP
+0x18ee39	.rodata	bad new connection mark
+0x18ee51	.rodata	new connection mark action is not possible when connection tracking is disabled
+0x18eea1	.rodata	source and destination prefix required for IPv6 NPT
+0x18eed5	.rodata	src-nat
+0x18eedd	.rodata	dst-nat
+0x18eee5	.rodata	masquerade
+0x18eef0	.rodata	netmap
+0x18eef7	.rodata	same
+0x18eefc	.rodata	full-cone-nat
+0x18ef0a	.rodata	socksify service is disabled
+0x18ef27	.rodata	socksify service name or socks5 server/port must be specified
+0x18ef65	.rodata	EINAT
+0x18ef6b	.rodata	SAME
+0x18ef70	.rodata	nat-socksify-dynamic
+0x18ef85	.rodata	failed to create dynamic socksify service
+0x18efaf	.rodata	cannot increment/decrement ttl by 0
+0x18efd3	.rodata	tcp mss change works only on tcp syn packets
+0x18f000	.rodata	/nova/store/net/ipt-calea
+0x18f01a	.rodata	to-address must be specified
+0x18f037	.rodata	to-addresses or to-ports must be specified
+0x18f062	.rodata	to-ports valid only for tcp/udp/sctp/dccp
+0x18f08c	.rodata	dstnat/redirect action must be in dstnat/output chains
+0x18f0c3	.rodata	srcnat action must be in srcnat/input chains
+0x18f0f0	.rodata	masquerade action must be in srcnat chain
+0x18f11a	.rodata	udp protocol must be used with full cone nat action
+0x18f14e	.rodata	to-addresses must be specified
+0x18f16d	.rodata	randomise-port is only available for use with full cone nat action
+0x18f1b0	.rodata	netmap action requires to-address be whole network
+0x18f1e3	.rodata	netmap action requires to-address
+0x18f205	.rodata	same/fullconenat action must be in dstnat/srcnat chains
+0x18f23d	.rodata	dstnat/redirect/socksify action must be in dstnat/output chains
+0x18f27d	.rodata	raw rule
+0x18f286	.rodata	raw6 rule
+0x18f290	.rodata	NOTRACK
+0x18f298	.rodata	dnpt is allowed only in prerouting or output chains
+0x18f2cc	.rodata	snpt is allowed only in postrouting or input chains
+0x18f300	.rodata	tcp mss clamping not possible in prerouting and input chains
+0x18f33d	.rodata	physical outgoing interface matching not possible in input, prerouting and output chains
+0x18f396	.rodata	cannot increment/decrement hl by 0
+0x18f3b9	.rodata	new-dscp must be 0-63
+0x18f3cf	.rodata	route action allowed only in prerouting chains
+0x18f3fe	.rodata	routing-mark allowed only in output and prerouting chains
+0x18f438	.rodata	address list entry
+0x18f44b	.rodata	IP configuration applied successfully.
+0x18f472	.rodata	ADDRLIST netlink: 
+0x18f485	.rodata	kernel disabled
+0x18f495	.rodata	/proc/sys/net/netfilter/
+0x18f4ae	.rodata	/proc/sys/net/ipv4/
+0x18f4c2	.rodata	/proc/sys/net/ipv4/conf/all/
+0x18f4df	.rodata	/proc/sys/net/ipv4/conf/default/
+0x18f500	.rodata	/proc/sys/net/ipv6/conf/all/
+0x18f51d	.rodata	/proc/sys/net/ipv6/conf/default/
+0x18f53e	.rodata	/proc/sys/net/bridge/
+0x18f554	.rodata	nf_conntrack_tcp_timeout_syn_sent
+0x18f576	.rodata	nf_conntrack_tcp_timeout_syn_recv
+0x18f598	.rodata	nf_conntrack_tcp_timeout_established
+0x18f5bd	.rodata	nf_conntrack_tcp_timeout_fin_wait
+0x18f5df	.rodata	nf_conntrack_tcp_timeout_close_wait
+0x18f603	.rodata	nf_conntrack_tcp_timeout_last_ack
+0x18f625	.rodata	nf_conntrack_tcp_timeout_time_wait
+0x18f648	.rodata	nf_conntrack_udp_timeout
+0x18f661	.rodata	nf_conntrack_udp_timeout_stream
+0x18f681	.rodata	nf_conntrack_icmp_timeout
+0x18f69b	.rodata	nf_conntrack_generic_timeout
+0x18f6b8	.rodata	nf_conntrack_tcp_timeout_close
+0x18f6d7	.rodata	nf_conntrack_tcp_timeout_max_retrans
+0x18f6fc	.rodata	nf_conntrack_tcp_timeout_unacknowledged
+0x18f724	.rodata	/proc/sys/net/netfilter/nf_conntrack_tcp_loose
+0x18f753	.rodata	/proc/sys/net/netfilter/nf_conntrack_tcp_be_liberal
+0x18f787	.rodata	nf_conntrack_checksum
+0x18f79d	.rodata	ip_early_demux
+0x18f7ac	.rodata	ip_forward
+0x18f7b7	.rodata	ip_forward_update_priority
+0x18f7d2	.rodata	send_redirects
+0x18f7e1	.rodata	accept_source_route
+0x18f7f5	.rodata	accept_redirects
+0x18f806	.rodata	secure_redirects
+0x18f817	.rodata	rp_filter
+0x18f821	.rodata	tcp_syncookies
+0x18f830	.rodata	/proc/sys/net/ipv4/neigh/default/base_reachable_time
+0x18f865	.rodata	/proc/sys/net/ipv4/neigh/default/gc_thresh3
+0x18f891	.rodata	/proc/sys/net/ipv4/neigh/default/gc_thresh2
+0x18f8bd	.rodata	/proc/sys/net/ipv4/neigh/default/gc_thresh1
+0x18f8e9	.rodata	/proc/sys/net/ipv4/rt_cache_rebuild_count
+0x18f913	.rodata	icmp_ratelimit
+0x18f922	.rodata	icmp_ratemask
+0x18f930	.rodata	icmp_errors_use_inbound_ifaddr
+0x18f94f	.rodata	tcp_timestamps
+0x18f95e	.rodata	ipfrag_low_thresh
+0x18f970	.rodata	ipfrag_high_thresh
+0x18f983	.rodata	ipfrag_time
+0x18f98f	.rodata	forwarding
+0x18f99a	.rodata	accept_ra
+0x18f9a4	.rodata	disable_ipv6
+0x18f9b1	.rodata	/proc/sys/net/ipv6/neigh/default/gc_thresh1
+0x18f9dd	.rodata	/proc/sys/net/ipv6/neigh/default/gc_thresh2
+0x18fa09	.rodata	/proc/sys/net/ipv6/neigh/default/gc_thresh3
+0x18fa35	.rodata	/proc/sys/net/ipv6/neigh/default/gc_interval
+0x18fa62	.rodata	/proc/sys/net/ipv6/neigh/default/gc_stale_time
+0x18fa91	.rodata	/proc/sys/net/ipv6/route/gc_min_interval
+0x18faba	.rodata	/proc/sys/net/ipv6/fib_multipath_hash_policy
+0x18fae7	.rodata	addr_gen_mode
+0x18faf5	.rodata	/sys/kernel/fp_allowed
+0x18fb0c	.rodata	bridge-nf-call-iptables
+0x18fb24	.rodata	bridge-nf-call-ip6tables
+0x18fb3d	.rodata	bridge-nf-filter-vlan-tagged
+0x18fb5a	.rodata	bridge-nf-filter-pppoe-tagged
+0x18fb78	.rodata	/ram/ipv6
+0x18fb82	.rodata	connlist
+0x18fb8b	.rodata	unexpected: 
+0x18fb98	.rodata	disable
+0x18fba0	.rodata	enable
+0x18fba7	.rodata	unsubscribed
+0x18fbb4	.rodata	on conntrack change: 
+0x18fbca	.rodata	 is not a valid dns name
+0x18fbe3	.rodata	conntrack: 
+0x18fbef	.rodata	conntrackRulesAllowed[0] = 
+0x18fc0b	.rodata	conntrackRulesAllowed[1] = 
+0x18fc27	.rodata	netlinkRemove 
+0x18fc36	.rodata	%s:%u-%s:%u proto:%u
+0x18fc4b	.rodata	getobj
+0x18fc52	.rodata	/nova/store/net/address-list
+0x18fc6f	.rodata	bind: 
+0x18fc76	.rodata	netlink getsockopt SO_RCVBUF
+0x18fc93	.rodata	RCBUF: 
+0x18fc9b	.rodata	netlink setsockopt SO_RCVBUF
+0x18fcb8	.rodata	could not open file 
+0x18fccd	.rodata	nf_conntrack_count
+0x18fce0	.rodata	Warning - changes in IP configuration might take a while due to large number of conntrack entries (
+0x18fd44	.rodata	), please wait.
+0x18fd54	.rodata	nf_conntrack_max
+0x18fd65	.rodata	nf_conntrack_count6
+0x18fd79	.rodata	/sys/kernel/fp_ipv4_active
+0x18fd94	.rodata	/sys/kernel/fp_ipv4_counter
+0x18fdb0	.rodata	/sys/kernel/fp_ipv4_ct_active
+0x18fdce	.rodata	/sys/kernel/fp_ipv4_ct_counter
+0x18fded	.rodata	/sys/kernel/fp_bridge_active
+0x18fe0a	.rodata	/sys/kernel/fp_bridge_counter
+0x18fe28	.rodata	%llu %llu %llu %llu
+0x18fe3c	.rodata	/sys/kernel/fp_ipv6_active
+0x18fe57	.rodata	/sys/kernel/fp_ipv6_counter
+0x18fe73	.rodata	/sys/kernel/fp_ipv6_ct_active
+0x18fe91	.rodata	/sys/kernel/fp_ipv6_ct_counter
+0x18feb0	.rodata	/sys/kernel/fp_openflow_counter
+0x18fed0	.rodata	ipv6 *accept router advertisements* configuration has changed, please restart device to apply settings
+0x18ff37	.rodata	ipv6 neighbor configuration has changed, please restart the device in order to apply the new settings
+0x18ff9d	.rodata	load container modules
+0x18ffb4	.rodata	upgrade from 6.40
+0x18ffc6	.rodata	discoverDisabledOnSome:
+0x18ffde	.rodata	discover_default_obsolete:
+0x18fff9	.rodata	discover_default_dynamic_obsolete:
+0x19001c	.rodata	discover
+0x190025	.rodata	(unknown %u)
+0x190032	.rodata	recv: 
+0x190039	.rodata	cannot have disabled dynamic entry
+0x19005c	.rodata	empty list name not allowed
+0x190078	.rodata	/rw/store/net/devices
+0x19008e	.rodata	/nova/store/bridgecfg
+0x1900a4	.rodata	previous configuration is still being applied, please wait
+0x1900df	.rodata	add-dns-suffix invalid
+0x1900f6	.rodata	ipv4-frag-thresh must be less than total device memory
+0x19012d	.rodata	ipv4-frag-thresh must be strictly greater than 256KB(262,144) 
+0x19016c	.rodata	min-neighbor-entries must be less than soft-max-neighbor-entries
+0x1901ad	.rodata	soft-max-neighbor-entries must be less than max-neighbor-entries
+0x1901ee	.rodata	max-neighbor-entries must be at least 128
+0x190218	.rodata	max-neighbor-entries must be at least 1024
+0x190243	.rodata	min allowed arp timeout is 30s
+0x190262	.rodata	/ip firewall connection tracking set enabled=no
+0x190292	.rodata	^$.[()|?+*\
+0x19029e	.rodata	invalid [] range
+0x1902af	.rodata	unmatched []
+0x1902bc	.rodata	internal urp
+0x1902c9	.rodata	?+* follows nothing
+0x1902dd	.rodata	trailing \
+0x1902e8	.rodata	internal disaster
+0x1902fa	.rodata	*+ operand could be empty
+0x190314	.rodata	nested *?+
+0x19031f	.rodata	too many ()
+0x19032b	.rodata	unmatched ()
+0x190338	.rodata	junk on end
+0x190344	.rodata	layer 7 protocol
+0x190355	.rodata	traffic monitor
+0x190365	.rodata	NULL argument
+0x190373	.rodata	regexp too big
+0x190382	.rodata	out of space
+0x19038f	.rodata	TrafficScript: enable 
+0x1903a6	.rodata	macvtap not supported on %s
+0x1903c2	.rodata	/proc/irq/%u/smp_affinity
+0x1903dc	.rodata	/proc/irq/default_smp_affinity
+0x1903fb	.rodata	kernel/drivers/net/macvlan.ko
+0x190419	.rodata	kernel/drivers/net/macvtap.ko
+0x190437	.rodata	kernel/net/xfrm/xfrm_interface.ko
+0x190459	.rodata	traf%d
+0x190460	.rodata	regexp contains a control character, 
+0x190486	.rodata	, in hex (\x
+0x190493	.rodata	). recommended to write this as 
+0x1904b4	.rodata	 or \
+0x1904ba	.rodata	 depending on what you meant
+0x1904d7	.rodata	bad regexp: 
+0x1904e4	.rodata	TrafficScript: trigger 
+0x1904fc	.rodata	traffic-monitor:
+0x19050d	.rodata	/proc/irq/%u
+0x19051a	.rodata	virtio
+0x190527	.rodata	/proc/irq/%u/affinity_hint
+0x190542	.rodata	/proc/irq/%u/smp_affinity_list
+0x190561	.rodata	rps: 
+0x190567	.rodata	/dev/fast_path_rps
+0x19057a	.rodata	rps: could not open fast_path_rps dev, errno 
+0x1905a8	.rodata	rps: ioctl error, code 
+0x1905c0	.rodata	/sys/class/net/%s/queues
+0x1905d9	.rodata	rps: opendir err, path: 
+0x1905f2	.rodata	%s/%s/rps_flow_cnt
+0x190605	.rodata	%s/%s/rps_cpus
+0x190614	.rodata	,ffffffff
+0x19061e	.rodata	/proc/interrupts
+0x19062f	.rodata	/proc/irq
+0x190639	.rodata	TunnelConfig: failed to generate LL address for tunnel id 0x
+0x190676	.rodata	, type 
+0x19067e	.rodata	failed to set vrf for interface 
+0x19069f	.rodata	, please check if selected vrf instance is enabled
+0x1906d2	.rodata	interface is currently in use
+0x1906f0	.rodata	minimum mtu is 1280
+0x190704	.rodata	macvtap cannot be attached on itself
+0x190729	.rodata	creation failed
+0x190739	.rodata	bad parent
+0x190744	.rodata	parent not found
+0x190755	.rodata	already created
+0x190765	.rodata	adding tunnel failed
+0x19077a	.rodata	cannot enable fastpath together with ipsec yet
+0x1907a9	.rodata	rps for interface already exists
+0x1907ca	.rodata	invalid cpu number
+0x1907dd	.rodata	cannot set read-only irq
+0x1907f6	.rodata	prism
+0x1907fc	.rodata	fman-err
+0x190805	.rodata	bman-err
+0x19080e	.rodata	qman-err
+0x190817	.rodata	fman
+0x19081c	.rodata	QMan portal
+0x190828	.rodata	BMan portal
+0x190834	.rodata	raether
+0x19083c	.rodata	Ralink_ESW
+0x190847	.rodata	al-eth
+0x19084e	.rodata	al_pcie_host
+0x19085b	.rodata	al-dma-comp
+0x190867	.rodata	edma_eth_
+0x190871	.rodata	pdx_eth_
+0x19087a	.rodata	wil
+0x19087e	.rodata	mvpp2
+0x190884	.rodata	mtk-eth
+0x19088c	.rodata	sps_bam
+0x190894	.rodata	nvme
+0x190899	.rodata	al-crypto
+0x1908a3	.rodata	cxgb4
+0x1908a9	.rodata	ce0
+0x1908ad	.rodata	ce1
+0x1908b1	.rodata	ce2
+0x1908b5	.rodata	ce3
+0x1908b9	.rodata	ce4
+0x1908bd	.rodata	ce5
+0x1908c1	.rodata	ce6
+0x1908c5	.rodata	ce7
+0x1908c9	.rodata	ce8
+0x1908cd	.rodata	ce9
+0x1908d1	.rodata	special dummy rule to show fasttrack6 counters
+0x190900	.rodata	special dummy rule to show fasttrack counters
+0x19092e	.rodata	regexp too long
+0x19097b	.rodata	xfrm error: 
+0x190988	.rodata	nl error: 
+0x190993	.rodata	: setup ok, xfrm if_id = 
+0x1909ad	.rodata	WgMessage buffer full
+0x1909c3	.rodata	vxlan fdb entry
+0x1909d3	.rodata	vxlan: 
+0x1909db	.rodata	Destroying iface 
+0x1909ed	.rodata	Iface doesn't exist, nothing to destroy
+0x190a15	.rodata	Failed to delete iface %s
+0x190a2f	.rodata	Removing modules
+0x190a40	.rodata	Mapping 
+0x190a49	.rodata	%u -> %u
+0x190a52	.rodata	vxlan: vtep: 
+0x190a60	.rodata	VTEP Iface doesn't exist, nothing to remove
+0x190a8c	.rodata	Unmapping 
+0x190a97	.rodata	%u -> %s
+0x190aa0	.rodata	socket error:
+0x190aae	.rodata	bind error:
+0x190aba	.rodata	send error:
+0x190ac6	.rodata	recv error:
+0x190ad2	.rodata	message is not ok
+0x190ae4	.rodata	netlink error: 
+0x190af4	.rodata	message receive error
+0x190b0a	.rodata	error: not enough space for attribute data
+0x190b35	.rodata	error: bytes left over
+0x190b4c	.rodata	error: could not parse mcast group
+0x190b6f	.rodata	error: failed to parse mcast groups
+0x190b93	.rodata	spi-poe-upgrade: 
+0x190ba5	.rodata	warning: 
+0x190baf	.rodata	spiFlashIoctl
+0x190bc6	.rodata	parsing upgrade fw file
+0x190bde	.rodata	fw len=
+0x190be6	.rodata	 model=
+0x190bee	.rodata	failed to read ctrl version, reset
+0x190c11	.rodata	cannot read ctrl version
+0x190c2a	.rodata	ctrl version too old, can't upgrade 
+0x190c4f	.rodata	cannot read ctrl model
+0x190c66	.rodata	upgrade not needed
+0x190c79	.rodata	fw model does not match ctrl model!
+0x190c9d	.rodata	bl start failed
+0x190cad	.rodata	wrong bl start magic
+0x190cc2	.rodata	bootloader version=
+0x190cd6	.rodata	bl enable-write failed
+0x190ced	.rodata	bl erase failed
+0x190cfd	.rodata	writeSpiFlashPage
+0x190d0f	.rodata	eraseSpiFlashRow
+0x190d20	.rodata	upgrade OK, error count 
+0x190d39	.rodata	write fail count 
+0x190d4b	.rodata	error reading vxlan fdb - no buffer space available
+0x190d7f	.rodata	error - 
+0x190d88	.rodata	VTEP Iface unavailable, postponing init
+0x190db0	.rodata	VTEP added to FDB
+0x190dc2	.rodata	VTEP Iface not Up, postponing init
+0x190de5	.rodata	 Up
+0x190de9	.rodata	 Down
+0x190def	.rodata	 offloaded=
+0x190dfb	.rodata	message exchange error
+0x190e12	.rodata	error getting wg family id
+0x190e2d	.rodata	inet_pton: 
+0x190e39	.rodata	unexpected peer endpoint data
+0x190e57	.rodata	Port must be in the range [1, 65535]
+0x190e7c	.rodata	VNI must be in the range [0, %u]
+0x190e9d	.rodata	Parent Iface not available, postponing init
+0x190ec9	.rodata	failed to get iface index for '
+0x190ee9	.rodata	, is vrf enabled?
+0x190efb	.rodata	Failed to create iface %s
+0x190f15	.rodata	failed to set device mac address
+0x190f36	.rodata	Iface created 
+0x190f45	.rodata	Interface with VNI %u already exists
+0x190f6a	.rodata	Loading modules
+0x190f7a	.rodata	kernel/net/ipv4/udp_tunnel.ko
+0x190f98	.rodata	kernel/net/ipv6/ip6_udp_tunnel.ko
+0x190fba	.rodata	drivers/net/vxlan2.ko
+0x190fd0	.rodata	Created
+0x190fd8	.rodata	Destroyed
+0x190fe2	.rodata	 is still a member of VLAN 
+0x190ffe	.rodata	 is a new member of VLAN 
+0x191018	.rodata	 is NO longer a member of VLAN 
+0x191038	.rodata	[Interface]
+0x191044	.rodata	[Peer]
+0x19104b	.rodata	error: no equal sign
+0x191060	.rodata	ListenPort
+0x19106b	.rodata	PrivateKey
+0x191076	.rodata	FwMark
+0x19107d	.rodata	DNS
+0x191081	.rodata	Table
+0x191087	.rodata	PreUp
+0x19108d	.rodata	PostUp
+0x191094	.rodata	PreDown
+0x19109c	.rodata	PostDown
+0x1910a5	.rodata	SaveConfig
+0x1910b0	.rodata	error: unexpected iface key: '
+0x1910cf	.rodata	error: peers empty
+0x1910e2	.rodata	Endpoint
+0x1910eb	.rodata	error: invalid endpoint
+0x191103	.rodata	PublicKey
+0x19110d	.rodata	AllowedIPs
+0x191118	.rodata	error: invalid allowed ips
+0x191133	.rodata	PersistentKeepalive
+0x191147	.rodata	error: invalid keepalive
+0x191160	.rodata	PresharedKey
+0x19116d	.rodata	error: unexpected peer key: '
+0x19118b	.rodata	error: unexpected section
+0x1911a5	.rodata	Already have a vtep with same ip/port combination
+0x1911d7	.rodata	Interface must be VXLAN
+0x1911ef	.rodata	Vxlan interfaces with different rem-csum settings require separate ports
+0x191238	.rodata	Vxlan interfaces with different vrf settings require separate ports
+0x19127c	.rodata	Vxlan interfaces with different checksum settings require separate ports
+0x1912c5	.rodata	local ip version must match vteps ip version
+0x1912f2	.rodata	Group ip version must match vteps ip version
+0x19131f	.rodata	Group configuration with vrf is not supported
+0x19134d	.rodata	Group must be a multicast address
+0x19136f	.rodata	Both Interface and Group must be specified
+0x19139a	.rodata	wireguard peer entry
+0x1913af	.rodata	base64 error
+0x1913bc	.rodata	error: unexpected wg key size
+0x1913da	.rodata	unable to remove interface 
+0x1913f6	.rodata	warning: allowed-address overlaps with another peer
+0x19142a	.rodata	realloc: 
+0x191434	.rodata	send: did not send all
+0x19144b	.rodata	 bytes left
+0x191457	.rodata	no device
+0x191461	.rodata	could not get peers for 
+0x19147a	.rodata	no peer 
+0x191483	.rodata	 stored
+0x19148b	.rodata	last handshake in future
+0x1914a4	.rodata	could not find peer
+0x1914b8	.rodata	no iface on WG device
+0x1914ce	.rodata	close: 
+0x1914d6	.rodata	getDhcpClientInterfaceID found untagged vlan 
+0x191504	.rodata	getDhcpClientInterfaceID found tagged vlan 
+0x191530	.rodata	getDhcpClientInterfaceID 
+0x19154a	.rodata	error: unexpected wg private key size
+0x191570	.rodata	error: failed to derive wg public key
+0x191596	.rodata	setsockopt NETLINK_EXT_ACK: 
+0x1915b3	.rodata	unexpected nlmsg_type: %u
+0x1915cd	.rodata	unexpected error: %u
+0x1915e2	.rodata	: listen port 
+0x1915f1	.rodata	Listen port already used
+0x19160a	.rodata	allowed-address conflicts other peer
+0x19162f	.rodata	missing wireguard peer 
+0x191647	.rodata	invalid ip address: 
+0x19165c	.rodata	unexpected error: 
+0x19166f	.rodata	getsockname: 
+0x19167d	.rodata	wireguard-
+0x191688	.rodata	could not get wireguard device
+0x1916a7	.rodata	failed to create wireguard link
+0x1916c7	.rodata	no device: 
+0x1916d3	.rodata	kernel/lib/crypto/libblake2s-generic.ko
+0x1916fb	.rodata	kernel/lib/crypto/libblake2s.ko
+0x19171b	.rodata	kernel/lib/crypto/libchacha.ko
+0x19173a	.rodata	kernel/arch/arm64/crypto/chacha-neon.ko
+0x191762	.rodata	kernel/arch/arm/crypto/chacha-neon.ko
+0x191788	.rodata	kernel/arch/arm64/crypto/poly1305-neon.ko
+0x1917b2	.rodata	kernel/arch/arm/crypto/poly1305-arm.ko
+0x1917d9	.rodata	kernel/lib/crypto/libpoly1305.ko
+0x1917fa	.rodata	kernel/lib/crypto/libchacha20poly1305.ko
+0x191823	.rodata	kernel/lib/crypto/libcurve25519-generic.ko
+0x19184e	.rodata	kernel/lib/crypto/libcurve25519.ko
+0x191871	.rodata	kernel/arch/arm/crypto/curve25519-neon.ko
+0x19189b	.rodata	kernel/net/ipv6/ipv6.ko
+0x1918b3	.rodata	kernel/drivers/net/wireguard/wireguard.ko
+0x1918dd	.rodata	wglog
+0x1918e3	.rodata	error: could not get wglog generic netlink family
+0x191915	.rodata	setsockopt: 
+0x191922	.rodata	error: not NLMSG_OK
+0x191936	.rodata	error: unexpected nlmsg_type
+0x191953	.rodata	error: nlmsgerr truncated
+0x19196d	.rodata	Retrying handshake with peer
+0x19198a	.rodata	Handshake for peer did not complete after 5 seconds
+0x1919be	.rodata	Sending handshake initiation to peer
+0x1919e5	.rodata	error: unexpected netlink data
+0x191a04	.rodata	ListenPort = 51820
+0x191a17	.rodata	ListenPort = 
+0x191a25	.rodata	PrivateKey = AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEA=
+0x191a5f	.rodata	PrivateKey = 
+0x191a6d	.rodata	Address = 
+0x191a78	.rodata	Address = 192.168.177.2/24
+0x191a93	.rodata	DNS = 
+0x191a9a	.rodata	MTU = 
+0x191aa1	.rodata	PublicKey = 
+0x191aae	.rodata	AllowedIPs = 0.0.0.0/0, ::/0
+0x191acb	.rodata	AllowedIPs = 
+0x191ad9	.rodata	Endpoint = 
+0x191ae5	.rodata	PresharedKey = 
+0x191af5	.rodata	PersistentKeepalive = 
+0x191b0c	.rodata	public-key matches interface public-key, peer is not created
+0x191b49	.rodata	Veth-
+0x191b4f	.rodata	acquireDone 
+0x191b5c	.rodata	 setns failed 
+0x191b6b	.rodata	 network setup failed: no ifname in netns
+0x191b95	.rodata	vethSetupNetwork 
+0x191ba7	.rodata	netlink error
+0x191bb5	.rodata	lo up failed
+0x191bc2	.rodata	eth addr add failed
+0x191bd6	.rodata	add default route failed: 
+0x191bf1	.rodata	add default route6 failed: 
+0x191c0d	.rodata	 network setup failed: 
+0x191c25	.rodata	unexpected address
+0x191c38	.rodata	no conf file
+0x191c45	.rodata	no device id
+0x191c55	.rodata	no peer id
+0x191c60	.rodata	unexpected ipprefix
+0x191c74	.rodata	unexpected client-allowed-ip
+0x191c91	.rodata	unexpected allowed-ip
+0x191ca7	.rodata	could not parse
+0x191cb7	.rodata	bad file name
+0x191cc5	.rodata	need either config-file or config-string
+0x191cee	.rodata	entry with this name already exists
+0x191d12	.rodata	invalid preshared key
+0x191d28	.rodata	invalid public key
+0x191d3b	.rodata	no allowed-address set
+0x191d52	.rodata	entry already exists
+0x191d67	.rodata	no public-key or private-key set
+0x191d88	.rodata	invalid private key
+0x191d9c	.rodata	no wg device
+0x191da9	.rodata	no device found
+0x191db9	.rodata	no peer found
+0x191dc7	.rodata	onOnuUnreachable
+0x191dd8	.rodata	: ONU not answering
+0x191dec	.rodata	unknown
+0x191df4	.rodata	ONU ranging failed after 
+0x191e0e	.rodata	 tries, restarting...
+0x191e24	.rodata	onDhcpClient id:
+0x191e35	.rodata	MPLS mangle rule
+0x191e46	.rodata	IPv6 ND proxy address
+0x191e5c	.rodata	%s%s/%s
+0x191e64	.rodata	%s%s_%s.ko
+0x191e6f	.rodata	%s%s.ko
+0x191e77	.rodata	kernel/drivers/net/veth.ko
+0x191e92	.rodata	%s vlan %u: no matching rule (nothing reaches %s)
+0x191ec4	.rodata	%s vlan %u: rule #%d DROPs it (nothing reaches %s)
+0x191ef7	.rodata	vlan %u
+0x191eff	.rodata	%s vlan %u: rule #%d strips the tag, %s gets untagged instead of %s
+0x191f43	.rodata	%s vlan %u: rule #%d rewrites tagged %s -> vlan %u toward %s
+0x191f80	.rodata	macvlan dbg: %s@%s: 
+0x191f95	.rodata	lo dbg: %s: 
+0x191fa2	.rodata	macvlan not supported on %s
+0x191fbe	.rodata	parent valid: 
+0x191fcd	.rodata	NDProxy6: install error - could not get ifindex for dev 
+0x192006	.rodata	NDProxy6: uninstall error - could not get ifindex for dev 
+0x192041	.rodata	/proc/sys/net/mpls/mark
+0x192059	.rodata	/proc/sys/net/mpls/exp
+0x192070	.rodata	stop
+0x192075	.rodata	: pid 
+0x19207c	.rodata	 did not exit
+0x19208a	.rodata	ivid
+0x19208f	.rodata	UNKNOWN
+0x19209a	.rodata	Total,
+0x1920a1	.rodata	MATCH
+0x1920a7	.rodata	TREAT
+0x1920ad	.rodata	def
+0x1920b1	.rodata	pos=
+0x1920b6	.rodata	untag:
+0x1920bd	.rodata	untag
+0x1920c3	.rodata	Drop
+0x1920c8	.rodata	VethCtrl::release 
+0x1920db	.rodata	remove netns 
+0x1920e9	.rodata	/proc/net/mpls_expstats
+0x192101	.rodata	mplsmangle: kick
+0x192112	.rodata	acquireNext
+0x19211e	.rodata	dhcp client interface changed adding 
+0x192144	.rodata	acquire 
+0x19214d	.rodata	 dhcp:
+0x192154	.rodata	generated mac 
+0x192163	.rodata	veth%u
+0x19216a	.rodata	 get macaddr failed
+0x19217e	.rodata	 could not get address in 10s
+0x19219c	.rodata	failed to setup macvlan interface - internal error
+0x1921cf	.rodata	 parent device is busy (code 
+0x1921ed	.rodata	, please make sure other devices are not using the same parent 
+0x19222d	.rodata	failed to create macvlan interface 
+0x192251	.rodata	, error code 
+0x19225f	.rodata	 is not veth
+0x19226c	.rodata	create netns 
+0x19227a	.rodata	0 %u %u
+0x192282	.rodata	uid_map
+0x19228a	.rodata	setgroups
+0x192294	.rodata	allow
+0x19229a	.rodata	gid_map
+0x1922a2	.rodata	nsCreate failed
+0x1922b2	.rodata	 could not create netns
+0x1922ca	.rodata	dhcp client added id:
+0x1922e0	.rodata	could not add dhcp client for 
+0x1922ff	.rodata	dhcp client interface changed while adding 
+0x19232b	.rodata	: failed to open 
+0x19233d	.rodata	: failed "
+0x192348	.rodata	" > 
+0x19234d	.rodata	sys/alive
+0x192357	.rodata	gpon/onu
+0x192360	.rodata	state:
+0x192367	.rodata	otag/rule_ds_dump
+0x192379	.rodata	otag/rule_us_dump
+0x19238b	.rodata	/proc/sys/net/ipv6/conf/default/proxy_ndp
+0x1923b5	.rodata	/proc/sys/net/ipv6/conf/all/proxy_ndp
+0x1923db	.rodata	DISCONNECTED
+0x1923e8	.rodata	%s_lan
+0x1923ef	.rodata	%s_wan
+0x1923f6	.rodata	unloadAll
+0x192400	.rodata	: modules failed
+0x192411	.rodata	hardReset
+0x19241b	.rodata	info omcimsg_count
+0x19242e	.rodata	%*u 0x%*x(%u)
+0x19243c	.rodata	mib me %d %d %d
+0x19244c	.rodata	Max_frame_size
+0x19245b	.rodata	mib attr get %d %d %d
+0x192471	.rodata	sys/ibc
+0x192479	.rodata	timeout 1 2
+0x192485	.rodata	softReset
+0x19248f	.rodata	gpon/mac
+0x192498	.rodata	replug %d
+0x1924a2	.rodata	trap/%s
+0x1924aa	.rodata	meter%d_enable_vector 0x%x
+0x1924c5	.rodata	meter%d_quota %u
+0x1924d6	.rodata	trap/global
+0x1924e2	.rodata	mode 1
+0x1924e9	.rodata	refresh
+0x1924f1	.rodata	pq enable 0-%u
+0x192500	.rodata	pq start 0-%u
+0x19250e	.rodata	tm/us_tsa
+0x192518	.rodata	clear %d
+0x192521	.rodata	attach %d %d 0 0 0
+0x192534	.rodata	tm/us_misc
+0x19253f	.rodata	flow_to_pq %d %d
+0x192550	.rodata	tm/ds_tsa
+0x19255a	.rodata	pgrp_mode %d 0 0 0
+0x19256d	.rodata	tm/us_pq
+0x192576	.rodata	bt dump linkready
+0x192588	.rodata	uplink_is_rady=
+0x192598	.rodata	mactab/global
+0x1925a6	.rodata	hlist_total_limit %u
+0x1925bb	.rodata	biglist_total_limit %u
+0x1925d2	.rodata	clear
+0x1925d8	.rodata	pgrp_mode 0 0 0 0
+0x1925ea	.rodata	attach %d %d 0 0
+0x1925fb	.rodata	tm/ds_pq
+0x192604	.rodata	sn %s
+0x19260a	.rodata	registration_id %s
+0x19261d	.rodata	serdes/xge_prbs
+0x19262d	.rodata	serdes_reg %s %s
+0x19263e	.rodata	serdes/onu_prbs
+0x19264e	.rodata	gpon/sw_ploam
+0x19265c	.rodata	bstpf_support 0
+0x19266c	.rodata	serdes_idle_pattern 0x55aa55aa
+0x19268b	.rodata	actfsm_resync_enable 0x11
+0x1926a5	.rodata	timer_tk4_num %u
+0x1926b6	.rodata	burst_onu_limit %u
+0x1926c9	.rodata	/dev/urandom
+0x1926d6	.rodata	0x%08X
+0x1926dd	.rodata	random_delay_seed %s
+0x1926f2	.rodata	disable_psync 0
+0x192702	.rodata	mactab_ext/global
+0x192714	.rodata	fake 1
+0x19271b	.rodata	offset 0
+0x192724	.rodata	add_wanmac 0 %s
+0x192734	.rodata	uni_supported 1
+0x192744	.rodata	sys/sw_reset
+0x192751	.rodata	enable_mask 0
+0x19275f	.rodata	tm/global
+0x192769	.rodata	gpon/global
+0x192775	.rodata	auto_refresh 0
+0x192784	.rodata	regrw_retry 2
+0x192792	.rodata	init_retry 4
+0x19279f	.rodata	spawn
+0x1927a5	.rodata	: failed, file not found
+0x1927be	.rodata	: failed to start : 
+0x1927d3	.rodata	/proc/self/fd
+0x1927e1	.rodata	env bt_linkready_down_debounce_time %u
+0x192808	.rodata	misc check_ready
+0x192819	.rodata	is_omci_ready=
+0x192828	.rodata	mib attr set 7 0 1 %s
+0x19283e	.rodata	mib attr set 7 1 1 %s
+0x192854	.rodata	mib attr set 256 0 1 %s
+0x19286c	.rodata	mib attr set 256 0 2 %s
+0x192884	.rodata	mib attr set 256 0 3 %s,0x%s
+0x1928a1	.rodata	mib attr set 257 0 1 %s
+0x1928b9	.rodata	mib attr set 257 0 2 %d
+0x1928d1	.rodata	mib attr set 256 0 10 %s
+0x1928ea	.rodata	mib attr set 256 0 11 %s
+0x192903	.rodata	mib attr set 11 0 5 0
+0x192919	.rodata	mib attr set 146 0 5 0,0,0
+0x192934	.rodata	mib attr set 2 0 1 %u
+0x19294a	.rodata	%d=%s
+0x192950	.rodata	%d=%d
+0x192956	.rodata	use_unimap 1
+0x192963	.rodata	l2if_map %s
+0x19296f	.rodata	ifname_map 
+0x19297b	.rodata	l2fontana_map %s
+0x19298c	.rodata	l2switchport_map %s
+0x1929a0	.rodata	l2pport_map %s
+0x1929af	.rodata	l2switchdevice_map %s
+0x1929c5	.rodata	the LAN
+0x1929d0	.rodata	RX rule #%d delivers tagged vlan %u but %s is not in a bridge and %u is not configured elsewhere
+0x192a31	.rodata	the OLT
+0x192a3c	.rodata	us_ctrl
+0x192a44	.rodata	ds_ctrl
+0x192a4c	.rodata	01.1 INIT
+0x192a56	.rodata	01.2 LEARNING
+0x192a64	.rodata	02.3 SN
+0x192a6c	.rodata	04 RANGING
+0x192a77	.rodata	05.1 ASSOCIATED
+0x192a87	.rodata	05.2 PENDING
+0x192a94	.rodata	06 LODS
+0x192a9c	.rodata	07 STOP
+0x192aa4	.rodata	08.1 OFF-SYNC
+0x192ab2	.rodata	08.2 LEARNING
+0x192ac0	.rodata	09 TUNING
+0x192aca	.rodata	0x39
+0x192acf	.rodata	0x15
+0x192ad4	.rodata	0x5f
+0x192ad9	.rodata	0x88
+0x192ade	.rodata	0x56
+0x192ae3	.rodata	0x2e
+0x192ae8	.rodata	auto_refresh 1
+0x192af7	.rodata	check_tcont_in_attach 1
+0x192b0f	.rodata	wa_mask 0x0c0c
+0x192b1e	.rodata	disable_dstx 0
+0x192b2d	.rodata	waiting-for-link-up
+0x192b41	.rodata	restarting-onu
+0x192b50	.rodata	configuring-onu
+0x192b60	.rodata	pairing-with-olt
+0x192b71	.rodata	online
+0x192b78	.rodata	driver-load-failed
+0x192b8b	.rodata	lost-sync-with-olt
+0x192b9e	.rodata	onu-omci-dead
+0x192bac	.rodata	onu-unreachable
+0x192bbc	.rodata	address/device combination must be unique
+0x192be6	.rodata	could not get interface index for device
+0x192c0f	.rodata	conflicting output set-mark rule
+0x192c30	.rodata	conflicting output set-exp rule
+0x192c50	.rodata	conflicting forward set-mark rule
+0x192c72	.rodata	conflicting forward set-exp rule
+0x192c93	.rodata	chain required
+0x192ca2	.rodata	exp required
+0x192caf	.rodata	set-exp or set-mark required
+0x192ccc	.rodata	lo device is read only
+0x192ce3	.rodata	already have lo device
+0x192cfa	.rodata	macvlan mtu should be less or equal to parent mtu
+0x192d2c	.rodata	macvlan cannot be attached on itself
+0x192d51	.rodata	failed to create device, please see system log for more information
+0x192d95	.rodata	same set of overlapping interfaces must be used for different containers that run at the same time 
+0x192df9	.rodata	no veth device
+0x192e08	.rodata	no INTERFACE_IDS
+0x192e19	.rodata	in use by container
+0x192e2d	.rodata	gateway6 not reachable
+0x192e44	.rodata	gateway not reachable
+0x192e5a	.rodata	AT E0 V1
+0x192e63	.rodata	ATE0
+0x192e68	.rodata	Multiple APNs are not supported
+0x192e88	.rodata	R11e-LTE
+0x192e91	.rodata	R11e-LTE6
+0x192e9b	.rodata	R11l-LTE7
+0x192ea5	.rodata	R11e-4G
+0x192ead	.rodata	AT+QFOTADL="/cache/ufs/update.zip"
+0x192ed0	.rodata	port opened
+0x192edc	.rodata	port hotplug timeout
+0x192ef1	.rodata	: disabling AT channel due to no response from modem
+0x192f26	.rodata	====== 
+0x192f2e	.rodata	 ======
+0x192f36	.rodata	getId
+0x192f3c	.rodata	include/lte.h
+0x192f4a	.rodata	bad child: 
+0x192f56	.rodata	fetch error: 
+0x192f64	.rodata	fetch: url open already open 
+0x192f82	.rodata	fetch: url open failed pipe: 
+0x192fa0	.rodata	fetch: url open can't poll 
+0x192fbc	.rodata	Error while writing file: 
+0x192fd7	.rodata	file transfer is done. checksum: 0x
+0x192ffb	.rodata	reconnect failed
+0x19300c	.rodata	Multiple APNs are not supported. Please upgrade the modem firmware to enable this feature
+0x193066	.rodata	EC200AEUHAR01A30M16_01.303.01.303
+0x193088	.rodata	ipv6 - skip 
+0x193095	.rodata	setting up dhcp for apn #
+0x1930af	.rodata	Not supported by this device!
+0x1930cd	.rodata	modem not ready
+0x1930dd	.rodata	http://upgrade.mikrotik.com/firmware/modem/
+0x193109	.rodata	ModemSimHotPlug
+0x193119	.rodata	: no response for '
+0x19312d	.rodata	', retrying
+0x193139	.rodata	port timeout
+0x193146	.rodata	EG950A
+0x19314d	.rodata	EG25-G
+0x193154	.rodata	EP06-E
+0x19315b	.rodata	EG06-A
+0x193162	.rodata	EP06-A
+0x193169	.rodata	EG12-EA
+0x193171	.rodata	EG18-EA
+0x193179	.rodata	EG120K-EA
+0x193183	.rodata	EG18EAPAR01A13M4G
+0x193195	.rodata	EG12EAPAR01A12M4G
+0x1931a7	.rodata	RG502Q-EA
+0x1931b1	.rodata	RM520N-GL
+0x1931bb	.rodata	RG520F-EU
+0x1931c5	.rodata	RG502QEAAAR11A06M4G
+0x1931d9	.rodata	RG520F-NA
+0x1931e3	.rodata	RG530F-EUEA
+0x1931ef	.rodata	RG502QEAAAR13A01M4
+0x193202	.rodata	RG520FEUEAR02A04M4
+0x193215	.rodata	RG520FNAEAR02A04M4
+0x193228	.rodata	RG530FEUEAR02A02M8G
+0x19323c	.rodata	RM520NGLAAR01A04M4G
+0x193250	.rodata	RG255C-GL
+0x19325a	.rodata	EC25-EU
+0x193262	.rodata	EC25-AF
+0x19326a	.rodata	standalone
+0x193275	.rodata	RG650E-EU/
+0x193280	.rodata	 synced
+0x193288	.rodata	 force sync
+0x193294	.rodata	rmtfs: open: unknown partition '
+0x1932b5	.rodata	', rejecting
+0x1932c2	.rodata	rmtfs: open: '
+0x1932d1	.rodata	' failed: 
+0x1932dc	.rodata	rmtfs: open: out of free client slots
+0x193302	.rodata	rmtfs: open: 
+0x193310	.rodata	rmtfs: close: #
+0x193320	.rodata	rmtfs: 
+0x193328	.rodata	 sector 
+0x193331	.rodata	 phys 0x
+0x19333a	.rodata	rmtfs: iovec: #
+0x19334a	.rodata	rmtfs: alloc: #
+0x19335a	.rodata	 size 0 asks for offset iovec mode, unsupported
+0x19338a	.rodata	 size 
+0x193391	.rodata	 => 0x
+0x193398	.rodata	rmtfs: rx: unknown request 
+0x1933b4	.rodata	/sys/class/uio/
+0x1933c4	.rodata	rmtfs: no rmtfs uio device
+0x1933df	.rodata	/maps/map0/
+0x1933eb	.rodata	rmtfs: no rmtfs uio attributes
+0x19340a	.rodata	/dev/uio
+0x193413	.rodata	rmtfs: open 
+0x193420	.rodata	rmtfs: mmap 
+0x19342d	.rodata	rmtfs: shared memory 0x
+0x193445	.rodata	 size 0x
+0x19344e	.rodata	/boot/modem_fs1
+0x19345e	.rodata	/dev/mmcblk0p1
+0x19346d	.rodata	/boot/modem_fs2
+0x19347d	.rodata	/dev/mmcblk0p2
+0x19348c	.rodata	/boot/modem_fsg
+0x19349c	.rodata	/dev/mmcblk0p3
+0x1934ab	.rodata	EG25GGDR07A08M2G_A0.301
+0x1934c3	.rodata	EC25EUGAR08A04M4G_A0.301
+0x1934dc	.rodata	RG650E-NA
+0x1934e6	.rodata	RG650V-NA
+0x1934f0	.rodata	RG650V-EU
+0x1934fa	.rodata	RG651E-NA
+0x193504	.rodata	FG101
+0x19350a	.rodata	FG621
+0x193510	.rodata	RG502QEA_VA
+0x19351c	.rodata	AT channel not responding
+0x193536	.rodata	Not supported by modem
+0x19354d	.rodata	EG950AEL
+0x193556	.rodata	EC200AEU
+0x19355f	.rodata	RM520
+0x193565	.rodata	RG620
+0x19356b	.rodata	R11e-4G_V007
+0x193578	.rodata	R11l-LTE7_V005
+0x193587	.rodata	+EEMLTESVC:
+0x193593	.rodata	+EEMLTEINTER:
+0x1935a1	.rodata	+EEMLTEINTERRAT:
+0x1935b2	.rodata	+EEMLTEINTRA:
+0x1935c0	.rodata	+EEMUMTSSVC:
+0x1935cd	.rodata	+EEMUMTSINTRA:
+0x1935dc	.rodata	+EEMUMTSINTERRAT:
+0x1935ee	.rodata	+EEMUMTSINTER:
+0x1935fd	.rodata	+EEMGINFO:
+0x193608	.rodata	+EEMGINFO :
+0x193614	.rodata	+EEMGINFOSVC:
+0x193622	.rodata	+EEMGINFOBASIC:
+0x193632	.rodata	+EEMGINFONC:
+0x19363f	.rodata	+EEMGINFOPS:
+0x19364c	.rodata	+EEMGINBFTM:
+0x193659	.rodata	+EEMGINFOGMM:
+0x193667	.rodata	*AMRCODEC:
+0x193672	.rodata	*CESQ:
+0x193679	.rodata	%SRVCHANGE
+0x193684	.rodata	R11e-LTE6_V039
+0x193693	.rodata	MikroTik_CP_2.160.000_v021
+0x1936ae	.rodata	cdc_ncm
+0x1936b6	.rodata	cdc_ether
+0x1936c0	.rodata	rndis_host
+0x1936cb	.rodata	+CSQ:
+0x1936d1	.rodata	+CESQ:
+0x1936d8	.rodata	_IP_HW0
+0x1936e0	.rodata	eSIM management unsupported
+0x1936fc	.rodata	/dev/mhi_DUN
+0x193709	.rodata	 forced reconfiguration due to inability to find SIM
+0x19373e	.rodata	firmware size: 
+0x19374e	.rodata	firmwareCRC 
+0x19375b	.rodata	+QFUPL:
+0x193763	.rodata	crc: 
+0x193769	.rodata	nsa_nr5g_band
+0x193777	.rodata	peer wait stopped
+0x193789	.rodata	nmea seen
+0x193793	.rodata	firmware model mismatch: image 0x
+0x1937b5	.rodata	, modem 0x
+0x1937c0	.rodata	fw ready: 
+0x1937cb	.rodata	firmwareReady
+0x1937d9	.rodata	modem/firmware.cpp
+0x1937ec	.rodata	fetch
+0x1937f2	.rodata	splice fail: 
+0x193800	.rodata	less tokens than values
+0x193818	.rodata	 init1:
+0x193820	.rodata	 init2:
+0x193828	.rodata	 pin:
+0x19382e	.rodata	 sms_proto:
+0x19383a	.rodata	 sms_read:
+0x193845	.rodata	 roaming:
+0x19384f	.rodata	 network:
+0x193859	.rodata	 mccmnc:
+0x193862	.rodata	 nr-band:
+0x19386c	.rodata	2:1
+0x193870	.rodata	apply config on: 
+0x193882	.rodata	disallowing roaming
+0x193896	.rodata	higher
+0x19389d	.rodata	lower
+0x1938a3	.rodata	 network advertises 
+0x1938b8	.rodata	 mtu: 
+0x1938bf	.rodata	flush aux
+0x1938c9	.rodata	 flush on 
+0x1938d4	.rodata	 forced reconfiguration due to difficulty setting link up
+0x19390e	.rodata	setup pass: 
+0x19391b	.rodata	 flush
+0x193922	.rodata	 failed to set mtu to 
+0x193939	.rodata	sim hotplug: 
+0x193947	.rodata	: usb power reset 
+0x19395a	.rodata	: activate internal slot: 
+0x193975	.rodata	/ram/appledevices.lock
+0x19398c	.rodata	rm apple s/n pairing 
+0x1939a2	.rodata	get fragment: 
+0x1939b1	.rodata	User-Agent: RouterOS 
+0x1939c7	.rodata	stable
+0x1939ce	.rodata	testing
+0x1939d6	.rodata	firmware is already up to date
+0x1939f5	.rodata	000000
+0x1939fc	.rodata	ota: index too small
+0x193a11	.rodata	ota: index version: 
+0x193a26	.rodata	ota: channel: 
+0x193a35	.rodata	ota: without imsi
+0x193a47	.rodata	ota: found prefixes: 
+0x193a5d	.rodata	ota: trying prefix: "
+0x193a73	.rodata	ota: picked definition: 
+0x193a8c	.rodata	ota: index missing field on line: 
+0x193aaf	.rodata	ota: trying stable as a fallback: 
+0x193ad2	.rodata	invalid firmware index
+0x193ae9	.rodata	RouterOS update required
+0x193b02	.rodata	no update available
+0x193b16	.rodata	bad ack: 
+0x193b20	.rodata	device inactive
+0x193b30	.rodata	unknown current version
+0x193b48	.rodata	checking...
+0x193b54	.rodata	firmware upgrade path: 
+0x193b6c	.rodata	firmware finished: 
+0x193b80	.rodata	: pci reset in 
+0x193b90	.rodata	pcie-qcom
+0x193b9a	.rodata	unknown board with pci modem: 
+0x193bb9	.rodata	firmwareTimeout
+0x193bc9	.rodata	fwup
+0x193bce	.rodata	on disconnect
+0x193bdc	.rodata	 unexpected usb disconnect
+0x193bf7	.rodata	/link_state
+0x193c03	.rodata	/vnd_create
+0x193c0f	.rodata	/vnd_remove
+0x193c1b	.rodata	: configless modem
+0x193c2e	.rodata	setup vnd: 
+0x193c3a	.rodata	/tx_queue_len
+0x193c48	.rodata	/device
+0x193c50	.rodata	fw cb 
+0x193c57	.rodata	download failed
+0x193c67	.rodata	downloading
+0x193c73	.rodata	FOTA
+0x193c78	.rodata	fw 
+0x193c7c	.rodata	at+qfdel="
+0x193c87	.rodata	:update.zip"
+0x193c94	.rodata	at+qfupl="
+0x193c9f	.rodata	:update.zip",
+0x193cad	.rodata	,10,1
+0x193cb3	.rodata	CONNECT
+0x193cbb	.rodata	upload start
+0x193cc8	.rodata	first block
+0x193cd4	.rodata	fw failed to write r=
+0x193cea	.rodata	 tx=
+0x193cef	.rodata	fw failed to read r=
+0x193d04	.rodata	 buf=
+0x193d0a	.rodata	fwfail 
+0x193d12	.rodata	 update state: 
+0x193d22	.rodata	 session: 
+0x193d2d	.rodata	: dhcp renew
+0x193d3a	.rodata	UPDATING
+0x193d43	.rodata	installing firmware
+0x193d57	.rodata	: 0%
+0x193d5c	.rodata	busnum
+0x193d63	.rodata	../
+0x193d67	.rodata	devpath
+0x193d6f	.rodata	device down
+0x193d7b	.rodata	Passthrough interface can not be slave!
+0x193da3	.rodata	Temporarily allow roaming because of roaming-only profile
+0x193ddd	.rodata	Pending eSIM notifications, please send them manually
+0x193e13	.rodata	roaming not allowed
+0x193e27	.rodata	A newer version of modem firmware is available!
+0x193e57	.rodata	resetting due to firmware installation
+0x193e7e	.rodata	resetting
+0x193e88	.rodata	: modem acquired invalid address: 
+0x193eab	.rodata	: modem acquired unusable address: 
+0x193ecf	.rodata	 for chosen subnet size: 
+0x193ee9	.rodata	: passthrough slave: 
+0x193eff	.rodata	: slave interface not ready
+0x193f1b	.rodata	qmi_wwan
+0x193f24	.rodata	setting 
+0x193f2d	.rodata	 to master 
+0x193f39	.rodata	ec25
+0x193f3e	.rodata	gps
+0x193f42	.rodata	AT+CNMI=1,1,0,1,0
+0x193f54	.rodata	AT+CMGF=0
+0x193f5e	.rodata	hotplug event
+0x193f6c	.rodata	passthrough not started
+0x193f84	.rodata	slave changed
+0x193f92	.rodata	89358152
+0x193f9b	.rodata	bam_dmux_ch_0
+0x193fa9	.rodata	slave removed
+0x193fb7	.rodata	reconfiguration
+0x193fc7	.rodata	1:1
+0x193fcb	.rodata	s53q-cp
+0x193fd3	.rodata	s53-cp
+0x193fda	.rodata	d53g-dk
+0x193fe2	.rodata	/nova/store/moduler/appledevices
+0x194003	.rodata	AT+QURCCFG="urcport","all"
+0x19401e	.rodata	+QIND: "FOTA","UPDATING"
+0x194037	.rodata	firmware finalizing
+0x19404b	.rodata	unexpected reconnect
+0x194060	.rodata	modeswitch
+0x19406b	.rodata	finalizing firmware
+0x19407f	.rodata	+QIND: "FOTA","
+0x19408f	.rodata	firmware timeout
+0x1940a0	.rodata	invalid file
+0x1940ad	.rodata	firmware file not found
+0x1940c5	.rodata	firmware URL not reachable
+0x1940e0	.rodata	Firmware unreachable
+0x1940f5	.rodata	already in progress
+0x194109	.rodata	firmware file is for a different modem
+0x194130	.rodata	invalid firmware file
+0x194146	.rodata	init 
+0x19414c	.rodata	remove orphaned slave without master: 
+0x194173	.rodata	: external slot changed
+0x19418b	.rodata	created unbound device: 
+0x1941a4	.rodata	/sys/firmware/devicetree/base/firmware-package
+0x1941d3	.rodata	defconfLte
+0x1941de	.rodata	firmware upgraded from custom path, bindstr=
+0x19420b	.rodata	firmware upgraded from custom path, device id=
+0x19423a	.rodata	 (offline)
+0x194245	.rodata	At most 
+0x19424e	.rodata	 APNs are supported
+0x194262	.rodata	not validating during init
+0x19427d	.rodata	Unsupported LTE band, bands supported by this device: 
+0x1942b4	.rodata	LTE SDL bands (
+0x1942c4	.rodata	) have no uplink, at least one regular band must be selected
+0x194301	.rodata	Unsupported NR band, bands supported by this device: 
+0x194337	.rodata	NR SDL bands (
+0x194346	.rodata	) have no uplink and SUL bands (
+0x194367	.rodata	) have no downlink, at least one regular band must be selected
+0x1943a6	.rodata	^[0-9]{5,6}$
+0x1943b3	.rodata	original > 
+0x1943bf	.rodata	updated  > 
+0x1943cb	.rodata	 invalid feature configuration have been reset to defaults
+0x194406	.rodata	iface new 
+0x194411	.rodata	/driver
+0x194419	.rodata	new platform iface
+0x19442c	.rodata	skip slave lookup
+0x19443e	.rodata	control arrived
+0x19444e	.rodata	cdc_mbim
+0x194457	.rodata	master arrived
+0x194466	.rodata	/qmi/add_mux
+0x194473	.rodata	sierra
+0x19447a	.rodata	found unbound
+0x194488	.rodata	found platform
+0x194497	.rodata	found resetting: 
+0x1944a9	.rodata	found slave (session)
+0x1944bf	.rodata	/../product
+0x1944cb	.rodata	/../serial
+0x1944d6	.rodata	unknown masterless
+0x1944e9	.rodata	fixing 
+0x1944f1	.rodata	 mac to 
+0x1944fa	.rodata	, was 
+0x194501	.rodata	/dev/mhi_MBIM
+0x19450f	.rodata	qmi disabled
+0x19451c	.rodata	unknown master
+0x19452b	.rodata	found persistent
+0x19453c	.rodata	found (bindstr1)
+0x19454d	.rodata	found master (bindstr2)
+0x194565	.rodata	iface ignored in non-ip mode
+0x194582	.rodata	 name conflict: 
+0x194593	.rodata	rename self: 
+0x1945a1	.rodata	prev apple s/n 
+0x1945b1	.rodata	ipheth
+0x1945b8	.rodata	last ota: 
+0x1945c3	.rodata	last ros-ota: 
+0x1945d2	.rodata	: replay hotplug info: 
+0x1945ea	.rodata	IPv4,IPv6
+0x1945f4	.rodata	thermal throttling level 
+0x19460e	.rodata	setting tmd:
+0x19461b	.rodata	: inject >
+0x194626	.rodata	: inject hup
+0x194633	.rodata	SIM not ready
+0x194641	.rodata	firmware error: 
+0x194655	.rodata	gsm:
+0x19465a	.rodata	umts:
+0x194660	.rodata	lte:
+0x194665	.rodata	/sys/bus/usb/devices/
+0x19467b	.rodata	modem update: found ASR bootrom device 
+0x1946a3	.rodata	using existing firmware file
+0x1946c0	.rodata	/ram/modem_update.bin
+0x1946d6	.rodata	.part
+0x1946dc	.rodata	modem update: started
+0x1946f2	.rodata	/sys/
+0x1946f8	.rodata	/device/
+0x194701	.rodata	modalias
+0x19470a	.rodata	bInterfaceNumber
+0x19471b	.rodata	/..
+0x19471f	.rodata	/idVendor
+0x194729	.rodata	/idProduct
+0x194734	.rodata	modeswitch: skipped, resetting device
+0x19475a	.rodata	modeswitch: skipped, pci device
+0x19477a	.rodata	modeswitch: skipped, pci device, other: 
+0x1947a3	.rodata	modeswitch: hotplug 
+0x1947b8	.rodata	Android
+0x1947c0	.rodata	at+qcfg="usbnet",0
+0x1947d3	.rodata	at+qcfg="usbnet",2
+0x1947e6	.rodata	rpmsg_ctrl
+0x1947f1	.rodata	/sys/class/rpmsg/
+0x194803	.rodata	qcom,mss
+0x19480c	.rodata	remoteproc-mss
+0x19481b	.rodata	/dev/
+0x194821	.rodata	rpmsg open: 
+0x19482e	.rodata	rpmsg ioctl
+0x19483a	.rodata	switching to qmux ctrl port: 
+0x194858	.rodata	AT+GTUSBMODE=40
+0x194868	.rodata	AT+GTUSBMODE=30
+0x194878	.rodata	at+ser=7,1
+0x194883	.rodata	-mss-pil
+0x19488c	.rodata	pci:17cb:306
+0x194899	.rodata	pci:17cb:308
+0x1948a6	.rodata	pci:
+0x1948ab	.rodata	uname info
+0x1948b6	.rodata	ec25af
+0x1948bd	.rodata	eg25g
+0x1948c3	.rodata	ec25eu
+0x1948ca	.rodata	any
+0x1948ce	.rodata	EC200A-EU/modem_update.bin
+0x1948e9	.rodata	modem_update package is not installed
+0x19490f	.rodata	modem update already running
+0x19492c	.rodata	Device not initialized
+0x194943	.rodata	No eSIM support for this interface!
+0x194967	.rodata	Version check can not be done against custom path
+0x194999	.rodata	Firmware update is not supported on this device!
+0x1949ca	.rodata	modem is disabled
+0x1949dc	.rodata	no modem for recovery found
+0x1949f8	.rodata	update started, follow progress in the modem log
+0x194a29	.rodata	cannot perform this action on slave apn interface
+0x194a5b	.rodata	sierra_net
+0x194a66	.rodata	mhi_netdev
+0x194a71	.rodata	%NOTIFYEV:
+0x194a7c	.rodata	iface created
+0x194a8a	.rodata	0x81
+0x194a8f	.rodata	Passthrough not supported for this device!
+0x194aba	.rodata	IPv6 not supported for this device
+0x194add	.rodata	APN does not exist!
+0x194af1	.rodata	invalid pin
+0x194afd	.rodata	operator format is MCCMNC
+0x194b17	.rodata	Roaming barring not supported by modem!
+0x194b3f	.rodata	5G not supported!
+0x194b51	.rodata	LTE not supported!
+0x194b64	.rodata	3G not supported!
+0x194b76	.rodata	GSM not supported!
+0x194b89	.rodata	Network mode parameter is not supported!
+0x194bb2	.rodata	only one APN can have use-network-apn enabled
+0x194be0	.rodata	modem-init not supported
+0x194bf9	.rodata	firmware update in progress
+0x194c15	.rodata	can only enable APNs in order after the last enabled one
+0x194c4e	.rodata	only the last enabled APN can be disabled
+0x194c78	.rodata	No APN profile set
+0x194c8b	.rodata	master interface change is not possible
+0x194cb3	.rodata	Queue config is done on master device!
+0x194cda	.rodata	master interface does not support multiple slaves
+0x194d0c	.rodata	master is inactive at the moment
+0x194d2d	.rodata	invalid master interface
+0x194d46	.rodata	only slave apn interfaces can be added
+0x194d6d	.rodata	can add only disabled APNs after disabled one
+0x194d9b	.rodata	Not allowed!
+0x194da8	.rodata	Device is present!
+0x194dbb	.rodata	only the last slave apn interface can be removed
+0x194dec	.rodata	: adding DHCP network failed: 
+0x194e0b	.rodata	pci reloaded after 
+0x194e1f	.rodata	: adding DHCP lease failed: 
+0x194e3c	.rodata	 found peer: 
+0x194e4a	.rodata	modem update: 
+0x194e59	.rodata	success
+0x194e61	.rodata	AT+QCFG="usbnet"
+0x194e72	.rodata	+QCFG:
+0x194e79	.rodata	AT+CFUN=1,1
+0x194e85	.rodata	aborted
+0x194e8d	.rodata	' check failed.
+0x194e9d	.rodata	: adding DHCP server failed: 
+0x194ebb	.rodata	: reusing existing DHCP server
+0x194eda	.rodata	child kill: pid not found: 
+0x194ef6	.rodata	child kill: killing 
+0x194f0b	.rodata	, level: 
+0x194f15	.rodata	pa mitigation device not found
+0x194f37	.rodata	recovery: 
+0x194f42	.rodata	init-string failed: 
+0x194f57	.rodata	download error: 
+0x194f68	.rodata	failed to open downloaded file
+0x194f87	.rodata	file download error
+0x194f9b	.rodata	DATA5_CNTL
+0x194fa6	.rodata	Quectel
+0x194fae	.rodata	/ram/pckg/
+0x194fb9	.rodata	/lib/firmware/npkver
+0x194fce	.rodata	installed firmware: 
+0x194fe3	.rodata	please use firmware-upgrade command to install 
+0x195013	.rodata	/name
+0x195019	.rodata	rmtfs
+0x19501f	.rodata	Started Download: '
+0x195033	.rodata	/ram/modemtask_
+0x195043	.rodata	mhi switch
+0x19504e	.rodata	/authorized
+0x19505a	.rodata	modeswitch: -check mode- 
+0x195074	.rodata	modeswitch: -ok-
+0x195085	.rodata	modeswitch: -no ctrl-
+0x19509b	.rodata	modeswitch: -no tty-
+0x1950b0	.rodata	AT+CGACT?
+0x1950ba	.rodata	+CGACT:
+0x1950c2	.rodata	AT+QNETDUALCHCFG=1,
+0x1950d6	.rodata	AT+QNETDEVCTL=%u,1,0
+0x1950eb	.rodata	/tty/
+0x1950f1	.rodata	/dev
+0x1950f6	.rodata	%d:%d
+0x1950fc	.rodata	modeswitch: autoswitch 
+0x195114	.rodata	bInterfaceClass
+0x195124	.rodata	bInterfaceSubClass
+0x195137	.rodata	modeswitch: switching 
+0x19514e	.rodata	could not open modem
+0x195163	.rodata	modem notification timeout
+0x19517e	.rodata	failed to open file
+0x195192	.rodata	+CEREG:
+0x19519a	.rodata	ota recovery
+0x1951a7	.rodata	AT+QCFG="usbnet",2
+0x1951ba	.rodata	slave linkstate changed
+0x1951d2	.rodata	no interface for too long
+0x1951ec	.rodata	DATA40_CNTL
+0x1951f8	.rodata	 DED 
+0x1951fe	.rodata	cop failed: 
+0x19520b	.rodata	+CFUN: %d
+0x195215	.rodata	cfun 
+0x19521b	.rodata	+CESQ: %d,%d,%*d,%d,%d,%d
+0x195235	.rodata	+CSQ: %d,%d
+0x195241	.rodata	%d, %d
+0x195248	.rodata	csq failed: 
+0x195255	.rodata	IPv4: 
+0x19525c	.rodata	, DNS: 
+0x195264	.rodata	, MTU: 
+0x19526c	.rodata	IPv6: 
+0x195296	.rodata	waiting for primary PIN
+0x1952ae	.rodata	waiting for primary PUK
+0x1952c6	.rodata	SIM PIN2
+0x1952cf	.rodata	waiting for secondary PIN
+0x1952e9	.rodata	SIM PUK2
+0x1952f2	.rodata	waiting for secondary PUK
+0x19530c	.rodata	PH-NET PIN
+0x195317	.rodata	waiting for network personalization PIN
+0x19533f	.rodata	PH-NET PUK
+0x19534a	.rodata	waiting for network personalization PUK
+0x195372	.rodata	PH-SIM PIN
+0x19537d	.rodata	waiting for lock phone to SIM PIN
+0x19539f	.rodata	PH-FSIM PIN
+0x1953ab	.rodata	waiting for lock phone to first SIM PIN
+0x1953d3	.rodata	PH-FSIM PUK
+0x1953df	.rodata	waiting for lock phone to first SIM PUK
+0x195407	.rodata	PH-NETSUB PIN
+0x195415	.rodata	waiting for network subset PIN
+0x195434	.rodata	PH-NETSUB PUK
+0x195442	.rodata	waiting for network subset PUK
+0x195461	.rodata	PH-SP PIN
+0x19546b	.rodata	waiting for service provider PIN
+0x19548c	.rodata	PH-SP PUK
+0x195496	.rodata	waiting for service provider PUK
+0x1954b7	.rodata	PH-CORP PIN
+0x1954c3	.rodata	waiting for corporate PIN
+0x1954dd	.rodata	PH-CORP PUK
+0x1954e9	.rodata	waiting for corporate PUK
+0x195503	.rodata	SIM not present
+0x195513	.rodata	+COPS:
+0x19551a	.rodata	%d , "%*32[^"]" , "%31[^"]" , "%31[^"]" , %d
+0x195547	.rodata	unknown revision: 
+0x19555a	.rodata	AT+CGDCONT=%d,"%s","%s"
+0x195572	.rodata	file too big 
+0x195580	.rodata	write error
+0x19558c	.rodata	read error
+0x195597	.rodata	-- will return: `
+0x1955a9	.rodata	AT+QCFG="band",0,
+0x1955bb	.rodata	AT*BAND=
+0x1955c4	.rodata	,78,147,
+0x1955cd	.rodata	,3,0
+0x1955d2	.rodata	AT^SYSCFG=2
+0x1955de	.rodata	AT^SYSCFGEX="00"
+0x1955ef	.rodata	AT^SYSCFG=14
+0x1955fc	.rodata	AT^SYSCFGEX="03"
+0x19560d	.rodata	AT^SYSCFGEX="02"
+0x19561e	.rodata	AT^SYSCFG=13
+0x19562b	.rodata	AT^SYSCFGEX="01"
+0x19563c	.rodata	,2,3FFFFFFF,
+0x19564c	.rodata	,2,7FFFFFFFFFFFFFFF,,
+0x195662	.rodata	AT+COPS=
+0x19566b	.rodata	1,2,"
+0x195674	.rodata	AT+CSQ
+0x19567b	.rodata	AT!GSTATUS?
+0x195687	.rodata	AT+COPS?
+0x195690	.rodata	AT+CNUM
+0x195698	.rodata	AT+CFUN?
+0x1956a1	.rodata	+CFUN:
+0x1956a8	.rodata	AT+NBANDLOCK=1,
+0x1956b8	.rodata	AT+QIAAPN="
+0x1956c4	.rodata	",0,"
+0x1956ca	.rodata	0,"",""
+0x1956d2	.rodata	AT+QICSGP=
+0x1956dd	.rodata	AT+QSIMSTAT=1
+0x1956eb	.rodata	AT+QSIMSTAT=0
+0x1956f9	.rodata	: Altair Band Check
+0x19570d	.rodata	AT%GETCFG="BAND"
+0x19571e	.rodata	: band change
+0x19572c	.rodata	AT%SETCFG="BAND"
+0x19573d	.rodata	: (1) Static Info
+0x19574f	.rodata	AT+QGMR
+0x195757	.rodata	AT+CGMI
+0x19575f	.rodata	AT+GMI
+0x195766	.rodata	AT+GMM
+0x19576d	.rodata	MU609
+0x195773	.rodata	AT+GMR
+0x19577a	.rodata	APSS: 
+0x195781	.rodata	AT+GSN
+0x195788	.rodata	AT+CGMM
+0x195790	.rodata	AT+CGMR
+0x195798	.rodata	v020
+0x19579d	.rodata	Nezha_MIFI
+0x1957a8	.rodata	AT+CGSN
+0x1957b0	.rodata	: (2) Pre Init
+0x1957bf	.rodata	AT+CFUN=4
+0x1957c9	.rodata	AT+CPIN?
+0x1957d2	.rodata	EMPTY ESIM
+0x1957dd	.rodata	AT+CFUN=0
+0x1957e7	.rodata	AT+CFUN=
+0x1957f0	.rodata	AT+C5GREG=2
+0x1957fc	.rodata	AT+CFUN=X
+0x195806	.rodata	: (3) Post Init
+0x195816	.rodata	AT+CFUN=1
+0x195820	.rodata	at*lwipctrl=mode
+0x195831	.rodata	mode is: bridge(2)
+0x195844	.rodata	at*lwipctrl=mode,bridge,1
+0x19585e	.rodata	AT+SYSNV=0,"usbmode"
+0x195873	.rodata	+SYSNV: "usbmode", %d
+0x195889	.rodata	AT+SYSNV=1,"usbmode",1
+0x1958a0	.rodata	AT+EEMOPT=1
+0x1958ac	.rodata	AT*CFUN=9
+0x1958b6	.rodata	AT+CEMODE=2
+0x1958c2	.rodata	AT*MRD_SN?
+0x1958cd	.rodata	: serial: 
+0x1958d8	.rodata	AT*CGDFLT=0,"
+0x1958fe	.rodata	AT+MEDCR=0,11,1
+0x19590e	.rodata	AT*POWERIND?
+0x19591b	.rodata	*POWERIND: %d
+0x195929	.rodata	AT*POWERIND=0
+0x195937	.rodata	AT*READVER
+0x195942	.rodata	AT%TRSHCMD="INTERNAL_DHCP","disable"
+0x195967	.rodata	at%srvchange=debug,
+0x19597b	.rodata	at%getacfg=lte-gw.modem_fw_logs.logs_mode
+0x1959a5	.rodata	at%setacfg=lte-gw.modem_fw_logs.logs_mode,disabled
+0x1959d8	.rodata	at%srvchange=comm,
+0x1959eb	.rodata	AT+QCFG="call_control"
+0x195a02	.rodata	+QCFG: "call_control",%d,%d
+0x195a1e	.rodata	AT+QCFG="call_control",1,1
+0x195a39	.rodata	AT+QCFG="volte_disable"
+0x195a51	.rodata	+QCFG: "volte_disable",%d
+0x195a6b	.rodata	AT+QCFG="volte_disable",1
+0x195a85	.rodata	AT+QCFG="nat"
+0x195a93	.rodata	+QCFG: "nat",%d
+0x195aa3	.rodata	AT+QCFG="nat",1
+0x195ab3	.rodata	AT+QCFG="poweroffdefault"
+0x195acd	.rodata	AT+QCFG="poweroffdefault",1
+0x195ae9	.rodata	AT+QCFG="cfun4simswap"
+0x195b00	.rodata	AT+QCFG="cfun4simswap",1
+0x195b19	.rodata	AT+QNWCFG="cfun_init_mode"
+0x195b34	.rodata	+QNWCFG: "cfun_init_mode",%d
+0x195b51	.rodata	AT+QNWCFG="cfun_init_mode",0
+0x195b6e	.rodata	AT+QSIMSTAT?
+0x195b7b	.rodata	+QSIMSTAT: %d
+0x195b89	.rodata	AT+QSIMDET?
+0x195b95	.rodata	AT+QSIMDET=1,1
+0x195ba4	.rodata	AT+QSIMDET=0,0
+0x195bb3	.rodata	AT+QCFG="nat",0
+0x195bc3	.rodata	AT+QCFG="ethernet"
+0x195bd6	.rodata	+QCFG: "ethernet",%d
+0x195beb	.rodata	AT+QCFG="ethernet",0
+0x195c00	.rodata	AT+QCFG="multiusbnet"
+0x195c16	.rodata	+QCFG: "multiusbnet",%d
+0x195c2e	.rodata	AT+QCFG="multiusbnet",1,0
+0x195c48	.rodata	AT+QCFG="vlan"
+0x195c57	.rodata	+QCFG: "vlan",%d
+0x195c68	.rodata	AT+QCFG="vlan",1
+0x195c79	.rodata	AT+QCFG="autoapn"
+0x195c8b	.rodata	+QCFG: "autoapn",%d
+0x195c9f	.rodata	AT+QCFG="autoapn",0
+0x195cb3	.rodata	AT+QINDCFG="smsfull"
+0x195cc8	.rodata	+QINDCFG: "smsfull",%d
+0x195cdf	.rodata	AT+QINDCFG="smsfull",1,1
+0x195cf8	.rodata	AT+QCEER=1
+0x195d03	.rodata	: (4) PIN
+0x195d0d	.rodata	sierra gps on
+0x195d1b	.rodata	AT+CPIN="
+0x195d25	.rodata	setting PIN failed
+0x195d38	.rodata	 code is required
+0x195d4a	.rodata	esim without profiles
+0x195d60	.rodata	: (5) Init String 1
+0x195d74	.rodata	: (6) SIM Info
+0x195d83	.rodata	AT+ICCID
+0x195d8c	.rodata	AT^ICCID?
+0x195d96	.rodata	AT+ICCID?
+0x195da0	.rodata	AT*ICCID?
+0x195daa	.rodata	AT+CCID
+0x195db2	.rodata	AT%CCID
+0x195dba	.rodata	AT+CIMI
+0x195dc2	.rodata	: (7) Network Mode and Bands
+0x195ddf	.rodata	AT*BAND?
+0x195de8	.rodata	AT*lteband=
+0x195df4	.rodata	AT+ZGDCONT=
+0x195e00	.rodata	Setting APN failed
+0x195e13	.rodata	AT+ZGPCOAUTH=
+0x195e21	.rodata	AT+COPS=0
+0x195e2b	.rodata	Operator setting failed
+0x195e43	.rodata	AT%RESETCID
+0x195e4f	.rodata	AT%PDNSET=
+0x195e5a	.rodata	CHAP
+0x195e5f	.rodata	PAP
+0x195e63	.rodata	"AT+QCFG="roamserviceex"
+0x195e7c	.rodata	"AT+QCFG="roamserviceex",
+0x195e96	.rodata	EC200AEUHAR01A26M16_01.200.01.200
+0x195eb8	.rodata	AT+QNWPREFCFG="mode_pref",
+0x195ed3	.rodata	NR5G
+0x195ed8	.rodata	NR5G-SA
+0x195ee0	.rodata	lte_band
+0x195ee9	.rodata	AT+QNWPREFCFG="srv_domain",X
+0x195f06	.rodata	AT+QNWPREFCFG="roam_pref",X
+0x195f22	.rodata	AT+COPS=2
+0x195f2c	.rodata	AT+XGAUTH=
+0x195f37	.rodata	AT$QCPDPP=
+0x195f42	.rodata	AT*AUTHREQ=
+0x195f4e	.rodata	: APN autentification setup failed
+0x195f71	.rodata	AT+CGAUTH=
+0x195f7c	.rodata	AT+QCFG="nwscanmode",
+0x195f92	.rodata	Setting network scan mode failed
+0x195fb3	.rodata	: (8) Init String 2
+0x195fc7	.rodata	: (9) Finalize
+0x195fd6	.rodata	at%cmatt=1
+0x195fe1	.rodata	AT+COPS=3,0
+0x195fed	.rodata	AT+CEREG=2
+0x195ff8	.rodata	$GPS_START
+0x196003	.rodata	iface mode failed: 
+0x196017	.rodata	+QCFG: "roamserviceex",
+0x19602f	.rodata	480,50923735
+0x19603c	.rodata	*BAND
+0x196042	.rodata	160,524487
+0x19604d	.rodata	%CCID:
+0x196054	.rodata	+CCID:
+0x19605b	.rodata	*ICCID:
+0x196063	.rodata	+ICCID:
+0x19606b	.rodata	^ICCID:
+0x196073	.rodata	+QINDCFG:
+0x19607d	.rodata	+QSIMDET
+0x196086	.rodata	+QSIMSTAT
+0x196090	.rodata	+QNWCFG:
+0x196099	.rodata	*POWERIND:
+0x1960a4	.rodata	*MRD_SN
+0x1960ac	.rodata	+SYSNV:
+0x1960b4	.rodata	*LWIPIND:
+0x1960be	.rodata	AT+CGREG=2
+0x1960c9	.rodata	AT+CREG=2
+0x1960d3	.rodata	AT+CGPIAF=1,1,0,1
+0x1960e5	.rodata	AT+CMEE=2
+0x1960ef	.rodata	AT+CGEREP=2,0
+0x1960fd	.rodata	+CPIN:
+0x196104	.rodata	MikroTik_CP_2.160.000_v002
+0x19611f	.rodata	MikroTik_CP_2.160.000_v001
+0x19613a	.rodata	MikroTik_CP_2.155.000_v001
+0x196155	.rodata	NZ_CP_
+0x19615c	.rodata	n/a
+0x196160	.rodata	at%exe=cat /upload/fwup_done
+0x19617d	.rodata	$WANCALL:
+0x196187	.rodata	at$wancall=0
+0x196194	.rodata	at$wancall=1
+0x1961a1	.rodata	AT!SCACT=1,1
+0x1961ae	.rodata	#RFSTS:
+0x1961b6	.rodata	Signal Quality: RSRP = %d, RSRQ = %d, SINR = %d, RSSI = %d
+0x1961f1	.rodata	fw Upgrade marker check failed
+0x196210	.rodata	: fw fail: 
+0x19621c	.rodata	AT+CHECKATUPGRADE
+0x19622e	.rodata	+CHECKATUPGRADE:
+0x19623f	.rodata	at%exe="uci -c /tmp/ show ota_status"
+0x196265	.rodata	RSSI
+0x19626a	.rodata	RSRQ
+0x19626f	.rodata	SINR
+0x196274	.rodata	CELL_ID
+0x19627c	.rodata	LTE_RX_CHAN
+0x196288	.rodata	LTE_BAND
+0x196294	.rodata	"SYSMODE":"
+0x1962a0	.rodata	WCDMA band:
+0x1962ac	.rodata	WCDMA channel:
+0x1962bb	.rodata	LTE band:
+0x1962c5	.rodata	LTE Rx chan:
+0x1962d2	.rodata	LTE bw:
+0x1962da	.rodata	EARFCN=%d, CellID=%d, RSRP=%d, RSRQ=%d
+0x196301	.rodata	%MEAS: 
+0x196309	.rodata	 %u, %u, %*u, %*u, %*u, %u
+0x196324	.rodata	%*u, %u, %u, %u, %u
+0x196338	.rodata	AT+CGCONTRDP
+0x196345	.rodata	+CGCONTRDP:
+0x196351	.rodata	: already connected
+0x196365	.rodata	: not registred to connect
+0x196380	.rodata	: connect in progress
+0x196396	.rodata	installing
+0x1963a1	.rodata	at%exe=md5sum /upload/fwu.img
+0x1963bf	.rodata	at%exe=rm /upload/fwup_done
+0x1963db	.rodata	at%exe=update-run.sh /upload/fwu.img > /upload/fwup_out ; echo $? > /upload/fwup_done &
+0x196433	.rodata	at%ota=start
+0x196440	.rodata	at%exe="md5sum /tmp/pxa1826.img"
+0x196461	.rodata	at%exe="cp /etc/config/ota_status /tmp/"
+0x19648a	.rodata	at%exe="ota_download.sh start"
+0x1964a9	.rodata	fw transfer error
+0x1964bb	.rodata	AT+ZGACT=1,
+0x1964c7	.rodata	5G NSA
+0x1964ce	.rodata	modem AT channel timeout occurred
+0x1964f0	.rodata	radio off
+0x1964fa	.rodata	deregistered
+0x196507	.rodata	not searching
+0x196515	.rodata	denied
+0x19651c	.rodata	modem too busy
+0x19652b	.rodata	AT+COPS=?
+0x196535	.rodata	AT+CGSMS=2
+0x196540	.rodata	AT+CGSMS=3
+0x19654b	.rodata	^MONSC:
+0x196553	.rodata	update state: no change
+0x19656b	.rodata	update state: not running
+0x196585	.rodata	RBLHGGR
+0x19658d	.rodata	AT+MKK_GPIO=53,X
+0x19659e	.rodata	AT+RESET
+0x1965a7	.rodata	AT+CFUN=0,1
+0x1965b3	.rodata	AT+RSTSET
+0x1965bd	.rodata	: config ok
+0x1965c9	.rodata	replay: 
+0x1965d2	.rodata	, full reset
+0x1965df	.rodata	, power reset
+0x1965ed	.rodata	: full reset
+0x1965fa	.rodata	: reconfigure
+0x196608	.rodata	: delay: 
+0x196612	.rodata	modem hung up
+0x196620	.rodata	: reset modem
+0x19662e	.rodata	RDY found, starting modem init
+0x19664d	.rodata	$QCRMCALL V4 DOWN
+0x19665f	.rodata	$WANCALL: 
+0x19666a	.rodata	^NDISSTAT: 
+0x196676	.rodata	IPV6
+0x19667b	.rodata	connectCommit
+0x196689	.rodata	modem/at_control.cpp
+0x19669e	.rodata	!hasDHCP
+0x1966a7	.rodata	: apn 
+0x1966ae	.rodata	 doesn't exist
+0x1966bd	.rodata	: slave 
+0x1966c6	.rodata	: ipv4 changed: 
+0x1966d7	.rodata	 got prefix: 
+0x1966e5	.rodata	 router: 
+0x1966ef	.rodata	AT+CGCONTRDP=
+0x1966fd	.rodata	home
+0x196702	.rodata	event dropped: 
+0x196712	.rodata	: not registred, new reg: 
+0x19672d	.rodata	: network access technology: 
+0x19674b	.rodata	: registered 
+0x196759	.rodata	 DETACH
+0x196761	.rodata	 DEACT 
+0x196769	.rodata	 ACT 
+0x19676f	.rodata	^HCSQ: "LTE",%d,%d,%d,%d
+0x196788	.rodata	+EEMLTESVC:%*d, %*d, %*d, %*d, %d, %d, %*d, %d, %d, %*d, %*d, %*d, %*d, %d, %*d, %*d, %*d, %*d, %*d, %d
+0x1967f0	.rodata	invalid unlock code
+0x196804	.rodata	unknown version
+0x196814	.rodata	AT%ota=download
+0x196824	.rodata	at%srvchange="debug","
+0x19683b	.rodata	at%exe="cat /dev/ttyGS2 > /upload/fwu.img & stty -F/dev/ttyGS2 raw"
+0x19687f	.rodata	connecting
+0x19688a	.rodata	at+mififlag=1
+0x196898	.rodata	at+func=18,2,"
+0x1968a7	.rodata	+FUNC:
+0x1968ae	.rodata	*CESQ: %d,%d,%d,%d,%d
+0x1968c4	.rodata	MikroTik_tel_v001
+0x1968db	.rodata	AT+CESQ
+0x1968e3	.rodata	AT+QENG="servingcell"
+0x1968f9	.rodata	+QENG:
+0x196900	.rodata	AT#RFSTS
+0x196909	.rodata	AT+CPSI?
+0x196912	.rodata	+CPSI
+0x196918	.rodata	at!mstatus
+0x196923	.rodata	AT%MEAS="7"
+0x19692f	.rodata	AT%MEAS="8"
+0x19693b	.rodata	AT%MEAS="97"
+0x196948	.rodata	AT%PCONI
+0x196951	.rodata	AT^MONSC
+0x19695a	.rodata	AT+EEMGINFO?
+0x196967	.rodata	at^swwan=1,1
+0x196974	.rodata	LM960-CP
+0x19697d	.rodata	LM960A18
+0x196986	.rodata	AT#ICMCONNECT=1,1,
+0x196999	.rodata	AT#ICMCONNECT=1,1
+0x1969ab	.rodata	AT+CGCONTRDP=1
+0x1969ba	.rodata	AT$QCRMCALL=1,1
+0x1969ca	.rodata	AT+ZECMCALL=1
+0x1969d8	.rodata	+ZECMCALL:
+0x1969e3	.rodata	AT+ZECMCALL?
+0x1969f0	.rodata	AT+ZGACT=1,1
+0x1969fd	.rodata	AT^NDISDUP=1,1
+0x196a0c	.rodata	AT*CGDFAUTH=0,
+0x196a1b	.rodata	AT*AUTHReq=
+0x196a27	.rodata	AT+CGDATA="",
+0x196a35	.rodata	lte: roaming disallowed
+0x196a4d	.rodata	AT+CGDCONT?
+0x196a59	.rodata	+CGDCONT
+0x196a62	.rodata	path does not exist
+0x196a76	.rodata	+EEMGINFOSVC
+0x196a83	.rodata	+EEMUMTSSVC
+0x196a8f	.rodata	+EEMLTESVC
+0x196a9a	.rodata	*RADIOPOWER: 0
+0x196aa9	.rodata	+ZCONSTAT: 0
+0x196ab6	.rodata	+ZGIPDNS:
+0x196ac0	.rodata	LTE (CA2)
+0x196aca	.rodata	DC-HSPA+
+0x196ad3	.rodata	3G HSPA+
+0x196adc	.rodata	B32 can be used as supplemental downlink only!
+0x196b0b	.rodata	APN is required in non LTE mode, hint: internet
+0x196b3b	.rodata	Operator locking is not supported by this device!
+0x196b6d	.rodata	Physical Cell ID
+0x196b7e	.rodata	EARFCN
+0x196b85	.rodata	Bandwidth
+0x196b8f	.rodata	At most 5 bands at a time can be used!
+0x196bb6	.rodata	preparing modem
+0x196bc6	.rodata	internal error, no fw port
+0x196be1	.rodata	Device must be in running state or disabled!
+0x196c0e	.rodata	Device must be in running state!
+0x196c2f	.rodata	modem does not support direct firmware transfer
+0x196c5f	.rodata	at+cgatt=1
+0x196c6a	.rodata	Modem not registred on network!
+0x196c8a	.rodata	This feature is unsupported for this modem!
+0x196cb6	.rodata	command not provided
+0x196ccb	.rodata	Firmware upgrade in progress
+0x196ce8	.rodata	modem isn't configured yet
+0x196d09	.rodata	REG: 0
+0x196d10	.rodata	AT+COPS=3,2
+0x196d1f	.rodata	AT^NDISDUP=1,0
+0x196d2e	.rodata	+C5GREG:
+0x196d37	.rodata	+CGREG:
+0x196d3f	.rodata	1,10
+0x196d44	.rodata	+CGEV:
+0x196d4b	.rodata	+CPIN: SIM REMOVED
+0x196d5e	.rodata	+CPIN: NOT READY
+0x196d6f	.rodata	5G SA
+0x196d75	.rodata	LTE Cat-NB1
+0x196d81	.rodata	EC-GSM-IoT
+0x196d8c	.rodata	EDGE
+0x196d91	.rodata	UMTS
+0x196d96	.rodata	GSM
+0x196d9a	.rodata	GSM compact
+0x196da6	.rodata	LTE CA
+0x196dad	.rodata	init done
+0x196db7	.rodata	Only single IPv6 APN supported for this modem!
+0x196de6	.rodata	Only single selected or auto mode supported!
+0x196e13	.rodata	$QCRSRP: %d,%d,"%d"
+0x196e27	.rodata	$QCRSRQ: %*d,%*d,"%d"
+0x196e3d	.rodata	$ECMCALL: 0
+0x196e49	.rodata	at$wancall?
+0x196e55	.rodata	qmux
+0x196e5a	.rodata	sms
+0x196e5e	.rodata	send ussd
+0x196e68	.rodata	download_status=
+0x196e79	.rodata	no download status
+0x196e8c	.rodata	fw status: 
+0x196e98	.rodata	bad status
+0x196ea3	.rodata	downloading via LTE connection
+0x196ec2	.rodata	fwup result: 
+0x196ed0	.rodata	at%exe=cat /upload/fwup_out
+0x196eec	.rodata	bad image
+0x196ef6	.rodata	img sum: 
+0x196f00	.rodata	RDY timeout
+0x196f0c	.rodata	configure, state: 
+0x196f1f	.rodata	modem's control interface have reset (
+0x196f46	.rodata	master up
+0x196f50	.rodata	update slave state #
+0x196f65	.rodata	at$ecmcall=1
+0x196f72	.rodata	at$ecmcall?
+0x196f7e	.rodata	$ECMCALL:
+0x196f88	.rodata	debug mode
+0x196f93	.rodata	at%exe="cat /dev/ttyGS1 > /tmp/pxa1826.img & stty -F/dev/ttyGS1 raw"
+0x196fd8	.rodata	tlv type mismatch: 
+0x196fec	.rodata	MS_NO_LOGICAL_CHANNELS
+0x197003	.rodata	MS_SELECT_FAILED
+0x197014	.rodata	MS_INVALID_LOGICAL_CHANNEL
+0x19702f	.rodata	uicc reset
+0x19703a	.rodata	nitz
+0x19703f	.rodata	SIM not working
+0x19704f	.rodata	subscription is not active
+0x19706a	.rodata	SIM failure
+0x197076	.rodata	SIM locked
+0x197081	.rodata	no eSIM profile
+0x197091	.rodata	IMSI unknown in HLR (SIM not activated)
+0x1970b9	.rodata	illegal MS
+0x1970c4	.rodata	IMSI unknown in VLR (roaming disallowed)
+0x1970ed	.rodata	IMEI not accepted
+0x1970ff	.rodata	illegal/stolen mobile equipment
+0x19711f	.rodata	GPRS services not allowed (only voice subscription)
+0x197153	.rodata	GPRS and non-GPRS services not allowed
+0x19717a	.rodata	MS identity cannot be derived by the network
+0x1971a7	.rodata	implicitly detached
+0x1971bb	.rodata	PLMN not allowed (expired subscription)
+0x1971e3	.rodata	location area not allowed
+0x1971fd	.rodata	roaming not allowed in this location area
+0x197227	.rodata	GPRS services not allowed in this PLMN
+0x19724e	.rodata	no suitable cells in location area
+0x197271	.rodata	MSC temporarily not reachable
+0x19728f	.rodata	CS domain not available
+0x1972a7	.rodata	no reply from MS (MS busy)
+0x1972c2	.rodata	service not supported
+0x1972d8	.rodata	service option temporarily out of order
+0x197300	.rodata	congestion
+0x19730b	.rodata	semantically incorrect message
+0x19732a	.rodata	invalid mandatory information
+0x197348	.rodata	information element non-existent or not implemented
+0x19737c	.rodata	insufficient resources
+0x197393	.rodata	missing or unknown APN
+0x1973aa	.rodata	unknown PDP address or PDP type
+0x1973ca	.rodata	user authentication failed
+0x1973e5	.rodata	activation rejected by GGSN, Serving GW or PDN GW
+0x197417	.rodata	activation rejected, unspecified
+0x197438	.rodata	service option not supported
+0x197455	.rodata	service option not subscribed
+0x197473	.rodata	service out of order
+0x197488	.rodata	NSAPI already used
+0x19749b	.rodata	regular deactivation
+0x1974b0	.rodata	QoS not accepted
+0x1974c1	.rodata	SM network failure
+0x1974d4	.rodata	reactivation requested
+0x1974eb	.rodata	semantic error in TFT operation
+0x19750b	.rodata	syntactical error in TFT operation
+0x19752e	.rodata	unknown PDP context
+0x197542	.rodata	semantic errors in packet filter(s)
+0x197566	.rodata	syntactical errors in packet filter(s)
+0x19758d	.rodata	PDP context without TFT already activated
+0x1975b7	.rodata	multicast group membership timeout
+0x1975da	.rodata	PDP context mismatch
+0x1975ef	.rodata	last PDN disconnection not allowed
+0x197612	.rodata	PDP type IPv4 only allowed
+0x19762d	.rodata	PDP type IPv6 only allowed
+0x197648	.rodata	single address bearers only allowed
+0x19766c	.rodata	ESM information not received
+0x197689	.rodata	collision with network initiated request
+0x1976b2	.rodata	PDN type IPv4v6 only allowed
+0x1976cf	.rodata	PDN type IPv4 only allowed
+0x1976ea	.rodata	PDN type IPv6 only allowed
+0x197705	.rodata	PDN connection does not exist
+0x197723	.rodata	ol invalid
+0x19772e	.rodata	cancel transactions
+0x197742	.rodata	cancel #
+0x19774b	.rodata	vlan setup failed for 
+0x197762	.rodata	stop all transactions
+0x197778	.rodata	stopTransaction
+0x197788	.rodata	modem/mbim.cpp
+0x197797	.rodata	activeTransactions.empty()
+0x1977b2	.rodata	disallowed transaction: 
+0x1977cb	.rodata	updateSize
+0x1977d6	.rodata	modem/mbim_protocol.h
+0x1977ec	.rodata	size() % 4 == 0
+0x1977fc	.rodata	error: wdm message exceeds max transmit: 
+0x197826	.rodata	<<< open
+0x19782f	.rodata	<<< close
+0x197839	.rodata	<<< host error
+0x197848	.rodata	wdm <<< 
+0x197851	.rodata	ERROR: wdm send failed: busy
+0x19786e	.rodata	ERROR: wdm send failed: 
+0x197887	.rodata	hold #
+0x19788e	.rodata	sendInternal
+0x19789b	.rodata	activeTransactions.count(tid) == 0
+0x1978be	.rodata	sendQueued
+0x1978c9	.rodata	activeTransactions.count(next)
+0x1978e8	.rodata	dequeue #
+0x1978f2	.rodata	AT+NETDMSG
+0x1978fd	.rodata	+NETDMSG:
+0x197907	.rodata	QAT$QCRSRP?
+0x197913	.rodata	$QCRSRP:
+0x19791c	.rodata	QAT$QCRSRQ?
+0x197928	.rodata	$QCRSRQ:
+0x197931	.rodata	AT+ZCAINFO?
+0x19793d	.rodata	+ZCAINFO:
+0x197947	.rodata	LTE BAND %i
+0x197953	.rodata	 mbim: 
+0x19795b	.rodata	+CHECKATUPGRADE:%x,%d
+0x197971	.rodata	bad download status: 
+0x197987	.rodata	downloading via LTE connection: 
+0x1979a8	.rodata	AT%PDNACT=1,
+0x1979b5	.rodata	5G 
+0x1979b9	.rodata	1XRTT
+0x1979bf	.rodata	1XEVDO
+0x1979c6	.rodata	1XEVDORevA
+0x1979d1	.rodata	1XEVDV
+0x1979d8	.rodata	3XRTT
+0x1979de	.rodata	1XEVDOREvB
+0x1979e9	.rodata	UMB
+0x1979ed	.rodata	custom
+0x1979f4	.rodata	/usbmisc/
+0x1979fe	.rodata	+CGDCONT: 
+0x197a09	.rodata	offline
+0x197a11	.rodata	sim unlocked
+0x197a1e	.rodata	packet service detached
+0x197a36	.rodata	packet service attaching
+0x197a4f	.rodata	SIM ready
+0x197a59	.rodata	wdm >>> recv #
+0x197a68	.rodata	modem failed
+0x197a75	.rodata	no wdm device info
+0x197a88	.rodata	unable to open wdm: 
+0x197a9d	.rodata	wdm unable to get max transmit, using 
+0x197ac4	.rodata	wdm max tx 
+0x197ad0	.rodata	SIM removed
+0x197adc	.rodata	waiting for auto attach
+0x197af4	.rodata	 of 
+0x197af9	.rodata	, size: 
+0x197b02	.rodata	error: too many fragments: 
+0x197b1e	.rodata	fragment transaction ids not matching
+0x197b44	.rodata	error: expired transaction #
+0x197b61	.rodata	open done, status: 
+0x197b75	.rodata	close done: 
+0x197b82	.rodata	error: protocol error: 
+0x197b9a	.rodata	wdm bad data_length: 
+0x197bb0	.rodata	unknown: 
+0x197bba	.rodata	, error: 
+0x197bc4	.rodata	status data: 
+0x197bd2	.rodata	 unknown msg type:
+0x197be5	.rodata	poll err: 
+0x197bf0	.rodata	wdm invalid read: 
+0x197c03	.rodata	wdm small read
+0x197c12	.rodata	timeout fragment
+0x197c23	.rodata	frag out of seq
+0x197c33	.rodata	len mismatch
+0x197c40	.rodata	dup tid
+0x197c48	.rodata	not opened
+0x197c53	.rodata	cancel
+0x197c5a	.rodata	max transfer
+0x197c67	.rodata	scan interrupted
+0x197c78	.rodata	tool small input
+0x197c89	.rodata	hex parsing failed
+0x197c9c	.rodata	5G NSA needs LTE enabled!
+0x197cb6	.rodata	NEDC
+0x197cbb	.rodata	eLTE
+0x197cc0	.rodata	NG ENDC
+0x197cc8	.rodata	off, empty
+0x197cd3	.rodata	esim without profile
+0x197ce8	.rodata	vpn
+0x197cec	.rodata	voice
+0x197cf2	.rodata	admin
+0x197cf8	.rodata	app
+0x197cfc	.rodata	xcap
+0x197d01	.rodata	tether
+0x197d08	.rodata	emergency
+0x197d12	.rodata	provisioned ctx2
+0x197d23	.rodata	network blacklist
+0x197d35	.rodata	lte attach config
+0x197d47	.rodata	lte attach status
+0x197d59	.rodata	sys caps
+0x197d62	.rodata	device caps2
+0x197d6f	.rodata	device slot mappings
+0x197d84	.rodata	slot info stats
+0x197d94	.rodata	pco
+0x197d98	.rodata	bs info
+0x197da0	.rodata	location info
+0x197dae	.rodata	modem log config
+0x197dbf	.rodata	pin info ext2
+0x197dcd	.rodata	modem config
+0x197dda	.rodata	registration params
+0x197dee	.rodata	network params
+0x197dfd	.rodata	wake reason
+0x197e09	.rodata	ue policy
+0x197e13	.rodata	multiflow
+0x197e1d	.rodata	qdu
+0x197e21	.rodata	ms uicc
+0x197e29	.rodata	conn_ext
+0x197e32	.rodata	device caps
+0x197e3e	.rodata	subscriber ready status
+0x197e56	.rodata	radio state
+0x197e62	.rodata	pin list
+0x197e6b	.rodata	home provider
+0x197e79	.rodata	preferred providers
+0x197e8d	.rodata	register state
+0x197e9c	.rodata	packet service
+0x197eab	.rodata	signal state
+0x197eb8	.rodata	provisioned contexts
+0x197ecd	.rodata	service activation
+0x197ee0	.rodata	ip configuration
+0x197ef1	.rodata	device services
+0x197f01	.rodata	reserved17
+0x197f0c	.rodata	reserved18
+0x197f17	.rodata	device service subscribe list
+0x197f35	.rodata	packet statistics
+0x197f47	.rodata	network idle hint
+0x197f59	.rodata	emergency mode
+0x197f68	.rodata	ip packet filters
+0x197f7a	.rodata	multicarries providers
+0x197f91	.rodata	SIM_NOT_INSERTED
+0x197fa2	.rodata	BAD_SIM
+0x197faa	.rodata	PIN_REQUIRED
+0x197fb7	.rodata	PIN_DISABLED
+0x197fc4	.rodata	NOT_REGISTERED
+0x197fd3	.rodata	PROVIDERS_NOT_FOUND
+0x197fe7	.rodata	NO_DEVICE_SUPPORT
+0x197ff9	.rodata	PROVIDER_NOT_VISIBLE
+0x19800e	.rodata	DATA_CLASS_NOT_AVAILABLE
+0x198027	.rodata	PACKET_SERVICE_DETACHED
+0x19803f	.rodata	MAX_ACTIVATED_CONTEXTS
+0x198056	.rodata	NOT_INITIALIZED
+0x198066	.rodata	VOICE_CALL_IN_PROGRESS
+0x19807d	.rodata	CONTEXT_NOT_ACTIVATED
+0x198093	.rodata	SERVICE_NOT_ACTIVATED
+0x1980a9	.rodata	INVALID_ACCESS_STRING
+0x1980bf	.rodata	INVALID_USER_NAME_PWD
+0x1980d5	.rodata	RADIO_POWER_OFF
+0x1980e5	.rodata	INVALID_PARAMETERS
+0x1980f8	.rodata	READ_FAILURE
+0x198105	.rodata	WRITE_FAILURE
+0x198113	.rodata	RESERVED
+0x19811c	.rodata	NO_PHONEBOOK
+0x198129	.rodata	PARAMETER_TOO_LONG
+0x19813c	.rodata	STK_BUSY
+0x198145	.rodata	OPERATION_NOT_ALLOWED
+0x19815b	.rodata	MEMORY_FAILURE
+0x19816a	.rodata	INVALID_MEMORY_INDEX
+0x19817f	.rodata	MEMORY_FULL
+0x19818b	.rodata	FILTER_NOT_SUPPORTED
+0x1981a0	.rodata	DSS_INSTANCE_LIMIT
+0x1981b3	.rodata	INVALID_DEVICE_SERVICE_OPERATION
+0x1981d4	.rodata	AUTH_INCORRECT_AUTN
+0x1981e8	.rodata	AUTH_SYNC_FAILURE
+0x1981fa	.rodata	AUTH_AMF_NOT_SET
+0x19820b	.rodata	+CGCONTRDP: 
+0x198218	.rodata	AT+NETSHAREACT=1,1,0
+0x19822d	.rodata	qmux started 
+0x19823b	.rodata	slot activated: 
+0x19824c	.rodata	logical, removable
+0x19825f	.rodata	logical
+0x198267	.rodata	data subclass: 
+0x198277	.rodata	cust data class: 
+0x198289	.rodata	model: 
+0x198291	.rodata	device caps:
+0x19829e	.rodata	 cls:
+0x1982a4	.rodata	 sms:
+0x1982aa	.rodata	 sim:
+0x1982b0	.rodata	 ctr:
+0x1982b6	.rodata	 max_sess:
+0x1982c1	.rodata	invalid max_sess
+0x1982d2	.rodata	qmux not ready
+0x1982e1	.rodata	qmi data tx service: 
+0x1982f7	.rodata	qmi tlv: 
+0x198301	.rodata	umts serving: 
+0x198310	.rodata	 lac:
+0x198316	.rodata	 freq ul:
+0x198320	.rodata	 freq dl:
+0x19832a	.rodata	 uarfcn:
+0x198333	.rodata	 rscp:
+0x19833a	.rodata	 ecno:
+0x198341	.rodata	array count mismatch
+0x198356	.rodata	umts neighbors: 
+0x198367	.rodata	lte serving: 
+0x198375	.rodata	 phy cell:
+0x198380	.rodata	 earfcn:
+0x198389	.rodata	 rsrp:
+0x198390	.rodata	 rsrq:
+0x198397	.rodata	lte neighbors: 
+0x1983a7	.rodata	nr serving: 
+0x1983b4	.rodata	 sinr:
+0x1983bb	.rodata	nr neighbors: 
+0x1983ca	.rodata	 data subclass:
+0x1983da	.rodata	 tac:
+0x1983e0	.rodata	version rel:
+0x1983ed	.rodata	 ext:
+0x1983f3	.rodata	connect extensions disabled
+0x19840f	.rodata	lte attach ctx 
+0x19841f	.rodata	 ip: 
+0x198425	.rodata	set radio: 
+0x198431	.rodata	sys caps exec:
+0x198440	.rodata	 slots:
+0x198448	.rodata	 concurrency:
+0x198456	.rodata	do attach 
+0x198461	.rodata	do connect 
+0x19846d	.rodata	activate
+0x198476	.rodata	modem did not respect lte attach config ip type
+0x1984a6	.rodata	[network provided]
+0x1984b9	.rodata	 iptype: 
+0x1984c3	.rodata	get ip config #
+0x1984d3	.rodata	all bearers failed, restarting
+0x1984f2	.rodata	slot already active: 
+0x198508	.rodata	no slot mapping support
+0x198520	.rodata	no esim
+0x198528	.rodata	activate slot #
+0x198538	.rodata	request register, operator: 
+0x198555	.rodata	[auto]
+0x19855c	.rodata	query visible providers
+0x198574	.rodata	set lte attach apn: 
+0x198589	.rodata	, msg: 0x
+0x198593	.rodata	USSD response: 
+0x1985a3	.rodata	ol too small
+0x1985b0	.rodata	provisioned ctx2: 
+0x1985c3	.rodata	, type: 
+0x1985cc	.rodata	, source: 
+0x1985d7	.rodata	, ip type: 
+0x1985e3	.rodata	, enabled: 
+0x1985ef	.rodata	, roam: 
+0x1985f8	.rodata	, apn: 
+0x198600	.rodata	, user: 
+0x198609	.rodata	, password: 
+0x198616	.rodata	provisioned ctx: 
+0x198628	.rodata	processed by handler: 
+0x19863f	.rodata	lte status: 
+0x19864c	.rodata	, nwe: 
+0x198654	.rodata	modem config status: 
+0x19866a	.rodata	 name: 
+0x198672	.rodata	new message #
+0x198680	.rodata	error: sms store is full
+0x198699	.rodata	unsupported sms format: 
+0x1986b2	.rodata	 pdu: 
+0x1986b9	.rodata	sms service center 
+0x1986cd	.rodata	wrong PIN
+0x1986d7	.rodata	transaction error
+0x1986e9	.rodata	sim locked type: 
+0x1986fb	.rodata	 attempts: 
+0x198707	.rodata	PUK required
+0x198714	.rodata	other than PIN1 required
+0x19872d	.rodata	PIN required, but not provided
+0x19874c	.rodata	one PIN retry remaining, SIM unlock by other means required
+0x198788	.rodata	send pin
+0x198791	.rodata	subscriber ready state: 
+0x1987aa	.rodata	salt
+0x1987af	.rodata	foxc
+0x1987b4	.rodata	beforeHash=
+0x1987c0	.rodata	hash=
+0x1987c6	.rodata	retrying network selection with radio on
+0x1987ef	.rodata	, gsm
+0x1987f5	.rodata	, cdma
+0x1987fc	.rodata	error: modem firmware bug: 
+0x198818	.rodata	network mode selection failed
+0x198836	.rodata	error: continuing after: 
+0x198850	.rodata	mccmnc=
+0x198858	.rodata	roaming text: 
+0x198867	.rodata	register state: 
+0x198878	.rodata	, avail data classes: 0x
+0x198891	.rodata	waiting for modem to make up it's mind
+0x1988b8	.rodata	ps attach failed
+0x1988c9	.rodata	packet service: 
+0x1988da	.rodata	unhandled command: 
+0x1988ee	.rodata	connect: #
+0x1988f9	.rodata	connect failed (invalid apn)
+0x198916	.rodata	connect failed (service not activated)
+0x19893d	.rodata	waiting for done
+0x19894e	.rodata	resync connect state
+0x198963	.rodata	received ip config #
+0x198978	.rodata	error: session does not exist
+0x198996	.rodata	already have an IP config
+0x1989b0	.rodata	IP config have changed, updating
+0x1989d1	.rodata	bearers failed
+0x1989e0	.rodata	deactivated
+0x1989ec	.rodata	deactivating
+0x1989f9	.rodata	operator
+0x198a02	.rodata	no action required
+0x198a15	.rodata	terminated by network
+0x198a2b	.rodata	other local client
+0x198a3e	.rodata	operation not supported
+0x198a56	.rodata	network timeout
+0x198a66	.rodata	detaching
+0x198a70	.rodata	partner
+0x198a78	.rodata	radio failing
+0x198aab	.rodata	1.0-2.0 %
+0x198acd	.rodata	>8.0 %
+0x198ad4	.rodata	short detach period elapsed
+0x198af0	.rodata	at reset
+0x198af9	.rodata	AT+QFOTADL="/data/ufs/update.zip"
+0x198b1b	.rodata	packet too small
+0x198b2c	.rodata	network params: 
+0x198b3d	.rodata	Unexpected unsolicited task finish
+0x198b60	.rodata	at channel hup
+0x198b6f	.rodata	AT+QUIMSLOT?
+0x198b7c	.rodata	+QUIMSLOT:
+0x198b87	.rodata	+CSQ%*[: ]%d,%d
+0x198b97	.rodata	+QXPOWER: %d,%d,%d,%d
+0x198bad	.rodata	+QNWCFG: "lte_l1_para",%d,%d,%d,%d
+0x198bd0	.rodata	+QNETINFO: "cmr",%d,%d,%d
+0x198bea	.rodata	AT^SYSCFGEX="99","all",4,3,
+0x198c06	.rodata	No tasks to run!
+0x198c17	.rodata	Received Hangup from modem
+0x198c32	.rodata	AT+QFOTADL="/oem_data/UFS/update.zip"
+0x198c58	.rodata	AT+QCFG="ims"
+0x198c66	.rodata	after reset
+0x198c72	.rodata	afterReset
+0x198c7d	.rodata	modem/quectel.cpp
+0x198c8f	.rodata	revision ext: 
+0x198c9e	.rodata	+QNWCFG: %d,%d,%d,%d
+0x198cb3	.rodata	restore flash backup
+0x198cc8	.rodata	EG12-GT
+0x198cd0	.rodata	EG18-NA
+0x198cd8	.rodata	LTE-A Module
+0x198ce5	.rodata	RM502Q-AE
+0x198cef	.rodata	RM510Q-GL
+0x198cf9	.rodata	RM530N-GL
+0x198d03	.rodata	Modem connected
+0x198d13	.rodata	Modem disconnected
+0x198d26	.rodata	AT+QPOWD=0
+0x198d31	.rodata	POWERED DOWN
+0x198d3e	.rodata	quectel off
+0x198d4a	.rodata	AT+EGMR=0,5
+0x198d56	.rodata	+EGMR:
+0x198d5d	.rodata	AT+QPRTPARA=4
+0x198d6b	.rodata	+QPRTPARA
+0x198d75	.rodata	AT+QNVFR="/nv/item_files/Thin_UI/enable_thin_ui_cfg"
+0x198daa	.rodata	+QNVFR:
+0x198db2	.rodata	AT+QCFG="pdp/duplicatechk"
+0x198dcd	.rodata	AT+QNVR=5280,0
+0x198ddc	.rodata	+QNVR:
+0x198df8	.rodata	AT+QNVFR="/nv/item_files/rfnv/00026811"
+0x198e20	.rodata	device service: 
+0x198e31	.rodata	 commands 
+0x198e3c	.rodata	basic connect extensions service
+0x198e5d	.rodata	qmux service
+0x198e6a	.rodata	ms uicc service
+0x198e7a	.rodata	EG800Q-NA/
+0x198e85	.rodata	EG800K-EU/
+0x198e90	.rodata	EC200A-EU/
+0x198e9b	.rodata	EG950A-ENL/
+0x198ea7	.rodata	AT+QENG="neighbourcell"
+0x198ebf	.rodata	AT+QCAINFO
+0x198eca	.rodata	+QCAINFO:
+0x198ed4	.rodata	AT+QRXPWR?
+0x198edf	.rodata	+QRXPWR:
+0x198ee8	.rodata	AT+QRSRP?
+0x198ef2	.rodata	+QRSRP:
+0x198efa	.rodata	AT+QXPOWER
+0x198f05	.rodata	+QXPOWER:
+0x198f0f	.rodata	AT+QNETINFO="cmr"
+0x198f21	.rodata	+QNETINFO:
+0x198f2c	.rodata	AT+QNWCFG="lte_l1_para"
+0x198f44	.rodata	AT+QRSRP
+0x198f4d	.rodata	AT+QNWCFG="lte_rx_power"
+0x198f66	.rodata	AT+QNWCFG="lte_csi"
+0x198f7a	.rodata	AT+QCFG="band",
+0x198f8a	.rodata	d3,
+0x198f8e	.rodata	bff,
+0x198f93	.rodata	8d0,
+0x198f98	.rodata	260,
+0x198f9d	.rodata	AT+QNWPREFCFG="
+0x198fad	.rodata	5af0,
+0x198fb3	.rodata	8f0,
+0x198fb8	.rodata	firmwareUnsolicited
+0x198fcc	.rodata	fwTaskCtrl
+0x198fd7	.rodata	bad exit status
+0x198fe7	.rodata	bad END exit status
+0x198ffb	.rodata	uploading 
+0x199006	.rodata	Started Firmware upgrade
+0x19901f	.rodata	AT+QFOTADL="
+0x19902c	.rodata	AT+QCFG="usbifc",2,2
+0x199041	.rodata	+QUIMSLOT
+0x19904b	.rodata	AT+QCFG="dhcppktfltr"
+0x199061	.rodata	EG12EAPAR01A11M4G
+0x199073	.rodata	AT+QNWCFG="lte_l1_para_ctrl"
+0x199090	.rodata	EG18EAPAR01A12M4G
+0x1990a2	.rodata	EG120KEAAAR01A09M2G
+0x1990b6	.rodata	LHGGM
+0x1990bc	.rodata	AT+QNWCFG="dis_4mimo_enable"
+0x1990d9	.rodata	AT+QNWCFG="csi_ctrl"
+0x1990ee	.rodata	AT+QNWCFG="lte_csi_ext"
+0x199106	.rodata	AT+QNWCFG="nr5g_csi_ext"
+0x19911f	.rodata	AT+QNWCFG="LTE_tx_pwr"
+0x199136	.rodata	AT+QCAINFO?
+0x199142	.rodata	RG502QEAAAR13A03M4G
+0x199156	.rodata	RG520FEUEAR03A02M4G
+0x19916a	.rodata	RG520FEUEAR03A08M4G_A0.300.A0.300
+0x19918c	.rodata	RG520FEUEAR03A08M4GX_01.300.01.300
+0x1991af	.rodata	RG502QEAAAR13A03M4G_02.303.02.303
+0x1991d1	.rodata	AT+QNWCFG="NR5G_ulTBsize",0
+0x1991ed	.rodata	AT+QNWCFG="dis_rplmnact",1
+0x199208	.rodata	AT+QNWCFG="data_path",1
+0x199220	.rodata	AT+QPRTPARA=3
+0x19922e	.rodata	AT+QNWCFG="rat_seq",0403
+0x199247	.rodata	AT+QNETINFO="cmrctl",1
+0x19925e	.rodata	AT+QNWCFG="lte_csi",1
+0x199274	.rodata	AT+QNWPREFCFG="rat_acq_order",LTE:WCDMA
+0x19929c	.rodata	AT+QNWCFG="bearer",0,1
+0x1992b3	.rodata	AT+QCFG="lte/bandprior",3,7,1
+0x1992d1	.rodata	EG12EAPAR01A15M4G
+0x1992e3	.rodata	EG120KEAAAR01A10M2G_A0.301.A0.301
+0x199305	.rodata	EG18EAPAR01A14M4G_01.300.01.300
+0x199325	.rodata	EG12EAPAR01A15M4G_01.300.01.300
+0x199345	.rodata	firmware interface not found
+0x199362	.rodata	00.000
+0x199369	.rodata	firmware installed
+0x19937c	.rodata	313
+0x199380	.rodata	312
+0x199384	.rodata	311
+0x199388	.rodata	310
+0x19938c	.rodata	EG06ALAR02A07M4G_01.005.01.005
+0x1993ab	.rodata	EG06ALAR02A07M4G
+0x1993bc	.rodata	EP06ALAR02A08M4G_01.009.01.009
+0x1993db	.rodata	EP06ALAR02A07M4G
+0x1993ec	.rodata	+QNETBINDSTATUS: 
+0x1993fe	.rodata	+QSIMSTAT:
+0x199409	.rodata	+QNETDEVSTATUS:
+0x199419	.rodata	firmware url part 2 unreachable
+0x199439	.rodata	firmware url unreachable
+0x199452	.rodata	custom path must be url to part 1 ending with _1
+0x199483	.rodata	this device can not upgrade from custom path
+0x1994b0	.rodata	option
+0x1994b7	.rodata	image.mini_2
+0x1994c4	.rodata	image.mini_1
+0x1994d1	.rodata	firmware upgrade not supported
+0x1994f0	.rodata	firmware upgrade already running
+0x199511	.rodata	FILEEND
+0x199519	.rodata	DOWNLOADING
+0x199525	.rodata	+QIND: "FOTA"
+0x199533	.rodata	unknown error
+0x199541	.rodata	package baseline number is mismatched
+0x199567	.rodata	package project name is mismatched
+0x19958a	.rodata	not enough space on modem
+0x1995a4	.rodata	package version is mismatched
+0x1995c2	.rodata	firmware MD5 check error
+0x1995db	.rodata	package check error
+0x1995ef	.rodata	upgrade failed
+0x1995fe	.rodata	control port reset
+0x199611	.rodata	EG950AENLAAR01A03M16_01.001.01.001
+0x199634	.rodata	EC200AEUHAR01A19M16_01.200.01.200
+0x199656	.rodata	EG800KEULCR07A07M04_01.305.01.305
+0x199678	.rodata	EG800QNALCR01A06M04_A0.005.A0.005
+0x19969a	.rodata	EM12G
+0x1996a0	.rodata	EM12-G
+0x1996a7	.rodata	E-UTRA-NR dual
+0x1996b6	.rodata	NG-RAN
+0x1996bd	.rodata	unexpected modem hangup
+0x1996d5	.rodata	modem not registered
+0x1996ea	.rodata	+QNWCFG: "nr5g_csi_ext",%*d,%d,%d,%d,%*d,%d,%d,%d
+0x19971c	.rodata	+qnwcfg: "nr5g_tx_pwr",%*d,%d,%d,%d,%d
+0x199743	.rodata	+qnwcfg: "lte_tx_pwr",%*d,%d,%d,%d,%d
+0x199769	.rodata	Failed to change sim slot
+0x199783	.rodata	+QNVFR: %x
+0x19978e	.rodata	rdy timeout
+0x19979a	.rodata	recovery: done
+0x1997a9	.rodata	recovery: failed
+0x1997ba	.rodata	    ota: 
+0x1997c4	.rodata	current: 
+0x1997ce	.rodata	+QUIMSLOT: %u
+0x1997dc	.rodata	AT+QUIMSLOT=X
+0x1997ea	.rodata	: preparing for recovery flash
+0x199809	.rodata	recovery: starting
+0x19981c	.rodata	qdloader timeout
+0x19982d	.rodata	FM150-EA
+0x199836	.rodata	NL952
+0x19983c	.rodata	AT+MSMPD?
+0x199846	.rodata	+MSMPD
+0x19984d	.rodata	modem/fibocom.cpp
+0x19985f	.rodata	AT+CPWROFF
+0x19986a	.rodata	fibocom off
+0x199876	.rodata	+SIM READY
+0x199881	.rodata	%d,%*d,%d,%d
+0x19988e	.rodata	+GTCAINFO:
+0x199899	.rodata	PCC%*[: ]%d,%d,%d,%d,%d,%*d,%*d,%*d,%d
+0x1998c0	.rodata	PCC%*[: ]%d,%d,%d,%d,%d,%*d,%d
+0x1998df	.rodata	PCC%*[: ]%d,%d,%d,%d,%*d,%*d,%*d
+0x199900	.rodata	%*[: ]%d,%*d,%d,%d,%d,%d
+0x199919	.rodata	SCC
+0x19991d	.rodata	AT+QNWCFG="NR5G_meas_info",1
+0x19993a	.rodata	AT+QNWCFG="NR5G_meas_info"
+0x199955	.rodata	AT+QNWCFG="NR5G_meas_info",0
+0x199972	.rodata	AT+QNWCFG="data_path"
+0x199988	.rodata	AT+QNWCFG="NR5G_tx_pwr"
+0x1999a0	.rodata	AT+GTCAINFO?
+0x1999ad	.rodata	+GTCAINFO
+0x1999b7	.rodata	AT+GTCCINFO?
+0x1999c4	.rodata	+GTCCINFO
+0x1999ce	.rodata	AT+GTANTINFO?
+0x1999dc	.rodata	+GTANTINFO:
+0x1999e8	.rodata	AT+GTRXPWR?
+0x1999f4	.rodata	+GTRXPWR:
+0x1999fe	.rodata	NR5G-NSA
+0x199a07	.rodata	qeng nr parse failed
+0x199a1c	.rodata	QFirmware
+0x199a26	.rodata	AT+CGACT=1,
+0x199a32	.rodata	AT+QFOTADL="FILE:
+0x199a44	.rodata	",1,100,100
+0x199a50	.rodata	qdloader failed, status 0x
+0x199a6b	.rodata	removing 
+0x199a75	.rodata	/ram/pckg/modem_update
+0x199a8c	.rodata	/image
+0x199a93	.rodata	/sys/block/
+0x199a9f	.rodata	/loop/backing_file
+0x199ab2	.rodata	loop detach failed on 
+0x199ac9	.rodata	at+gtudcheck=
+0x199ad7	.rodata	at+delta=1
+0x199ae2	.rodata	gtudcheck 
+0x199aed	.rodata	delta failed
+0x199afa	.rodata	/ram/modem
+0x199b05	.rodata	unable to open file
+0x199b19	.rodata	2ecc
+0x199b1e	.rodata	3001
+0x199b23	.rodata	3002
+0x199b28	.rodata	at+gtudset=
+0x199b34	.rodata	at+gtudset=1,
+0x199b42	.rodata	UDX710_modem
+0x199b4f	.rodata	FG101-EU
+0x199b58	.rodata	AT+GTACT=
+0x199b62	.rodata	,1,3,5,8
+0x199b6b	.rodata	,1,5,8
+0x199b72	.rodata	,50
+0x199b76	.rodata	AT+CGAUTH=1,
+0x199b89	.rodata	flashing 
+0x199b93	.rodata	flashing
+0x199b9c	.rodata	/dev/log55
+0x199ba7	.rodata	cannot open modem log
+0x199bbd	.rodata	child fork: failed 
+0x199bd1	.rodata	failed to start qdloader
+0x199bea	.rodata	child new: 
+0x199bf6	.rodata	failed to store firmware file
+0x199c14	.rodata	child sig: unknown child died 
+0x199c33	.rodata	child sig: child died 
+0x199c4a	.rodata	"%*[Ss]%*[Cc]",%d,%d,%*[^,],%*d,%d,%d,%d,%d,%d
+0x199c79	.rodata	qcainfo nr parse failed, tok: 
+0x199c98	.rodata	>>ERROR
+0x199ca0	.rodata	complete
+0x199ca9	.rodata	at+gtud=
+0x199cb2	.rodata	gtud failed #
+0x199cc0	.rodata	frag failed #
+0x199cce	.rodata	swu sum: 
+0x199cd8	.rodata	 (~2min in total)
+0x199cea	.rodata	+GTANTINFO: "%*u",%u,%u
+0x199d02	.rodata	+GTRXPWR: %*u,%f
+0x199d13	.rodata	device inactive!
+0x199d24	.rodata	AT+C5GREG=3
+0x199d30	.rodata	AT+CGAUTH=1,0
+0x199d3e	.rodata	AT+GTSET="CALLBREAK",1
+0x199d55	.rodata	firmware transfer failed
+0x199d6e	.rodata	failed to start
+0x199d7e	.rodata	SMS through MBIM not supported!
+0x199d9e	.rodata	16121.1034.00.01.01.10
+0x199db5	.rodata	FM150-NA
+0x199dbe	.rodata	FM650
+0x199dc4	.rodata	FG650
+0x199dca	.rodata	"NR N
+0x199dd0	.rodata	"NR5G BAND 
+0x199ddc	.rodata	PCC"
+0x199de1	.rodata	+QCAINFO: 
+0x199dec	.rodata	+QNWCFG: "nr5g_meas_info",1,
+0x199e09	.rodata	+QENG: "neighbourcell int
+0x199e23	.rodata	+QENG: "neighbourcell","LTE",
+0x199e41	.rodata	+QENG: "neighbourcell","NR",
+0x199e5e	.rodata	+QENG: "neighbourcell","WCDMA",
+0x199e7e	.rodata	"NR5G-SA"
+0x199e88	.rodata	"WCDMA"
+0x199e90	.rodata	"LTE"
+0x199e96	.rodata	+QRSRP: 
+0x199e9f	.rodata	bpsk
+0x199ea4	.rodata	qpsk
+0x199ea9	.rodata	16qam
+0x199eaf	.rodata	64qam
+0x199eb5	.rodata	256qam
+0x199ebc	.rodata	1024qam
+0x199ec4	.rodata	/ram/pckg/modem_update/bin/qdloader
+0x199ee8	.rodata	failed to start firmware install
+0x199f09	.rodata	AT+QNVFW="/nv/item_files/rfnv/00026811",0100D200
+0x199f3a	.rodata	AT+QCFG="ims",2
+0x199f4a	.rodata	AT+QCFG="ims",1
+0x199f5a	.rodata	AT+QNVFW="/nv/item_files/Thin_UI/enable_thin_ui_cfg",00
+0x199f92	.rodata	AT+QCFG="pdp/duplicatechk",0
+0x199faf	.rodata	AT+QNVW=5280,0,"0102000000000000"
+0x199fd1	.rodata	AT+QCFG="dhcppktfltr",1
+0x199fe9	.rodata	AT+QNWCFG="lte_l1_para_ctrl",1
+0x19a008	.rodata	AT+QNWCFG="dis_4mimo_enable",0
+0x19a027	.rodata	AT+QNWCFG="csi_ctrl",0,0
+0x19a040	.rodata	AT+QNWCFG="lte_csi_ext",1
+0x19a05a	.rodata	AT+QNWCFG="nr5g_csi_ext",1
+0x19a075	.rodata	AT+QNWCFG="NR5G_tx_pwr",1
+0x19a08f	.rodata	AT+QNWCFG="LTE_tx_pwr",1
+0x19a0a8	.rodata	AT+QCAINFO=1
+0x19a0b5	.rodata	+QIND: "FOTA","DOWNLOADING"
+0x19a0d1	.rodata	Modem config
+0x19a0de	.rodata	auto
+0x19a0e3	.rodata	%d,%d,%d,%d,%d,%d,%d,%d
+0x19a0fb	.rodata	#CQI: %d
+0x19a104	.rodata	/sys/class/gpio/lte-ant-sw1/value
+0x19a126	.rodata	/sys/class/gpio/lte-ant-sw2/value
+0x19a148	.rodata	ant scan - restore
+0x19a15b	.rodata	ant restore
+0x19a167	.rodata	ant apply 
+0x19a172	.rodata	modem/sms.cpp
+0x19a180	.rodata	shouldReply
+0x19a18c	.rodata	: cleanup, stopping portman
+0x19a1a8	.rodata	: cleanup, release portman lock
+0x19a1c8	.rodata	d53pk-dk
+0x19a1d1	.rodata	l24g
+0x19a1d6	.rodata	ExternalAntennaSwitch
+0x19a1ec	.rodata	ant config 
+0x19a1f8	.rodata	needs scan
+0x19a203	.rodata	ant flip: 
+0x19a20e	.rodata	ant scan - start 
+0x19a220	.rodata	modem not found
+0x19a230	.rodata	modem disabled
+0x19a23f	.rodata	scan picked: 
+0x19a24d	.rodata	flip - step 
+0x19a25a	.rodata	failed to activate slot
+0x19a275	.rodata	BAD mem VALUE: 
+0x19a285	.rodata	mem_to_string
+0x19a293	.rodata	false && "BAD mem VALUE"
+0x19a2ac	.rodata	+CPIN
+0x19a2b2	.rodata	AT commands not supported
+0x19a2cc	.rodata	LTE not active
+0x19a2db	.rodata	can't find device
+0x19a2ed	.rodata	USSD: 
+0x19a2f4	.rodata	removing SMS
+0x19a301	.rodata	acquiring port
+0x19a310	.rodata	sending SMS
+0x19a31c	.rodata	reading SMS 
+0x19a329	.rodata	(new only)
+0x19a334	.rodata	(all)
+0x19a33a	.rodata	, AT preferred
+0x19a349	.rodata	, MBIM preferred
+0x19a35a	.rodata	, QMI preferred
+0x19a36a	.rodata	 (#=
+0x19a36f	.rodata	stopping 
+0x19a379	.rodata	: stop fetching SMS
+0x19a38d	.rodata	AT#CAINFO?
+0x19a398	.rodata	#CAINFO:
+0x19a3a1	.rodata	AT#CQI
+0x19a3a8	.rodata	#CQI:
+0x19a3ae	.rodata	scanning...
+0x19a3ba	.rodata	same gen
+0x19a3c3	.rodata	no cell
+0x19a3cb	.rodata	scan: 
+0x19a3d2	.rodata	rsrp 
+0x19a3d8	.rodata	no rsrp
+0x19a3e0	.rodata	rscp 
+0x19a3e6	.rodata	rssi 
+0x19a3ec	.rodata	needs rescan
+0x19a3f9	.rodata	scan best: 
+0x19a405	.rodata	failed: cells change too fast
+0x19a423	.rodata	failed: modem not registering
+0x19a441	.rodata	scan failed
+0x19a44d	.rodata	, no device matches ModemSIMSlots
+0x19a46f	.rodata	apply sim settings
+0x19a482	.rodata	/sys/class/gpio/sim-link/
+0x19a49c	.rodata	direction
+0x19a4a6	.rodata	sim-link update 
+0x19a4b7	.rodata	/sys/class/gpio/sim-select/
+0x19a4d3	.rodata	update sim-select: 
+0x19a4e7	.rodata	no sim-select
+0x19a4f5	.rodata	sim power reset
+0x19a505	.rodata	: mode change
+0x19a513	.rodata	mode change ignored
+0x19a527	.rodata	ant set 
+0x19a530	.rodata	AT+CMGD=
+0x19a539	.rodata	AT+CMGS=
+0x19a542	.rodata	dst not present
+0x19a552	.rodata	dst too long
+0x19a55f	.rodata	missing body value
+0x19a572	.rodata	body too long
+0x19a580	.rodata	smsc too long
+0x19a58e	.rodata	cancel any pending ussd session
+0x19a5ae	.rodata	send new ussd: 
+0x19a5be	.rodata	Can't send USSD with MBIM 
+0x19a5d9	.rodata	send sms: 
+0x19a5e4	.rodata	Can't send SMS with MBIM 
+0x19a5fe	.rodata	sms send fail .. 
+0x19a610	.rodata	void Task::startSend()
+0x19a627	.rodata	Can't send SMS with QMI 
+0x19a640	.rodata	: failed to acquire, 
+0x19a656	.rodata	Failed to acquire, 
+0x19a66a	.rodata	: can't start task, too busy
+0x19a687	.rodata	device busy
+0x19a693	.rodata	Couldn't initialize SMS handling
+0x19a6b4	.rodata	Can't remove SMS with MBIM: 
+0x19a6d1	.rodata	Can't remove SMS with QMI: 
+0x19a6ed	.rodata	Can't remove
+0x19a6fa	.rodata	QMI
+0x19a6fe	.rodata	: removing sent messages using 
+0x19a71e	.rodata	Can't remove sent SMS: 
+0x19a736	.rodata	: Fetching sent (status=3) SMS
+0x19a755	.rodata	AT+CMGL=3
+0x19a75f	.rodata	+CMGL:
+0x19a766	.rodata	: SMS storage: 
+0x19a776	.rodata	: inbox empty
+0x19a784	.rodata	: removing oldest message
+0x19a79e	.rodata	Can't fetch storage size: 
+0x19a7b9	.rodata	AT+CPMS?
+0x19a7c2	.rodata	+CPMS
+0x19a7c8	.rodata	Can't fetch SMS:
+0x19a7d9	.rodata	AT+CMGL=
+0x19a7e2	.rodata	AT+CPMS="
+0x19a7ec	.rodata	+CPMS:
+0x19a7f3	.rodata	device stat down
+0x19a804	.rodata	:cmd 
+0x19a80a	.rodata	command message received
+0x19a823	.rodata	Secret must be set to run scripts from SMS
+0x19a84e	.rodata	no secret provided
+0x19a861	.rodata	wrong secret for 
+0x19a873	.rodata	no command provided
+0x19a887	.rodata	script
+0x19a88e	.rodata	script command missing script name
+0x19a8b1	.rodata	adding argument : 
+0x19a8c4	.rodata	running script: 
+0x19a8d5	.rodata	sms-command
+0x19a8e1	.rodata	unsupported command
+0x19a8f5	.rodata	allowed number does not match with: 
+0x19a91a	.rodata	Port, channel or interface missing
+0x19a93d	.rodata	Unused channel parameter
+0x19a956	.rodata	Can't start task
+0x19a967	.rodata	SMS sending unsupported by device
+0x19a989	.rodata	SMS over QMI not available
+0x19a9a4	.rodata	sms tool
+0x19a9ad	.rodata	SMS reading unsupported by device
+0x19a9cf	.rodata	/nova/store/firmware
+0x19a9e4	.rodata	This device does not support auto antenna mode
+0x19aa13	.rodata	Log filter file not found
+0x19aa2d	.rodata	Invalid log file count
+0x19aa44	.rodata	Invalid info polling interval
+0x19aa62	.rodata	S53UG+5HaxD2HaxD&RG650E-EU
+0x19aa7d	.rodata	ant scan finished
+0x19aa8f	.rodata	ant scan timeout
+0x19aaa0	.rodata	Hardware does not support antenna selection
+0x19aacc	.rodata	#CAINFO: 
+0x19aad6	.rodata	AT+MSMPD=0
+0x19aae1	.rodata	AT+MSMPD=1
+0x19aaec	.rodata	+CGMR:
+0x19aaf3	.rodata	UMTS service
+0x19ab00	.rodata	NR service
+0x19ab0b	.rodata	LTE-NR EN-DC service
+0x19ab20	.rodata	LTE neighbor
+0x19ab2d	.rodata	LTE service
+0x19ab39	.rodata	 neighbor cell
+0x19ab48	.rodata	 service cell
+0x19ab56	.rodata	: Fetched all SMS
+0x19ab68	.rodata	AT+CUSD=2
+0x19ab72	.rodata	Can't ask AT+CSCA
+0x19ab84	.rodata	Can't send SMS
+0x19ab93	.rodata	Failed to cancel previous USSD session
+0x19abba	.rodata	Failed to send USSD
+0x19abce	.rodata	Can't set preferred message storage
+0x19abf2	.rodata	PIN check failed
+0x19ac03	.rodata	Entering PIN failed!
+0x19ac18	.rodata	Can't set data mode
+0x19ac2c	.rodata	%u,%u,
+0x19ac33	.rodata	: Init failed, 
+0x19ac43	.rodata	, try ATE0V1
+0x19ac50	.rodata	: while setting data mode: 
+0x19ac6c	.rodata	, trying again
+0x19ac7b	.rodata	AT+CNMI=2,0,0,0,0
+0x19ac8d	.rodata	error while reading hex pdu at 
+0x19acad	.rodata	%Y-%m-%d %H:%M:%S
+0x19acbf	.rodata	%c%02u:00
+0x19acc9	.rodata	pop_front
+0x19acd3	.rodata	../include/ucrypto/blob.h
+0x19aced	.rodata	start < finish
+0x19acfc	.rodata	: Removing sent SMS
+0x19ad10	.rodata	+CMS ERROR: 330
+0x19ad20	.rodata	AT+CSCA?
+0x19ad29	.rodata	coding: 
+0x19ad32	.rodata	 coding:
+0x19ad3b	.rodata	 udl: 
+0x19ad42	.rodata	user data headers  
+0x19ad56	.rodata	start + sz <= finish
+0x19ad6b	.rodata	esim disable profile: 
+0x19ad82	.rodata	ICCID or AID not found
+0x19ad99	.rodata	iccidOrAidNotFound
+0x19adac	.rodata	Profile not in enabled state
+0x19adc9	.rodata	profileNotInEnabledState
+0x19ade2	.rodata	Disallowed by policy
+0x19adf7	.rodata	disallowedByPolicy
+0x19ae0a	.rodata	catBusy
+0x19ae12	.rodata	Undefined error
+0x19ae22	.rodata	undefinedError
+0x19ae31	.rodata	AT+CCHO="A0000005591010FFFFFFFF8900000100"
+0x19ae5c	.rodata	+CCHO
+0x19ae62	.rodata	rcvd unsolicited AT for 
+0x19ae7b	.rodata	sms delivery report for 
+0x19ae94	.rodata	delivery failed, error: 0x
+0x19aeaf	.rodata	unrecognizable sms delivery report
+0x19aed2	.rodata	+QIND: "smsfull","
+0x19aee5	.rodata	: new SMS notification
+0x19aefc	.rodata	possibly Class-0 SMS received
+0x19af1a	.rodata	Task::startSend()::<lambda(nv::message)>
+0x19af43	.rodata	Can't send SMS with QMI: 
+0x19af5d	.rodata	Can't send SMS with MBIM: 
+0x19af78	.rodata	 rcvd USSD callback
+0x19af8c	.rodata	Can't send USSD with MBIM: 
+0x19afa8	.rodata	Can't set PDU mode: 
+0x19afbd	.rodata	Possibly PUK PIN required!
+0x19afd8	.rodata	SIM PIN required!
+0x19afea	.rodata	AT+CPIN=
+0x19aff3	.rodata	Initial ping failed, 
+0x19b009	.rodata	AT+CUSD=1,"
+0x19b015	.rodata	",15
+0x19b01a	.rodata	finished exec 
+0x19b029	.rodata	APDU response from eSIM: 
+0x19b043	.rodata	no events pending
+0x19b055	.rodata	exec ES9+.HandleNotification
+0x19b072	.rodata	https://
+0x19b07b	.rodata	/gsma/rsp2/es9plus/handleNotification
+0x19b0a1	.rodata	X-Admin-Protocol
+0x19b0b2	.rodata	gsma/rsp/v2.2.2
+0x19b0c2	.rodata	Content-Type
+0x19b0cf	.rodata	application/json
+0x19b0e0	.rodata	User-Agent
+0x19b0eb	.rodata	gsma-rsp-lpad
+0x19b0f9	.rodata	{"pendingNotification":"
+0x19b115	.rodata	 processed
+0x19b120	.rodata	exec ES9+.CancelSession
+0x19b138	.rodata	/gsma/rsp2/es9plus/cancelSession
+0x19b159	.rodata	{"transactionId":"
+0x19b16c	.rodata	","cancelSessionResponse":"
+0x19b188	.rodata	Telit
+0x19b18e	.rodata	Telit NExT
+0x19b199	.rodata	Profile1
+0x19b1a2	.rodata	Telit NExT T4
+0x19b1b0	.rodata	Profile 1
+0x19b1ba	.rodata	Profile4
+0x19b1c3	.rodata	Profile 4
+0x19b1cd	.rodata	R&S
+0x19b1d1	.rodata	89010000000000000029
+0x19b1e6	.rodata	no profiles
+0x19b1f2	.rodata	esim enable profile: 
+0x19b208	.rodata	Profile not in disabled state
+0x19b226	.rodata	profileNotInDisabledState
+0x19b240	.rodata	Wrong profile reenabling
+0x19b259	.rodata	wrongProfileReenabling
+0x19b270	.rodata	esim delete profile: 
+0x19b286	.rodata	Cannot delete active profile, deactivate it before deleting
+0x19b2c2	.rodata	esim eid: 
+0x19b2cd	.rodata	set nickname: 
+0x19b2dc	.rodata	ICCID not found
+0x19b2ec	.rodata	iccidNotFound
+0x19b2fa	.rodata	memory reset: 
+0x19b309	.rodata	nothing to delete
+0x19b31b	.rodata	nothingToDelete
+0x19b32b	.rodata	exec ES9+.InitiateAuthentication
+0x19b34c	.rodata	/gsma/rsp2/es9plus/initiateAuthentication
+0x19b376	.rodata	{"euiccChallenge":"
+0x19b38a	.rodata	","euiccInfo1":"
+0x19b39b	.rodata	","smdpAddress":"
+0x19b3ad	.rodata	exec ES9+.AuthenticateClient
+0x19b3ca	.rodata	/gsma/rsp2/es9plus/authenticateClient
+0x19b3f0	.rodata	","authenticateServerResponse":"
+0x19b411	.rodata	exec ES9+.GetBoundProfilePackage
+0x19b432	.rodata	/gsma/rsp2/es9plus/getBoundProfilePackage
+0x19b45c	.rodata	","prepareDownloadResponse":"
+0x19b47a	.rodata	failed, command: 
+0x19b48c	.rodata	, reason: 
+0x19b497	.rodata	msg_transmit_finish
+0x19b4ab	.rodata	modem/esim_lpa.cpp
+0x19b4be	.rodata	false
+0x19b4c4	.rodata	AT+CGLA=
+0x19b4cd	.rodata	+CGLA
+0x19b4d3	.rodata	APDU request to eSIM: 
+0x19b4ea	.rodata	AT+CCHC=
+0x19b4f3	.rodata	Can't fetch SMS: 
+0x19b505	.rodata	%02X
+0x19b50a	.rodata	Can't acquire port
+0x19b51d	.rodata	: Port acquired
+0x19b52d	.rodata	12d1
+0x19b532	.rodata	1506
+0x19b537	.rodata	 possibly can't receive new SMS notifications
+0x19b565	.rodata	Can't open port
+0x19b575	.rodata	: Port opened
+0x19b583	.rodata	ES10a.GetEuiccConfiguredAddresses
+0x19b5a5	.rodata	/pckg/branding/etc/hide_esim_profiles
+0x19b5cb	.rodata	initialiseSecureChannel
+0x19b5e3	.rodata	configureISDP
+0x19b5f1	.rodata	storeMetadata
+0x19b5ff	.rodata	storeMetadata2
+0x19b60e	.rodata	replaceSessionKeys
+0x19b621	.rodata	loadProfileElements
+0x19b635	.rodata	incorrectInputValues
+0x19b64a	.rodata	invalidSignature
+0x19b65b	.rodata	invalidTransactionId
+0x19b670	.rodata	unsupportedCrtValues
+0x19b685	.rodata	unsupportedRemoteOperationType
+0x19b6a4	.rodata	unsupportedProfileClass
+0x19b6bc	.rodata	scp03tStructureError
+0x19b6d1	.rodata	scp03tSecurityError
+0x19b6e5	.rodata	installFailedDueToIccidAlreadyExistsOnEuicc
+0x19b711	.rodata	installFailedDueToInsufficientMemoryForProfile
+0x19b740	.rodata	installFailedDueToInterruption
+0x19b75f	.rodata	installFailedDueToPEProcessingError
+0x19b783	.rodata	installFailedDueToDataMismatch
+0x19b7a2	.rodata	testProfileInstallFailedDueToInvalidNaaKey
+0x19b7cd	.rodata	pprNotAllowed
+0x19b7db	.rodata	installFailedDueToUnknownError
+0x19b7fa	.rodata	ES10b.GetEUICCChallenge
+0x19b812	.rodata	ES10b.GetRAT
+0x19b81f	.rodata	ES10b.GetEUICCInfo
+0x19b832	.rodata	no SM-DP+ provided and default is empty too
+0x19b85e	.rodata	ES10b.ListNotification
+0x19b875	.rodata	ES10c.EnableProfile
+0x19b889	.rodata	ES10c.DeleteProfile
+0x19b89d	.rodata	Establishing connection with server
+0x19b8c1	.rodata	Authenticating eSIM
+0x19b8d5	.rodata	Downloading from server
+0x19b8ed	.rodata	invalid response from eSIM
+0x19b908	.rodata	cancelled by user
+0x19b91a	.rodata	eSIM failed to install profile
+0x19b939	.rodata	couldn't communicate with eSIM
+0x19b958	.rodata	+CGLA: 
+0x19b960	.rodata	/dev/ttyUSB
+0x19b96c	.rodata	+CMTI: 
+0x19b974	.rodata	+CDS: 
+0x19b97b	.rodata	+CUSD: 
+0x19b983	.rodata	+CMT: 
+0x19b98a	.rodata	ESim Profile
+0x19b997	.rodata	socketpair
+0x19b9a2	.rodata	fcntl
+0x19b9a8	.rodata	: AT garbage: '
+0x19b9b8	.rodata	closing fd=
+0x19b9c4	.rodata	process event 
+0x19b9d3	.rodata	 addressed to 
+0x19b9e2	.rodata	\0x
+0x19b9e6	.rodata	sockPolloutCb
+0x19b9f4	.rodata	modem/esim_handler.cpp
+0x19ba0b	.rodata	sock < unixSockets + MAX_SOCKET_COUNT
+0x19ba31	.rodata	1.4
+0x19ba35	.rodata	(unknown)
+0x19ba3f	.rodata	MHz
+0x19ba43	.rodata	 earfcn: 
+0x19ba4d	.rodata	 phy-cellid: 
+0x19ba5b	.rodata	 (band 
+0x19ba63	.rodata	bandwidth 
+0x19ba6e	.rodata	channel 
+0x19ba77	.rodata	provision failure: 
+0x19ba8b	.rodata	, last status: 
+0x19ba9b	.rodata	cancelling session
+0x19baae	.rodata	bad profile id
+0x19babd	.rodata	start_process
+0x19bacb	.rodata	AT+CCHC=?
+0x19bad5	.rodata	AT+CGLA=?
+0x19badf	.rodata	eSIM logical channel id: 
+0x19baf9	.rodata	+CCHO: %d
+0x19bb03	.rodata	AT+CCHO=?
+0x19bb0d	.rodata	esim cmd 
+0x19bb17	.rodata	SIM slot not specified, defaulting to 1
+0x19bb3f	.rodata	handle cmd poll 
+0x19bb50	.rodata	esim handler cmd 
+0x19bb62	.rodata	/ram/pckg/modemcert/nova/etc/gsma/
+0x19bb85	.rodata	/nova/etc/ca/
+0x19bb93	.rodata	provision finished
+0x19bba6	.rodata	sending chunk 
+0x19bbb5	.rodata	Sending chunk 
+0x19bbc4	.rodata	 to eSIM
+0x19bbcd	.rodata	HTTP status 
+0x19bbda	.rodata	Server didn't initialize authentication (status: 
+0x19bc0c	.rodata	, subject code: 
+0x19bc1d	.rodata	, reason code: 
+0x19bc2d	.rodata	, subject identifier: 
+0x19bc44	.rodata	, message: 
+0x19bc50	.rodata	lpa: no lte rel for device
+0x19bc6b	.rodata	lpa: nr capability skipped
+0x19bc86	.rodata	Server didn't authenticate eSIM (status: 
+0x19bcb0	.rodata	profile metadata: 
+0x19bcc3	.rodata	The profile that you are about to install can be 
+0x19bcf5	.rodata	DISABLED and DELETED
+0x19bd4d	.rodata	Approve installation?
+0x19bd63	.rodata	Yes
+0x19bd6a	.rodata	Server didn't provide profile package (status: 
+0x19bd9a	.rodata	Profile package divided into 
+0x19bdb8	.rodata	 chunks
+0x19bdc0	.rodata	http_finish
+0x19bdcc	.rodata	E-UTRA
+0x19bdd3	.rodata	3G HSDPS & HSUPA
+0x19bde4	.rodata	3G HSUPA
+0x19bded	.rodata	3G HSDPA
+0x19bdf6	.rodata	GSM EGPRS
+0x19be03	.rodata	~18.10%
+0x19be0b	.rodata	~9.05%
+0x19be12	.rodata	~4.53%
+0x19be19	.rodata	~2.26%
+0x19be20	.rodata	~1.13%
+0x19be27	.rodata	~0.57%
+0x19be2e	.rodata	~0.28%
+0x19be35	.rodata	~0.14%
+0x19be3c	.rodata	APN is in use
+0x19be4a	.rodata	apn change
+0x19be55	.rodata	passthrough-interface can't repeat for active APN
+0x19be87	.rodata	name can't repeat
+0x19be99	.rodata	Passthrough can not be used with ipv6-interface!
+0x19beca	.rodata	Passthrough can not be lte interface!
+0x19bef0	.rodata	Can't use DNS without route!
+0x19bf0d	.rodata	apn or name must be provided
+0x19bf2a	.rodata	invalid apn
+0x19bf36	.rodata	invalid password
+0x19bf47	.rodata	invalid username
+0x19bf58	.rodata	IPV4V6
+0x19bf5f	.rodata	subjectIdentifier
+0x19bf71	.rodata	reasonCode
+0x19bf7c	.rodata	subjectCode
+0x19bf88	.rodata	statusCodeData
+0x19bf97	.rodata	functionExecutionStatus
+0x19bfaf	.rodata	euiccCiPKIdToBeUsed
+0x19bfc3	.rodata	serverCertificate
+0x19bfd5	.rodata	serverSignature1
+0x19bfe6	.rodata	serverSigned1
+0x19bff4	.rodata	transactionId
+0x19c002	.rodata	smdpCertificate
+0x19c012	.rodata	smdpSignature2
+0x19c021	.rodata	smdpSigned2
+0x19c02d	.rodata	profileMetadata
+0x19c03d	.rodata	boundProfilePackage
+0x19c051	.rodata	user didn't approve
+0x19c065	.rodata	ES10a.SetDefaultDpAddress
+0x19c07f	.rodata	ES10c.eUICCMemoryReset
+0x19c096	.rodata	ES10c.SetNickname
+0x19c0a8	.rodata	ES10c.GetEID
+0x19c0b5	.rodata	ES10c.DisableProfile
+0x19c0ca	.rodata	can't delete profile
+0x19c0df	.rodata	no matching-id provided
+0x19c0f7	.rodata	can't parse activation code
+0x19c113	.rodata	can't provision when imei is not known
+0x19c13a	.rodata	Getting initial info from eSIM
+0x19c159	.rodata	eSIM command in progress
+0x19c172	.rodata	nothing to reset
+0x19c183	.rodata	Preparing download
+0x19c196	.rodata	ES10b.CancelSession
+0x19c1aa	.rodata	invalid response from remote server
+0x19c1ce	.rodata	ES10c.GetProfilesInfo
+0x19c1e4	.rodata	Finished
+0x19c1ed	.rodata	sending chunk
+0x19c1fb	.rodata	ES10b.RemoveNotificationFromList
+0x19c21c	.rodata	invalid profile package from remote server
+0x19c247	.rodata	Profile download will start shortly...
+0x19c26e	.rodata	ES10b.PrepareDownload
+0x19c284	.rodata	PPR not allowed
+0x19c294	.rodata	Authenticating server
+0x19c2aa	.rodata	ES10b.AuthenticateServer
+0x19c2c3	.rodata	SM-DP+ OID doesn't match
+0x19c30b	.rodata	Executed-WithWarning
+0x19c320	.rodata	Executed-Success
+0x19c331	.rodata	ES10b.RetrieveNotificationsList
+0x19c351	.rodata	portATReady
+0x19c35d	.rodata	modem/portman.cpp
+0x19c36f	.rodata	: init string failed: 
+0x19c386	.rodata	modem's control interface have reset
+0x19c3ab	.rodata	shutdown ready
+0x19c3ba	.rodata	transport failure
+0x19c3cc	.rodata	 write error=
+0x19c3da	.rodata	 >> 
+0x19c3df	.rodata	refresh validity
+0x19c3f0	.rodata	qmux err: tx failed, closed
+0x19c40c	.rodata	qmux err: tx failed, errno 
+0x19c428	.rodata	DC-HSDPA+
+0x19c432	.rodata	1XEVDORevB
+0x19c43d	.rodata	not started for: 
+0x19c44f	.rodata	sent 
+0x19c455	.rodata	condition lost
+0x19c464	.rodata	rcvd 
+0x19c46a	.rodata	processInput
+0x19c477	.rodata	chatflags != ChatFlags::NONE
+0x19c494	.rodata	 inject: 
+0x19c49e	.rodata	 read error=
+0x19c4ab	.rodata	 << 
+0x19c4b0	.rodata	ignoring 
+0x19c4ba	.rodata	: no response
+0x19c4c8	.rodata	: timeout #
+0x19c4d4	.rodata	: no serial
+0x19c4e0	.rodata	: can not open serial: 
+0x19c4f8	.rodata	, err: 
+0x19c500	.rodata	: can not lock serial: 
+0x19c518	.rodata	/dev/ttyLTE%u.%u
+0x19c529	.rodata	mknod 
+0x19c530	.rodata	QMI_CTRL
+0x19c539	.rodata	DMS
+0x19c53d	.rodata	WMS
+0x19c541	.rodata	WDA
+0x19c545	.rodata	NAS
+0x19c549	.rodata	UIM
+0x19c54d	.rodata	DPM
+0x19c551	.rodata	DSD
+0x19c555	.rodata	SAR
+0x19c559	.rodata	TMD
+0x19c55d	.rodata	PDC
+0x19c561	.rodata	RMTFS
+0x19c567	.rodata	ATCOP
+0x19c56d	.rodata	SSCTL
+0x19c573	.rodata	startPort
+0x19c57d	.rodata	!starting
+0x19c587	.rodata	idle
+0x19c58c	.rodata	bearers
+0x19c594	.rodata	sim wait
+0x19c59d	.rodata	configuring
+0x19c5a9	.rodata	packet service attached
+0x19c5c1	.rodata	sim1
+0x19c5c6	.rodata	sim2
+0x19c5cb	.rodata	same state transition: 
+0x19c5e3	.rodata	qmux err: too small qmi svc msg size: 
+0x19c60a	.rodata	qmux err: not a response, flags: 
+0x19c62c	.rodata	qrtr: ssctl shutdown ready after 
+0x19c64e	.rodata	 ms
+0x19c652	.rodata	qrtr: ssctl shutdown timeout, no ready indication in 
+0x19c688	.rodata	qrtr: ssctl not reachable
+0x19c6a2	.rodata	: tx: <<< 
+0x19c6ad	.rodata	 client id: #
+0x19c6bb	.rodata	 transaction: 0x
+0x19c6cc	.rodata	: ctrl:
+0x19c6d4	.rodata	qmuxSync
+0x19c6dd	.rodata	modem/qmux.cpp
+0x19c6ec	.rodata	!synced
+0x19c6f4	.rodata	qmux err: open: 
+0x19c705	.rodata	qmux err: tx no client id for service: 0x
+0x19c72f	.rodata	, ind
+0x19c735	.rodata	: err: rx invalid hdr
+0x19c74b	.rodata	: err: rx bad version
+0x19c761	.rodata	: err: rx bad sender
+0x19c776	.rodata	: err: rx bad size
+0x19c789	.rodata	: err: rx short frame
+0x19c79f	.rodata	: rx: >>> 
+0x19c7aa	.rodata	: ctrl service
+0x19c7b9	.rodata	: err: too small qmi ctrl msg size: 
+0x19c7de	.rodata	: err: not a response, flags: 
+0x19c7fd	.rodata	 result: 0x
+0x19c809	.rodata	: service: 
+0x19c815	.rodata	 client id: 
+0x19c822	.rodata	: err: client not found
+0x19c83a	.rodata	: err: client id not granted
+0x19c857	.rodata	: ctrl sync
+0x19c863	.rodata	possible silent crash
+0x19c879	.rodata	: modem is going to reset
+0x19c893	.rodata	: unhandled ctrl msg: 
+0x19c8aa	.rodata	 err: client not found #
+0x19c8c3	.rodata	qmux err: hup 
+0x19c8d2	.rodata	qmux err: rx failed, errno 
+0x19c8ee	.rodata	SET_INSTANCE_ID
+0x19c8fe	.rodata	GET_CLIENT_ID
+0x19c90c	.rodata	RELEASE_CLIENT_ID
+0x19c91e	.rodata	REVOKED_CLIENT_ID
+0x19c930	.rodata	SET_LOOPBACK_STATE
+0x19c943	.rodata	SET_DATA_FORMAT
+0x19c953	.rodata	SET_EVENT_REPORT
+0x19c964	.rodata	INDICATION_REGISTER
+0x19c978	.rodata	SET_OPERATING_MODE
+0x19c98b	.rodata	GET_OPERATING_MODE
+0x19c99e	.rodata	GET_ICCID
+0x19c9a8	.rodata	GET_IMSI
+0x19c9b1	.rodata	GET_DEVICE_MFR
+0x19c9c0	.rodata	GET_DEVICE_CAP
+0x19c9cf	.rodata	GET_DEVICE_MODEL
+0x19c9e0	.rodata	GET_DEVICE_REV_ID
+0x19c9f2	.rodata	GET_DEVICE_SERIAL
+0x19ca04	.rodata	GET_PIN_STATUS
+0x19ca13	.rodata	VERIFY_PIN
+0x19ca1e	.rodata	RAW_SEND
+0x19ca27	.rodata	RAW_READ
+0x19ca30	.rodata	MODIFY_TAG
+0x19ca3b	.rodata	DELETE
+0x19ca42	.rodata	LIST_MESSAGES
+0x19ca50	.rodata	SET_ROUTES
+0x19ca5b	.rodata	SET_SMSC_ADDRESS
+0x19ca6c	.rodata	GET_STORE_MAX_SIZE
+0x19ca7f	.rodata	BIND_SUBSCRIPTION
+0x19ca91	.rodata	BIND_MUX_DATA_PORT
+0x19caa4	.rodata	GET_RUNTIME_SETTINGS
+0x19cab9	.rodata	START_NETWORK_IFACE
+0x19cacd	.rodata	STOP_NETWORK_IFACE
+0x19cae0	.rodata	DELETE_PROFILE
+0x19caef	.rodata	GET_PROFILE_LIST
+0x19cb00	.rodata	GET_PROFILE_LIST_LITE
+0x19cb16	.rodata	QMI_WDS_GET_PROFILE_SETTINGS
+0x19cb33	.rodata	QMI_WDS_GET_PROFILE_SETTINGS_LITE
+0x19cb55	.rodata	PKT_SRVC_STATUS
+0x19cb65	.rodata	SET_CLIENT_IP_FAMILY_PREF
+0x19cb7f	.rodata	CREATE_PROFILE
+0x19cb8e	.rodata	CREATE_PROFILE_LITE
+0x19cba2	.rodata	MODIFY_PROFILE_SETTINGS
+0x19cbba	.rodata	QMI_WDS_MODIFY_PROFILE_SETTINGS_LITE
+0x19cbdf	.rodata	RESET_PROFILE_TO_DEFAULT
+0x19cbf8	.rodata	GET_LTE_ATTACH_PARAMS
+0x19cc0e	.rodata	GET_LTE_ATTACH_PDN_LIST
+0x19cc26	.rodata	SET_LTE_ATTACH_PDN_LIST
+0x19cc3e	.rodata	LTE_ATTACH_PDN_LIST_IND
+0x19cc56	.rodata	SET_LTE_ATTACH_PDN_LIST_LITE
+0x19cc73	.rodata	GET_LTE_ATTACH_PDN_LIST_LITE
+0x19cc90	.rodata	GET_LTE_MAX_ATTACH_PDN_NUM
+0x19ccab	.rodata	EXTENDED_IP_CONFIG
+0x19ccbe	.rodata	GET_PKT_STATS
+0x19cccc	.rodata	DELETE_ALL_PROFILES
+0x19cce0	.rodata	DELETE_PROFILE_LITE
+0x19ccf4	.rodata	SET_LADN_CONFIG
+0x19cd04	.rodata	LADN_INFO_IND
+0x19cd12	.rodata	GET_LADN_INFO
+0x19cd20	.rodata	GET_TD_INFO
+0x19cd2c	.rodata	TD_INFO_IND
+0x19cd38	.rodata	LIMIT_SYS_INFO_IND_REPORT
+0x19cd52	.rodata	SERVING_SYSTEM
+0x19cd61	.rodata	DDTM
+0x19cd66	.rodata	SET_SYSTEM_SELECTION_PREF
+0x19cd80	.rodata	IND_SYSTEM_SELECTION_PREF
+0x19cd9a	.rodata	OPERATOR_NAME_DATA
+0x19cdad	.rodata	PERFORM_NETWORK_SCAN
+0x19cdc2	.rodata	GET_PLMN_NAME
+0x19cdd0	.rodata	NETWORK_TIME
+0x19cddd	.rodata	SYS_INFO_IND
+0x19cdea	.rodata	GET_SYS_INFO
+0x19cdf7	.rodata	CURRENT_PLMN_NAME
+0x19ce09	.rodata	READ_TRANSPARENT
+0x19ce1a	.rodata	GET_CARD_STATUS
+0x19ce2a	.rodata	ATTR_REQ
+0x19ce33	.rodata	SLOT_STATUS_CHANGE
+0x19ce46	.rodata	SWITCH_SLOT
+0x19ce52	.rodata	EVENT_REG
+0x19ce5c	.rodata	REFRESH_REGISTER_ALL
+0x19ce71	.rodata	POWER_DOWN
+0x19ce7c	.rodata	POWER_UP
+0x19ce85	.rodata	HTTP_TRANSACTION
+0x19ce96	.rodata	GET_SIM_PROFILE
+0x19cea6	.rodata	SET_SIM_PROFILE
+0x19ceb6	.rodata	GET_PROFILE_INFO
+0x19cec7	.rodata	GET_EID
+0x19cecf	.rodata	ADD_PROFILE
+0x19cedb	.rodata	UPDATE_PROFILE_NICKNAME
+0x19cef3	.rodata	TERMINAL_CAPABILITY
+0x19cf07	.rodata	SEND_APDU
+0x19cf11	.rodata	REFRESH
+0x19cf19	.rodata	SLOTS_STATUS
+0x19cf26	.rodata	SWITCH_SLOT_EXT
+0x19cf36	.rodata	GET_PHYSICAL_SLOT_MAPPING
+0x19cf50	.rodata	OPEN_PORT
+0x19cf5a	.rodata	SYSTEM_STATUS_CHANGE
+0x19cf6f	.rodata	GET_SYSTEM_STATUS
+0x19cf81	.rodata	RF_SET_STATE
+0x19cf8e	.rodata	RF_GET_STATE
+0x19cf9b	.rodata	RF_GET_COMPAT_KEY
+0x19cfad	.rodata	GET_MITIGATION_DEVICES
+0x19cfc4	.rodata	SET_MITIGATION_LEVEL
+0x19cfd9	.rodata	AT_FWD_IND_MSG_ID
+0x19cfeb	.rodata	REGISTER_AT_CMD_FWD_RESP_MSG
+0x19d008	.rodata	REGISTER_AT_CMD_FWD_MSD_ID
+0x19d023	.rodata	CONFIG_CHANGE
+0x19d031	.rodata	GET_SELECTED_CONFIG
+0x19d045	.rodata	GET_SUPPORTED_MSGS
+0x19d058	.rodata	OPEN
+0x19d05d	.rodata	CLOSE
+0x19d063	.rodata	RW_IOVEC
+0x19d06c	.rodata	ALLOC_BUFF
+0x19d077	.rodata	GET_DEV_ERROR
+0x19d085	.rodata	FORCE_SYNC_IND
+0x19d094	.rodata	SHUTDOWN
+0x19d09d	.rodata	transaction collision, queued msg: 
+0x19d0c1	.rodata	invalid profile id for bearer #
+0x19d0e1	.rodata	attach profile idx 
+0x19d0f5	.rodata	 qmi: 
+0x19d0fc	.rodata	sessions limited to : 
+0x19d113	.rodata	init ok
+0x19d11b	.rodata	DATA3
+0x19d121	.rodata	SMS operation timed out
+0x19d139	.rodata	refresh failed
+0x19d148	.rodata	+CME:ERROR
+0x19d153	.rodata	+CMS ERROR
+0x19d15e	.rodata	+CME ERROR
+0x19d169	.rodata	port stopped
+0x19d176	.rodata	+CDS:
+0x19d17c	.rodata	+CME ERROR:
+0x19d188	.rodata	+CMS ERROR:
+0x19d194	.rodata	NO CARRIER
+0x19d19f	.rodata	NOT SUPPOR
+0x19d1aa	.rodata	mux stopped
+0x19d1b6	.rodata	reset port
+0x19d1c1	.rodata	+QNVFR: %d
+0x19d1cc	.rodata	at+qabfota="package","update.zip"
+0x19d1ee	.rodata	modem/qmi_control.cpp
+0x19d204	.rodata	AT+QCFG="disrplmn"
+0x19d217	.rodata	+QCFG
+0x19d21d	.rodata	AT+QNWCFG="dis_rplmnact"
+0x19d236	.rodata	+QNWCFG
+0x19d23e	.rodata	93,
+0x19d242	.rodata	[notify] 
+0x19d24c	.rodata	unexpected transaction id (expected 0x
+0x19d273	.rodata	, got 0x
+0x19d27c	.rodata	), accepting as reply to pending request
+0x19d2a5	.rodata	), dropping
+0x19d2b1	.rodata	dropped reply, transaction cancelled
+0x19d2d6	.rodata	dropped reply, interface inactive
+0x19d2f8	.rodata	unhandled service #
+0x19d30c	.rodata	wms ready
+0x19d316	.rodata	mux init
+0x19d31f	.rodata	bearer initialized #
+0x19d334	.rodata	datapath init
+0x19d342	.rodata	drivers/net/qca_rmnet.ko
+0x19d35b	.rodata	unexpected RDY
+0x19d36a	.rodata	wms init
+0x19d373	.rodata	low power
+0x19d37d	.rodata	set radio state: 
+0x19d38f	.rodata	onStarted
+0x19d399	.rodata	configMsg.empty()
+0x19d3ab	.rodata	mux open
+0x19d3b4	.rodata	new sms at index 
+0x19d3c6	.rodata	registration reject cause: 
+0x19d3e2	.rodata	plmn info rat mismatch: 
+0x19d3fb	.rodata	new rat ex: 
+0x19d408	.rodata	avail apn: 
+0x19d414	.rodata	packet data disconnected
+0x19d42d	.rodata	profile extended error: 
+0x19d446	.rodata	deleting extra profiles
+0x19d45e	.rodata	uim: invalid index
+0x19d471	.rodata	card session index: 0x
+0x19d488	.rodata	UIM state: 
+0x19d494	.rodata	 APP state: 
+0x19d4a1	.rodata	bad univ pin: 
+0x19d4b0	.rodata	PIN retries: 
+0x19d4be	.rodata	0x8
+0x19d4c2	.rodata	/qmi/del_mux
+0x19d4cf	.rodata	+QENG
+0x19d4d5	.rodata	RG650EEU00AAR01A04G8G_01.300.01.300
+0x19d4f9	.rodata	AT+QNVFR="/nv/item_files/modem/nr5g/RRC/redcap_fallback_enabled"
+0x19d53a	.rodata	downloading 
+0x19d547	.rodata	/rw/pckg/.download_firmware/
+0x19d564	.rodata	download finished, please reboot the router to finish firmware installation
+0x19d5b0	.rodata	recovery url: 
+0x19d5bf	.rodata	firmware.npk
+0x19d5cc	.rodata	AT+QCFG="disrplmn",0,1
+0x19d5e3	.rodata	firmware not installed, use upgrade=yes parameter to download it
+0x19d627	.rodata	+QABFOTA: "UPDATE",
+0x19d63b	.rodata	invalid AT command
+0x19d64e	.rodata	at+qabfota="update"
+0x19d662	.rodata	+QNWCFG: "nr5g_csi_ext",%d
+0x19d67d	.rodata	+QNWCFG: "lte_csi_ext",%d
+0x19d697	.rodata	up #
+0x19d69c	.rodata	activate #
+0x19d6a7	.rodata	postpone DP #
+0x19d6b5	.rodata	ctrl NOT opened
+0x19d6c5	.rodata	ctrl opened
+0x19d6d1	.rodata	queue-buffers is too low
+0x19d6ea	.rodata	queue-buffers is too high
+0x19d704	.rodata	queue-buffers sum should not exceed 100%
+0x19d72d	.rodata	slot: ok
+0x19d736	.rodata	qrtr: ssctl 
+0x19d743	.rodata	 result 0x
+0x19d74e	.rodata	 error 0x
+0x19d758	.rodata	qrtr: tx failed to 0x
+0x19d76e	.rodata	:0x
+0x19d772	.rodata	qrtr err: service not found: 
+0x19d790	.rodata	no apdu response
+0x19d7a1	.rodata	bad apdu response size
+0x19d7b8	.rodata	bad logical channel response
+0x19d7d5	.rodata	verbose call end: 
+0x19d7e8	.rodata	 internal: 
+0x19d7f4	.rodata	ipv4 disallowed
+0x19d804	.rodata	ipv6 disallowed
+0x19d814	.rodata	apn disabled
+0x19d821	.rodata	max v4 conns
+0x19d82e	.rodata	max v6 conns
+0x19d83b	.rodata	apn mismatch
+0x19d848	.rodata	ip version mismatch
+0x19d85c	.rodata	invalid profile
+0x19d86c	.rodata	invalid profile id
+0x19d87f	.rodata	internal call present
+0x19d895	.rodata	iface in use
+0x19d8a2	.rodata	ip pdp mismatch
+0x19d8b2	.rodata	apn disallowed on roaming
+0x19d8cc	.rodata	call ended
+0x19d8d7	.rodata	internal unknown cause code
+0x19d8f3	.rodata	close in progress
+0x19d905	.rodata	, 0x
+0x19d90a	.rodata	profile #
+0x19d914	.rodata	 ip-type:
+0x19d91e	.rodata	, apn:
+0x19d925	.rodata	lte attach ip-type: 
+0x19d93a	.rodata	resolved apn: 
+0x19d949	.rodata	wds apn: 
+0x19d953	.rodata	failed to delete profile
+0x19d96c	.rodata	pdp context: 
+0x19d97a	.rodata	psw: 
+0x19d980	.rodata	auth: 
+0x19d987	.rodata	qrtr: rx failed, errno 
+0x19d99f	.rodata	qrtr: rx datagram 
+0x19d9b2	.rodata	 B from node 0x
+0x19d9c2	.rodata	 exceeds 
+0x19d9cc	.rodata	 B, dropped
+0x19d9d8	.rodata	qrtr: service port not found: 0x
+0x19d9f9	.rodata	qrtr: server rx: too small qmi msg size: 
+0x19da23	.rodata	qrtr: server rx: unexpected response
+0x19da48	.rodata	qrtr: server rx: unsolicited indication
+0x19da70	.rodata	slot: dual sim active, not switching
+0x19da95	.rodata	set system preference, operator: 
+0x19dab7	.rodata	qrtr: socket error: 
+0x19dacc	.rodata	qrtr: local node: 0x
+0x19dae1	.rodata	%03d%03d
+0x19daea	.rodata	%03d%02d
+0x19daf3	.rodata	Out of memory!
+0x19db02	.rodata	Another operation in progress!
+0x19db21	.rodata	Not supported or not ready!
+0x19db3d	.rodata	Communication Error!
+0x19db52	.rodata	Can't get storage size: 
+0x19db6b	.rodata	Can't delete SMS: 
+0x19db7e	.rodata	Can't read SMS: 
+0x19db8f	.rodata	Can't list SMS: 
+0x19dba0	.rodata	Can't set SMSC: 
+0x19dbb1	.rodata	got send reply: 
+0x19dbc2	.rodata	sms send cause code: 
+0x19dbd8	.rodata	sms send gw cause info
+0x19dbef	.rodata	 RP cause: 
+0x19dbfb	.rodata	 TP cause: 
+0x19dc07	.rodata	Send failed: 
+0x19dc15	.rodata	Value(-s) already mapped
+0x19dc2e	.rodata	Value cannot be empty
+0x19dc44	.rodata	cannot change builtin or dynamic
+0x19dc65	.rodata	adding prohibited
+0x19dc77	.rodata	name must be unique
+0x19dc8b	.rodata	 - IPv6
+0x19dc93	.rodata	 - IPv4
+0x19dc9b	.rodata	AT+QNVFW="/nv/item_files/modem/nr5g/RRC/redcap_fallback_enabled",00
+0x19dcdf	.rodata	PFC Tx requires use-shared-buffers on the respective queue(-s)
+0x19dd1e	.rodata	ERR: tcam op: 
+0x19dd2d	.rodata	tgRate 
+0x19dd35	.rodata	Use this for permanently disconnected ports
+0x19dd61	.rodata	Traffic Class {
+0x19dd71	.rodata	 } NOT lossless!
+0x19dd82	.rodata	Port #
+0x19dd89	.rodata	 - no QoS Profile HWID
+0x19dda0	.rodata	 - no QoS Map HWID
+0x19ddb3	.rodata	 - no TxMan HWID
+0x19ddc4	.rodata	 - no PFC HWID
+0x19ddd3	.rodata	QoS Reoffload Tx Managers due to TC change
+0x19ddfe	.rodata	QoS Shared Pool Change: 
+0x19de17	.rodata	QoS init...
+0x19de23	.rodata	QoS initialized
+0x19de33	.rodata	QoS HW enabled
+0x19de42	.rodata	QoS HW disabled
+0x19de52	.rodata	Reload ACL rules on QoS HW change
+0x19de74	.rodata	/nova/store/net/qos/config
+0x19de8f	.rodata	/nova/store/net/qos/profile
+0x19deab	.rodata	/nova/store/net/qos/map
+0x19dec3	.rodata	/nova/store/net/qos/map-vlan
+0x19dee0	.rodata	/nova/store/net/qos/map-ip
+0x19defb	.rodata	/nova/store/net/qos/txq
+0x19df13	.rodata	/nova/store/net/qos/txman
+0x19df2d	.rodata	/nova/store/net/qos/pfc
+0x19df45	.rodata	QoS Profile 
+0x19df52	.rodata	 not found or inactive
+0x19df69	.rodata	Load switch rule to catch packets with extension headers
+0x19dfa2	.rodata	Load switch rule to forward packets with a single EH followed by TCP
+0x19dfe7	.rodata	Load switch ACL rule: RA guard (ICMPv6 RA message)
+0x19e01a	.rodata	Load switch ACL rule: Neighbour Suppress (ICMPv6 ND Solicitation)
+0x19e05c	.rodata	Load switch ACL rule: Neighbour Suppress (ICMPv6 ND Advertisement)
+0x19e09f	.rodata	Amethyst: wrong ACL index! Expected: 
+0x19e0c5	.rodata	 + 
+0x19e0c9	.rodata	, actual: 
+0x19e0d4	.rodata	src comparator loading failed
+0x19e0f2	.rodata	dst comparator loading failed
+0x19e110	.rodata	max egress bit rate is 10G
+0x19e12b	.rodata	max ingress bit rate is 6G
+0x19e146	.rodata	new-vlan-priority not supported for this switch
+0x19e176	.rodata	port ranges not supported
+0x19e190	.rodata	resume-threshold cannot exceed pause-threshold
+0x19e1bf	.rodata	pause-threshold cannot exceed rx-limit
+0x19e1e6	.rodata	QoS object(
+0x19e1f2	.rodata	) #
+0x19e1f6	.rodata	 NOT found!
+0x19e202	.rodata	[err]: TCAM error - ACL ID: 
+0x19e21f	.rodata	[err]: TCAM error: 
+0x19e233	.rodata	PresteraQosOps cleanup
+0x19e24a	.rodata	CpssQosOps cleanup
+0x19e25d	.rodata	cpss is not initialized - disable QoS
+0x19e283	.rodata	CpssQosOps init
+0x19e293	.rodata	l3hw init seq mismatch: expected=
+0x19e2b5	.rodata	, received=
+0x19e2c1	.rodata	l3hw init error=
+0x19e2d2	.rodata	Restarting l3hw...
+0x19e2e5	.rodata	CPSS: already initialized!
+0x19e300	.rodata	libroscpss.so
+0x19e30e	.rodata	CPSS: Failed to open libroscpss 
+0x19e32f	.rodata	initCPSSNet
+0x19e33b	.rodata	CPSS: dlsym 
+0x19e348	.rodata	CPSS: initialized
+0x19e35a	.rodata	CPSS: cleanup begin
+0x19e36e	.rodata	cleanupCPSSNet
+0x19e37d	.rodata	CPSS: cleanupCPSSLib done
+0x19e397	.rodata	CPSS: dlclose done
+0x19e3aa	.rodata	CPSS: cleanup done
+0x19e3bd	.rodata	l3hwAddVxlan VXLAN VNI 
+0x19e3d5	.rodata	 - retry
+0x19e3de	.rodata	Route HW table FULL, partial offloading.
+0x19e407	.rodata	Use suppress-hw-offload to reduce offloaded route candidates.
+0x19e445	.rodata	setVxlan vni=
+0x19e453	.rodata	setVxlan l3hwDelVxlan devid=
+0x19e470	.rodata	 badVLAN=
+0x19e47a	.rodata	 taggedCount=
+0x19e488	.rodata	 untaggedCount=
+0x19e498	.rodata	 df=
+0x19e49d	.rodata	 hw=
+0x19e4a2	.rodata	setVxlan l3hwAddVxlan devid=
+0x19e4bf	.rodata	 Cannot hw-offload - no iface
+0x19e4dd	.rodata	- Port 
+0x19e4e5	.rodata	 flags 
+0x19e4ed	.rodata	PresteraQosOps init
+0x19e501	.rodata	vrrp 
+0x19e507	.rodata	 VRRP offload: no 
+0x19e51a	.rodata	Switchport with portid=
+0x19e532	.rodata	 not found!
+0x19e53e	.rodata	pon/
+0x19e543	.rodata	syscall
+0x19e54b	.rodata	xge_ext
+0x19e553	.rodata	mactab_ext
+0x19e55e	.rodata	vtagid_ext
+0x19e569	.rodata	sniffer
+0x19e571	.rodata	otag
+0x19e576	.rodata	ifomci
+0x19e57d	.rodata	iftrap
+0x19e584	.rodata	Request failed
+0x19e593	.rodata	multiple destination ports are not supported for this switch
+0x1b2094	.rodata	,%/+(
+0x1bcb84	.rodata	modem initialization failed
+0x1bfcb3	.rodata	v%%%#
+0x1c0774	.rodata	0123456789ABCDEF
+0x1c2050	.rodata	+-/1355

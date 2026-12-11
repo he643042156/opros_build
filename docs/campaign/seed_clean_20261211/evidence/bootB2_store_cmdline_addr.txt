@@ -1,0 +1,23 @@
+drwxrwxrwx    2 1000     1000           120 Jan  1  1970 .
+drwxr-xr-x   10 1000     1000           280 Jan  1  1970 ..
+-rw-r-----    1 1000     1000         65536 Jan  1  1970 cchst2
+-rw-rw-r--    1 1000     1000         17396 Nov 18 12:14 cfg.0000
+-rw-rw-r--    1 1000     1000         16784 Jan  1  1970 cfg.0000.dt.bak
+-rw-rw-rw-    1 1000     1000          2048 Nov 18 12:14 echosave
+---SHA---
+ac1ee3d5341b33df3468c0c9abd795bc1e9c1a16b4b6357000c951813f3a1e34  /flashseed/store/cchst2
+3d20bb66f9af9b905c6554fbbb79a796a33fe352641f1d0e1575e590c5f4b017  /flashseed/store/cfg.0000
+76a52420e3319843b0f255c8a2f9f5c791d212bdbcfdef870667cdc4aad488d5  /flashseed/store/cfg.0000.dt.bak
+2ae06f7bd9a83732aa34a63ba4103013a72beea77c452e0d44d1b6042eee57cb  /flashseed/store/echosave
+---CMD---
+console=ttyAMA0,115200 ignore_loglevel rdinit=/init mtdram.total_size=8192 mtdparts=mtdram0:64k(boot),64k(p1),-(p2) ros.elf=/nova/bin/loader ros.keepinit=1 ros.bg=/nova/bin/sstore,/nova/bin/mode,/nova/bin/crossfig,/usr/sbin/pon-launch ros.boardname=xg-040g-md ros.nicup=1 ros.novirtiotest=1 ros.ueventinject=1 ros.norename=1 ros.dbgsh=2222 panic=0 panic_on_warn=0 ros.insmod=/packet_hook.ko,/phy_helper.ko,/switch.ko,/bridge2.ko,/bridge2_netfilter.ko,/nf_tables.ko,/xt_physdev.ko,/xt_misc.ko,/ebtables.ko,/ebtable_filter.ko,/ebtable_nat.ko,/air_en8811h.ko,/en7581_fp.ko,/portinfo.ko,/ipip.ko ros.insmodlate=/sit.ko,/ip6_tunnel.ko,/ip6_gre.ko,/sch_htb.ko,/cls_linear.ko,/cls_fw.ko,/imq.ko ros.insmoddelay=1 ros.insmodpon=/airoha-pon-frontend-core.ko,/airoha-en7572.ko,/airoha-xpon.ko ros.insmodpondelay=45
+---ADDR---
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
+    inet 10.0.2.15/24 brd 10.0.2.255 scope global eth0
+       valid_lft forever preferred_lft forever
+---ROUTE---
+10.0.2.0/24 dev eth0 proto kernel scope link src 10.0.2.15 
+---END---

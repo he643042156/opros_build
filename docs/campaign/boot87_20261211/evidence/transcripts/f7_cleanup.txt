@@ -1,0 +1,5 @@
+### :put "B87F-CLEAN"; /ip firewall filter remove [find where comment~"b87"]; /ip firewall mangle remove [find where comment~"b87"]; /queue simple remove [find where name~"b87q"]; /queue type remove [find where name~"b87c"]; /interface bridge filter remove [find where comment~"b87"]; /interface bridge remove [find where name=b87f]; :delay 1s; /queue simple print brief; /ip firewall filter print brief; /interface bridge print brief; :put "B87F-DONE"
+B87F-CLEAN
+
+bad parameter brief (line 1 column 400)
+### rc=1

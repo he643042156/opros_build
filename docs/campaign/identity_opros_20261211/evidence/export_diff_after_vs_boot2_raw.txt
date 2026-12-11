@@ -1,0 +1,8 @@
+--- boot1_raw
++++ boot2_raw
+@@ -1,4 +1,4 @@
+-# 2026-11-18 12:20:32 by RouterOS 7.26beta7
++# 2026-11-18 12:13:58 by RouterOS 7.26beta7
+ # software id = IEMK-2YU4
+ #
+ # model = xg-040g-md

@@ -1,0 +1,53 @@
+# verdict=PASS
+# note=cli accepted rc1=0 rc2=0; module loaded=0 (expected 0 without fix)
+$ /queue simple remove [find where name~"nfq"]
+
+[rc=0]
+
+$ /queue type remove [find where name=nf-type]
+
+[rc=0]
+
+$DBG cat /proc/modules | grep -c '^sch_cake '
+0
+
+$ /queue type add name=nf-type kind=cake
+
+[rc=0]
+
+$ /queue simple add name=nfq target=10.0.2.15/32 max-limit=10M/10M queue=nf-type/nf-type
+
+[rc=0]
+
+$DBG cat /proc/modules | grep -c '^sch_cake '
+0
+
+$DBG cat /proc/modules | grep -c '^sch_cake '
+0
+
+$DBG cat /proc/modules | grep -c '^sch_cake '
+0
+
+$DBG cat /proc/modules | grep -c '^sch_cake '
+0
+
+$DBG cat /proc/modules | grep -c '^sch_cake '
+0
+
+$DBG cat /proc/modules | grep -c '^sch_cake '
+0
+
+$DBG cat /proc/modules | grep -c '^sch_cake '
+0
+
+$DBG cat /proc/modules | grep -c '^sch_cake '
+0
+
+$ /queue simple remove [find where name=nfq]
+
+[rc=0]
+
+$ /queue type remove [find where name=nf-type]
+
+[rc=0]
+

@@ -1,0 +1,16 @@
+START_NAME_FAIL
+AFTER1
+                       running: no   
+                       test-id: 0    
+          measure-out-of-order: no   
+      latency-distribution-max: 100us
+         stats-samples-to-keep: 100  
+  latency-distribution-samples: 64   
+
+START_WHERE_FAIL
+AFTER2
+STOP_NAME_FAIL
+AFTER3
+0  name="b87big3" default-port=dynamic0 id=0 packet-size=9408 pps=0 mbps=0
+   packet-count=20 cpu-core=0-3 tx-template=b87pt5
+

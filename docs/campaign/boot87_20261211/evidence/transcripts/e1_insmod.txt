@@ -1,0 +1,17 @@
+insmod_rc=0
+---LEDS---
+en7581-gsw:0f:green:lan-1
+eth5-led
+eth5-led1
+fault-led
+group0
+group1
+group2
+group3
+led4
+led5
+user-led
+---DMESG---
+---MODULES---
+leds_gpio 12288 0 - Live 0xffffffc07aaa4000
+ledgroup 12288 0 - Live 0xffffffc07a9b5000 (O)

@@ -1,0 +1,2 @@
+VTU_VID10_MEMBERS=none VTU_VID20_MEMBERS=none
+D5-DECISION: VTU missing VID10/VID20 -> keep lan3 DOWN, skip physical forwarding

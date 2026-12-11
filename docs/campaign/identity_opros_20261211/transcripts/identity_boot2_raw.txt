@@ -1,0 +1,90 @@
+Warning: Permanently added '[127.0.0.1]:35384' (RSA) to the list of known hosts.
+Z  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  MMM      MMM       KKK                          TTTTTTTTTTT      KKK
+  MMMM    MMMM       KKK                          TTTTTTTTTTT      KKK
+  MMM MMMM MMM  III  KKK  KKK  RRRRRR     OOOOOO      TTT     III  KKK  KKK
+  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK
+  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK
+  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK
+
+  MikroTik RouterOS 7.26beta7 (c) 1999-2026       https://www.mikrotik.com/
+
+
+Press F1 for help
+
+
+(38 messages not shown)
+2026-10-08 11:16:45 system,error,critical router was rebooted without proper shut
+down
+2026-10-08 11:16:46 system,error,critical router was rebooted without proper shut
+down
+2026-10-08 11:16:44 system,error,critical router was rebooted without proper shut
+down
+2026-10-08 11:16:44 system,error,critical router was rebooted without proper shut
+down
+2026-10-08 11:16:46 system,error,critical router was rebooted without proper shut
+down
+2026-10-08 11:16:44 system,error,critical router was rebooted without proper shut
+down
+2026-11-18 12:13:37 system,error,critical router was rebooted without proper shut
+down
+2026-11-18 12:13:37 system,error,critical open /dev/panics failed
+[admin@OPROS] >                                                                [admin@OPROS] > [admin@OPROS] > 
+[admin@OPROS] >                                                                [admin@OPROS] > [admin@OPROS] > 
+[admin@OPROS] >                                                                [admin@OPROS] > [admin@OPROS] > 
+[admin@OPROS] >                                                                [admin@OPROS] > :put "__B0__"[admin@OPROS] > :put "__B0__"
+__B0__
+[admin@OPROS] >                                                                [admin@OPROS] > /system identity print[admin@OPROS] > /system identity print
+  name: OPROS
+[admin@OPROS] >                                                                [admin@OPROS] > :put "__E0__"[admin@OPROS] > :put "__E0__"
+__E0__
+[admin@OPROS] >                                                                [admin@OPROS] > :put "__B1__"[admin@OPROS] > :put "__B1__"
+__B1__
+[admin@OPROS] >                                                                [admin@OPROS] > /export[admin@OPROS] > /export
+# 2026-11-18 12:13:58 by RouterOS 7.26beta7
+# software id = IEMK-2YU4
+#
+# model = xg-040g-md
+# serial number = 
+/ip ssh
+set host-key-type=rsa known-hosts-validation=no
+/ip route
+add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+/system identity
+set name=OPROS
+/system logging action
+set 1 disk-file-name=flash/log
+#error exporting "/tool/traffic-generator" (timeout)
+/ip address
+add address=10.0.2.15/24 comment=lab interface=*2 network=10.0.2.0
+/system resource irq rps
+add disabled=no interface=*2
+[admin@OPROS] >                                                                [admin@OPROS] > :put "__E1__"[admin@OPROS] > :put "__E1__"
+__E1__
+[admin@OPROS] >                                                                [admin@OPROS] > :put "__ZZ__"[admin@OPROS] > :put "__ZZ__"
+__ZZ__
+[admin@OPROS] >                                                                [admin@OPROS] > 

@@ -1,0 +1,5 @@
+harness: en7581_arm64_vlan_harness.c (same en7581_slots_logic.h as kernel)
+native:  gcc -O2 -Wall -Wextra -I<module> -o harness_x86 ; rc=0 ; RESULT PASS checks=39 failures=0
+aarch64: aarch64-openwrt-linux-musl-gcc -static -O2 -Wall -Wextra -o harness_a64 ; qemu-aarch64-static ; rc=0 ; RESULT PASS checks=39 failures=0
+cmp harness_x86.log harness_a64.log -> IDENTICAL (both 1514 bytes)
+build stderr: harness_x86.build.err=0 B, harness_a64.build.err=0 B

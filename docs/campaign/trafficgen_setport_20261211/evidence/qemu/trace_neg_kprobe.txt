@@ -1,0 +1,13 @@
+==== cat /sys/kernel/tracing/trace | grep -E "tg:|skbreq:"
+~ #       trafficgen-763     [001] d....   160.657723: tg: (tg_ioctl+0x0/0x1658 [traffic_gen]) cmd=0xc0107804 arg=0xf7b056a4
+      trafficgen-763     [001] d....   160.659301: tg: (tg_ioctl+0x0/0x1658 [traffic_gen]) cmd=0x400c7801 arg=0xff888e30
+      trafficgen-763     [001] d....   160.670875: tg: (tg_ioctl+0x0/0x1658 [traffic_gen]) cmd=0x43d07802 arg=0x11a22b8
+      trafficgen-763     [001] d....   160.685463: tg: (tg_ioctl+0x0/0x1658 [traffic_gen]) cmd=0xc0107804 arg=0xf7b056a4
+      trafficgen-763     [001] d....   161.792342: tg: (tg_ioctl+0x0/0x1658 [traffic_gen]) cmd=0xfd407803 arg=0x11a2690
+      trafficgen-763     [001] d....   162.288967: tg: (tg_ioctl+0x0/0x1658 [traffic_gen]) cmd=0xfd407803 arg=0x11a2690
+      trafficgen-763     [001] d....   162.791411: tg: (tg_ioctl+0x0/0x1658 [traffic_gen]) cmd=0xfd407803 arg=0x11a2690
+      trafficgen-763     [001] d....   163.294156: tg: (tg_ioctl+0x0/0x1658 [traffic_gen]) cmd=0xfd407803 arg=0x11a2690
+      trafficgen-763     [001] d....   163.796744: tg: (tg_ioctl+0x0/0x1658 [traffic_gen]) cmd=0xfd407803 arg=0x11a2690
+      trafficgen-763     [001] d....   164.134754: tg: (tg_ioctl+0x0/0x1658 [traffic_gen]) cmd=0xc0107804 arg=0xf7b056a4
+      trafficgen-763     [001] d....   164.135774: tg: (tg_ioctl+0x0/0x1658 [traffic_gen]) cmd=0x43d07802 arg=0x11a22b8
+      trafficgen-763     [001] d....   164.137321: tg: (tg_ioctl+0x0/0x1658 [traffic_gen]) cmd=0x400c7801 arg=0xff888e40

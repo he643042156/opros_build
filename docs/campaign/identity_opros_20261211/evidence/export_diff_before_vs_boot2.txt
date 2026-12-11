@@ -1,0 +1,11 @@
+--- boot1_before
++++ boot2
+@@ -8,7 +8,7 @@
+ /ip route
+ add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+ /system identity
+-set name=ax3-lab
++set name=OPROS
+ /system logging action
+ set 1 disk-file-name=flash/log
+ #error exporting "/tool/traffic-generator" (timeout)

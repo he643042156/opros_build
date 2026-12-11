@@ -1,0 +1,15 @@
+### :put "B87VL-M"; /interface bridge port remove [find where bridge=b87vl]; :delay 2s; /interface bridge remove [find where name=b87vl]; :delay 2s; /interface print detail where name=lan3; /interface bridge print brief; /interface bridge port print brief; :put "B87VL-N"
+B87VL-M
+Flags: X - DISABLED
+0 X name="lan3" default-name="lan3" type="ether" mtu=1500 actual-mtu=1500
+    l2mtu=1500 max-l2mtu=9198 vrf=main mac-address=02:DD:57:D4:B6:A3
+    status="--LE-----------p---------"
+    caps=" ARP DHCP USERARP BRIDGE VLAN BOND ONLYHWQUEUE SWITCHPORT"
+    ifname="eth3" ifindex=11 flags=" BROADCAST MULTICAST (0x1002)" id=7
+    bindstr="02:dd:57:d4:b6:a3" last-link-down-time=2026-11-18 12:18:43
+    last-link-up-time=2026-11-18 12:13:36 link-downs=1
+
+
+
+B87VL-N
+### rc=0

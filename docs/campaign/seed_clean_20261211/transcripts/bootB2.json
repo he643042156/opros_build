@@ -1,0 +1,4 @@
+{
+ "/system identity print": "  name: OPROS",
+ "/export": "# 2026-11-18 12:14:41 by RouterOS 7.26beta7\n# software id = IEMK-2YU4\n#\n# model = xg-040g-md\n# serial number = \n/ip ssh\nset host-key-type=rsa\n/system identity\nset name=OPROS\n#error exporting \"/tool/traffic-generator\" (timeout)"
+}

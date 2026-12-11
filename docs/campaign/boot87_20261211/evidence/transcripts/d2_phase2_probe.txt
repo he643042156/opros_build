@@ -1,0 +1,31 @@
+---PROFILE---
+  b87_setbr                                                  0               0
+  b87_pav                                                    0               0
+  b87_pdel                                                   0               0
+  b87_popt                                                   0               0
+  b87_flush                                                  0               0
+---TRACE---
+---VTU---
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+---PROBE---
+[  460.849613] en7581_fp: probe read 0x2204 = 0x00400000
+[  460.854767] en7581_fp: probe read 0x2214 = 0x0000000a
+---DMESG---
+[   17.252828] portinfo: get_drvinfo #1 dev=eth5 cmd=3 driver='en7581_fp' -> flags=0x1 (sfp-rate masked)
+[   17.262954] portinfo: get_drvinfo #2 dev=eth5 cmd=3 driver='en7581_fp' -> flags=0x1 (sfp-rate masked)
+[   17.281187] portinfo: get_drvinfo #3 dev=eth5 cmd=3 driver='en7581_fp' -> flags=0x1 (sfp-rate masked)
+[   17.292907] en7581_fp 1fb50000.ethernet: QDMA1 started: 32 RX rings, 4 TX rings, RX slot capacity 1664 B
+[   17.308546] en7581_fp 1fb50000.ethernet: QDMA1 started: 32 RX rings, 4 TX rings, RX slot capacity 1664 B
+[   17.427273] en7581_fp 1fb50000.ethernet eth0: Caught tx_queue_len zero misconfig
+[   17.439944] en7581_fp 1fb50000.ethernet eth1: Caught tx_queue_len zero misconfig
+[   17.458143] en7581_fp 1fb50000.ethernet eth5: Caught tx_queue_len zero misconfig
+[   19.684328] en7581_fp 1fb50000.ethernet eth1: Link is Up - 1Gbps/Full - flow control off
+[   56.909203] airoha-xpon 1fb64000.ethernet: PON data path uses the en7581_fp provider
+[   57.767426] en7581_fp 1fb50000.ethernet: QDMA1 started: 32 RX rings, 4 TX rings, RX slot capacity 1664 B
+[  443.911430] en7581_fp: probe read 0x2204 = 0x00400000
+[  443.916561] en7581_fp: probe read 0x2214 = 0x00000001
+[  460.849613] en7581_fp: probe read 0x2204 = 0x00400000
+[  460.854767] en7581_fp: probe read 0x2214 = 0x0000000a
+---STORM---
+0

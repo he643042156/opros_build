@@ -1,0 +1,21 @@
+==== echo 0 > /sys/kernel/tracing/tracing_on; echo TRACE:; grep -E 'tgr:|cfgu:' /sys/kernel/tracing/trace | head -80; echo TGIO:; grep -E 'tg:' /sys/kernel/tracing/trace | head -30; echo COUNTS:; echo -n cfgu=; grep -c 'cfgu:' /sys/kernel/tracing/trace; echo -n tgr=; grep -c 'tgr:' /sys/kernel/tracing/trace; echo DMESG:; dmesg | grep -iE 'skb_bin|max frame|traffic_gen|bigger|too big' | tail -20
+~ # TRACE:
+      trafficgen-785     [001] d....   843.571573: tgr: (__arm64_compat_sys_ioctl+0xc4/0x1a0 <- tg_ioctl) ret=0x0
+      trafficgen-785     [001] d....   843.582998: tgr: (__arm64_compat_sys_ioctl+0xc4/0x1a0 <- tg_ioctl) ret=0x0
+      trafficgen-785     [001] d....   843.583896: tgr: (__arm64_compat_sys_ioctl+0xc4/0x1a0 <- tg_ioctl) ret=0x0
+      trafficgen-785     [001] d....   843.597150: tgr: (__arm64_compat_sys_ioctl+0xc4/0x1a0 <- tg_ioctl) ret=0x0
+      trafficgen-785     [001] d....   844.694363: tgr: (__arm64_compat_sys_ioctl+0xc4/0x1a0 <- tg_ioctl) ret=0x0
+      trafficgen-785     [001] d....   845.197825: tgr: (__arm64_compat_sys_ioctl+0xc4/0x1a0 <- tg_ioctl) ret=0x0
+      trafficgen-785     [001] d....   845.700846: tgr: (__arm64_compat_sys_ioctl+0xc4/0x1a0 <- tg_ioctl) ret=0x0
+TGIO:
+      trafficgen-785     [001] d....   843.567244: tg: (tg_ioctl+0x0/0x1658 [traffic_gen]) cmd=0xc0107804 arg=0xf78465f4
+      trafficgen-785     [001] d....   843.572230: tg: (tg_ioctl+0x0/0x1658 [traffic_gen]) cmd=0x400c7801 arg=0xffe9d380
+      trafficgen-785     [001] d....   843.583704: tg: (tg_ioctl+0x0/0x1658 [traffic_gen]) cmd=0x43d07802 arg=0x1ab47c8
+      trafficgen-785     [001] d....   843.597054: tg: (tg_ioctl+0x0/0x1658 [traffic_gen]) cmd=0xc0107804 arg=0xf78465f4
+      trafficgen-785     [001] d....   844.692938: tg: (tg_ioctl+0x0/0x1658 [traffic_gen]) cmd=0xfd407803 arg=0x1ab4bc0
+      trafficgen-785     [001] d....   845.197352: tg: (tg_ioctl+0x0/0x1658 [traffic_gen]) cmd=0xfd407803 arg=0x1ab4bc0
+      trafficgen-785     [001] d....   845.700159: tg: (tg_ioctl+0x0/0x1658 [traffic_gen]) cmd=0xfd407803 arg=0x1ab4bc0
+COUNTS:
+cfgu=0
+tgr=7
+DMESG:

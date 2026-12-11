@@ -1,0 +1,3 @@
+GET /directory b''
+GET /new-nonce b''
+POST /new-account b'    {\n                 "protected": "ICAgIHsKICAgICAgICAgICAgICAgICAgICAgICAiYWxnIjogICAiUlMyNTYiLAogICAgICAgICAgICAgICAgICAgICAgICJqd2siOiAgIHsKICAgICAgICAgICAgImUiOiJBUUFCIiwKICAgICAgICAgICAgImt0eSI'

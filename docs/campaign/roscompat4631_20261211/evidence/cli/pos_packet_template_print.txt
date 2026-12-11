@@ -1,0 +1,9 @@
+0  name="fix1" header-stack=mac,ip,udp assumed-port=none
+   assumed-mac-src=00:00:00:00:00:00 assumed-mac-dst=FF:FF:FF:FF:FF:FF
+   assumed-mac-protocol=ip assumed-ip-dscp=0 assumed-ip-id=0
+   assumed-ip-frag-off=0 assumed-ip-ttl=64 assumed-ip-src=0.0.0.0
+   assumed-ip-dst=0.0.0.0 assumed-ip-protocol=udp assumed-udp-src-port=100
+   assumed-udp-dst-port=200 assumed-udp-checksum=0 data=uninitialized
+   data-byte=0 random-byte-offsets-and-masks="" random-ranges=""
+   special-footer=yes compute-checksum-from-offset=no-checksum
+

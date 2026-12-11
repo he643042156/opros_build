@@ -1,0 +1,8 @@
+==== cd /; echo 0 > /sys/kernel/tracing/tracing_on 2>/dev/null; echo 0 > /sys/kernel/tracing/events/kprobes/enable 2>/dev/null; umount /sys/kernel/tracing 2>/dev/null; umount /sys/kernel/tracing 2>/dev/null; mount -t tracefs nodev /sys/kernel/tracing 2>/dev/null; cd /sys/kernel/tracing; echo "p:skbreq skb_bin_request name=+0(%di):string len=%si" >> kprobe_events; echo "p:skbrel skb_bin_release name=+0(%di):string" >> kprobe_events; echo KPROBES:; cat kprobe_events; echo 1 > events/kprobes/enable; echo 1 > tracing_on; echo READY
+~ # sh: can't create /sys/kernel/tracing/events/kprobes/enable: nonexistent directory
+sh: write error: Invalid argument
+sh: write error: Invalid argument
+KPROBES:
+sh: can't create events/kprobes/enable: nonexistent directory
+READY
+/sys/kernel/tracing # D_END

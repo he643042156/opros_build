@@ -1,0 +1,2 @@
+### /interface bridge filter add chain=input mac-protocol=ip ip-protocol=6 action=accept comment=b87ebt
+### rc=0

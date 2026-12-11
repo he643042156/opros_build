@@ -1,0 +1,8 @@
+# verdict=PASS
+# note=loaded=True sha_match=True (eth0/eth1/eth5 ethtool callbacks need EN7581 hardware; board gate pending)
+$DBG grep '^en7581_fp ' /proc/modules || echo ABSENT
+en7581_fp 139264 0 - Live 0xffffffdaa2190000 (O)
+
+$DBG sha256sum /ros/lib/modules/6.18.60/drivers/net/en7581_fp.ko
+6f9c859f92d5cdc8037926d6a99c8a924a3ed79e064376a1c4e07643a70056f8  /ros/lib/modules/6.18.60/drivers/net/en7581_fp.ko
+

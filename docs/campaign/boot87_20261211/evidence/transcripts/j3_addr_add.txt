@@ -1,0 +1,2 @@
+### /ip address add address=192.168.181.1/24 interface=b87j comment=b87j
+### rc=0

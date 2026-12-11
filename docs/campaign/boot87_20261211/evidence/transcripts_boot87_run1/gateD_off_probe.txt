@@ -1,0 +1,16 @@
+---PROFILE---
+  b87_setbr                                                  0               0
+  b87_pav                                                    0               0
+  b87_pdel                                                   0               0
+  b87_popt                                                   0               0
+  b87_flush                                                  0               0
+---TRACE---
+---VTU---
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+---REG---
+debugfs on /ros/sys/kernel/debug type debugfs (ro,relatime)
+[  346.195067] en7581_fp: probe read 0x2204 = 0x00480000
+[  346.200175] en7581_fp: probe read 0x2304 = 0x00440000
+[  346.205316] en7581_fp: probe read 0x2214 = 0x00000001
+[  346.210402] en7581_fp: probe read 0x2314 = 0x00000001

@@ -1,0 +1,10 @@
+tag=bootF
+initrd=/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/seed_clean_20261211/qemu/initrd-noStore.cpio
+initrd_sha256=4d67f197d0dde889713b16430f17f1a1fb31d74a9aa2256ace8c8bf8bf843e87
+kernel_sha256=5402b2baef0a377be21e0d56fc92d52a3ca6ef359882dc9f3978b6ee91f651ea
+dtb_sha256=7c1859f68ea7ea73b70d207f0d8b630ec03554ceec5218d3190d0fdc2e049d14
+ssh_port=35484
+dbg_port=35492
+mac=52:54:00:12:34:7b
+disk=/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/seed_clean_20261211/evidence/bootF-storeout.img
+started=2026-12-11T16:25:05+08:00

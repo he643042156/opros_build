@@ -1,0 +1,19 @@
+==== cat /proc/modules; echo NET; ls /sys/class/net
+~ # en7581_fp 135168 0 - Live 0xffffffda80a59000 (O)
+switch 65536 1 en7581_fp, Live 0xffffffda80a45000 (O)
+phy_helper 86016 2 en7581_fp,switch, Live 0xffffffda80a2d000 (O)
+skbbin_bounce_test 16384 0 - Live 0xffffffda80a25000 (O)
+traffic_gen 53248 0 - Live 0xffffffda80a15000 (O)
+appmark 53248 0 - Live 0xffffffda80a04000 (O)
+ledgroup 12288 0 - Live 0xffffffda809da000 (O)
+packet_hook 131072 11 en7581_fp,switch,skbbin_bounce_test,traffic_gen, Live 0xffffffda809e0000 (O)
+roscompat 61440 166 - Live 0xffffffda809c7000
+NET
+erspan0
+eth0
+fp_rps
+gre0
+gretap0
+lo
+sktest0
+tunnel

@@ -1,0 +1,6 @@
+eth2 rx=161
+eth2 tx=323
+eth3 rx=187
+eth3 tx=272
+0
+0

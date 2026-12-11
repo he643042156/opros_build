@@ -1,0 +1,3 @@
+0  name="gs1" port=gp1 id=0 packet-size=60000 pps=100 mbps=0
+   packet-count=unlimited cpu-core=0-1 tx-template=g1
+

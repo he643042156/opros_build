@@ -1,0 +1,23 @@
+{
+ "calea": {
+  "verdict": "N-OFFICIAL-PARITY",
+  "note": "official 7.26beta7 build feature list has !calea; CLI reports 'bad command name calea' -> command absent in official binary (parity negative, record-only)",
+  "export_diff_zero": true,
+  "diff": [],
+  "transcript": "/home/free/xg-040g-md/fwdfast_rea/work/generic_groups_b1_20261211/evidence/calea.txt"
+ },
+ "ipsec-config": {
+  "verdict": "PASS",
+  "note": "official CLI peer/identity/policy config accepted and printed; real IKE/ESP to be driven with second QEMU instance (phase 2)",
+  "export_diff_zero": true,
+  "diff": [],
+  "transcript": "/home/free/xg-040g-md/fwdfast_rea/work/generic_groups_b1_20261211/evidence/ipsec-config.txt"
+ },
+ "bgp-config": {
+  "verdict": "PASS",
+  "note": "official CLI BGP instance+connection accepted; session dump to be driven with second QEMU instance (phase 2)",
+  "export_diff_zero": true,
+  "diff": [],
+  "transcript": "/home/free/xg-040g-md/fwdfast_rea/work/generic_groups_b1_20261211/evidence/bgp-config.txt"
+ }
+}

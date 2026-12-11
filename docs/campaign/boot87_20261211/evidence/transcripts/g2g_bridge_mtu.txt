@@ -1,0 +1,23 @@
+B87G-A
+Flags: R - RUNNING
+0 R name="b87g" mtu=9000 actual-mtu=9000 l2mtu=65535 arp=enabled
+    arp-timeout=auto mac-address=3A:C2:84:47:F8:D7 protocol-mode=rstp
+    fast-forward=yes igmp-snooping=no auto-mac=yes ageing-time=5m
+    priority=0x8000 max-message-age=20s forward-delay=15s transmit-hold-count=6
+    vlan-filtering=no dhcp-snooping=no dhcpv6-snooping=no ra-guard=no
+    port-cost-mode=long max-learned-entries=auto mlag-peer-port=none
+    mlag-priority=128 mlag-heartbeat=5s mlag-init-delay=1m
+    mlag-lacp-fallback=yes current-mac=3A:C2:84:47:F8:D7 current-mac-src=1
+ 
+1 R ;;; boot87-vlan2
+    name="b87vl2" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled
+    arp-timeout=auto mac-address=02:DD:57:D4:B6:A2 protocol-mode=rstp
+    fast-forward=yes igmp-snooping=no auto-mac=yes ageing-time=5m
+    priority=0x8000 max-message-age=20s forward-delay=15s transmit-hold-count=6
+    vlan-filtering=yes ether-type=0x8100 pvid=1 frame-types=admit-all
+    ingress-filtering=yes dhcp-snooping=no dhcpv6-snooping=no ra-guard=no
+    port-cost-mode=long mvrp=no max-learned-entries=auto mlag-peer-port=none
+    mlag-priority=128 mlag-heartbeat=5s mlag-init-delay=1m
+    mlag-lacp-fallback=yes current-mac=02:DD:57:D4:B6:A2 current-mac-src=2
+
+B87G-B

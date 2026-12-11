@@ -1,0 +1,36 @@
+== packet-template add name=evt1
+rc=0
+== packet-template print
+0  name="fix1" header-stack=mac,ip,udp assumed-port=none
+   assumed-mac-src=00:00:00:00:00:00 assumed-mac-dst=FF:FF:FF:FF:FF:FF
+   assumed-mac-protocol=ip assumed-ip-dscp=0 assumed-ip-id=0
+   assumed-ip-frag-off=0 assumed-ip-ttl=64 assumed-ip-src=0.0.0.0
+   assumed-ip-dst=0.0.0.0 assumed-ip-protocol=udp assumed-udp-src-port=100
+   assumed-udp-dst-port=200 assumed-udp-checksum=0 data=uninitialized
+   data-byte=0 random-byte-offsets-and-masks="" random-ranges=""
+   special-footer=yes compute-checksum-from-offset=no-checksum
+ 
+1  name="evt1" header-stack=mac,ip,udp assumed-port=none
+   assumed-mac-src=00:00:00:00:00:00 assumed-mac-dst=FF:FF:FF:FF:FF:FF
+   assumed-mac-protocol=ip assumed-ip-dscp=0 assumed-ip-id=0
+   assumed-ip-frag-off=0 assumed-ip-ttl=64 assumed-ip-src=0.0.0.0
+   assumed-ip-dst=0.0.0.0 assumed-ip-protocol=udp assumed-udp-src-port=100
+   assumed-udp-dst-port=200 assumed-udp-checksum=0 data=uninitialized
+   data-byte=0 random-byte-offsets-and-masks="" random-ranges=""
+   special-footer=yes compute-checksum-from-offset=no-checksum
+
+rc=0
+== stream add name=evs1 tx-template=evt1 packet-size=9408
+failure: already have active stream with such port and num (/tool/traffic-generator/stream/add; line 1)
+rc=1
+== stream set evs1 packet-size=9408
+no such item (/tool/traffic-generator/stream/set; line 1)
+rc=1
+== stream print detail
+0  name="s1" id=0 packet-size=9408 pps=0 mbps=0 packet-count=unlimited
+   cpu-core=0-1 tx-template=fix1
+
+rc=0
+== traffic-generator start
+failure: not allowed by device-mode (/tool/traffic-generator/start; line 1)
+rc=1

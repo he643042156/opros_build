@@ -1,0 +1,45 @@
+# verdict=PASS
+# note=cli_rc=0 module loaded=0 (expected 0 without fix)
+$ /ip firewall mangle remove [find]
+
+[rc=0]
+
+$ /ip firewall filter remove [find]
+
+[rc=0]
+
+$DBG cat /proc/modules | grep -c '^xt_tcpmss '
+0
+
+$ /ip firewall mangle add chain=prerouting protocol=tcp tcp-mss=1400-1500 action=accept
+
+[rc=0]
+
+$DBG cat /proc/modules | grep -c '^xt_tcpmss '
+0
+
+$DBG cat /proc/modules | grep -c '^xt_tcpmss '
+0
+
+$DBG cat /proc/modules | grep -c '^xt_tcpmss '
+0
+
+$DBG cat /proc/modules | grep -c '^xt_tcpmss '
+0
+
+$DBG cat /proc/modules | grep -c '^xt_tcpmss '
+0
+
+$DBG cat /proc/modules | grep -c '^xt_tcpmss '
+0
+
+$DBG cat /proc/modules | grep -c '^xt_tcpmss '
+0
+
+$DBG cat /proc/modules | grep -c '^xt_tcpmss '
+0
+
+$ /ip firewall mangle remove [find where tcp-mss="1400-1500"]
+
+[rc=0]
+

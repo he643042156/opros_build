@@ -1,0 +1,2 @@
+### /interface ethernet set ether3 mtu=1500
+### rc=0

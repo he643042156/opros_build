@@ -1,0 +1,23 @@
+
+=== insmod /nf_dep_chacha20poly1305.ko; echo A=$?; insmod /nf_dep_curve25519.ko; echo B=$?; insmod /nf_dep_udp_tunnel.ko; echo C=$?; insmod /nf_dep_ip6_udp_tunnel.ko; echo D=$?
+A=0
+B=0
+C=0
+D=0
+~ # 
+=== insmod /nf_wireguard.ko; echo WG=$?; dmesg | tail -3
+WG=0
+[   51.241204] wireguard: loading out-of-tree module taints kernel.
+[   51.244484] wireguard: WireGuard 1.0.0 loaded. See www.wireguard.com for information.
+[   51.244523] wireguard: Copyright (C) 2015-2019 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.
+~ # 
+=== /nf_wglog_test; echo WGLOG=$?
+WGLOG_TEST FAIL resolve family ret=0 fam=26 grp=0
+WGLOG=1
+~ # 
+=== dmesg | grep -E 'wglog|WireGuard' | tail -10
+[   51.244484] wireguard: WireGuard 1.0.0 loaded. See www.wireguard.com for information.
+~ # 
+=== echo WG_SESSION_DONE
+WG_SESSION_DONE
+~ # 

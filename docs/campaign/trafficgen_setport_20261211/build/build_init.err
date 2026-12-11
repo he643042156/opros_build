@@ -1,0 +1,235 @@
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c: In function ‘main’:
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:3102:9: warning: ignoring return value of ‘symlink’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 3102 |         symlink("/dev/ttyAMA0", "/ros/dev/serial0");
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:3103:9: warning: ignoring return value of ‘symlink’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 3103 |         symlink("/dev/ttyS0", "/ros/dev/serial1");
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:3104:9: warning: ignoring return value of ‘symlink’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 3104 |         symlink("/dev/console", "/ros/dev/xcon0");
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:3338:9: warning: ignoring return value of ‘chdir’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 3338 |         chdir("/");
+      |         ^~~~~~~~~~
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c: In function ‘copy_store’:
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1688:9: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 1688 |         write(out, begin, sizeof(begin) - 1);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1700:9: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 1700 |         write(out, end, sizeof(end) - 1);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c: In function ‘configure_net’:
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1076:62: warning: ‘%s’ directive output may be truncated writing up to 255 bytes into a region of size 145 [-Wformat-truncation=]
+ 1076 |                 snprintf(path, sizeof(path), "/sys/class/net/%s/address",
+      |                                                              ^~
+In file included from /usr/aarch64-linux-gnu/include/stdio.h:980,
+                 from /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:16:
+In function ‘snprintf’,
+    inlined from ‘if_by_mac’ at /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1076:3,
+    inlined from ‘configure_net’ at /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1249:14:
+/usr/aarch64-linux-gnu/include/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 24 and 279 bytes into a destination of size 160
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c: In function ‘configure_net’:
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1090:48: warning: ‘%s’ directive output may be truncated writing up to 255 bytes into a region of size 16 [-Wformat-truncation=]
+ 1090 |                         snprintf(out, outlen, "%s", de->d_name);
+      |                                                ^~
+In function ‘snprintf’,
+    inlined from ‘if_by_mac’ at /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1090:4,
+    inlined from ‘configure_net’ at /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1249:14:
+/usr/aarch64-linux-gnu/include/bits/stdio2.h:54:10: note: ‘__builtin_snprintf’ output between 1 and 256 bytes into a destination of size 16
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c: In function ‘configure_net’:
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1109:54: warning: ‘%s’ directive output may be truncated writing up to 255 bytes into a region of size 145 [-Wformat-truncation=]
+ 1109 |         snprintf(path, sizeof(path), "/sys/class/net/%s/carrier", name);
+      |                                                      ^~
+In function ‘snprintf’,
+    inlined from ‘if_carrier_up’ at /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1109:2,
+    inlined from ‘wait_link_iface’ at /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1167:8,
+    inlined from ‘configure_net’ at /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1236:7:
+/usr/aarch64-linux-gnu/include/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 24 and 279 bytes into a destination of size 160
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c: In function ‘configure_net’:
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1168:56: warning: ‘%s’ directive output may be truncated writing up to 255 bytes into a region of size 16 [-Wformat-truncation=]
+ 1168 |                                 snprintf(out, outlen, "%s", de->d_name);
+      |                                                        ^~
+In function ‘snprintf’,
+    inlined from ‘wait_link_iface’ at /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1168:5,
+    inlined from ‘configure_net’ at /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1236:7:
+/usr/aarch64-linux-gnu/include/bits/stdio2.h:54:10: note: ‘__builtin_snprintf’ output between 1 and 256 bytes into a destination of size 16
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c: In function ‘configure_net’:
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1143:9: warning: ‘__builtin_strncpy’ output may be truncated copying 15 bytes from a string of length 15 [-Wstringop-truncation]
+ 1143 |         strncpy(ifr.ifr_name, name, IFNAMSIZ - 1);
+      |         ^
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1260:17: warning: ‘__builtin_strncpy’ output may be truncated copying 15 bytes from a string of length 15 [-Wstringop-truncation]
+ 1260 |                 strncpy(ifr.ifr_name, mgmt, IFNAMSIZ - 1);
+      |                 ^
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c: In function ‘dump_netdevs’:
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1462:62: warning: ‘%s’ directive output may be truncated writing up to 255 bytes into a region of size 145 [-Wformat-truncation=]
+ 1462 |                 snprintf(base, sizeof(base), "/sys/class/net/%s", de->d_name);
+      |                                                              ^~
+In function ‘snprintf’,
+    inlined from ‘dump_netdevs’ at /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1462:3:
+/usr/aarch64-linux-gnu/include/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 16 and 271 bytes into a destination of size 160
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c: In function ‘netdump’:
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1988:58: warning: ‘%s’ directive output may be truncated writing up to 255 bytes into a region of size 253 [-Wformat-truncation=]
+ 1988 |                         snprintf(line, sizeof(line), "-- %s", de->d_name);
+      |                                                          ^~
+In function ‘snprintf’,
+    inlined from ‘netdump’ at /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1988:4:
+/usr/aarch64-linux-gnu/include/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 4 and 259 bytes into a destination of size 256
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c: In function ‘netdump’:
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1996:58: warning: ‘%s’ directive output may be truncated writing up to 255 bytes into a region of size 145 [-Wformat-truncation=]
+ 1996 |                                          "/sys/class/net/%s/%s", de->d_name,
+      |                                                          ^~
+In function ‘snprintf’,
+    inlined from ‘netdump’ at /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1995:5:
+/usr/aarch64-linux-gnu/include/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output 17 or more bytes (assuming 272) into a destination of size 160
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c: In function ‘diag_proc_net’:
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1401:53: warning: ‘%s’ directive output may be truncated writing up to 255 bytes into a region of size 154 [-Wformat-truncation=]
+ 1401 |                 snprintf(path, sizeof(path), "/proc/%s/comm", de->d_name);
+      |                                                     ^~
+In function ‘snprintf’,
+    inlined from ‘diag_proc_net’ at /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1401:3:
+/usr/aarch64-linux-gnu/include/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 12 and 267 bytes into a destination of size 160
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c: In function ‘dump_procs’:
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:545:53: warning: ‘%s’ directive output may be truncated writing up to 255 bytes into a region of size 122 [-Wformat-truncation=]
+  545 |                 snprintf(path, sizeof(path), "/proc/%s/comm", de->d_name);
+      |                                                     ^~
+In function ‘snprintf’,
+    inlined from ‘dump_procs’ at /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:545:3:
+/usr/aarch64-linux-gnu/include/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 12 and 267 bytes into a destination of size 128
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c: In function ‘dump_procs’:
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:586:62: warning: ‘%s’ directive output may be truncated writing up to 255 bytes into a region of size between 32 and 159 [-Wformat-truncation=]
+  586 |                                 snprintf(lp, sizeof(lp), "%s/%s", path, fe->d_name);
+      |                                                              ^~
+In function ‘snprintf’,
+    inlined from ‘dump_procs’ at /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:586:5:
+/usr/aarch64-linux-gnu/include/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 2 and 384 bytes into a destination of size 160
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c: In function ‘dump_proc_state’:
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1782:77: warning: ‘%s’ directive output may be truncated writing up to 255 bytes into a region of size 118 [-Wformat-truncation=]
+ 1782 |                                 snprintf(lpath, sizeof(lpath), "/proc/%s/fd/%s",
+      |                                                                             ^~
+In function ‘snprintf’,
+    inlined from ‘dump_proc_state’ at /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1782:5:
+/usr/aarch64-linux-gnu/include/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output 11 or more bytes (assuming 266) into a destination of size 128
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c: In function ‘dump_proc_state’:
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1835:63: warning: ‘%s’ directive output may be truncated writing up to 255 bytes into a region of size 116 [-Wformat-truncation=]
+ 1835 |                 snprintf(tpath, sizeof(tpath), "/proc/%s/task/%s/comm",
+      |                                                               ^~
+In function ‘snprintf’,
+    inlined from ‘dump_proc_state’ at /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1835:3:
+/usr/aarch64-linux-gnu/include/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output 18 or more bytes (assuming 273) into a destination of size 128
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c: In function ‘dump_proc_state’:
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1845:63: warning: ‘%s’ directive output may be truncated writing up to 255 bytes into a region of size 116 [-Wformat-truncation=]
+ 1845 |                 snprintf(tpath, sizeof(tpath), "/proc/%s/task/%s/syscall",
+      |                                                               ^~
+In function ‘snprintf’,
+    inlined from ‘dump_proc_state’ at /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1845:3:
+/usr/aarch64-linux-gnu/include/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output 21 or more bytes (assuming 276) into a destination of size 128
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c: In function ‘watch_scan.isra’:
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1886:53: warning: ‘%s’ directive output may be truncated writing up to 255 bytes into a region of size 74 [-Wformat-truncation=]
+ 1886 |                 snprintf(path, sizeof(path), "/proc/%s/comm", de->d_name);
+      |                                                     ^~
+In function ‘snprintf’,
+    inlined from ‘watch_scan.isra’ at /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1886:3:
+/usr/aarch64-linux-gnu/include/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 12 and 267 bytes into a destination of size 80
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c: In function ‘main’:
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:1313:17: warning: ‘__builtin_strncpy’ output may be truncated copying 15 bytes from a string of length 255 [-Wstringop-truncation]
+ 1313 |                 strncpy(ifr.ifr_name, de->d_name, IFNAMSIZ - 1);
+      |                 ^
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:965:41: warning: ‘__builtin_strncpy’ output may be truncated copying 15 bytes from a string of length 15 [-Wstringop-truncation]
+  965 |                                         strncpy(mifr.ifr_name, ifr->ifr_name,
+      |                                         ^
+/home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:3418:64: warning: ‘__builtin___snprintf_chk’ output may be truncated before the last format character [-Wformat-truncation=]
+ 3418 |                                 snprintf(mp, sizeof(mp), "%s/%s", nfdirs[di],
+      |                                                                ^
+In function ‘snprintf’,
+    inlined from ‘main’ at /home/free/xg-040g-md/fwdfast_rea/work/pon_campaign/trafficgen_setport_20261211/src_new_init.c:3418:5:
+/usr/aarch64-linux-gnu/include/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output 2 or more bytes (assuming 257) into a destination of size 256
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~

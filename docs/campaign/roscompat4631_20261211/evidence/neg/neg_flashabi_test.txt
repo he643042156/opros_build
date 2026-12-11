@@ -1,0 +1,31 @@
+==== wget -q -O /tmp/flashabi_test http://10.0.2.2:8099/flashabi_test; chmod +x /tmp/flashabi_test; sha256sum /tmp/flashabi_test; dmesg -c >/dev/null; /tmp/flashabi_test; echo TEST_RC=$?; echo DMESG:; dmesg | grep -i flash
+~ # 81314d00f9cb1f0e19df4056a763c626897675610edcfec0d279c78f4d87a779  /tmp/flashabi_test
+BEGIN flashabi_test
+caldata_id_4631 cmd=0x4631 arg=0 ret=-1 errno=22
+caldata_valid_4639_id0 cmd=0x4639 arg=0 ret=-1 errno=22
+caldata_valid_4639_id49 cmd=0x4639 arg=0x31 ret=-1 errno=22
+soft_0f_4624 cmd=0x4624 arg=0 ret=-1 errno=22
+soft_03_4623 cmd=0x4623 arg=0 ret=0 errno=0
+soft_16_462e cmd=0x462e arg=0 ret=0 errno=0
+soft_17_462f cmd=0x462f arg=0 ret=-1 errno=22
+hard_13_460a cmd=0x460a arg=0 ret=-1 errno=22
+hard_1b_4627 cmd=0x4627 arg=0 ret=0 errno=0
+hw_options_462b cmd=0x462b arg=0 ret=0 errno=0
+lock_info_4638 cmd=0x4638 arg=0x7fc8ca0a90 ret=-1 errno=22
+base_mac_8006463d cmd=0x8006463d arg=0x7fc8ca0a90 ret=6 errno=0
+base_mac_bytes=00:00:00:00:00:00
+hwinfo_8014460d cmd=0x8014460d arg=0x7fc8ca0a90 ret=20 errno=0
+boardname_80204605 cmd=0x80204605 arg=0x7fc8ca0a90 ret=32 errno=0
+boardname=xg-040g-md
+hwid_80044604 cmd=0x80044604 arg=0x7fc8ca0a90 ret=0 errno=0
+hwid=1373f4e7
+END flashabi_test
+TEST_RC=0
+DMESG:
+[   53.143107] roscompat: flash unknown ioctl 0x4631
+[   53.144875] roscompat: flash unknown ioctl 0x4639
+[   53.144981] roscompat: flash unknown ioctl 0x4639
+[   53.145064] roscompat: flash unknown ioctl 0x4624
+[   53.145241] roscompat: flash unknown ioctl 0x462f
+[   53.145314] roscompat: flash unknown ioctl 0x460a
+[   53.145504] roscompat: flash unknown ioctl 0x4638

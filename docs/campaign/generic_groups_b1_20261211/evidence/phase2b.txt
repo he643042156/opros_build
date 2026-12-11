@@ -1,0 +1,497 @@
+# phase2b focused IPsec/BGP
+diffA=[]
+diffB=[]
+$ [37284] /export terse
+# 2026-11-18 12:21:07 by RouterOS 7.26beta7
+# software id = IEMK-2YU4
+#
+# model = xg-040g-md
+# serial number = 
+/ip ssh set host-key-type=rsa known-hosts-validation=no
+/ip address add address=10.0.2.15/24 comment=lab interface=ether1 network=10.0.2.0
+/ip dns set servers=10.0.2.3
+/ip route add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+/system identity set name=ax3-lab
+/system logging action set 1 disk-file-name=flash/log
+/system resource irq rps add disabled=no interface=ether1
+#error exporting "/tool/traffic-generator" (timeout)
+
+[rc=0]
+
+$ [37384] /export terse
+# 2026-11-18 12:21:15 by RouterOS 7.26beta7
+# software id = IEMK-2YU4
+#
+# model = xg-040g-md
+# serial number = 
+/ip ssh set host-key-type=rsa known-hosts-validation=no
+/ip address add address=10.0.2.15/24 comment=lab interface=ether1 network=10.0.2.0
+/ip route add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+/system identity set name=ax3-lab
+/system logging action set 1 disk-file-name=flash/log
+/system resource irq rps add disabled=no interface=ether1
+#error exporting "/tool/traffic-generator" (timeout)
+
+[rc=0]
+
+$ [37284] /ip address add address=192.168.99.1/24 interface=ether3
+
+[rc=0]
+
+$ [37384] /ip address add address=192.168.99.2/24 interface=ether2
+
+[rc=0]
+
+$ [37284] /ip ipsec peer add name=ggp address=192.168.99.2/32 exchange-mode=ike2
+
+[rc=0]
+
+$ [37284] /ip ipsec identity add peer=ggp auth-method=pre-shared-key secret=GGb1secret
+
+[rc=0]
+
+$ [37284] /ip ipsec policy add peer=ggp src-address=192.168.99.1/32 dst-address=192.168.99.2/32 protocol=icmp tunnel=yes action=encrypt
+
+[rc=0]
+
+$ [37384] /ip ipsec peer add name=ggp address=192.168.99.1/32 exchange-mode=ike2
+
+[rc=0]
+
+$ [37384] /ip ipsec identity add peer=ggp auth-method=pre-shared-key secret=GGb1secret
+
+[rc=0]
+
+$ [37384] /ip ipsec policy add peer=ggp src-address=192.168.99.2/32 dst-address=192.168.99.1/32 protocol=icmp tunnel=yes action=encrypt
+
+[rc=0]
+
+$ [37284] /ping 192.168.99.2 count=3
+  SEQ HOST                                     SIZE TTL TIME       STATUS      
+    0 192.168.99.2                                                 timeout     
+    1 192.168.99.2                                                 timeout     
+    2 192.168.99.2                                                 timeout     
+    sent=3 received=0 packet-loss=100% 
+
+
+[rc=0]
+
+$ [37284] /ip ipsec active-peers print detail
+Flags: R - RESPONDER
+0  R id="192.168.99.2" local-address=192.168.99.1 port=4500
+     remote-address=192.168.99.2 port=4500 state=established side=responder
+     uptime=8s last-seen=7s ph2-total=1 spii="6e62a753840e3013"
+     spir="686a7c6d1f823036" spii="6e62a753840e3013" spir="686a7c6d1f823036"
+
+
+[rc=0]
+
+$ [37284] /ip ipsec installed-sa print detail
+Flags: S - SEEN-TRAFFIC; E - ESP
+0   E spi=0xC79D2334 src-address=192.168.99.2 dst-address=192.168.99.1
+      state=mature auth-algorithm=sha1 enc-algorithm=aes-cbc enc-key-size=256
+      add-lifetime=24m/30m1s replay=128
+ 
+1  SE spi=0x225B7C42 src-address=192.168.99.1 dst-address=192.168.99.2
+      state=mature auth-algorithm=sha1 enc-algorithm=aes-cbc enc-key-size=256
+      addtime=2026-11-18 12:21:27 expires-in=29m55s add-lifetime=24m/30m1s
+      current-bytes=168 current-packets=3 replay=128
+
+
+[rc=0]
+
+$ [37384] /ip ipsec installed-sa print detail
+Flags: S - SEEN-TRAFFIC; E - ESP
+0  SE spi=0x225B7C42 src-address=192.168.99.1 dst-address=192.168.99.2
+      state=mature auth-algorithm=sha1 enc-algorithm=aes-cbc enc-key-size=256
+      addtime=2026-11-18 12:21:27 expires-in=29m58s add-lifetime=24m4s/30m5s
+      current-bytes=168 current-packets=3 replay=128
+ 
+1   E spi=0xC79D2334 src-address=192.168.99.2 dst-address=192.168.99.1
+      state=mature auth-algorithm=sha1 enc-algorithm=aes-cbc enc-key-size=256
+      add-lifetime=24m4s/30m5s replay=128
+
+
+[rc=0]
+
+$ [37384] /ip ipsec active-peers print detail
+0  id="192.168.99.1" local-address=192.168.99.2 port=4500
+   remote-address=192.168.99.1 port=4500 state=established side=initiator
+   uptime=7s last-seen=7s ph2-total=1 spii="6e62a753840e3013"
+   spir="686a7c6d1f823036" spii="6e62a753840e3013" spir="686a7c6d1f823036"
+
+
+[rc=0]
+
+$ [37284] /ip ipsec policy print detail
+Flags: T - TEMPLATE; A - ACTIVE; * - DEFAULT
+0  T * group=default src-address=::/0 dst-address=::/0 protocol=all
+       proposal=default template=yes priority=0x10000
+ 
+1   A  peer=ggp tunnel=yes group=default src-address=192.168.99.1/32
+       src-port=any dst-address=192.168.99.2/32 dst-port=any protocol=icmp
+       action=encrypt level=unique ipsec-protocols=esp
+       sa-src-address=192.168.99.1 sa-dst-address=192.168.99.2 proposal=default
+       priority=0x20000 ph2-count=1 ph2-state=established
+
+
+[rc=0]
+
+$ [37384] /ip ipsec policy print detail
+Flags: T - TEMPLATE; A - ACTIVE; * - DEFAULT
+0  T * group=default src-address=::/0 dst-address=::/0 protocol=all
+       proposal=default template=yes priority=0x10000
+ 
+1   A  peer=ggp tunnel=yes group=default src-address=192.168.99.2/32
+       src-port=any dst-address=192.168.99.1/32 dst-port=any protocol=icmp
+       action=encrypt level=unique ipsec-protocols=esp
+       sa-src-address=192.168.99.2 sa-dst-address=192.168.99.1 proposal=default
+       priority=0x20000 ph2-count=1 ph2-state=established
+
+
+[rc=0]
+
+$ [37384] /ping 192.168.99.1 count=3
+  SEQ HOST                                     SIZE TTL TIME       STATUS      
+    0 192.168.99.1                                                 timeout     
+    1 192.168.99.1                                                 timeout     
+    2 192.168.99.1                                                 timeout     
+    sent=3 received=0 packet-loss=100% 
+
+
+[rc=0]
+
+$ [37284] /ip ipsec installed-sa print detail
+Flags: S - SEEN-TRAFFIC; E - ESP
+0   E spi=0xC79D2334 src-address=192.168.99.2 dst-address=192.168.99.1
+      state=mature auth-algorithm=sha1 enc-algorithm=aes-cbc enc-key-size=256
+      add-lifetime=24m/30m1s replay=128
+ 
+1  SE spi=0x225B7C42 src-address=192.168.99.1 dst-address=192.168.99.2
+      state=mature auth-algorithm=sha1 enc-algorithm=aes-cbc enc-key-size=256
+      addtime=2026-11-18 12:21:27 expires-in=29m49s add-lifetime=24m/30m1s
+      current-bytes=168 current-packets=3 replay=128
+
+
+[rc=0]
+
+$ [37384] /ip ipsec installed-sa print detail
+Flags: S - SEEN-TRAFFIC; E - ESP
+0  SE spi=0x225B7C42 src-address=192.168.99.1 dst-address=192.168.99.2
+      state=mature auth-algorithm=sha1 enc-algorithm=aes-cbc enc-key-size=256
+      addtime=2026-11-18 12:21:27 expires-in=29m53s add-lifetime=24m4s/30m5s
+      current-bytes=168 current-packets=3 replay=128
+ 
+1   E spi=0xC79D2334 src-address=192.168.99.2 dst-address=192.168.99.1
+      state=mature auth-algorithm=sha1 enc-algorithm=aes-cbc enc-key-size=256
+      add-lifetime=24m4s/30m5s replay=128
+
+
+[rc=0]
+
+$ [37284] /ip ipsec statistics print
+                  in-errors: 0
+           in-buffer-errors: 0
+           in-header-errors: 0
+               in-no-states: 0
+   in-state-protocol-errors: 0
+       in-state-mode-errors: 0
+   in-state-sequence-errors: 0
+           in-state-expired: 0
+        in-state-mismatches: 0
+           in-state-invalid: 0
+     in-template-mismatches: 0
+             in-no-policies: 0
+          in-policy-blocked: 0
+           in-policy-errors: 0
+                 out-errors: 0
+          out-bundle-errors: 0
+    out-bundle-check-errors: 0
+              out-no-states: 0
+  out-state-protocol-errors: 0
+      out-state-mode-errors: 0
+  out-state-sequence-errors: 0
+          out-state-expired: 0
+         out-policy-blocked: 0
+            out-policy-dead: 0
+          out-policy-errors: 0
+
+
+[rc=0]
+
+$ [37384] /ip ipsec statistics print
+                  in-errors: 0
+           in-buffer-errors: 0
+           in-header-errors: 0
+               in-no-states: 0
+   in-state-protocol-errors: 0
+       in-state-mode-errors: 0
+   in-state-sequence-errors: 0
+           in-state-expired: 0
+        in-state-mismatches: 0
+           in-state-invalid: 0
+     in-template-mismatches: 0
+             in-no-policies: 0
+          in-policy-blocked: 0
+           in-policy-errors: 0
+                 out-errors: 0
+          out-bundle-errors: 0
+    out-bundle-check-errors: 0
+              out-no-states: 0
+  out-state-protocol-errors: 0
+      out-state-mode-errors: 0
+  out-state-sequence-errors: 0
+          out-state-expired: 0
+         out-policy-blocked: 0
+            out-policy-dead: 0
+          out-policy-errors: 0
+
+
+[rc=0]
+
+$ [37284] /log print where topics~"ipsec"
+ 2026-11-18 12:18:38 ipsec,info new ike2 SA (R): ggp 192.168.99.2-192.168.99.1 f38160e3543ff186:01ee0c5a929c4f1c
+ 2026-11-18 12:18:39 ipsec,info new ike2 SA (I): ggp 192.168.99.1-192.168.99.2 d504513006e95315:9e697ca7f3a1c8a9
+ 2026-11-18 12:18:39 ipsec,info,account peer authorized: ggp 192.168.99.1-192.168.99.2 d504513006e95315:9e697ca7f3a1c8a9
+ 2026-11-18 12:18:39 ipsec,info,account peer authorized: ggp 192.168.99.2-192.168.99.1 f38160e3543ff186:01ee0c5a929c4f1c
+ 2026-11-18 12:18:40 ipsec,info killing ike2 SA: ggp 192.168.99.1-192.168.99.2 d504513006e95315:9e697ca7f3a1c8a9
+ 2026-11-18 12:18:54 ipsec,error no policy found/generated for ggp 192.168.99.2-192.168.99.1 f38160e3543ff186:01ee0c5a929c4f1c
+ 2026-11-18 12:18:54 ipsec,info killing ike2 SA: ggp 192.168.99.2-192.168.99.1 f38160e3543ff186:01ee0c5a929c4f1c
+ 2026-11-18 12:21:26 ipsec,info new ike2 SA (R): ggp 192.168.99.2-192.168.99.1 6e62a753840e3013:686a7c6d1f823036
+ 2026-11-18 12:21:26 ipsec,info new ike2 SA (I): ggp 192.168.99.1-192.168.99.2 48bdc9343b886e9b:c1e421116f99e302
+ 2026-11-18 12:21:26 ipsec,info,account peer authorized: ggp 192.168.99.1-192.168.99.2 48bdc9343b886e9b:c1e421116f99e302
+ 2026-11-18 12:21:27 ipsec,info,account peer authorized: ggp 192.168.99.2-192.168.99.1 6e62a753840e3013:686a7c6d1f823036
+ 2026-11-18 12:21:27 ipsec,info killing ike2 SA: ggp 192.168.99.1-192.168.99.2 48bdc9343b886e9b:c1e421116f99e302
+
+
+[rc=0]
+
+$ [37384] /log print where topics~"ipsec"
+ 2026-11-18 12:18:38 ipsec,info new ike2 SA (R): ggp 192.168.99.1-192.168.99.2 d504513006e95315:9e697ca7f3a1c8a9
+ 2026-11-18 12:18:39 ipsec,info,account peer authorized: ggp 192.168.99.1-192.168.99.2 d504513006e95315:9e697ca7f3a1c8a9
+ 2026-11-18 12:18:39 ipsec,info new ike2 SA (I): ggp 192.168.99.2-192.168.99.1 f38160e3543ff186:01ee0c5a929c4f1c
+ 2026-11-18 12:18:40 ipsec,info killing ike2 SA: ggp 192.168.99.1-192.168.99.2 d504513006e95315:9e697ca7f3a1c8a9
+ 2026-11-18 12:18:40 ipsec,info,account peer authorized: ggp 192.168.99.2-192.168.99.1 f38160e3543ff186:01ee0c5a929c4f1c
+ 2026-11-18 12:18:54 ipsec,info killing ike2 SA: ggp 192.168.99.2-192.168.99.1 f38160e3543ff186:01ee0c5a929c4f1c
+ 2026-11-18 12:21:26 ipsec,info new ike2 SA (R): ggp 192.168.99.1-192.168.99.2 48bdc9343b886e9b:c1e421116f99e302
+ 2026-11-18 12:21:26 ipsec,info,account peer authorized: ggp 192.168.99.1-192.168.99.2 48bdc9343b886e9b:c1e421116f99e302
+ 2026-11-18 12:21:27 ipsec,info new ike2 SA (I): ggp 192.168.99.2-192.168.99.1 6e62a753840e3013:686a7c6d1f823036
+ 2026-11-18 12:21:27 ipsec,info killing ike2 SA: ggp 192.168.99.1-192.168.99.2 48bdc9343b886e9b:c1e421116f99e302
+ 2026-11-18 12:21:27 ipsec,info,account peer authorized: ggp 192.168.99.2-192.168.99.1 6e62a753840e3013:686a7c6d1f823036
+
+
+[rc=0]
+
+$ [37284] /ip ipsec active-peers print detail
+Flags: R - RESPONDER
+0  R id="192.168.99.2" local-address=192.168.99.1 port=4500
+     remote-address=192.168.99.2 port=4500 state=established side=responder
+     uptime=14s last-seen=5s ph2-total=1 spii="6e62a753840e3013"
+     spir="686a7c6d1f823036" spii="6e62a753840e3013" spir="686a7c6d1f823036"
+
+
+[rc=0]
+
+$ [37284] /ip ipsec installed-sa print detail
+Flags: S - SEEN-TRAFFIC; E - ESP
+0   E spi=0xC79D2334 src-address=192.168.99.2 dst-address=192.168.99.1
+      state=mature auth-algorithm=sha1 enc-algorithm=aes-cbc enc-key-size=256
+      add-lifetime=24m/30m1s replay=128
+ 
+1  SE spi=0x225B7C42 src-address=192.168.99.1 dst-address=192.168.99.2
+      state=mature auth-algorithm=sha1 enc-algorithm=aes-cbc enc-key-size=256
+      addtime=2026-11-18 12:21:27 expires-in=29m49s add-lifetime=24m/30m1s
+      current-bytes=168 current-packets=3 replay=128
+
+
+[rc=0]
+
+$ [37384] /ip ipsec installed-sa print detail
+Flags: S - SEEN-TRAFFIC; E - ESP
+0  SE spi=0x225B7C42 src-address=192.168.99.1 dst-address=192.168.99.2
+      state=mature auth-algorithm=sha1 enc-algorithm=aes-cbc enc-key-size=256
+      addtime=2026-11-18 12:21:27 expires-in=29m53s add-lifetime=24m4s/30m5s
+      current-bytes=168 current-packets=3 replay=128
+ 
+1   E spi=0xC79D2334 src-address=192.168.99.2 dst-address=192.168.99.1
+      state=mature auth-algorithm=sha1 enc-algorithm=aes-cbc enc-key-size=256
+      add-lifetime=24m4s/30m5s replay=128
+
+
+[rc=0]
+
+$ [37284] /ip ipsec policy remove [find peer=ggp]
+
+[rc=0]
+
+$ [37284] /ip ipsec identity remove [find peer=ggp]
+
+[rc=0]
+
+$ [37284] /ip ipsec peer remove [find name=ggp]
+
+[rc=0]
+
+$ [37384] /ip ipsec policy remove [find peer=ggp]
+
+[rc=0]
+
+$ [37384] /ip ipsec identity remove [find peer=ggp]
+
+[rc=0]
+
+$ [37384] /ip ipsec peer remove [find name=ggp]
+
+[rc=0]
+
+$ [37284] /routing bgp instance add name=gbi as=65001 router-id=192.168.99.1
+
+[rc=0]
+
+$ [37284] /routing bgp connection add name=gbc instance=gbi remote.address=192.168.99.2 remote.as=65002 local.address=192.168.99.1 as=65001 local.role=ebgp connect=yes listen=yes
+
+[rc=0]
+
+$ [37384] /routing bgp instance add name=gbi as=65002 router-id=192.168.99.2
+
+[rc=0]
+
+$ [37384] /routing bgp connection add name=gbc instance=gbi remote.address=192.168.99.1 remote.as=65001 local.address=192.168.99.2 as=65002 local.role=ebgp connect=yes listen=yes
+
+[rc=0]
+
+$ [37284] /routing bgp session print
+Flags: E - ESTABLISHED
+0  E name="gbc-1" instance=gbi remote.address=192.168.99.2 .as=65002
+     .id=192.168.99.2 .capabilities=mp,rr,enhe,gr,as4 .afi=ip .messages=1
+     .bytes=19 .eor="" local.address=192.168.99.1 .as=65001 .id=192.168.99.1
+     .cluster-id=192.168.99.1 .capabilities=mp,rr,enhe,gr,as4 .afi=ip
+     .messages=1 .bytes=19 .eor="" output.procid=20 input.procid=20 ebgp
+     hold-time=3m keepalive-time=1m uptime=4s750ms
+     last-started=2026-11-18 12:21:40 prefix-count=0
+
+
+[rc=0]
+
+$ [37284] bgp session poll0
+Flags: E - ESTABLISHED
+0  E name="gbc-1" instance=gbi remote.address=192.168.99.2 .as=65002
+     .id=192.168.99.2 .capabilities=mp,rr,enhe,gr,as4 .afi=ip .messages=1
+     .bytes=19 .eor="" local.address=192.168.99.1 .as=65001 .id=192.168.99.1
+     .cluster-id=192.168.99.1 .capabilities=mp,rr,enhe,gr,as4 .afi=ip
+     .messages=1 .bytes=19 .eor="" output.procid=20 input.procid=20 ebgp
+     hold-time=3m keepalive-time=1m uptime=4s750ms
+     last-started=2026-11-18 12:21:40 prefix-count=0
+
+
+
+$ [37384] /routing bgp session print
+Flags: E - ESTABLISHED
+0  E name="gbc-1" instance=gbi remote.address=192.168.99.1 .as=65001
+     .id=192.168.99.1 .capabilities=mp,rr,enhe,gr,as4 .afi=ip .messages=1
+     .bytes=19 .eor="" local.address=192.168.99.2 .as=65002 .id=192.168.99.2
+     .cluster-id=192.168.99.2 .capabilities=mp,rr,enhe,gr,as4 .afi=ip
+     .messages=1 .bytes=19 .eor="" output.procid=20 input.procid=20 ebgp
+     hold-time=3m keepalive-time=1m uptime=4s730ms
+     last-started=2026-11-18 12:21:40 prefix-count=0
+
+
+[rc=0]
+
+$ [37284] /routing bgp session print detail
+Flags: E - ESTABLISHED
+0  E name="gbc-1" instance=gbi remote.address=192.168.99.2 .as=65002
+     .id=192.168.99.2 .capabilities=mp,rr,enhe,gr,as4 .afi=ip .messages=1
+     .bytes=19 .eor="" local.address=192.168.99.1 .as=65001 .id=192.168.99.1
+     .cluster-id=192.168.99.1 .capabilities=mp,rr,enhe,gr,as4 .afi=ip
+     .messages=1 .bytes=19 .eor="" output.procid=20 input.procid=20 ebgp
+     hold-time=3m keepalive-time=1m uptime=4s750ms
+     last-started=2026-11-18 12:21:40 prefix-count=0
+
+
+[rc=0]
+
+$ [37384] /routing bgp session print detail
+Flags: E - ESTABLISHED
+0  E name="gbc-1" instance=gbi remote.address=192.168.99.1 .as=65001
+     .id=192.168.99.1 .capabilities=mp,rr,enhe,gr,as4 .afi=ip .messages=1
+     .bytes=19 .eor="" local.address=192.168.99.2 .as=65002 .id=192.168.99.2
+     .cluster-id=192.168.99.2 .capabilities=mp,rr,enhe,gr,as4 .afi=ip
+     .messages=1 .bytes=19 .eor="" output.procid=20 input.procid=20 ebgp
+     hold-time=3m keepalive-time=1m uptime=4s730ms
+     last-started=2026-11-18 12:21:40 prefix-count=0
+
+
+[rc=0]
+
+$ [37284] /routing bgp session dump-saved-advertisements numbers=0 save-to=ggbgp.txt
+failure: output.keep-sent-attributes not enabled (/routing/bgp/session/dump-saved-advertisements; line 1)
+
+[rc=1]
+
+$ [37284] /file print detail where name~"ggbgp"
+
+
+[rc=0]
+
+$ [37284] /file remove [find name~"ggbgp"]
+
+[rc=0]
+
+$ [37284] /routing bgp connection remove [find name=gbc]
+
+[rc=0]
+
+$ [37284] /routing bgp instance remove [find name=gbi]
+
+[rc=0]
+
+$ [37384] /routing bgp connection remove [find name=gbc]
+
+[rc=0]
+
+$ [37384] /routing bgp instance remove [find name=gbi]
+
+[rc=0]
+
+$ [37284] /ip address remove [find address=192.168.99.1/24]
+
+[rc=0]
+
+$ [37384] /ip address remove [find address=192.168.99.2/24]
+
+[rc=0]
+
+$ [37284] /export terse
+# 2026-11-18 12:21:47 by RouterOS 7.26beta7
+# software id = IEMK-2YU4
+#
+# model = xg-040g-md
+# serial number = 
+/ip ssh set host-key-type=rsa known-hosts-validation=no
+/ip address add address=10.0.2.15/24 comment=lab interface=ether1 network=10.0.2.0
+/ip dns set servers=10.0.2.3
+/ip route add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+/system identity set name=ax3-lab
+/system logging action set 1 disk-file-name=flash/log
+/system resource irq rps add disabled=no interface=ether1
+#error exporting "/tool/traffic-generator" (timeout)
+
+[rc=0]
+
+$ [37384] /export terse
+# 2026-11-18 12:21:54 by RouterOS 7.26beta7
+# software id = IEMK-2YU4
+#
+# model = xg-040g-md
+# serial number = 
+/ip ssh set host-key-type=rsa known-hosts-validation=no
+/ip address add address=10.0.2.15/24 comment=lab interface=ether1 network=10.0.2.0
+/ip route add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+/system identity set name=ax3-lab
+/system logging action set 1 disk-file-name=flash/log
+/system resource irq rps add disabled=no interface=ether1
+#error exporting "/tool/traffic-generator" (timeout)
+
+[rc=0]
+

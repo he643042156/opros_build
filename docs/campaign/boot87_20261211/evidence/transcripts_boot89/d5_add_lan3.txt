@@ -1,0 +1,36 @@
+### :put "B89VL-F"; /interface bridge port add bridge=b89vl interface=lan3 pvid=20; :delay 3s; /interface bridge port print detail; /interface bridge vlan print detail; :put "B89VL-G"
+B89VL-F
+Flags: H - HW-OFFLOAD
+0 H interface=lan2 bridge=b89vl priority=0x80 edge=auto point-to-point=auto
+    learn=auto horizon=none hw=yes auto-isolate=no restricted-role=no
+    restricted-tcn=no pvid=10 frame-types=admit-all ingress-filtering=yes
+    unknown-unicast-flood=yes unknown-multicast-flood=yes broadcast-flood=yes
+    tag-stacking=no bpdu-guard=no trusted=no trusted-ra=no trusted-dhcpv6=no
+    trusted-arp=no trusted-ipsg=no mvrp-registrar-state=normal
+    mvrp-applicant-state=normal-participant multicast-router=temporary-query
+    fast-leave=no neigh-suppress=no
+ 
+1 H interface=lan3 bridge=b89vl priority=0x80 edge=auto point-to-point=auto
+    learn=auto horizon=none hw=yes auto-isolate=no restricted-role=no
+    restricted-tcn=no pvid=20 frame-types=admit-all ingress-filtering=yes
+    unknown-unicast-flood=yes unknown-multicast-flood=yes broadcast-flood=yes
+    tag-stacking=no bpdu-guard=no trusted=no trusted-ra=no trusted-dhcpv6=no
+    trusted-arp=no trusted-ipsg=no mvrp-registrar-state=normal
+    mvrp-applicant-state=normal-participant multicast-router=temporary-query
+    fast-leave=no neigh-suppress=no
+
+Flags: D - DYNAMIC
+0 D ;;; added by pvid
+    bridge=b89vl vlan-ids=1 tagged="" untagged=b89vl mvrp-forbidden=""
+    current-tagged="" current-untagged=b89vl
+ 
+1 D ;;; added by pvid
+    bridge=b89vl vlan-ids=10 tagged="" untagged=lan2 mvrp-forbidden=""
+    current-tagged="" current-untagged=lan2
+ 
+2 D ;;; added by pvid
+    bridge=b89vl vlan-ids=20 tagged="" untagged=lan3 mvrp-forbidden=""
+    current-tagged="" current-untagged=lan3
+
+B89VL-G
+### rc=0

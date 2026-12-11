@@ -1,0 +1,7 @@
+0  name="b87codel" kind=codel codel-limit=1000 codel-interval=100ms
+   codel-target=5ms codel-ecn=no
+ 
+1  name="b87cake" kind=cake cake-bandwidth=0bps cake-overhead=0
+   cake-overhead-scheme="" cake-rtt=100ms cake-diffserv=diffserv3
+   cake-flowmode=triple-isolate cake-nat=no cake-wash=no cake-ack-filter=none
+

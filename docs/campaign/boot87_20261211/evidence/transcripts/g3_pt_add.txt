@@ -1,0 +1,2 @@
+### /tool traffic-generator packet-template add name=b87pt header-stack=mac,ip,udp
+### rc=0

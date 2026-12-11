@@ -1,0 +1,8 @@
+[
+ "/ip route remove [find where comment=\"lab\"]",
+ "/ip address remove [find where comment=\"lab\"]",
+ "/system resource irq rps remove [find]",
+ "/system logging action set 1 disk-file-name=log",
+ "/ip ssh set known-hosts-validation=yes",
+ "/system identity set name=OPROS"
+]

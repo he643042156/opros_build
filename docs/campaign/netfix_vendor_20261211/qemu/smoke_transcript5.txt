@@ -1,0 +1,152 @@
+sh: can't access tty; job control turned off
+~ # 
+=== CMD: uname -a
+Linux ax3-lab 6.18.60 #153 SMP Fri Dec 11 17:44:47 CST 2026 aarch64 GNU/Linux
+~ # 
+=== CMD: cat /proc/sys/kernel/tainted
+4096
+~ # 
+=== CMD: ls /nf
+ls: /nf: No such file or directory
+~ # 
+=== CMD: insmod /nf_ulog.ko; echo ULOG_RC=$?
+ULOG_RC=255
+~ # 
+=== CMD: insmod /nf_ipt_ulog.ko; echo IPTULOG_RC=$?
+IPTULOG_RC=255
+~ # 
+=== CMD: insmod /nf_ebt_ulog.ko; echo EBTULOG_RC=$?
+EBTULOG_RC=255
+~ # 
+=== CMD: insmod /nf_ipt_psd.ko; echo PSD_RC=$?
+PSD_RC=0
+~ # 
+=== CMD: insmod /nf_snif.ko; echo SNIF_RC=$?
+SNIF_RC=0
+~ # 
+=== CMD: insmod /nf_ipt_snif.ko; echo IPTSNIF_RC=$?
+IPTSNIF_RC=0
+~ # 
+=== CMD: insmod /nf_ebt_snif.ko; echo EBTSNIF_RC=$?
+EBTSNIF_RC=0
+~ # 
+=== CMD: insmod /nf_xt_ein.ko; echo EIN_RC=$?
+EIN_RC=0
+~ # 
+=== CMD: cat /proc/modules | grep -E 'ulog|psd|snif|xt_ein'
+xt_ein 20480 0 - Live 0xffffffdab8af4000 (O)
+ebt_snif 12288 0 - Live 0xffffffdab8aee000 (O)
+ipt_snif 12288 0 - Live 0xffffffdab8ae8000 (O)
+snif 12288 2 ebt_snif,ipt_snif, Live 0xffffffdab8ae2000 (O)
+ipt_psd 12288 0 - Live 0xffffffdab8adc000 (O)
+~ # 
+=== CMD: /nf_ulog_listen > /tmp/ulog.out 2>&1 &
+~ # 
+=== CMD: /nf_snif_recv > /tmp/snif.out 2>&1 &
+~ # 
+=== CMD: sleep 1; insmod /nf_netfix_test.ko; echo TEST_RC=$?
+TEST_RC=0
+~ # 
+=== CMD: sleep 2; echo ==ULOGOUT; cat /tmp/ulog.out; echo ==SNIFOUT; cat /tmp/snif.out
+
+=== CMD: dmesg | grep NETFIX | tail -40
+==ULOGOUT
+ULOG_LISTEN FAIL recv ret=-1 errno=11
+==SNIFOUT
+SNIF_RECV len=63 bytes=01 00 00 01 01
+SNIF_RECV PASS
+~ # [   59.404283] NETFIX_TEST PASS REG psd matchsize=12
+[   59.404364] NETFIX_TEST PASS psd size 12
+[   59.404512] NETFIX_TEST psd checkentry ret=0
+[   59.404537] NETFIX_TEST PASS psd checkentry state init
+[   59.405195] NETFIX_TEST PASS psd scan match on 2nd port
+[   59.406286] NETFIX_TEST FAIL REG ULOG err=-2
+[   59.406436] NETFIX_TEST PASS REG SNIF targetsize=16
+[   59.406466] NETFIX_TEST PASS SNIF size 16
+[   59.406653] NETFIX_TEST SNIF checkentry ret=0
+[   59.406680] NETFIX_TEST PASS SNIF checkentry
+[   59.409179] NETFIX_TEST PASS REG EINAT targetsize=20
+[   59.409222] NETFIX_TEST PASS EINAT size 20
+[   59.411195] NETFIX_TEST EINAT checkentry ret=0
+[   59.411238] NETFIX_TEST PASS EINAT checkentry + ctnetlink listener
+[   59.411638] NETFIX_TEST RESULT pass=10 fail=1
+~ # 
+=== CMD: rmmod wireguard 2>/dev/null; insmod /nf_wireguard.ko; echo WG_RC=$?
+WG_RC=255
+~ # 
+=== CMD: sleep 1; /nf_wglog_test; echo WGLOG_RC=$?
+WGLOG_TEST FAIL resolve family ret=-1 fam=0 grp=0
+WGLOG_RC=1
+~ # 
+=== CMD: dmesg | grep -E 'wglog|WireGuard' | tail -10
+~ # 
+=== CMD: insmod /nf_l2mtu_test.ko; echo L2_RC=$?
+L2_RC=0
+~ # 
+=== CMD: sleep 1; /nf_l2mtu_ioctl; /nf_l2mtu_ioctl32
+L2MTU_IOCTL lo ret=0 errno=0 (OK)
+L2MTU_IOCTL missing ret=-1 errno=19 (EXPECTED-ENODEV)
+L2MTU_IOCTL DONE
+L2MTU_IOCTL lo ret=0 errno=0 (OK)
+L2MTU_IOCTL missing ret=-1 errno=19 (EXPECTED-ENODEV)
+L2MTU_IOCTL DONE
+~ # 
+=== CMD: dmesg | grep L2MTU_TEST | tail -20
+[   71.141561] L2MTU_TEST REGISTER dev=lo
+[   71.141667] L2MTU_TEST REGISTER dev=eth0
+[   71.141679] L2MTU_TEST REGISTER dev=gre0
+[   71.141686] L2MTU_TEST REGISTER dev=gretap0
+[   71.141694] L2MTU_TEST REGISTER dev=erspan0
+[   71.141737] L2MTU_TEST REGISTER dev=lo
+[   71.141760] L2MTU_TEST REGISTER dev=eth0
+[   71.141767] L2MTU_TEST REGISTER dev=gre0
+[   71.141772] L2MTU_TEST REGISTER dev=gretap0
+[   71.141778] L2MTU_TEST REGISTER dev=erspan0
+[   71.141804] L2MTU_TEST loaded
+[   74.010398] L2MTU_TEST CALL dev=lo mtu=1400
+[   74.010616] L2MTU_TEST NOTIFY dev=lo cmd=0x10023
+[   74.033589] L2MTU_TEST CALL dev=lo mtu=1400
+[   74.033671] L2MTU_TEST NOTIFY dev=lo cmd=0x10023
+~ # 
+=== CMD: rmmod l2mtu_test; echo L2RM_RC=$?
+L2RM_RC=0
+~ # 
+=== CMD: /nf_l2mtu_ioctl; /nf_l2mtu_ioctl32
+L2MTU_IOCTL lo ret=-1 errno=95 (Not supported)
+L2MTU_IOCTL missing ret=-1 errno=19 (EXPECTED-ENODEV)
+L2MTU_IOCTL DONE
+L2MTU_IOCTL lo ret=-1 errno=95 (Operation not supported)
+L2MTU_IOCTL missing ret=-1 errno=19 (EXPECTED-ENODEV)
+L2MTU_IOCTL DONE
+~ # 
+=== CMD: dmesg | tail -25
+[   65.079551] wireguard: Unknown symbol curve25519 (err -2)
+[   65.079586] wireguard: Unknown symbol chacha20poly1305_decrypt (err -2)
+[   65.079611] wireguard: Unknown symbol udp_tunnel_xmit_skb (err -2)
+[   65.079639] wireguard: Unknown symbol curve25519_generate_public (err -2)
+[   71.141561] L2MTU_TEST REGISTER dev=lo
+[   71.141667] L2MTU_TEST REGISTER dev=eth0
+[   71.141679] L2MTU_TEST REGISTER dev=gre0
+[   71.141686] L2MTU_TEST REGISTER dev=gretap0
+[   71.141694] L2MTU_TEST REGISTER dev=erspan0
+[   71.141737] L2MTU_TEST REGISTER dev=lo
+[   71.141760] L2MTU_TEST REGISTER dev=eth0
+[   71.141767] L2MTU_TEST REGISTER dev=gre0
+[   71.141772] L2MTU_TEST REGISTER dev=gretap0
+[   71.141778] L2MTU_TEST REGISTER dev=erspan0
+[   71.141804] L2MTU_TEST loaded
+[   74.010398] L2MTU_TEST CALL dev=lo mtu=1400
+[   74.010616] L2MTU_TEST NOTIFY dev=lo cmd=0x10023
+[   74.033589] L2MTU_TEST CALL dev=lo mtu=1400
+[   74.033671] L2MTU_TEST NOTIFY dev=lo cmd=0x10023
+[   77.711831] L2MTU_TEST UNREGISTER dev=lo
+[   77.711916] L2MTU_TEST UNREGISTER dev=eth0
+[   77.711930] L2MTU_TEST UNREGISTER dev=gre0
+[   77.711938] L2MTU_TEST UNREGISTER dev=gretap0
+[   77.711946] L2MTU_TEST UNREGISTER dev=erspan0
+[   77.712144] L2MTU_TEST unloaded
+~ # 
+=== CMD: echo NETFIX_SMOKE_DONE
+NETFIX_SMOKE_DONE
+~ # 
+=== END

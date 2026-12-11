@@ -1,0 +1,26 @@
+{
+ "id": "XG040G-VLAN-ARM64-FIX",
+ "pre_sha256": "1cc8c15bceea13907d0b25699406cd0107f65719bd3ff74f2b58b892a75d1a82",
+ "post_sha256": "3b4a25250d270730ec4bb316423b77279882b7acabb079f5e4b3c448c1fdf8a6",
+ "appended_bytes": 3818,
+ "row": {
+  "id": "XG040G-VLAN-ARM64-FIX",
+  "path": "ARM64 bridge2 VLAN 事件面 REA 恢复 + en7581_fp 真实触发重放（XG040G-VLAN-ARM64-FIX）",
+  "action": "S-13 种子补齐后 REA 官方 arm64 /nova/bin/bridge2（38870f2c…）：恢复首轮漏掉的 5 个函数 0x28608/0x28640/0x286f4/0x28758/0x2878c，证明 ARM64 与 mmips 同用 0x89fe sub2/3/4/5 （桥字 bit16/18/21、flags bit1/bit2），且 ARM64 额外使用 sub1/6/8/9/10；set_bridge 生产者 FUN_00029078 位于通用 HW 对象 vtable 0x54ad4 +0x1c，仅由 “HW: switchEnable” FUN_0002d6b0 调用；0x5132c/0x51388 属 CPSS/Prestera vtable 0x553b4（dlopen libroscpss），本板无该类实例化。官方 arm64 同语义参考 ath8327.ko（QCA8337/QCA8386）逐位消费 bit16/18/21，hk_eth/alder_eth 的 set_bridge 为 TODO 桩。Boot #84 复算：kprobe 0 命中成立（wrapper 无内联），同步槽均到达（PPBV1/矩阵），set_bridge 未到驱动；自源环路=lan2+lan3 物理对接且同桥、开过滤后 STP 失挡+VTU/PCR 未编程的拓扑诱发，非独立缺陷。实现：en7581_fp 缓存过滤关闭期间的 VLAN 请求，在 arm64 同步 sub6 ingress-filtering（port->opts bit7）或 set_bridge bit18 到货时重放官方终态；模块参数 arm64_vlan_autoreplay 一行回滚；冻结核 0 改动（S-1=0）。构建 kernel #152：en7581_fp.ko 00241ca8e5dd83e5e2b81d79f075c6e60d6d6a09b380f49e8511f153d93456f8（1,657,920 B，vermagic 6.18.60 SMP mod_unload aarch64，depends switch,packet_hook,phy_helper），build151 Module.symvers 前后 UNCHANGED d2af9a22…；0 compiler warning（仅既有 missing MODULE_DESCRIPTION）。QEMU harness 39/39 PASS，x86_64 与 qemu-aarch64-static 日志逐字相同。报告 sha256 ad6e67cb…；Boot #87 门含 sub2 生产者 kprobe 终判 + lan2↔lan3 线缆对同/异 VLAN 收发门。",
+  "applicability": "Y",
+  "status": "PLANNED-BOOT87-PENDING",
+  "note": "规则：R-07/S-2/S-13/S-1（0 项）/S-5/S-6；本波 0 次板卡操作、未 commit。关键地址：arm64 bridge2 sha 38870f2c…；set_bridge 0x29078（vtable 0x54ad4+0x1c，switchEnable 0x2d6b0←0x235fc）；clear 0x2878c（+0x20）；sub4/5 0x286f4（描述符 0x54780，经 0x2856c）；sub3 0x28758（0x547b0）；sub6 0x28640（+0x2c）；sub8 0x28694（+0x38）；sub1 0x28608（+0x10）；sub9 0x287b8（+0x24）；sub10 0x2c1b4；0x89f4 0x2b628。冻结核分派 switch_port.c:1804/1815/1821/1824-1852/1854-1863/1864-1873/1875-1883/1898/2120-2151。Boot #84 证据：VTU 仅 VID0、PCR matrix、PPBV1=10/20、kprobe 0；环路证据 b85_vl_phase/b85_storm_dmesg2/b85_armed_serial.log。实现文件：en7581_gsw.c、en7581_slots_logic.h（+152/-38、+106；patch 脚本 evidence/patch/）。上板门 G0-G5 见报告 §8；若 sub6 bit7 推断落空，备选 set_opts(sub8) 同判或 set_bridge 到货后关闭 autoreplay 对照。R-08 镜像 git/opros_build/docs/campaign/vlan_arm64_fix_20261211/；报告+证据 SHA256SUMS 94 文件。",
+  "failures": [],
+  "ops": 0,
+  "time": "2026-12-11 16:49:06",
+  "diag_absent": [],
+  "soft": [
+   "Boot #87（主 agent 排期）：修复落地前禁止板上开启 vlan-filtering；门含 sub2 生产者 kprobe 终判与 lan2↔lan3 受控线缆对收发门",
+   "arm64 sub6 bit2=ingress-filtering 为 REA 推断，Boot #87 G1 终判",
+   "net 守护进程 MediaTekSwitchOps（variant=0x27 命中）的 VLAN 寄存器面未逐条 REA，列后续面",
+   "libumsg ifreqDataIoctl 伪代码被 Ghidra 合函数，未单独取得；ioctl 参数面由调用点/wrapper 双证",
+   "受控偏离 ARM64-VLAN-REPLAY（beyond-parity，默认开、参数回滚）待 Boot #87 判定后决定保留/收窄"
+  ],
+  "cleanup": "未上板、未重启、未 commit；FIT/旧 ko e5256515… 保留可回滚；Module.symvers 构建前后 0-diff；scratch 构建树与 REA 快照保留；无 flash/saveenv 写入"
+ }
+}

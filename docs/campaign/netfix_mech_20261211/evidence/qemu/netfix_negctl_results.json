@@ -1,0 +1,22 @@
+{
+ "n0_boot": {
+  "verdict": "INFO",
+  "note": "pre-fix initrd; kernel153=True"
+ },
+ "n1_codel": {
+  "verdict": "PASS",
+  "note": "cli accepted rc1=0 rc2=0; module loaded=0 (expected 0 without fix)"
+ },
+ "n2_cake": {
+  "verdict": "PASS",
+  "note": "cli accepted rc1=0 rc2=0; module loaded=0 (expected 0 without fix)"
+ },
+ "n3_tcpmss": {
+  "verdict": "PASS",
+  "note": "cli_rc=0 module loaded=0 (expected 0 without fix)"
+ },
+ "n4_ebt": {
+  "verdict": "PASS",
+  "note": "pre-fix ebt loaded=14 (expected 14: files already at loader-namespace official path)"
+ }
+}

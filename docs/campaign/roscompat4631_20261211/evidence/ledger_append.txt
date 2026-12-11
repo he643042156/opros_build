@@ -1,0 +1,12 @@
+{
+  "ledger": "/home/free/xg-040g-md/fwdfast_rea/git/opros_build/docs/campaign/ledger/results.jsonl",
+  "appended": [
+    "XG040G-ROSCOMPAT-4631"
+  ],
+  "skipped_existing": [],
+  "lines_before": 1564,
+  "lines_after": 1565,
+  "sha256_before": "63d8b4a48bcad9160a069f14079331f39e958f44d8c6ba4e6f14268d93e01f50",
+  "sha256_after": "c21ee9a00ccab172d97e8c89ff5cdaf407329823dea2919d913b81dce3c6a8de",
+  "at": "2026-12-11T17:17:42+0800"
+}

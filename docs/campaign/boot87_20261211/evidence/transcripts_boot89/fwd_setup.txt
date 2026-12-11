@@ -1,0 +1,20 @@
+B89F-A
+B89F-B
+Flags: D - DYNAMIC
+0 D ;;; added by pvid
+    bridge=b89f vlan-ids=1 tagged="" untagged=b89f mvrp-forbidden=""
+    current-tagged="" current-untagged=b89f
+ 
+1 D ;;; added by pvid
+    bridge=b89f vlan-ids=10 tagged="" untagged=lan2 mvrp-forbidden=""
+    current-tagged="" current-untagged=lan2
+ 
+2 D ;;; added by pvid
+    bridge=b89f vlan-ids=20 tagged="" untagged=lan3 mvrp-forbidden=""
+    current-tagged="" current-untagged=lan3
+ 
+3 D ;;; added by vlan on bridge
+    bridge=b89f vlan-ids=10 tagged=b89f untagged="" mvrp-forbidden=""
+    current-tagged=b89f current-untagged=""
+
+B89F-C

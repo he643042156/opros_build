@@ -1,0 +1,6 @@
+slot_ath8327 rc=1 secs=1
+slot_marvell_amethyst rc=1 secs=2
+slot_prestera_dx_mac rc=1 secs=1
+slot_ath8327 rc=0 secs=19
+slot_marvell_amethyst rc=0 secs=18
+slot_prestera_dx_mac rc=0 secs=49

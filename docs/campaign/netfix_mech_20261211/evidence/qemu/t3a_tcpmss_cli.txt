@@ -1,0 +1,19 @@
+# verdict=PARTIAL
+# note=cli_rc=0 before=0 after=0 match_registered=True
+$DBG cat /proc/modules | grep -c '^xt_tcpmss '
+0
+
+$ /ip firewall mangle add chain=prerouting protocol=tcp tcp-mss=1400-1500 action=accept
+
+[rc=0]
+
+$DBG cat /proc/modules | grep -c '^xt_tcpmss '
+0
+
+$DBG grep -cx tcpmss /proc/net/ip_tables_matches
+1
+
+$ /ip firewall mangle remove [find where tcp-mss="1400-1500"]
+
+[rc=0]
+

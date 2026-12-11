@@ -1,0 +1,26 @@
+{
+ "t1b_codel_cli": {
+  "verdict": "PASS",
+  "note": "type_rc=0 sq_rc=0 before=0 polled=1 print_has=True sq_err="
+ },
+ "t2b_cake_cli": {
+  "verdict": "PASS",
+  "note": "type_rc=0 sq_rc=0 before=0 polled=1 print_has=True sq_err="
+ },
+ "t3a2_tcpmss_cli": {
+  "verdict": "PASS",
+  "note": "cli_rc=0 before=0 polled=1 match_registered=True"
+ },
+ "t3b2_realm_cli": {
+  "verdict": "PASS",
+  "note": "cli_rc=0 before=0 polled=1 match_registered=True cli_out="
+ },
+ "t4b2_mac_cli": {
+  "verdict": "PASS",
+  "note": "cli_rc=0 before=0 polled=1 match_registered=True"
+ },
+ "t4c_ebt_cli": {
+  "verdict": "PASS",
+  "note": "bridge_rc=0 filter_rc=0 before=0 polled_ebt=14 mods=ebt_802_3 ebt_arp ebt_arpreply ebt_dnat ebt_ip ebt_ip6 ebt_limit ebt_mark ebt_mark_m ebt_pkttype ebt_redirect ebt_snat ebt_stp ebt_vlan D_END err="
+ }
+}

@@ -1,0 +1,16 @@
+# verdict=INFO
+# note=pre-fix initrd; kernel153=True
+$DBG uname -a; echo U-END; sha256sum /ros/lib/modules/6.18.60/net/sched/sch_cake.ko 2>/dev/null; ls /ros/lib/modules/6.18.60/kernel/net/sched/ 2>/dev/null; echo N-END
+Linux ax3-lab 6.18.60 #153 SMP Fri Dec 11 17:02:02 CST 2026 aarch64 GNU/Linux
+U-END
+8a53999ba5bbb75b983efb1cc15d6e4eb33177b494a69269d447e5b42f8f8f95  /ros/lib/modules/6.18.60/net/sched/sch_cake.ko
+cls_linear.ko
+proto_agr.ko
+sch_agr.ko
+sch_htb.ko
+sch_pcq.ko
+sch_rate.ko
+sch_red.ko
+sch_sfq.ko
+N-END
+

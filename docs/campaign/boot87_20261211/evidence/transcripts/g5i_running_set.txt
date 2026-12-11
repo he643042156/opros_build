@@ -1,0 +1,10 @@
+SET_RUNNING_FAIL
+A1
+                       running: no   
+                       test-id: 0    
+          measure-out-of-order: no   
+      latency-distribution-max: 100us
+         stats-samples-to-keep: 100  
+  latency-distribution-samples: 64   
+
+bad parameter stats (line 1 column 180)

@@ -1,0 +1,69 @@
+                  mode: advanced                                               
+      allowed-versions: 8.0+,7186604..7ffffff,7.23.7+,6.50+,6.49.22+,@6438f8d1..
+  allowed-versions-rev: 6                                                      
+               flagged: no                                                     
+      flagging-enabled: yes                                                    
+             scheduler: yes                                                    
+                 socks: yes                                                    
+                 fetch: yes                                                    
+                  pptp: yes                                                    
+                  l2tp: yes                                                    
+        bandwidth-test: yes                                                    
+           traffic-gen: yes                                                    
+               sniffer: yes                                                    
+                 ipsec: yes                                                    
+                 romon: yes                                                    
+                 proxy: yes                                                    
+               hotspot: yes                                                    
+                   smb: yes                                                    
+                 email: yes                                                    
+              zerotier: yes                                                    
+             container: no                                                     
+   install-any-version: no                                                     
+            partitions: no                                                     
+           routerboard: no                                                     
+           start-count: 47                                                     
+         attempt-count: 0                                                      
+              features: system                                                 
+                        advanced-tools                                         
+                        dfstest                                                
+                        dhcp                                                   
+                        hotspot                                                
+                        ipv6                                                   
+                        option                                                 
+                        ppp                                                    
+                        security                                               
+                        wifi                                                   
+                        rbswitch                                               
+                        notvm                                                  
+                        smp                                                    
+                        switch                                                 
+                        nochr                                                  
+                        60ghz                                                  
+                        oldswitch                                              
+                        ptp                                                    
+                        switch-mirror1                                         
+                        cloud-vpn                                              
+                        health                                                 
+                        health-settings                                        
+                        mode-tainting-enabled                                  
+                        mode-scheduler                                         
+                        mode-socks                                             
+                        mode-fetch                                             
+                        mode-pptp                                              
+                        mode-l2tp                                              
+                        mode-btest                                             
+                        mode-trafgen                                           
+                        mode-sniff                                             
+                        mode-ipsec                                             
+                        mode-romon                                             
+                        mode-proxy                                             
+                        mode-hotspot                                           
+                        mode-smb                                               
+                        mode-email                                             
+                        mode-zerotier                                          
+                        rps                                                    
+                        app                                                    
+                        synce                                                  
+               running:                                                        
+

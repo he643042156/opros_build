@@ -1,0 +1,88 @@
+# group=ipsec-config verdict=PASS
+# note=official CLI peer/identity/policy config accepted and printed; real IKE/ESP to be driven with second QEMU instance (phase 2)
+# export_diff_zero=True
+$ /export terse
+# 2026-11-18 12:39:03 by RouterOS 7.26beta7
+# software id = IEMK-2YU4
+#
+# model = xg-040g-md
+# serial number = 
+/ip ssh set host-key-type=rsa known-hosts-validation=no
+/ip address add address=10.0.2.15/24 comment=lab interface=ether1 network=10.0.2.0
+/ip dns set servers=10.0.2.3
+/ip route add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+/system identity set name=ax3-lab
+/system logging action set 1 disk-file-name=flash/log
+/system resource irq rps add disabled=no interface=ether1
+#error exporting "/tool/traffic-generator" (timeout)
+
+[rc=0]
+
+$ /ip ipsec peer add name=ggpeer address=192.168.99.2/32 exchange-mode=ike2
+
+[rc=0]
+
+$ /ip ipsec identity add peer=ggpeer auth-method=pre-shared-key secret=GGb1secret
+
+[rc=0]
+
+$ /ip ipsec policy add peer=ggpeer src-address=192.168.99.1/32 dst-address=192.168.99.2/32 tunnel=yes action=encrypt
+
+[rc=0]
+
+$ /ip ipsec peer print detail
+0  name="ggpeer" address=192.168.99.2/32 profile=default exchange-mode=ike2
+   send-initial-contact=yes
+
+
+[rc=0]
+
+$ /ip ipsec identity print detail
+0  peer=ggpeer auth-method=pre-shared-key generate-policy=no
+
+
+[rc=0]
+
+$ /ip ipsec policy print detail
+Flags: T - TEMPLATE; * - DEFAULT
+0  T* group=default src-address=::/0 dst-address=::/0 protocol=all
+      proposal=default template=yes priority=0x10000
+ 
+1     peer=ggpeer tunnel=yes group=default src-address=192.168.99.1/32
+      src-port=any dst-address=192.168.99.2/32 dst-port=any protocol=all
+      action=encrypt level=unique ipsec-protocols=esp sa-src-address=0.0.0.0
+      sa-dst-address=192.168.99.2 proposal=default priority=0x20000 ph2-count=0
+      ph2-state=no-phase2
+
+
+[rc=0]
+
+$ /ip ipsec policy remove [find peer=ggpeer]
+
+[rc=0]
+
+$ /ip ipsec identity remove [find peer=ggpeer]
+
+[rc=0]
+
+$ /ip ipsec peer remove [find name=ggpeer]
+
+[rc=0]
+
+$ /export terse
+# 2026-11-18 12:39:09 by RouterOS 7.26beta7
+# software id = IEMK-2YU4
+#
+# model = xg-040g-md
+# serial number = 
+/ip ssh set host-key-type=rsa known-hosts-validation=no
+/ip address add address=10.0.2.15/24 comment=lab interface=ether1 network=10.0.2.0
+/ip dns set servers=10.0.2.3
+/ip route add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+/system identity set name=ax3-lab
+/system logging action set 1 disk-file-name=flash/log
+/system resource irq rps add disabled=no interface=ether1
+#error exporting "/tool/traffic-generator" (timeout)
+
+[rc=0]
+

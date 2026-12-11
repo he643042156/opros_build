@@ -1,0 +1,120 @@
+sh: can't access tty; job control turned off
+~ # 
+=== CMD: uname -a
+Linux ax3-lab 6.18.60 #153 SMP Fri Dec 11 17:44:47 CST 2026 aarch64 GNU/Linux
+~ # 
+=== CMD: cat /proc/sys/kernel/tainted
+4096
+~ # 
+=== CMD: ls /nf
+ls: /nf: No such file or directory
+~ # 
+=== CMD: insmod /nf/ulog.ko; echo ULOG_RC=$?
+Failed to find ulog. Maybe it is a built in module ?
+ULOG_RC=255
+~ # 
+=== CMD: insmod /nf/ipt_ulog.ko; echo IPTULOG_RC=$?
+Failed to find ipt_ulog. Maybe it is a built in module ?
+IPTULOG_RC=255
+~ # 
+=== CMD: insmod /nf/ebt_ulog.ko; echo EBTULOG_RC=$?
+Failed to find ebt_ulog. Maybe it is a built in module ?
+EBTULOG_RC=255
+~ # 
+=== CMD: insmod /nf/ipt_psd.ko; echo PSD_RC=$?
+Failed to find ipt_psd. Maybe it is a built in module ?
+PSD_RC=255
+~ # 
+=== CMD: insmod /nf/snif.ko; echo SNIF_RC=$?
+Failed to find snif. Maybe it is a built in module ?
+SNIF_RC=255
+~ # 
+=== CMD: insmod /nf/ipt_snif.ko; echo IPTSNIF_RC=$?
+Failed to find ipt_snif. Maybe it is a built in module ?
+IPTSNIF_RC=255
+~ # 
+=== CMD: insmod /nf/ebt_snif.ko; echo EBTSNIF_RC=$?
+Failed to find ebt_snif. Maybe it is a built in module ?
+EBTSNIF_RC=255
+~ # 
+=== CMD: insmod /nf/xt_ein.ko; echo EIN_RC=$?
+Failed to find xt_ein. Maybe it is a built in module ?
+EIN_RC=255
+~ # 
+=== CMD: cat /proc/modules | grep -E 'ulog|psd|snif|xt_ein'
+~ # 
+=== CMD: /nf/ulog_listen > /tmp/ulog.out 2>&1 &
+~ # 
+~ # 
+=== CMD: /nf/snif_recv > /tmp/snif.out 2>&1 &
+~ # 
+~ # 
+=== CMD: sleep 1; insmod /nf/netfix_test.ko; echo TEST_RC=$?
+Failed to find netfix_test. Maybe it is a built in module ?
+TEST_RC=255
+~ # 
+=== CMD: sleep 2; echo ==ULOGOUT; cat /tmp/ulog.out; echo ==SNIFOUT; cat /tmp/snif.out
+
+=== CMD: dmesg | grep NETFIX | tail -40
+==ULOGOUT
+sh: /nf/ulog_listen: not found
+==SNIFOUT
+sh: /nf/snif_recv: not found
+~ # ~ # 
+=== CMD: rmmod wireguard 2>/dev/null; insmod /nf/wireguard.ko; echo WG_RC=$?
+WG_RC=255
+~ # 
+=== CMD: sleep 1; /nf/wglog_test; echo WGLOG_RC=$?
+sh: /nf/wglog_test: not found
+WGLOG_RC=127
+~ # 
+=== CMD: dmesg | grep -E 'wglog|WireGuard' | tail -10
+~ # 
+=== CMD: insmod /nf/l2mtu_test.ko; echo L2_RC=$?
+Failed to find l2mtu_test. Maybe it is a built in module ?
+L2_RC=255
+~ # 
+=== CMD: sleep 1; /nf/l2mtu_ioctl; /nf/l2mtu_ioctl32
+sh: /nf/l2mtu_ioctl: not found
+sh: /nf/l2mtu_ioctl32: not found
+~ # 
+=== CMD: dmesg | grep L2MTU_TEST | tail -20
+~ # 
+=== CMD: rmmod l2mtu_test; echo L2RM_RC=$?
+L2RM_RC=255
+~ # 
+=== CMD: /nf/l2mtu_ioctl; /nf/l2mtu_ioctl32
+sh: /nf/l2mtu_ioctl: not found
+sh: /nf/l2mtu_ioctl32: not found
+~ # 
+=== CMD: dmesg | tail -25
+[    0.750879] clk: Disabling unused clocks
+[    0.751123] PM: genpd: Disabling unused power domains
+[    1.284394] Freeing initrd memory: 108724K
+[    1.361505] Freeing unused kernel memory: 26432K
+[    1.363786] Run /init as init process
+[    1.363827]   with arguments:
+[    1.363846]     /init
+[    1.363861]   with environment:
+[    1.363875]     HOME=/
+[    1.363884]     TERM=linux
+[    1.460761] 8021q: adding VLAN 0 to HW filter on device eth0
+[    1.488801] /dev/vda: Can't lookup blockdev
+[    1.489620] /dev/vda: Can't lookup blockdev
+[    1.807689] roscompat: flash license seed loaded
+[    1.911393] roscompat: logring at 60:0..255
+[    1.911548] roscompat: NETLINK_NFLOG stub registered
+[    1.913090] roscompat: openflow/mpls fp counters + arpn/proc ready; shared fp_* owned by packet_hook/bridge
+[    1.913700] roscompat: soft watchdog at 10:130
+[    1.913752] roscompat: flash(10:248) jiffies(10:61) logring(60:0..255) rb/ticker/fastpath/watchdog/nflog ready
+[    7.157932] roscompat: watchdog pet #1
+[    7.158030] roscompat: watchdog armed (10 s)
+[    7.158989] roscompat: watchdog disarmed (magic close)
+[   11.369025] appmark: loading out-of-tree module taints kernel.
+[   12.752763] roscompat: watchdog armed (10 s)
+[   64.587114] module wireguard: .gnu.linkonce.this_module section size must match the kernel's built struct module size at run time
+~ # 
+=== CMD: echo NETFIX_SMOKE_DONE
+NETFIX_SMOKE_DONE
+~ # 
+=== END

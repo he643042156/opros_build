@@ -1,0 +1,121 @@
+# TRAFFICGEN-SETPORT - S-1 exemption entries (frozen module amendments + boot provisioning)
+# Wave: trafficgen_setport_20261211 (kernel #153; QEMU only; PLANNED-BOOT87)
+# Upstream: roscompat4631_20261211 §4.5 (XG040G-TRAFFICGEN-SETPORT-ABI)
+entries:
+  - id: TG-SETPORT-ABI-FIX
+    wave: trafficgen_setport_20261211
+    date: 2026-12-11
+    module: traffic_gen
+    freeze_rules: [R-01, R-03, S-1]
+    changed_files:
+      - path: work/fwdfast_kmod/traffic_gen/traffic_gen.c
+        baseline_sha256: 0411ca09780b0d22d5246bd30bebc94c413c891c83d5601657a3fba3286cf2fb
+        amended_sha256: 1af57860ee5200e585e197fed04623c97f0d6858ad8b5d8bdd38be72ce2251c7
+      - path: work/fwdfast_kmod/traffic_gen/NOTES.md
+        baseline_sha256: 04775aa34e2cf57379796fe9e3a4462373793ff6ca2e7b7b76438caa40755cac
+        amended_sha256: 2b889e77a28ce17cf3ba92b36b2a5eca2591ab8f832fa70fd69b6471553e9319
+    reason: |
+      官方 traffic_gen.ko (sha256 432fc542...)：traffic_gen_ioctl 0x101430
+      的 SET_PORT 请求前缀是 mode@+0x00 / ifindex@+0x04 / slot@+0x08 /
+      frame_len@+0x10（全部 32 位；0x1016e0 / 0x1016b0 / 0x1016c0 /
+      0x101724 指令证据）。旧移植按 ifindex@+0x00、frame_len@+0x04 解析：
+      官方 CLI 的 packet-size 请求（+4=ifindex=2）被读成 frame_len=2，
+      tg_bin_prepare() 早退，skb_bin 永不增长；官方 CLI start 的 SET_PORT
+      返回 0 但无任何 grow/bounce（ROSCOMPAT 波 QEMU 已隔离该根因）。
+      官方 grow 语义：dev->l2mtu(+0x22c) 非 0 时只查 l2mtu+0xe、不 grow；
+      l2mtu==0 时仅当 frame_len 超当前 skb_bin 容量或 dev->mtu(+0x228)+0xe，
+      且记录值 DAT_001034a8 < dev->mtu 时，在 RTNL 下 release-first、
+      记录 mtu、skb_bin_request("trafficgen", mtu+0xe)；复核仍超限则
+      too big packet + -EINVAL（w19=0xffffffea，0x1016cc）。
+      slot>=0x32/端口缺失 -EINVAL；mode==0 清 slot（0x1016f4→0x101ac8）；
+      slot 已有效（config+0x58 != 0）→ already valid + -EINVAL（0x1016fc）。
+    impact: |
+      仅 traffic_gen.c 的 SET_PORT 配置解析与 tg_bin_prepare()，以及
+      skb_bin 请求/释放名（misc 名仍 traffic_gen；skb_bin 名对齐官方
+      "trafficgen"，0x103280）。不改 ioctl 编号、0x3d0 大小、报文构造器
+      stage 偏移（0x12c 等）、统计环或共享 ABI；未定义/定义符号集与旧件
+      逐项相同（仅 packet_hook 依赖）。副作用：官方 CLI 路径首次可触发
+      官方 mtu 驱动增长与 -EINVAL 规则；无新内核 CONFIG、无其它模块改动。
+    evidence:
+      ko_sha256_official: 432fc5429640c20660dfc8baee1c20ad38d142ea629fdd4ad8be73a9a3527366
+      rea_functions:
+        - 0x101430 traffic_gen_ioctl (SET_PORT 布局/grow/拒绝)
+        - 0x1024f8 init_module (仅 misc_register; 节点机制)
+        - 0x102e68 traffic_gen_packet_builder_build (头模板残留的对照)
+      rea_evidence_ids:
+        - ev_3e25e328111471a411b10e63af2c6ea9fbf026345e29735213dbd3d42280a851 (0x101430 fresh)
+        - ev_ed389bb637c554980e47bf170507adbf121a569f9723b3a40110e0961ecc2882 (0x1024f8 fresh)
+      rea_corpus: rea/f0x101430.pseudocode.c, rea/f0x101430.asm.txt, rea/f0x1024f8.json
+    verification:
+      build: traffic_gen.ko dba618c3279ea46973a0193a3941f813f8283f1a2e440578f197835e69046290 (217,704 B)
+      build_kernel: "6.18.60 #153 (work/kernel149/linux-6.18.60-151-src + build152; Image.gz c898f270...)"
+      module_symvers: d2af9a22e33ced2d2ba1e5b3e7fd20851feff35819e6df5268ed16b4cd196530 (0-diff before/after)
+      qemu_grow: "official CLI start: mtu 9000/frame 9408 -> bigger dummy mtu 9000 + skb_bin max frame length 9408 + close/STOP/open sktest0 + too big packet for eth0 (-EINVAL); mtu 9200/frame 9200 -> grow 9600 + bounce"
+      qemu_accept: "mtu 9000/frame 9000 -> no grow/reject (within mtu+0xe); start/stop lifecycle repeatable"
+      qemu_negative_control: "old traffic_gen ec08979b... same CLI: 13 tg ioctls, 0 skb_bin_request, no grow/bounce; runtime SET_PORT dump +4=2/+8=0/+0x10=9408"
+      qemu_hygiene: "65920 count 0; real crash 0 (only kernel cmdline panic=0 false positive)"
+    rollback:
+      patch: patches/01_traffic_gen_setport_official_abi.patch
+      patch_sha256: 5fff69a1b7060b244eca5e61f5f2877e78bef5d6920808eb760cc1275975e14e
+      reverse_apply_verified: true
+      restores_sha256: 0411ca09780b0d22d5246bd30bebc94c413c891c83d5601657a3fba3286cf2fb
+    deviations:
+      - "0x3d0 的 L2/头部模板映射（官方 cfg+0x28 头长、cfg+0x2c 42B 头模板、cfg+0x3a0/+0x3b0 ethertype）未在本波重解；tg_build() 仍自组 L2 头，与本波 grow/bounce 判定无关，单列 builder 偏移审计"
+      - "无 dev_state 时官方跳过全部检查；本移植保留按 frame_len 自增长的安全扩展，防 tg_build 越界"
+      - "skb_bin 请求名从移植的 traffic_gen 改为官方 rodata 'trafficgen'；misc 设备名保持 traffic_gen（节点名不变）"
+      - "官方 per_cpu_skb_bin 容量门槛在移植中用全局 skb_bin_state.max_len 等价表示（单一类）"
+  - id: BOOT-DEVMODE-DEVTMPFS
+    wave: trafficgen_setport_20261211
+    date: 2026-12-11
+    module: boot-compat-init
+    freeze_rules: [R-01, R-03, S-1]
+    changed_files:
+      - path: work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/evidence_boot61/compat_init_d1.c
+        baseline_sha256: bda77ac2dfa48508d5adc5f63e7095cc7ebd1775f8d16b30833851308f96e552
+        amended_sha256: 35ced4cbe2a6c75fc0fd76ed4253903225d601ac33a18d24642e918f89217012
+    reason: |
+      官方 rootfs 出厂 /dev 为空（0 条目），且全 rootfs 无任何 "devtmpfs"
+      字符串（用户态从不挂它）；官方 traffic_gen.ko init_module 0x1024f8
+      只 misc_register(&0x103b18)（minor=0xff MISC_DYNAMIC_MINOR、
+      name="traffic_gen"、fops=0x103b68）；rootfs 中引用 traffic_gen 的
+      程序（trafficgen/detnet/btest/log）只 load .ko 后 open
+      /dev/traffic_gen，均不 mknod。因此官方 /dev/traffic_gen 是内核
+      devtmpfs 对 misc_register 的自动节点（官方用户态根 /dev 即 devtmpfs）。
+      compat 链把官方 rootfs chroot 到 /ros，rootfs 镜像 /dev 是普通空目录，
+      compat_init 只把 devtmpfs 挂到 init 命名空间 /dev 并静态镜像少量节点；
+      动态 misc（traffic_gen 10:264）节点只出现在 /dev，chroot /ros/dev 缺失，
+      官方 trafficgen open 失败 exit(1)，CLI add 60s 超时（ROSCOMPAT 波复现，
+      运行期 mknod 为临时绕过）。本豁免把官方机制等价实现：在 compat_init
+      中把 devtmpfs 挂到 /ros/dev。
+    impact: |
+      仅 compat_init 启动供给：在 /ros 挂载后、debugfs/load_roscompat 与节点
+      创建之前，mount("devtmpfs","/ros/dev","devtmpfs",0,NULL)（非致命；
+      失败保留既有 mirror 兜底）。devtmpfs 为单例，roscompat/packet_hook 等
+      已注册与后续懒加载模块的 misc 节点自动在 /ros/dev 可见；ppp/l2tp/ovpn
+      等静态节点仍由既有 make_node 在 devtmpfs 中重建（实测全部在位）。
+      不引入 /proc/misc 轮询或逐设备 mknod 清单；不改任何官方二进制。
+    evidence:
+      official_rootfs: "work/rootfs/dev 0 entries; grep -rla devtmpfs work/rootfs -> 0 files"
+      official_module:
+        - 0x1024f8 init_module misc_register
+        - miscdevice 0x103b18 minor=0xff name ptr 0x10425c="traffic_gen" fops=0x103b68
+      rea_evidence_ids:
+        - ev_ed389bb637c554980e47bf170507adbf121a569f9723b3a40110e0961ecc2882 (0x1024f8)
+        - ev_efbe812c919b4c7671a08ae90e49c521e7284d4c0dbed47ee3ad4b96d539aeda (miscdevice bytes)
+        - ev_18558addeb973841faea1e1b828b30f9c3932caef6224c33bf4e5c7da0334e58 (name string)
+      official_kernel: "Image726.elf (2c79f464...) has devtmpfs code/strings; embedded initramfs only dev/, dev/console, root"
+      production_init_provenance: "compat_init_d1.c bda77ac2... rebuilt byte-identical to production /init a1ec8a3a... with aarch64-linux-gnu-gcc 13.3.0 + roscli.c 8750bb9c..."
+    verification:
+      build: init 74b957681aa71eaa700ec4d71ba5735a15782fd7ed7db4d441db7b9321080dab (847,160 B)
+      qemu_mount: "mount: devtmpfs on /ros/dev; compat log 'devtmpfs mounted at /ros/dev'"
+      qemu_node: "/ros/dev/traffic_gen and /dev/traffic_gen = c 10:264, created automatically after trafficgen's loadMany; no manual mknod"
+      qemu_cli: "official CLI /tool traffic-generator packet-template add neg1 rc=0 (node-missing baseline was 60s timeout/rc=124); start at t=19s drove daemon->module->node->SET_PORT"
+      qemu_static_nodes: "ppp(108:0), l2tp(10:240), ovpn(10:251), console, serial0/xcon0 symlinks all present in devtmpfs"
+    rollback:
+      patch: patches/02_compat_init_devtmpfs_chroot.patch
+      patch_sha256: 06e75c4e68b9ea45e47bdd7557c260d1738b50efc4b594bb7d11475da967521c
+      reverse_apply_verified: true
+      restores_sha256: bda77ac2dfa48508d5adc5f63e7095cc7ebd1775f8d16b30833851308f96e552
+    deviations:
+      - "挂载失败为非致命并回退既有 mirror 兜底（不阻塞启动）"
+      - "Boot #87 若改用更新的 init 源，需把同一 20 行挂载块重放到该源并复核新 init 哈希"

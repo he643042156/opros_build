@@ -1,0 +1,6 @@
+==== echo 0 > /sys/kernel/tracing/tracing_on; echo TRACE:; grep -E "skbreq|skbrel" /sys/kernel/tracing/trace | head -60; echo COUNTS:; echo -n req=; grep -c "skbreq:" /sys/kernel/tracing/trace; echo -n rel=; grep -c "skbrel:" /sys/kernel/tracing/trace; echo DMESG:; dmesg | grep -iE "skb_bin|max frame|traffic_gen" | tail -20
+~ # TRACE:
+COUNTS:
+req=0
+rel=0
+DMESG:

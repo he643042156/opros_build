@@ -1,0 +1,40 @@
+# verdict=PASS
+# note=type_rc=0 sq_rc=0 before=0 polled=1 print_has=True sq_err=
+$ /queue simple remove [find where name~"nfq"]
+
+[rc=0]
+
+$ /queue type remove [find where name=nf-type]
+
+[rc=0]
+
+$DBG cat /proc/modules | grep -c '^sch_codel '
+0
+
+$ /queue type add name=nf-type kind=codel
+
+[rc=0]
+
+$ /queue simple add name=nfq target=10.0.2.15/32 max-limit=10M/10M queue=nf-type/nf-type
+
+[rc=0]
+
+$DBG cat /proc/modules | grep -c '^sch_codel '
+1
+
+$ /queue simple print detail where name=nfq
+0  name="nfq" target=10.0.2.15/32 parent=none packet-marks="" priority=8/8
+   queue=nf-type/nf-type limit-at=0/0 max-limit=10M/10M burst-limit=0/0
+   burst-threshold=0/0 burst-time=0s/0s bucket-size=0.1/0.1
+
+
+[rc=0]
+
+$ /queue simple remove [find where name=nfq]
+
+[rc=0]
+
+$ /queue type remove [find where name=nf-type]
+
+[rc=0]
+

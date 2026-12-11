@@ -1,0 +1,31 @@
+
+=== uname -a
+Linux (none) 6.18.60 #153 SMP Fri Dec 11 17:44:47 CST 2026 aarch64 GNU/Linux
+~ # 
+=== insmod /nf_dep_chacha20poly1305.ko; insmod /nf_dep_curve25519.ko; insmod /nf_dep_udp_tunnel.ko; insmod /nf_dep_ip6_udp_tunnel.ko; insmod /nf_wireguard.ko; echo LOAD=$?
+LOAD=0
+~ # 
+=== /nf_wglog_test; echo WGLOG=$?
+WGLOG_TEST attr type=0x2 len=10
+WGLOG_TEST attr type=0x1 len=6
+WGLOG_TEST attr type=0x3 len=8
+WGLOG_TEST attr type=0x4 len=8
+WGLOG_TEST attr type=0x5 len=8
+WGLOG_TEST attr type=0x7 len=28
+WGLOG_TEST group name='wglog' id=9
+WGLOG_TEST family id=26 group id=9
+WGLOG_TEST PASS family+multicast group
+WGLOG_TEST wgnt0 ifindex=6
+WGLOG_TEST event message='Interface created'
+WGLOG_TEST PASS created event
+WGLOG_TEST event message='Interface deleted'
+WGLOG_TEST PASS deleted event
+WGLOG_TEST DONE rc=0
+WGLOG=0
+~ # 
+=== dmesg | grep -E 'wglog|WireGuard' | tail -8
+[   42.424048] wireguard: WireGuard 1.0.0 loaded. See www.wireguard.com for information.
+~ # 
+=== echo WG3_DONE
+WG3_DONE
+~ # 

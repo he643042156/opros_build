@@ -1,0 +1,235 @@
+T1 module group descriptor table @0x1d2a58, stride 0x14, terminator id=-1 @0x1d2c9c
+group  0 (0x00): deps=[]
+    path: kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko
+group  1 (0x01): deps=[]
+    path: kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko
+group  2 (0x02): deps=[]
+    path: kernel/net/netfilter/nfnetlink.ko
+    path: kernel/net/netfilter/nf_conntrack_netlink.ko
+group  3 (0x03): deps=[2]
+    path: kernel/net/netfilter/nf_nat.ko
+    path: net/netfilter/nf_conntrack_ipv4.ko
+group  4 (0x04): deps=[2]
+    path: net/netfilter/nf_conntrack_ipv6.ko
+group  5 (0x05): deps=[2]
+    path: kernel/net/netfilter/x_tables.ko
+    path: misc/ulog.ko
+    path: net/ipv4/netfilter/ipt_ulog.ko
+    path: net/netfilter/xt_misc.ko
+    path: kernel/lib/ts_kmp.ko
+    path: kernel/net/netfilter/xt_tcpudp.ko
+    path: kernel/net/netfilter/xt_mac.ko
+    path: kernel/net/netfilter/xt_mark.ko
+    path: kernel/net/netfilter/xt_multiport.ko
+    path: kernel/net/netfilter/xt_conntrack.ko
+    path: kernel/net/netfilter/xt_connmark.ko
+    path: kernel/net/netfilter/xt_string.ko
+    path: kernel/net/netfilter/xt_statistic.ko
+    path: kernel/net/netfilter/xt_hashlimit.ko
+    path: kernel/net/netfilter/xt_dscp.ko
+    path: kernel/net/netfilter/xt_tcpmss.ko
+    path: kernel/net/netfilter/xt_helper.ko
+    path: kernel/net/netfilter/xt_connbytes.ko
+    path: kernel/net/netfilter/xt_length.ko
+    path: kernel/net/netfilter/xt_physdev.ko
+    path: kernel/net/netfilter/xt_realm.ko
+    path: kernel/net/netfilter/xt_hl.ko
+    path: kernel/net/netfilter/xt_addrtype.ko
+    path: kernel/net/netfilter/xt_policy.ko
+    path: kernel/net/netfilter/xt_CT.ko
+    path: kernel/net/netfilter/xt_TCPMSS.ko
+    path: kernel/net/netfilter/xt_DSCP.ko
+    path: kernel/net/netfilter/xt_HL.ko
+    path: net/netfilter/xt_layer7.ko
+    path: net/netfilter/xt_tls.ko
+    path: misc/snif.ko
+    path: net/ipv4/netfilter/ipt_snif.ko
+    path: misc/appmark.ko
+group  6 (0x06): deps=[5]
+    path: kernel/net/ipv4/netfilter/ip_tables.ko
+    path: net/ipv4/netfilter/ipt_psd.ko
+group  7 (0x07): deps=[5]
+    path: kernel/net/ipv6/netfilter/ip6_tables.ko
+    path: kernel/net/ipv4/netfilter/ip_tables.ko
+    path: net/ipv4/netfilter/ipt_psd.ko
+group  8 (0x08): deps=[3, 6]
+group  9 (0x09): deps=[4, 7]
+group 10 (0x0a): deps=[6]
+    path: kernel/net/ipv4/netfilter/iptable_raw.ko
+group 11 (0x0b): deps=[7, 17]
+    path: kernel/net/ipv6/netfilter/ip6table_raw.ko
+group 12 (0x0c): deps=[8]
+    path: kernel/net/ipv4/netfilter/iptable_mangle.ko
+group 13 (0x0d): deps=[9]
+    path: kernel/net/ipv6/netfilter/ip6table_mangle.ko
+    path: kernel/net/ipv6/netfilter/ip6t_NPT.ko
+group 14 (0x0e): deps=[3, 8]
+    path: kernel/net/ipv4/netfilter/iptable_nat.ko
+    path: kernel/net/netfilter/xt_nat.ko
+    path: kernel/net/netfilter/xt_MASQUERADE.ko
+    path: kernel/net/netfilter/xt_REDIRECT.ko
+    path: kernel/net/netfilter/xt_NETMAP.ko
+    path: net/ipv4/netfilter/ipt_SAME.ko
+    path: net/netfilter/xt_ein.ko
+group 15 (0x0f): deps=[14, 9]
+    path: kernel/net/netfilter/nf_nat.ko
+    path: kernel/net/ipv6/netfilter/ip6_tables.ko
+    path: kernel/net/ipv6/netfilter/ip6table_nat.ko
+group 16 (0x10): deps=[8]
+    path: kernel/net/ipv4/netfilter/iptable_filter.ko
+    path: kernel/net/ipv4/netfilter/nf_reject_ipv4.ko
+    path: kernel/net/ipv4/netfilter/ipt_REJECT.ko
+    path: net/ipv4/netfilter/ipt_TARPIT.ko
+group 17 (0x11): deps=[9]
+    path: kernel/net/ipv6/netfilter/ip6table_filter.ko
+    path: kernel/net/ipv6/netfilter/nf_reject_ipv6.ko
+    path: kernel/net/ipv6/netfilter/ip6t_REJECT.ko
+    path: kernel/net/ipv6/netfilter/ip6t_ipv6header.ko
+    path: kernel/net/ipv6/netfilter/ip6t_eui64.ko
+group 18 (0x12): deps=[5]
+    path: misc/ulog.ko
+    path: net/bridge/ebt_ulog.ko
+    path: kernel/net/bridge/netfilter/ebtables.ko
+    path: kernel/net/bridge/netfilter/ebt_802_3.ko
+    path: kernel/net/bridge/netfilter/ebt_arp.ko
+    path: kernel/net/bridge/netfilter/ebt_arpreply.ko
+    path: kernel/net/bridge/netfilter/ebt_dnat.ko
+    path: kernel/net/bridge/netfilter/ebt_ip.ko
+    path: kernel/net/bridge/netfilter/ebt_ip6.ko
+    path: kernel/net/bridge/netfilter/ebt_limit.ko
+    path: kernel/net/bridge/netfilter/ebt_mark.ko
+    path: kernel/net/bridge/netfilter/ebt_mark_m.ko
+    path: kernel/net/bridge/netfilter/ebt_pkttype.ko
+    path: kernel/net/bridge/netfilter/ebt_redirect.ko
+    path: kernel/net/bridge/netfilter/ebt_snat.ko
+    path: kernel/net/bridge/netfilter/ebt_stp.ko
+    path: kernel/net/bridge/netfilter/ebt_vlan.ko
+    path: misc/snif.ko
+    path: net/bridge/ebt_snif.ko
+group 19 (0x13): deps=[18]
+    path: kernel/net/bridge/netfilter/ebtable_nat.ko
+group 20 (0x14): deps=[18]
+    path: kernel/net/bridge/netfilter/ebtable_filter.ko
+group 21 (0x15): deps=[]
+    path: kernel/net/sched/sch_htb.ko
+    path: net/sched/cls_fw.ko
+group 22 (0x16): deps=[21]
+    path: net/sched/cls_linear.ko
+    path: drivers/net/imq.ko
+group 23 (0x17): deps=[]
+    path: net/sched/sch_sfq.ko
+group 24 (0x18): deps=[]
+    path: kernel/net/sched/sch_red.ko
+group 25 (0x19): deps=[]
+    path: kernel/net/netfilter/x_tables.ko
+    path: kernel/net/ipv6/netfilter/ip6_tables.ko
+    path: net/sched/sch_pcq.ko
+group 26 (0x1a): deps=[]
+    path: kernel/net/sched/sch_codel.ko
+group 27 (0x1b): deps=[]
+    path: kernel/net/sched/sch_fq_codel.ko
+group 28 (0x1c): deps=[]
+    path: kernel/net/sched/sch_cake.ko
+entries=29
+
+T2 path array @0x1d2cb0: non-null .ko entries (slot, VA of string, string)
+  slot 001d2cb0 -> 00186dfa  kernel/net/sched/sch_cake.ko
+  slot 001d2cb8 -> 00186e17  kernel/net/sched/sch_fq_codel.ko
+  slot 001d2cc0 -> 00186e38  kernel/net/sched/sch_codel.ko
+  slot 001d2cc8 -> 00186e56  kernel/net/netfilter/x_tables.ko
+  slot 001d2ccc -> 00186e77  kernel/net/ipv6/netfilter/ip6_tables.ko
+  slot 001d2cd0 -> 00186e9f  net/sched/sch_pcq.ko
+  slot 001d2cd8 -> 00186eb4  kernel/net/sched/sch_red.ko
+  slot 001d2ce0 -> 00186ed0  net/sched/sch_sfq.ko
+  slot 001d2ce8 -> 00186ee5  net/sched/cls_linear.ko
+  slot 001d2cec -> 00186efd  drivers/net/imq.ko
+  slot 001d2cf4 -> 00186f10  kernel/net/sched/sch_htb.ko
+  slot 001d2cf8 -> 00186f2c  net/sched/cls_fw.ko
+  slot 001d2d00 -> 00186f40  kernel/net/bridge/netfilter/ebtable_filter.ko
+  slot 001d2d08 -> 00186f6e  kernel/net/bridge/netfilter/ebtable_nat.ko
+  slot 001d2d10 -> 00186f99  misc/ulog.ko
+  slot 001d2d14 -> 00186fa6  net/bridge/ebt_ulog.ko
+  slot 001d2d18 -> 00186fbd  kernel/net/bridge/netfilter/ebtables.ko
+  slot 001d2d1c -> 00186fe5  kernel/net/bridge/netfilter/ebt_802_3.ko
+  slot 001d2d20 -> 0018700e  kernel/net/bridge/netfilter/ebt_arp.ko
+  slot 001d2d24 -> 00187035  kernel/net/bridge/netfilter/ebt_arpreply.ko
+  slot 001d2d28 -> 00187061  kernel/net/bridge/netfilter/ebt_dnat.ko
+  slot 001d2d2c -> 00187089  kernel/net/bridge/netfilter/ebt_ip.ko
+  slot 001d2d30 -> 001870af  kernel/net/bridge/netfilter/ebt_ip6.ko
+  slot 001d2d34 -> 001870d6  kernel/net/bridge/netfilter/ebt_limit.ko
+  slot 001d2d38 -> 001870ff  kernel/net/bridge/netfilter/ebt_mark.ko
+  slot 001d2d3c -> 00187127  kernel/net/bridge/netfilter/ebt_mark_m.ko
+  slot 001d2d40 -> 00187151  kernel/net/bridge/netfilter/ebt_pkttype.ko
+  slot 001d2d44 -> 0018717c  kernel/net/bridge/netfilter/ebt_redirect.ko
+  slot 001d2d48 -> 001871a8  kernel/net/bridge/netfilter/ebt_snat.ko
+  slot 001d2d4c -> 001871d0  kernel/net/bridge/netfilter/ebt_stp.ko
+  slot 001d2d50 -> 001871f7  kernel/net/bridge/netfilter/ebt_vlan.ko
+  slot 001d2d54 -> 0018721f  misc/snif.ko
+  slot 001d2d58 -> 0018722c  net/bridge/ebt_snif.ko
+  slot 001d2d60 -> 00187243  kernel/net/ipv6/netfilter/ip6table_filter.ko
+  slot 001d2d64 -> 00187270  kernel/net/ipv6/netfilter/nf_reject_ipv6.ko
+  slot 001d2d68 -> 0018729c  kernel/net/ipv6/netfilter/ip6t_REJECT.ko
+  slot 001d2d6c -> 001872c5  kernel/net/ipv6/netfilter/ip6t_ipv6header.ko
+  slot 001d2d70 -> 001872f2  kernel/net/ipv6/netfilter/ip6t_eui64.ko
+  slot 001d2d78 -> 0018731a  kernel/net/ipv4/netfilter/iptable_filter.ko
+  slot 001d2d7c -> 00187346  kernel/net/ipv4/netfilter/nf_reject_ipv4.ko
+  slot 001d2d80 -> 00187372  kernel/net/ipv4/netfilter/ipt_REJECT.ko
+  slot 001d2d84 -> 0018739a  net/ipv4/netfilter/ipt_TARPIT.ko
+  slot 001d2d8c -> 001873bb  kernel/net/netfilter/nf_nat.ko
+  slot 001d2d90 -> 00186e77  kernel/net/ipv6/netfilter/ip6_tables.ko
+  slot 001d2d94 -> 001873da  kernel/net/ipv6/netfilter/ip6table_nat.ko
+  slot 001d2d9c -> 00187404  kernel/net/ipv4/netfilter/iptable_nat.ko
+  slot 001d2da0 -> 0018742d  kernel/net/netfilter/xt_nat.ko
+  slot 001d2da4 -> 0018744c  kernel/net/netfilter/xt_MASQUERADE.ko
+  slot 001d2da8 -> 00187472  kernel/net/netfilter/xt_REDIRECT.ko
+  slot 001d2dac -> 00187496  kernel/net/netfilter/xt_NETMAP.ko
+  slot 001d2db0 -> 001874b8  net/ipv4/netfilter/ipt_SAME.ko
+  slot 001d2db4 -> 001874d7  net/netfilter/xt_ein.ko
+  slot 001d2dbc -> 001874ef  kernel/net/ipv6/netfilter/ip6table_mangle.ko
+  slot 001d2dc0 -> 0018751c  kernel/net/ipv6/netfilter/ip6t_NPT.ko
+  slot 001d2dc8 -> 00187542  kernel/net/ipv4/netfilter/iptable_mangle.ko
+  slot 001d2dd0 -> 0018756e  kernel/net/ipv6/netfilter/ip6table_raw.ko
+  slot 001d2dd8 -> 00187598  kernel/net/ipv4/netfilter/iptable_raw.ko
+  slot 001d2de0 -> 00186e77  kernel/net/ipv6/netfilter/ip6_tables.ko
+  slot 001d2de4 -> 001875c1  kernel/net/ipv4/netfilter/ip_tables.ko
+  slot 001d2de8 -> 001875e8  net/ipv4/netfilter/ipt_psd.ko
+  slot 001d2df0 -> 00186e56  kernel/net/netfilter/x_tables.ko
+  slot 001d2df4 -> 00186f99  misc/ulog.ko
+  slot 001d2df8 -> 00187606  net/ipv4/netfilter/ipt_ulog.ko
+  slot 001d2dfc -> 00187625  net/netfilter/xt_misc.ko
+  slot 001d2e00 -> 0018763e  kernel/lib/ts_kmp.ko
+  slot 001d2e04 -> 00187653  kernel/net/netfilter/xt_tcpudp.ko
+  slot 001d2e08 -> 00187675  kernel/net/netfilter/xt_mac.ko
+  slot 001d2e0c -> 00187694  kernel/net/netfilter/xt_mark.ko
+  slot 001d2e10 -> 001876b4  kernel/net/netfilter/xt_multiport.ko
+  slot 001d2e14 -> 001876d9  kernel/net/netfilter/xt_conntrack.ko
+  slot 001d2e18 -> 001876fe  kernel/net/netfilter/xt_connmark.ko
+  slot 001d2e1c -> 00187722  kernel/net/netfilter/xt_string.ko
+  slot 001d2e20 -> 00187744  kernel/net/netfilter/xt_statistic.ko
+  slot 001d2e24 -> 00187769  kernel/net/netfilter/xt_hashlimit.ko
+  slot 001d2e28 -> 0018778e  kernel/net/netfilter/xt_dscp.ko
+  slot 001d2e2c -> 001877ae  kernel/net/netfilter/xt_tcpmss.ko
+  slot 001d2e30 -> 001877d0  kernel/net/netfilter/xt_helper.ko
+  slot 001d2e34 -> 001877f2  kernel/net/netfilter/xt_connbytes.ko
+  slot 001d2e38 -> 00187817  kernel/net/netfilter/xt_length.ko
+  slot 001d2e3c -> 00187839  kernel/net/netfilter/xt_physdev.ko
+  slot 001d2e40 -> 0018785c  kernel/net/netfilter/xt_realm.ko
+  slot 001d2e44 -> 0018787d  kernel/net/netfilter/xt_hl.ko
+  slot 001d2e48 -> 0018789b  kernel/net/netfilter/xt_addrtype.ko
+  slot 001d2e4c -> 001878bf  kernel/net/netfilter/xt_policy.ko
+  slot 001d2e50 -> 001878e1  kernel/net/netfilter/xt_CT.ko
+  slot 001d2e54 -> 001878ff  kernel/net/netfilter/xt_TCPMSS.ko
+  slot 001d2e58 -> 00187921  kernel/net/netfilter/xt_DSCP.ko
+  slot 001d2e5c -> 00187941  kernel/net/netfilter/xt_HL.ko
+  slot 001d2e60 -> 0018795f  net/netfilter/xt_layer7.ko
+  slot 001d2e64 -> 0018797a  net/netfilter/xt_tls.ko
+  slot 001d2e68 -> 0018721f  misc/snif.ko
+  slot 001d2e6c -> 00187992  net/ipv4/netfilter/ipt_snif.ko
+  slot 001d2e70 -> 001879b1  misc/appmark.ko
+  slot 001d2e78 -> 001879c1  net/netfilter/nf_conntrack_ipv6.ko
+  slot 001d2e80 -> 001873bb  kernel/net/netfilter/nf_nat.ko
+  slot 001d2e84 -> 001879e4  net/netfilter/nf_conntrack_ipv4.ko
+  slot 001d2e8c -> 00187a07  kernel/net/netfilter/nfnetlink.ko
+  slot 001d2e90 -> 00187a29  kernel/net/netfilter/nf_conntrack_netlink.ko
+  slot 001d2e98 -> 00187a56  kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko
+  slot 001d2ea0 -> 00187a82  kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko

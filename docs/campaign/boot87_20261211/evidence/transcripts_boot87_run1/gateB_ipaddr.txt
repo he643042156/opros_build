@@ -1,0 +1,7 @@
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+12: eth4: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
+    inet 192.168.50.136/24 brd 192.168.50.255 scope global eth4
+       valid_lft forever preferred_lft forever
+192.168.50.0/24 dev eth4 proto kernel scope link src 192.168.50.136 

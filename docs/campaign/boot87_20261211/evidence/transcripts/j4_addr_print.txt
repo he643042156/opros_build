@@ -1,0 +1,6 @@
+### /ip address print detail where comment=b87j
+0  ;;; b87j
+   address=192.168.181.1/24 network=192.168.181.0 interface=b87j
+   actual-interface=b87j vrf=main
+
+### rc=0

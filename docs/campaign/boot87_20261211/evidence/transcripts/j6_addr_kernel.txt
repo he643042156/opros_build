@@ -1,0 +1,4 @@
+53: br0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc noqueue state DOWN group default qlen 1000
+    inet 192.168.181.1 peer 192.168.181.0/24 brd 192.168.181.255 scope global noprefixroute br0
+       valid_lft forever preferred_lft forever
+0

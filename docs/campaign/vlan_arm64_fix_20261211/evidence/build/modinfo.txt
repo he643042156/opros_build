@@ -1,0 +1,16 @@
+filename:       /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/en7581_fp_arm64_replay_build/en7581_fp.ko
+license:        GPL
+alias:          of:N*T*Crb,eth-en7581-fpC*
+alias:          of:N*T*Crb,eth-en7581-fp
+depends:        switch,packet_hook,phy_helper
+name:           en7581_fp
+vermagic:       6.18.60 SMP mod_unload aarch64
+parm:           arm64_vlan_autoreplay:bool
+parm:           block_music_win:bool
+parm:           probe_write_enable:bool
+parm:           probe_radius:bool
+parm:           block_aclq_win:bool
+parm:           block_qos_win:bool
+parm:           lag_port_a:int
+parm:           lag_port_b:int
+parm:           lag_enable:bool

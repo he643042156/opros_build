@@ -1,0 +1,169 @@
+__S0B1__
+Flags: I - INVALID
+0  I ;;; lab
+     address=10.0.2.15/24 network=10.0.2.0 interface=*2 actual-interface=*2
+     vrf=main
+
+__S0B2__
+
+__S0B3__
+Flags: I - INACTIVE; s - STATIC
+0 Is ;;; lab
+     dst-address=0.0.0.0/0 routing-table=main gateway=10.0.2.2 immediate-gw=""
+     distance=1 scope=30 target-scope=10
+
+__S0B4__
+  name: ax3-lab
+
+__S0B5__
+                           ciphers: auto                                       
+                forwarding-enabled: no                                         
+           password-authentication: yes-if-no-key                              
+  publickey-authentication-options: none                                       
+                     strong-crypto: no                                         
+            known-hosts-validation: no                                         
+       known-hosts-trusted-subnets:                                            
+                     host-key-size: 2048                                       
+                     host-key-type: rsa                                        
+              host-key-fingerprint: SHA256:cFkC164wJWXtBciivP5abf+gnVtRdxtSYy/0nXASQHs
+
+__S0B6__
+Flags: D - DYNAMIC; X - DISABLED, I - INVALID; c - CONNECTION
+ 0      name="ftp" port=21 proto=tcp available-from="" vrf=main max-sessions=20
+ 
+ 1      name="ssh" port=22 proto=tcp available-from="" vrf=main max-sessions=20
+ 
+ 2  D c name="ssh" port=22 proto=tcp local=192.168.50.136
+        remote=192.168.50.112:47112
+ 
+ 3      name="telnet" port=23 proto=tcp available-from="" vrf=main
+        max-sessions=20
+ 
+ 4      name="www" port=80 proto=tcp available-from="" vrf=main max-sessions=20
+ 
+ 5   X  name="www-ssl" port=443 proto=tcp available-from="" certificate=none
+        tls-version=any vrf=main max-sessions=20
+ 
+ 6      name="reverse-proxy" port=443 proto=tcp available-from=""
+        certificate=none tls-version=any vrf=main max-sessions=20
+ 
+ 7  D   name="btest" port=2000 proto=tcp
+ 
+ 8  D   name="dbgsh" port=2222 proto=tcp
+ 
+ 9  D   name="loader" port=3986 proto=tcp
+ 
+10  D   name="discover" port=5678 proto=udp
+ 
+11      name="winbox" port=8291 proto=tcp available-from="" vrf=main
+        max-sessions=20
+ 
+12  D c name="winbox" port=8291 proto=tcp local=192.168.50.136
+        remote=192.168.50.181:65357
+ 
+13      name="api" port=8728 proto=tcp available-from="" vrf=main
+        max-sessions=20
+ 
+14      name="api-ssl" port=8729 proto=tcp available-from="" certificate=none
+        tls-version=any vrf=main max-sessions=20
+
+__S0B7__
+Flags: R - RUNNING
+0 R name="ether2" default-name="ether1" type="ether" mtu=1500 actual-mtu=1500
+    l2mtu=1600 vrf=main mac-address=02:DD:57:D4:B6:F6
+    status="--LERU--O------p---------"
+    caps=" ARP DHCP USERARP BRIDGE VLAN BOND ONLYHWQUEUE" ifname="eth0"
+    ifindex=8 flags=" UP BROADCAST RUNNING MULTICAST LOWER_UP (0x11043)" id=3
+    bindstr="02:dd:57:d4:b6:f6" last-link-up-time=2026-11-18 12:13:35
+    link-downs=0
+ 
+1 R name="ether3" default-name="ether2" type="ether" mtu=1500 actual-mtu=1500
+    l2mtu=1600 vrf=main mac-address=02:DD:57:D4:B6:F8
+    status="--LERU--O------p---------"
+    caps=" ARP DHCP USERARP BRIDGE VLAN BOND ONLYHWQUEUE" ifname="eth1"
+    ifindex=9 flags=" UP BROADCAST RUNNING MULTICAST LOWER_UP (0x11043)" id=4
+    bindstr="02:dd:57:d4:b6:f8" last-link-up-time=2026-11-18 12:13:36
+    link-downs=0
+ 
+2 R name="lan2" default-name="lan2" type="ether" mtu=1500 actual-mtu=1500
+    l2mtu=1500 max-l2mtu=9198 vrf=main mac-address=02:DD:57:D4:B6:A2
+    status="--LERU--O------p---------"
+    caps=" ARP DHCP USERARP BRIDGE VLAN BOND ONLYHWQUEUE SWITCHPORT"
+    ifname="eth2" ifindex=10
+    flags=" UP BROADCAST RUNNING MULTICAST LOWER_UP (0x11043)" id=5
+    bindstr="02:dd:57:d4:b6:a2" last-link-up-time=2026-11-18 12:13:35
+    link-downs=0
+ 
+3 R name="lan3" default-name="lan3" type="ether" mtu=1500 actual-mtu=1500
+    l2mtu=1500 max-l2mtu=9198 vrf=main mac-address=02:DD:57:D4:B6:A3
+    status="--LERU--O------p---------"
+    caps=" ARP DHCP USERARP BRIDGE VLAN BOND ONLYHWQUEUE SWITCHPORT"
+    ifname="eth3" ifindex=11
+    flags=" UP BROADCAST RUNNING MULTICAST LOWER_UP (0x11043)" id=6
+    bindstr="02:dd:57:d4:b6:a3" last-link-up-time=2026-11-18 12:13:35
+    link-downs=0
+ 
+4 R name="lan4" default-name="lan4" type="ether" mtu=1500 actual-mtu=1500
+    l2mtu=1500 max-l2mtu=9198 vrf=main mac-address=02:DD:57:D4:B6:A4
+    status="--LERU--O------p---------"
+    caps=" ARP DHCP USERARP BRIDGE VLAN BOND ONLYHWQUEUE SWITCHPORT"
+    ifname="eth4" ifindex=12
+    flags=" UP BROADCAST RUNNING MULTICAST LOWER_UP (0x11043)" id=7
+    bindstr="02:dd:57:d4:b6:a4" last-link-up-time=2026-11-18 12:13:35
+    link-downs=0
+ 
+5   name="pon1" default-name="pon1" type="ether" mtu=1500 actual-mtu=1500
+    l2mtu=1600 vrf=main mac-address=02:DD:57:D4:B6:F7
+    status="--LE-U---------p---------"
+    caps=" ARP DHCP USERARP BRIDGE VLAN BOND ONLYHWQUEUE" ifname="eth5"
+    ifindex=13 flags=" UP BROADCAST MULTICAST (0x1003)" id=8
+    bindstr="02:dd:57:d4:b6:f7" link-downs=0
+ 
+6 R name="lo" type="loopback" mtu=65536 actual-mtu=65536 vrf=main
+    mac-address=00:00:00:00:00:00 status="--LERU--O----------------" caps=""
+    ifname="lo" ifindex=1 flags=" UP RUNNING LOWER_UP (0x10049)" id=1
+    last-link-up-time=2026-11-18 12:13:35 link-downs=0
+
+__S0B8__
+Flags: * - DEFAULT
+0  * name="memory" target=memory memory-lines=1000 memory-stop-on-full=no
+ 
+1  * name="disk" target=disk disk-file-name="flash/log"
+     disk-lines-per-file=1000 disk-file-count=2 disk-stop-on-full=no
+ 
+2  * name="echo" target=echo remember=yes
+ 
+3  * name="remote" target=remote remote=0.0.0.0 remote-port=514
+     src-address=0.0.0.0 remote-log-format=default remote-protocol=udp vrf=main
+
+__S0B9__
+0  interface=*2
+
+__S0B10__
+# 2026-11-18 12:45:09 by RouterOS 7.26beta7
+# software id = IEMK-2YU4
+#
+# model = xg-040g-md
+# serial number = 
+/ip settings
+set ipv4-high-fragment-thresh=32.0MiB
+/ipv6 settings
+set max-neighbor-entries=16384 min-neighbor-entries=4096 \
+    soft-max-neighbor-entries=8192
+/ip ssh
+set host-key-type=rsa known-hosts-validation=no
+/interface ethernet
+set [ find default-name=ether1 ] name=ether2
+set [ find default-name=ether2 ] name=ether3
+/ip route
+add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+/system identity
+set name=ax3-lab
+/system logging action
+set 1 disk-file-name=flash/log
+#error exporting "/tool/traffic-generator" (timeout)
+/ip address
+add address=10.0.2.15/24 comment=lab interface=*2 network=10.0.2.0
+/system resource irq rps
+add disabled=no interface=*2
+__S0END__

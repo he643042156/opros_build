@@ -1,0 +1,46 @@
+==== cat /tmp/dmesg_pos.txt
+~ # [ 1377.013983] roscompat: flash ioctl 0x4623 comm=user pid=2233
+[ 1610.062185] roscompat: flash ioctl 0x80204605 comm=user pid=2509
+[ 1610.473954] roscompat: flash ioctl 0x4623 comm=user pid=2509
+[ 1643.977974] roscompat: flash ioctl 0x80204605 comm=user pid=2529
+[ 1644.395030] roscompat: flash ioctl 0x4623 comm=user pid=2529
+[ 1905.909024] roscompat: flash ioctl 0x80204605 comm=user pid=5039
+[ 1906.321704] roscompat: flash ioctl 0x4623 comm=user pid=5039
+[ 1909.898322] roscompat: flash ioctl 0x4623 comm=user pid=5039
+[ 1911.389710] roscompat: flash ioctl 0x4623 comm=user pid=5039
+[ 1912.747807] roscompat: flash ioctl 0x4623 comm=user pid=5039
+[ 1914.100847] roscompat: flash ioctl 0x4623 comm=user pid=5039
+[ 1915.401434] roscompat: flash ioctl 0x4623 comm=user pid=5039
+[ 2167.760485] roscompat: flash ioctl 0x80204605 comm=user pid=7593
+[ 2168.199827] roscompat: flash ioctl 0x4623 comm=user pid=7593
+[ 2169.083612] roscompat: flash ioctl 0x4623 comm=user pid=7593
+[ 2328.310554] roscompat: flash ioctl 0x80204605 comm=user pid=9218
+[ 2328.810848] roscompat: flash ioctl 0x4623 comm=user pid=9218
+[ 2329.663936] roscompat: flash ioctl 0x4623 comm=user pid=9218
+[ 2329.973407] roscompat: flash ioctl 0x4623 comm=user pid=9218
+[ 2340.916193] roscompat: flash ioctl 0x4623 comm=user pid=9218
+[ 2341.232678] roscompat: flash ioctl 0x4623 comm=user pid=9218
+[ 2341.540379] roscompat: flash ioctl 0x4623 comm=user pid=9218
+[ 2341.823871] roscompat: flash ioctl 0x4623 comm=user pid=9218
+[ 2350.395747] roscompat: flash ioctl 0x4623 comm=user pid=9218
+[ 2350.748667] roscompat: flash ioctl 0x4623 comm=user pid=9218
+[ 2351.128344] roscompat: flash ioctl 0x4623 comm=user pid=9218
+[ 2357.983660] roscompat: flash ioctl 0x4623 comm=user pid=9218
+[ 2387.993435] roscompat: flash ioctl 0x4623 comm=user pid=9218
+[ 2388.351605] roscompat: flash ioctl 0x4623 comm=user pid=9218
+[ 2395.302516] roscompat: watchdog pet #600
+[ 2564.480673] roscompat: flash ioctl 0x4631 comm=flashabi_test pid=11611
+[ 2564.483523] roscompat: flash ioctl 0x4639 comm=flashabi_test pid=11611
+[ 2564.483645] roscompat: flash ioctl 0x4639 comm=flashabi_test pid=11611
+[ 2564.483734] roscompat: flash ioctl 0x4624 comm=flashabi_test pid=11611
+[ 2564.483865] roscompat: flash ioctl 0x4623 comm=flashabi_test pid=11611
+[ 2564.483944] roscompat: flash ioctl 0x462e comm=flashabi_test pid=11611
+[ 2564.484016] roscompat: flash ioctl 0x462f comm=flashabi_test pid=11611
+[ 2564.484111] roscompat: flash ioctl 0x460a comm=flashabi_test pid=11611
+[ 2564.484218] roscompat: flash ioctl 0x4627 comm=flashabi_test pid=11611
+[ 2564.484295] roscompat: flash ioctl 0x462b comm=flashabi_test pid=11611
+[ 2564.484393] roscompat: flash ioctl 0x4638 comm=flashabi_test pid=11611
+[ 2564.484577] roscompat: flash ioctl 0x8006463d comm=flashabi_test pid=11611
+[ 2564.485003] roscompat: flash ioctl 0x8014460d comm=flashabi_test pid=11611
+[ 2564.485174] roscompat: flash ioctl 0x80204605 comm=flashabi_test pid=11611
+[ 2564.485446] roscompat: flash ioctl 0x80044604 comm=flashabi_test pid=11611

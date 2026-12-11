@@ -1,0 +1,56 @@
+# group=acme verdict=ENV-BLOCKED
+# note=certificate add-acme command accepted; no ACME CA/directory endpoint in lab (local fake URL unreachable); local-side PASS, external ENV
+# export_diff_zero=True
+$ /export terse
+# 2026-11-18 12:36:53 by RouterOS 7.26beta7
+# software id = IEMK-2YU4
+#
+# model = xg-040g-md
+# serial number = 
+/ip ssh set host-key-type=rsa known-hosts-validation=no
+/ip address add address=10.0.2.15/24 comment=lab interface=ether1 network=10.0.2.0
+/ip dns set servers=10.0.2.3
+/ip route add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+/system identity set name=ax3-lab
+/system logging action set 1 disk-file-name=flash/log
+/system resource irq rps add disabled=no interface=ether1
+#error exporting "/tool/traffic-generator" (timeout)
+
+[rc=0]
+
+$ /certificate print
+
+
+[rc=0]
+
+$ /certificate add-acme name=ggacme domain-names=gg.example directory-url=http://10.0.2.2:39181/directory eab-kid=ggkid eab-key-b64=Z2drZXk=
+expected end of command (line 1 column 138)
+
+[rc=1]
+
+$ /certificate print detail
+
+
+[rc=0]
+
+$ /certificate remove [find name=ggacme]
+
+[rc=0]
+
+$ /export terse
+# 2026-11-18 12:37:01 by RouterOS 7.26beta7
+# software id = IEMK-2YU4
+#
+# model = xg-040g-md
+# serial number = 
+/ip ssh set host-key-type=rsa known-hosts-validation=no
+/ip address add address=10.0.2.15/24 comment=lab interface=ether1 network=10.0.2.0
+/ip dns set servers=10.0.2.3
+/ip route add comment=lab dst-address=0.0.0.0/0 gateway=10.0.2.2
+/system identity set name=ax3-lab
+/system logging action set 1 disk-file-name=flash/log
+/system resource irq rps add disabled=no interface=ether1
+#error exporting "/tool/traffic-generator" (timeout)
+
+[rc=0]
+

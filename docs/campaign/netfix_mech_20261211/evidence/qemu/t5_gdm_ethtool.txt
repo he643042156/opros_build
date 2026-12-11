@@ -1,0 +1,22 @@
+# verdict=PASS
+# note=loaded=True initrd_sha_match=True (netdev eth0/eth1/eth5 need EN7581 hardware; board gate pending)
+$DBG grep '^en7581_fp ' /proc/modules || echo ABSENT
+
+~ # en7581_fp 139264 0 - Live 0xffffffda93997000 (O)
+~ # D_END
+
+
+$DBG sha256sum /ros/lib/modules/6.18.60/drivers/net/en7581_fp.ko 2>&1
+
+~ # 6f9c859f92d5cdc8037926d6a99c8a924a3ed79e064376a1c4e07643a70056f8  /ros/lib/modules/6.18.60/drivers/net/en7581_fp.ko
+~ # D_END
+
+
+$DBG cat /proc/sys/kernel/tainted 2>/dev/null; echo ---; dmesg | grep -i 'en7581_fp' | tail -5
+
+~ # 4096
+---
+[    5.850958] en7581_fp: loaded (switch_type id 51)
+~ # D_END
+
+

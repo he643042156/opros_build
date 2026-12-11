@@ -1,0 +1,20 @@
+cmd	net_sites	context	answer_side	status
+0x89f0	0x63410; 0x41dd0	switch identity: variant + master name	switch/switch_port.c:1910	COVERED
+0x89f1	0x63410; 0x41dd0; tunnel sites	switch index / tunnel add		switch_port.c:1917; packet_hook/tunnel.c:1046	COVERED
+0x89f2	0x8e614; 0x174f28; tunnel del	switch S17/TG rate or tunnel del	switch_port.c:1905; tunnel.c:1071	COVERED
+0x89f3	0x8e614; 0x174f28; tunnel modify	switch rate or tunnel modify	switch_port.c:1900; tunnel.c:1077	COVERED
+0x89f4	(no net site hit in this wave)	switch isolation	switch_port.c:1898	COVERED-kernel
+0x89f5	0xf5048.c:95; 0x174f28.c:57	mesh add / switch mirror	mesh/mesh_ioctl.c:102; switch_port.c:1893 (per-device context)	COVERED
+0x89f6	0xf76d8.c:54; 0x114290.c:116; mesh	mesh del / vnd modem setup	mesh/mesh_ioctl.c:102; vnd=modem hardware (absent on this board)	COVERED / N/A
+0x89f7	(no net site hit in this wave)	mesh 0x214-byte struct	mesh/mesh_abi_check.c:5	COVERED-kernel
+0x89f8	0x60384; 0x60418	switch register read batch	switch_port.c:2226	COVERED (S-11 E16)
+0x89f9	0x603d4; 0x6047c	switch register write batch	switch_port.c:2208	COVERED (S-11 E16)
+0x89fa	0x63410	switch port id	switch_port.c:1890	COVERED
+0x89fb	0x89f8c	switch chip state dump	switch_port.c:2193	COVERED
+0x89fc	0x89fc4; 0x6dd08	switch state update	switch_port.c:2197	COVERED
+0x89fd	(no net site hit in this wave)	switch sub-command	switch_port.c:2201	COVERED-kernel
+0x89fe	many sites	sub-command multiplexer	switch_port.c:1804/2103	COVERED
+0x8947	0x41dd0.c:394	SIOCGMIIPHY	 switch_port.c:1949 / en7581 master ndo_eth_ioctl	COVERED-switch; GDM no ndo_eth_ioctl
+0x8948	0x3d3bc.c:34	SIOCGMIIREG (PHY read)	switch_port.c:1989-2000	COVERED-switch; GDM absent
+0x8949	0x3d68c.c:33	SIOCSMIIREG (PHY write)	switch_port.c:1958/2071-2082	COVERED-switch; GDM absent
+0x894d	0x41dd0.c:494; 0x410f0.c:82	vendor cmd (dev_ioctl patched case in vendor 5.6.3)	NO handler in 6.18 kernel or our modules (E14)	GAP-CANDIDATE XG040G-NET-PRIV-894D

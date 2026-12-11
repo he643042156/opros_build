@@ -1,0 +1,24 @@
+# verdict=FAIL
+# note=add_rc=0 before=0 after=0 print_has=True
+$DBG cat /proc/modules | grep -c '^sch_cake '
+0
+
+$ /queue type add name=nf-cake kind=cake
+
+[rc=0]
+
+$DBG cat /proc/modules | grep -c '^sch_cake '
+0
+
+$ /queue type print detail where name=nf-cake
+1  name="nf-cake" kind=cake cake-bandwidth=0bps cake-overhead=0
+   cake-overhead-scheme="" cake-rtt=100ms cake-diffserv=diffserv3
+   cake-flowmode=triple-isolate cake-nat=no cake-wash=no cake-ack-filter=none
+
+
+[rc=0]
+
+$ /queue type remove nf-cake
+
+[rc=0]
+

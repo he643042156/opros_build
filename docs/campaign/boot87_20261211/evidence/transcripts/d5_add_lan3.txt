@@ -1,0 +1,29 @@
+### :put "B87VL-G"; /interface bridge port add bridge=b87vl interface=lan3 pvid=20; :delay 4s; :put "B87VL-H"; /interface bridge vlan print detail; /interface bridge port print detail; :put "B87VL-I"
+B87VL-G
+B87VL-H
+Flags: D - DYNAMIC
+0 D ;;; added by pvid
+    bridge=b87vl vlan-ids=1 tagged="" untagged=b87vl mvrp-forbidden=""
+    current-tagged="" current-untagged=b87vl
+
+Flags: I - INACTIVE; H - HW-OFFLOAD
+0  IH interface=lan2 bridge=b87vl priority=0x80 edge=auto point-to-point=auto
+      learn=auto horizon=none hw=yes auto-isolate=no restricted-role=no
+      restricted-tcn=no pvid=10 frame-types=admit-all ingress-filtering=yes
+      unknown-unicast-flood=yes unknown-multicast-flood=yes broadcast-flood=yes
+      tag-stacking=no bpdu-guard=no trusted=no trusted-ra=no trusted-dhcpv6=no
+      trusted-arp=no trusted-ipsg=no mvrp-registrar-state=normal
+      mvrp-applicant-state=normal-participant multicast-router=temporary-query
+      fast-leave=no neigh-suppress=no
+ 
+1  IH interface=lan3 bridge=b87vl priority=0x80 edge=auto point-to-point=auto
+      learn=auto horizon=none hw=yes auto-isolate=no restricted-role=no
+      restricted-tcn=no pvid=20 frame-types=admit-all ingress-filtering=yes
+      unknown-unicast-flood=yes unknown-multicast-flood=yes broadcast-flood=yes
+      tag-stacking=no bpdu-guard=no trusted=no trusted-ra=no trusted-dhcpv6=no
+      trusted-arp=no trusted-ipsg=no mvrp-registrar-state=normal
+      mvrp-applicant-state=normal-participant multicast-router=temporary-query
+      fast-leave=no neigh-suppress=no
+
+B87VL-I
+### rc=0

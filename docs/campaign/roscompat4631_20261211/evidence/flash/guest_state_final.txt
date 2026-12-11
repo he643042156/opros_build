@@ -1,0 +1,10 @@
+==== echo DMESG:; dmesg | tail -5; echo MODS:; grep -E "traffic_gen|packet_hook" /proc/modules; echo NODE:; ls -l /ros/dev/traffic_gen; echo FLASHDISK:; mount | grep vda
+~ # DMESG:
+[  408.676366] kmsgtest
+MODS:
+traffic_gen 53248 0 - Live 0xffffffdaab17b000 (O)
+packet_hook 131072 8 traffic_gen, Live 0xffffffdaab146000 (O)
+NODE:
+crw-------    1 root     root       10, 264 Nov 18 12:16 /ros/dev/traffic_gen
+FLASHDISK:
+/dev/vda on /ros/flash/rw type ext4 (rw,relatime)

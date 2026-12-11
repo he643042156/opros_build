@@ -1,0 +1,9 @@
+### :put "B89K-A"; /interface bridge print brief; /interface bridge port print brief; /interface vlan print brief; /ip address print brief; /queue simple print brief; /ip firewall filter print brief; /ip firewall mangle print brief; /ip ipsec policy print brief; /tool traffic-generator stream print brief; /tool traffic-generator packet-template print brief; :put "B89K-B"
+B89K-A
+
+
+
+
+
+bad parameter brief (line 1 column 195)
+### rc=1

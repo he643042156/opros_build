@@ -1,0 +1,1 @@
+failure: cannot set mtu bigger than l2mtu (9000 > 1600) (/interface/ethernet/set; line 1)

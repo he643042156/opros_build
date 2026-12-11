@@ -1,0 +1,6 @@
+Columns: SEQ, PORT, RX-UNK-PACKET, RX-UNK-BYTE, RX-UNK-RATE, TX-PACKET, 
+         TX-RATE, RX-PACKET, RX-RATE, RX-BAD-CSUM, LOST-PACKET, LOST-RATE, 
+         LOST-RATIO
+#  SEQ  PORT        R  R  RX-U  T  TX-R  R  RX-R  R  L  LOST  LOST-RATI
+0  TOT  gp1:ether1  0  0  0bps  0  0bps  0  0bps  0  0  0bps     0.000%
+

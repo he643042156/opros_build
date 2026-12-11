@@ -1,0 +1,13 @@
+{
+ "ledger": "/home/free/xg-040g-md/fwdfast_rea/git/opros_build/docs/campaign/ledger/results.jsonl",
+ "id": "XG040G-SEED-CLEAN",
+ "appended_line_index_0based": 1560,
+ "lines_after": 1561,
+ "sha256_after": "34452cc78360ea32b39cdd68e8c1bcaec824506692c3a8acf4c4853263c5e977",
+ "row_sha256": "fd871ef608d6be810eb42aef162915a7f6a394d35cc412321ecabf2cb9cb1cee",
+ "prefix_sha256": "0373f3f1c98fe416959f4382b090b5e79958c3f4535009b0aacc9c04abab2255",
+ "prefix_line_count": 1560,
+ "at": "2026-12-11T16:40:56+0800",
+ "sha256_before": "0373f3f1c98fe416959f4382b090b5e79958c3f4535009b0aacc9c04abab2255",
+ "prefix_check": "ok: sha256_before == sha256(prefix of lines_after at appended_line_index)"
+}

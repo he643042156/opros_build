@@ -1,0 +1,5 @@
+led_rc=127
+---OUT---
+timeout: can't execute '/nova/bin/led': No such file or directory
+/ros # D_END
+/ros # 

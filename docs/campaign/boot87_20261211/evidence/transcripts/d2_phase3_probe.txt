@@ -1,0 +1,33 @@
+---PROFILE---
+  b87_setbr                                                  0               0
+  b87_pav                                                    8               0
+  b87_pdel                                                   5               0
+  b87_popt                                                   5               0
+  b87_flush                                                  0               0
+---TRACE---
+         bridge2-1532    [003] d....   496.669377: b87_pdel: (en7581_gsw_port_del_vlan+0x0/0x1f8 [en7581_fp]) port=0xffffff801d918a80 vid=0xa
+         bridge2-1532    [003] d....   496.669397: b87_pdel: (en7581_gsw_port_del_vlan+0x0/0x1f8 [en7581_fp]) port=0xffffff801d918a80 vid=0xa
+         bridge2-1532    [003] d....   496.669511: b87_popt: (en7581_gsw_port_set_vlan_opts+0x0/0x140 [en7581_fp]) port=0xffffff801d918a80 flags=0x0
+         bridge2-1532    [003] d....   496.673768: b87_pav: (en7581_gsw_port_add_vlan+0x0/0x348 [en7581_fp]) port=0xffffff801d918a80 vid=0xfff flags=0xe
+         bridge2-1532    [001] d....   498.777793: b87_pav: (en7581_gsw_port_add_vlan+0x0/0x348 [en7581_fp]) port=0xffffff801d918a80 vid=0xa flags=0x4
+         bridge2-1532    [001] d....   498.777809: b87_pav: (en7581_gsw_port_add_vlan+0x0/0x348 [en7581_fp]) port=0xffffff801d918a80 vid=0xa flags=0x6
+         bridge2-1532    [001] d....   498.777847: b87_popt: (en7581_gsw_port_set_vlan_opts+0x0/0x140 [en7581_fp]) port=0xffffff801d918a80 flags=0x0
+         bridge2-1532    [001] d....   500.717588: b87_pdel: (en7581_gsw_port_del_vlan+0x0/0x1f8 [en7581_fp]) port=0xffffff801d918a80 vid=0xa
+         bridge2-1532    [001] d....   500.717606: b87_pdel: (en7581_gsw_port_del_vlan+0x0/0x1f8 [en7581_fp]) port=0xffffff801d918a80 vid=0xa
+         bridge2-1532    [001] d....   500.717730: b87_popt: (en7581_gsw_port_set_vlan_opts+0x0/0x140 [en7581_fp]) port=0xffffff801d918a80 flags=0x0
+         bridge2-1532    [001] d....   500.721962: b87_pav: (en7581_gsw_port_add_vlan+0x0/0x348 [en7581_fp]) port=0xffffff801d918a80 vid=0xfff flags=0xe
+         bridge2-1532    [002] d....   500.939376: b87_popt: (en7581_gsw_port_set_vlan_opts+0x0/0x140 [en7581_fp]) port=0xffffff801d918a80 flags=0x0
+         bridge2-1532    [002] d....   500.939392: b87_pav: (en7581_gsw_port_add_vlan+0x0/0x348 [en7581_fp]) port=0xffffff801d918a80 vid=0x1 flags=0x6
+         bridge2-1532    [002] d....   502.887299: b87_pdel: (en7581_gsw_port_del_vlan+0x0/0x1f8 [en7581_fp]) port=0xffffff801d918a80 vid=0x1
+         bridge2-1532    [002] d....   502.891546: b87_pav: (en7581_gsw_port_add_vlan+0x0/0x348 [en7581_fp]) port=0xffffff801d918a80 vid=0xfff flags=0xe
+         bridge2-1532    [002] d....   503.068536: b87_pav: (en7581_gsw_port_add_vlan+0x0/0x348 [en7581_fp]) port=0xffffff801d918a80 vid=0xa flags=0x4
+         bridge2-1532    [002] d....   503.068550: b87_pav: (en7581_gsw_port_add_vlan+0x0/0x348 [en7581_fp]) port=0xffffff801d918a80 vid=0xa flags=0x6
+         bridge2-1532    [002] d....   503.068588: b87_popt: (en7581_gsw_port_set_vlan_opts+0x0/0x140 [en7581_fp]) port=0xffffff801d918a80 flags=0x0
+---VTU---
+VID  VAWD1       VAWD2       members fid ivl_mac vtag_en
+   0 0x60ff0003 0x00000000 0xff 1 1 0
+---PROBE---
+[  507.068218] en7581_fp: probe read 0x2204 = 0x00400000
+[  507.073337] en7581_fp: probe read 0x2214 = 0x0000000a
+---STORM---
+0

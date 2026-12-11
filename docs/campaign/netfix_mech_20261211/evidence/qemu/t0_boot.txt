@@ -1,0 +1,48 @@
+# verdict=PASS
+# note=kernel153=True netpid=752 root=/ros baseline_counts={"sch_codel": 0, "sch_cake": 0, "xt_tcpmss": 0, "xt_helper": 0, "xt_realm": 0, "xt_mac": 0, "ebt_ip": 0}
+$DBG uname -a; echo U-END; cat /proc/version
+Linux ax3-lab 6.18.60 #153 SMP Fri Dec 11 17:02:02 CST 2026 aarch64 GNU/Linux
+U-END
+Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-15f71509c9) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #153 SMP Fri Dec 11 17:02:02 CST 2026
+
+$DBG for p in /proc/[0-9]*; do [ "$(cat $p/comm 2>/dev/null)" = net ] && echo NETPID=${p##*/}; done
+NETPID=752
+
+$DBG readlink /proc/752/root; echo R-END; ls /ros/lib/modules/6.18.60/kernel/net/sched | head
+/ros
+R-END
+cls_linear.ko
+proto_agr.ko
+sch_agr.ko
+sch_cake.ko
+sch_codel.ko
+sch_htb.ko
+sch_pcq.ko
+sch_rate.ko
+sch_red.ko
+sch_sfq.ko
+
+$DBG grep -E '^(sch_codel|sch_cake|xt_tcpmss|xt_helper|xt_realm|xt_mac|ebt_ip) ' /proc/modules || echo ABSENT
+ABSENT
+
+$DBG cat /proc/modules | grep -c '^sch_codel '
+0
+
+$DBG cat /proc/modules | grep -c '^sch_cake '
+0
+
+$DBG cat /proc/modules | grep -c '^xt_tcpmss '
+0
+
+$DBG cat /proc/modules | grep -c '^xt_helper '
+0
+
+$DBG cat /proc/modules | grep -c '^xt_realm '
+0
+
+$DBG cat /proc/modules | grep -c '^xt_mac '
+0
+
+$DBG cat /proc/modules | grep -c '^ebt_ip '
+0
+
